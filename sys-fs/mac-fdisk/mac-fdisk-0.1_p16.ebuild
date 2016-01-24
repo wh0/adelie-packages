@@ -17,7 +17,7 @@ KEYWORDS="~amd64 ~ppc ~ppc64 ~x86"
 
 S=${WORKDIR}/${P/_p*}.orig
 
-EPATCH_SOURCES="(
+EPATCH_SOURCE="(
     "${WORKDIR}"/${PN}_${PV/_p*}-${PV/*_p}.diff
 	"${FILESDIR}"/${PN}-largerthan2gb.patch
 	"${FILESDIR}"/${PN}-0.1-headers.patch
