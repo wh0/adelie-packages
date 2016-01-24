@@ -23,7 +23,10 @@ RDEPEND="${DEPEND}
 "
 #	lua? ( dev-lang/lua:5.2 )
 
-EPATCH_SOURCE=( "${FILESDIR}"/${P}-glibc-add-missing-headers.patch )
+EPATCH_SOURCE=(
+	"${FILESDIR}"/${P}-glibc-add-missing-headers.patch
+	"${FILESDIR}"/${P}-use-sha256-signature.patch
+	)
 
 src_prepare() {
 	epatch
@@ -31,10 +34,10 @@ src_prepare() {
 }
 
 src_configure() {
-	if ! use lua; then
+	#if ! use lua; then
 		echo 'LUAAPK=' >> "${S}"/config.mk
 		echo 'export LUAAPK' >> "${S}"/config.mk
-	fi
+	#fi
 }
 
 src_compile () {
