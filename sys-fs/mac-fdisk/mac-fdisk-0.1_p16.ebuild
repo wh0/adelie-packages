@@ -17,12 +17,9 @@ KEYWORDS="~amd64 ~ppc ~ppc64 ~x86"
 
 S=${WORKDIR}/${P/_p*}.orig
 
-EPATCH_SOURCE="${FILESDIR}"
-EPATCH_SUFFIX="patch"
-
 src_prepare() {
-    epatch ${WORKDIR}/${PN}_${PV/_p*}-${PV/*_p}.diff
-	epatch
+    epatch "${WORKDIR}"/${PN}_${PV/_p*}-${PV/*_p}.diff
+	EPATCH_SUFFIX="patch" epatch "${FILESDIR}"
 	epatch_user
 }
 
