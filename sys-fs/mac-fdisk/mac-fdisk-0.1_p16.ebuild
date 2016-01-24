@@ -19,7 +19,7 @@ S=${WORKDIR}/${P/_p*}.orig
 
 src_prepare() {
     epatch "${WORKDIR}"/${PN}_${PV/_p*}-${PV/*_p}.diff
-	EPATCH_SUFFIX="patch" epatch "${FILESDIR}"
+	EPATCH_FORCE="yes" EPATCH_SUFFIX="patch" epatch "${FILESDIR}"
 	epatch_user
 }
 
