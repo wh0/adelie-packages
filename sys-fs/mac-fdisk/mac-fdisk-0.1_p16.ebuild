@@ -17,7 +17,7 @@ KEYWORDS="~amd64 ~ppc ~ppc64 ~x86"
 
 S=${WORKDIR}/${P/_p*}.orig
 
-EPATCH_SOURCE="(
+EPATCH_SOURCE=(
     "${WORKDIR}"/${PN}_${PV/_p*}-${PV/*_p}.diff
 	"${FILESDIR}"/${PN}-largerthan2gb.patch
 	"${FILESDIR}"/${PN}-0.1-headers.patch
@@ -25,7 +25,7 @@ EPATCH_SOURCE="(
 	"${FILESDIR}"/${PN}-amd64.patch
 	"${FILESDIR}"/${PN}-large-disk-support.patch
 	"${FILESDIR}"/${PN}-non-glibc-support.patch
-	)"
+	)
 
 src_prepare() {
 	epatch
