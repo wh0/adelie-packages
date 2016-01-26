@@ -23,6 +23,10 @@ src_prepare() {
 	epatch_user
 }
 
+src_compile () {
+	emake CFLAGS="-D_GNU_SOURCE"
+}
+
 src_install() {
 	into /
 	newsbin pdisk mac-fdisk
