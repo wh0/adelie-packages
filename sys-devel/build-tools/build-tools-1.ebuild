@@ -10,14 +10,12 @@ SRC_URI=""
 LICENSE="UoI-NCSA"
 SLOT="0"
 KEYWORDS="arm mips ppc x86 x86_64 ~alpha ~arm64 ~hppa ~ppc64 ~sparc64"
-IUSE=""
+IUSE="+native"
 
 DEPEND=""
 RDEPEND="${DEPEND}
     dev-util/cmake[doc]
 	dev-vcs/cvs[doc]
-	dev-vcs/git[curl,doc,gpg]
-	dev-vcs/subversion[doc]
 	sys-apps/man-pages
 	sys-apps/man-pages-posix
     sys-devel/autoconf
@@ -30,4 +28,8 @@ RDEPEND="${DEPEND}
 	sys-devel/patch
 	=sys-kernel/linux-headers-4.4
 	virtual/yacc
+	native? (
+		dev-vcs/git[curl,doc,gpg]
+		dev-vcs/subversion[doc]
+	)
 "
