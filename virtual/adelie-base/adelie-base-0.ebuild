@@ -14,6 +14,8 @@ RDEPEND="
 	virtual/package-manager
 	virtual/libc
 	mail-mta/postfix
+	app-admin/syslog-ng
+	app-arch/libarchive
 	app-shells/zsh
 	sys-devel/binutils
 	sys-process/at

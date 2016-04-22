@@ -14,6 +14,7 @@ IUSE="+native"
 
 DEPEND=""
 RDEPEND="${DEPEND}
+	app-shells/bash
 	dev-vcs/cvs[doc]
 	sys-apps/man-pages
 	sys-apps/man-pages-posix
@@ -26,6 +27,7 @@ RDEPEND="${DEPEND}
 	sys-devel/make
 	sys-devel/patch
 	=sys-kernel/linux-headers-4.4
+	virtual/awk
 	virtual/yacc
 	native? (
         dev-util/cmake[doc]
