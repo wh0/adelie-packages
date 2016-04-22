@@ -5,7 +5,7 @@ EAPI=6
 
 DESCRIPTION="High-level retrieval and download library for FTP and HTTP(S)"
 HOMEPAGE="http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/net/libfetch/"
-SRC_URI="http://distfiles.foxkit.us/source/${PN}/${P}.tar.bz2"
+SRC_URI="mirror://foxkit/${PN}/${P}.tar.bz2"
 
 LICENSE="BSD-2"
 SLOT="0"

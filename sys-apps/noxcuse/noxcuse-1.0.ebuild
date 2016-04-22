@@ -5,7 +5,7 @@ EAPI=6
 
 DESCRIPTION="Implementation of SUS/XCU utilities, with a focus on lean code"
 HOMEPAGE="http://git.etalabs.net/cgit/noxcuse/"
-SRC_URI="http://distfiles.foxkit.us/source/noxcuse/noxcuse-1.0.tar.xz"
+SRC_URI="mirror://foxkit/${PN}/${P}.tar.xz"
 
 LICENSE="GPLv2+"
 SLOT="0"

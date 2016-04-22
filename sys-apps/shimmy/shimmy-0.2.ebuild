@@ -5,7 +5,7 @@ EAPI=6
 
 DESCRIPTION="Utilities for stricter POSIX conformance"
 HOMEPAGE="https://code.foxkit.us/adelie/shimmy"
-SRC_URI="http://distfiles.foxkit.us/source/${PN}/${P}.tar.bz2"
+SRC_URI="mirror://foxkit/${PN}/${P}.tar.bz2"
 
 LICENSE="UoI-NCSA"
 SLOT="0"
