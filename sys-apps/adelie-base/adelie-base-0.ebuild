@@ -47,3 +47,22 @@ RDEPEND="
 		app-arch/ncompress
 	)
 "
+
+src_unpack() {
+	mkdir -p "${S}"
+}
+
+src_install() {
+	mkdir -p "${D}/dev"
+	mkdir -p "${D}/etc"
+	cat > "${D}/etc/lsb-release" <<- EOF
+DISTRIB_ID=Adélie
+DISTRIB_RELEASE=1.0
+DISTRIB_DESCRIPTION="Adélie Linux"
+	EOF
+	cat > "${D}/etc/adelie-release" <<- EOF
+1.0
+	EOF
+	mkdir -p "${D}/proc"
+	mkdir -p "${D}/sys"
+}
