@@ -40,6 +40,7 @@ RDEPEND="
 	sys-devel/bc
 	app-editors/vim
 	sys-process/psmisc
+	sys-apps/net-tools
 	posix? ( sys-apps/ed
 		sys-devel/m4
 		app-arch/pax
