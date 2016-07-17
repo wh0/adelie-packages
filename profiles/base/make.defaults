@@ -8,11 +8,12 @@ USE_EXPAND_IMPLICIT="ARCH ELIBC KERNEL USERLAND"
 # Tier 1 and Tier 2 only, for now.  Consult Platform Group before *ever* changing this.
 TIER1_ARCH="x86 x86_64 ppc ppc64 mips arm"
 TIER2_ARCH="alpha arm64 hppa ia64 sparc sparc64"
-USE_EXPAND_VALUES_ARCH="${TIER1_ARCH} ${TIER2_ARCH}"
+UNFORTUNATE_STUPID_XORG_EBUILD_ARCH="x86-interix ppc-aix x86-winnt s390 sh"
+USE_EXPAND_VALUES_ARCH="${TIER1_ARCH} ${TIER2_ARCH} ${UNFORTUNATE_STUPID_XORG_EBUILD_ARCH}"
 
 # We only support these libcs right now.
-# FreeBSD, glibc, mintlib, and uclibc must be added due to stupid gentoo ebuilds
-USE_EXPAND_VALUES_ELIBC="glibc mintlib musl FreeBSD uclibc"
+# Darwin, FreeBSD, glibc, mintlib, SunOS, and uclibc must be added due to stupid gentoo ebuilds
+USE_EXPAND_VALUES_ELIBC="Darwin FreeBSD glibc mintlib musl SunOS uclibc"
 
 # XXX Someday fix it to know that busybox != GNU
 USE_EXPAND_VALUES_KERNEL="linux"
@@ -50,4 +51,7 @@ FEATURES="buildpkg"
 # Specifically, do not mask systemd unit files or such from the base profile.
 # It can't be overriden in the systemd profile!
 INSTALL_MASK="/usr/lib/charset.alias"
+
+INPUT_DEVICES="*"
+VIDEO_CARDS="amdgpu apm ast chips cirrus dummy epson fbdev glint i128 i740 intel mach64 mga neomagic nouveau nv qxl r128 rendition s3 s3virge savage siliconmotion sisusb tdfx tga trident tseng vesa via vmware voodoo"
 
