@@ -1,19 +1,19 @@
 # Welcome to Adélie Linux.
 # This file contains the default settings for Portage(++) under Adélie Linux.
 
-IUSE_IMPLICIT="amd64 prefix prefix-guest"
+IUSE_IMPLICIT="amd64 kernel_FreeBSD prefix prefix-guest"
 USE_EXPAND_UNPREFIXED="ARCH"
 USE_EXPAND_IMPLICIT="ARCH ELIBC KERNEL USERLAND"
 
 # Tier 1 and Tier 2 only, for now.  Consult Platform Group before *ever* changing this.
 TIER1_ARCH="x86 x86_64 ppc ppc64 mips arm"
 TIER2_ARCH="alpha arm64 hppa ia64 sparc sparc64"
-UNFORTUNATE_STUPID_XORG_EBUILD_ARCH="x86-interix ppc-aix x86-winnt s390 sh"
+UNFORTUNATE_STUPID_XORG_EBUILD_ARCH="x86-interix ppc-aix x86-winnt s390 sh x64-macos"
 USE_EXPAND_VALUES_ARCH="${TIER1_ARCH} ${TIER2_ARCH} ${UNFORTUNATE_STUPID_XORG_EBUILD_ARCH}"
 
 # We only support these libcs right now.
 # Darwin, FreeBSD, glibc, mintlib, SunOS, and uclibc must be added due to stupid gentoo ebuilds
-USE_EXPAND_VALUES_ELIBC="Darwin FreeBSD glibc mintlib musl SunOS uclibc"
+USE_EXPAND_VALUES_ELIBC="AIX Darwin FreeBSD glibc mintlib musl SunOS uclibc"
 
 # XXX Someday fix it to know that busybox != GNU
 USE_EXPAND_VALUES_KERNEL="linux"
