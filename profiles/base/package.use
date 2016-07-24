@@ -16,6 +16,7 @@ dev-libs/apr-util openssl
 
 # Needed for build-tools
 app-crypt/pinentry ncurses
+dev-lang/python sqlite
 dev-util/cmake doc ncurses
 dev-vcs/cvs doc
 dev-vcs/git -python
@@ -30,7 +31,9 @@ sys-fs/lvm2 lvm1 readline thin udev
 # Needed for X
 media-fonts/liberation-fonts X
 media-libs/freetype X utils
-media-libs/mesa -llvm vaapi -video_cards_vmware wayland xa xvmc
+media-libs/mesa -llvm vaapi -video_cards_radeon -video_cards_vmware wayland xa xvmc
+sys-devel/clang -static-analyzer
+sys-devel/llvm clang lldb python_targets_python2_7 -static-analyzer xml
 x11-base/xorg-server glamor nptl xorg
 x11-drivers/xf86-video-amdgpu glamor
 x11-drivers/xf86-video-intel dri sna udev uxa xvmc
@@ -96,10 +99,33 @@ media-plugins/alsa-plugins pulseaudio
 media-sound/pulseaudio bluetooth dbus libsamplerate native-headset realtime
 sys-auth/polkit-qt -qt4 qt5
 
+# Needed for XFCE 4
+app-accessibility/at-spi2-core:2 X
+app-crypt/gcr gtk
+dev-perl/IO-Socket-SSL idn
+gnome-base/gvfs afp gtk http mtp nfs udev udisks
+media-fonts/dejavu X
+media-libs/netpbm X jpeg jpeg2k png rle tiff zlib
+media-libs/urt X gif tiff
+net-libs/gnutls -dane
+net-misc/openssh hpn pam pie ssl
+x11-libs/gtk+:3 X xinerama
+x11-misc/xscreensaver jpeg new-login opengl pam perl xinerama
+xfce-base/thunar dbus exif libnotify udisks
+xfce-base/xfce4-session policykit upower xscreensaver
+xfce-base/xfce4-settings libinput libnotify upower
+xfce-base/xfdesktop libnotify
+xfce-base/xfwm4 dri xcomposite
+
 # Other package configuration:
 # User-requested tweaks, recommended flags, and Adélie-specific features.
 app-crypt/gnupg bzip2 -gnutls readline smartcard usb
 app-emulation/wine cups fontconfig jpeg ncurses openal opengl perl pipelight png pulseaudio run-exes s3tc scanner staging truetype udisks vaapi xcomposite xinerama xml
 media-gfx/sane-backends usb
 media-gfx/xsane jpeg png tiff
+media-libs/gst-plugins-base X theora
+media-libs/libpng apng
+media-libs/tiff jpeg
 media-video/ffmpeg X cdio cpudetection faac gsm ladspa lzma opus pulseaudio speex theora truetype vaapi vorbis vpx wavpack webp
+# While system-* flags in general are frowned upon, this is required to build on musl.  Firefox's bundled libs don't.
+www-client/firefox bindist dbus pulseaudio system-icu system-libevent system-sqlite
