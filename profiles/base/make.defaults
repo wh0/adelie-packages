@@ -8,7 +8,7 @@ USE_EXPAND_IMPLICIT="ARCH ELIBC KERNEL USERLAND"
 # Tier 1 and Tier 2 only, for now.  Consult Platform Group before *ever* changing this.
 TIER1_ARCH="x86 x86_64 ppc ppc64 mips arm"
 TIER2_ARCH="alpha arm64 hppa ia64 sparc sparc64"
-UNFORTUNATE_STUPID_XORG_EBUILD_ARCH="x86-interix ppc-aix x86-winnt s390 sh x64-macos"
+UNFORTUNATE_STUPID_XORG_EBUILD_ARCH="x86-interix ppc-aix x86-winnt s390 sh x64-macos x86-fbsd amd64-fbsd"
 USE_EXPAND_VALUES_ARCH="${TIER1_ARCH} ${TIER2_ARCH} ${UNFORTUNATE_STUPID_XORG_EBUILD_ARCH}"
 
 # We only support these libcs right now.
@@ -54,6 +54,8 @@ FETCHCOMMAND="curl -f -L -o \"\${DISTDIR}\"/\"\${FILE}\" \"\${URI}\""
 # Specifically, do not mask systemd unit files or such from the base profile.
 # It can't be overriden in the systemd profile!
 INSTALL_MASK="/usr/lib/charset.alias"
+
+PORTAGE_TMPDIR="/usr/src"
 
 INPUT_DEVICES="*"
 VIDEO_CARDS="amdgpu apm ast chips cirrus dummy epson fbdev glint i128 i740 intel mach64 mga neomagic nouveau nv qxl r128 rendition s3 s3virge savage siliconmotion sisusb tdfx tga trident tseng vesa via vmware voodoo"
