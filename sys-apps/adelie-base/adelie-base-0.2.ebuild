@@ -4,11 +4,14 @@
 EAPI=6
 
 DESCRIPTION="The Adélie Linux Base System"
+SRC_URI="mirror://foxkit/${PN}/${P}.tar.xz"
 
 SLOT="0"
 KEYWORDS="~alpha arm ~arm64 ~hppa mips ppc ~ppc64 ~sparc64 x86 x86_64"
 
-IUSE="lp +posix"
+IUSE="lp lsb +posix"
+
+DOCS=( CONTRIBUTING.rst LICENSE README.rst )
 
 RDEPEND="
 	virtual/package-manager
@@ -41,6 +44,15 @@ RDEPEND="
 	app-editors/vim
 	sys-process/psmisc
 	sys-apps/net-tools
+	lsb? ( app-arch/cpio
+		app-arch/gzip
+		dev-libs/nspr
+		dev-libs/nss
+		sys-devel/gettext
+		sys-devel/make
+		virtual/awk
+		virtual/pam
+	)
 	posix? ( sys-apps/ed
 		sys-devel/m4
 		app-arch/pax
@@ -49,13 +61,8 @@ RDEPEND="
 	)
 "
 
-src_unpack() {
-	mkdir -p "${S}"
-}
-
 src_install() {
-	mkdir -p "${D}/dev"
-	mkdir -p "${D}/etc"
+	default
 	cat > "${D}/etc/lsb-release" <<- EOF
 DISTRIB_ID=Adélie
 DISTRIB_RELEASE=1.0
@@ -64,6 +71,4 @@ DISTRIB_DESCRIPTION="Adélie Linux"
 	cat > "${D}/etc/adelie-release" <<- EOF
 1.0
 	EOF
-	mkdir -p "${D}/proc"
-	mkdir -p "${D}/sys"
 }
