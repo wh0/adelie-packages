@@ -1,0 +1,14 @@
+--- librpc-uclibc-a921e3d/rpc/types.h.old	2015-11-04 19:33:16.000000000 +0100
++++ librpc-uclibc-a921e3d/rpc/types.h	2016-08-30 10:08:22.426289916 +0100
+@@ -79,6 +79,11 @@
+ #include <sys/types.h>
+ #endif
+ 
++#if !defined(__GLIBC__) && !defined(__UCLIBC__)
++typedef gid_t __gid_t;
++typedef uid_t __uid_t;
++#endif
++
+ #include <sys/time.h>
+ #include <sys/param.h>
+ 
