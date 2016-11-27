@@ -2,11 +2,11 @@
  Contribution Guide for Adélie Linux Package Set
 =================================================
 :Author:
-  * **Andrew Wilcox**, documentation writer
+  * **A. Wilcox**, documentation writer
 :Status:
   Draft
 :Copyright:
-  © 2016 Wilcox Technologies LLC.  NCSA open source licence.
+  © 2016 Adélie Linux Team.  NCSA open source licence.
 
 
 

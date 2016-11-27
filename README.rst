@@ -2,13 +2,13 @@
  README for Adélie Linux Package Set
 =====================================
 :Authors:
-  * **Andrew Wilcox**, primary maintainer
+  * **A. Wilcox**, primary maintainer
   * **Elizabeth Myers**, maintainer
   * **Adélie Linux Developers and Users**, contributions
 :Status:
   Production
 :Copyright:
-  © 2016 Wilcox Technologies LLC.  NCSA open source licence.
+  © 2016 Adélie Linux Team.  NCSA open source licence.
 
 
 
