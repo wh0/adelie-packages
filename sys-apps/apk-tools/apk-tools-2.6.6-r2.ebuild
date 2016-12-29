@@ -12,8 +12,10 @@ SLOT="0"
 KEYWORDS="arm mips ppc x86 x86_64 ~alpha ~arm64 ~hppa ~ppc64 ~sparc64"
 IUSE="static" # lua
 
-DEPEND="dev-libs/libfetch[ssl]"
-RDEPEND="${DEPEND}
+COMMON_DEPEND="dev-libs/libfetch[ssl]"
+DEPEND="${COMMON_DEPEND}
+	virtual/pkgconfig"
+RDEPEND="${COMMON_DEPEND}
 	>=dev-libs/openssl-1.0.1p
 	static? ( >=dev-libs/openssl-1.0.1p[static-libs] )
 	sys-libs/zlib
