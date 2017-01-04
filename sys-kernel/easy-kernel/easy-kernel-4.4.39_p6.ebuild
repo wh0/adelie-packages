@@ -10,8 +10,7 @@ KEYWORDS="arm mips ppc x86 x86_64 ~alpha ~arm64 ~hppa ~ppc64 ~sparc64"
 SRC_URI="https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.4.tar.xz
 	mirror://foxkit/${P}.patch.xz"
 
-DEPEND="sys-apps/tuxonice-userui
-	app-arch/lzop"
+DEPEND="app-arch/lzop"
 RDEPEND="!sys-kernel/kernel-kit
 	${DEPEND}"
 RESTRICT="test"  # no way you can test a kernel.
