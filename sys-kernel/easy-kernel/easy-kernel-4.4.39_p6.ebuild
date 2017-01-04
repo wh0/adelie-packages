@@ -25,16 +25,32 @@ src_prepare() {
 src_configure() {
 	cp "${FILESDIR}"/config_${PV}_${ARCH} "${S}"/.config || \
 		die "No configuration available for your architecture."
+
+    case ${ARCH} in
+		ppc)    export ARCH="powerpc" ;;
+		ppc64)  export ARCH="powerpc64" ;;
+	esac
+
 	emake silentoldconfig
 }
 
 src_compile() {
-	emake bzImage
+    case ${ARCH} in
+		ppc)    export ARCH="powerpc" ;;
+		ppc64)  export ARCH="powerpc64" ;;
+	esac
+
+	emake
 	emake modules
 	emake firmware
 }
 
 src_install() {
+    case ${ARCH} in
+		ppc)    export ARCH="powerpc" ;;
+		ppc64)  export ARCH="powerpc64" ;;
+	esac
+
 	dodir /boot
 	emake install INSTALL_PATH="${D}/boot"
 	emake modules_install INSTALL_MOD_PATH="${D}"
