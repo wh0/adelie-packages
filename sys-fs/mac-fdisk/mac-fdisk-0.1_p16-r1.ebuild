@@ -12,7 +12,7 @@ SRC_URI="
 
 LICENSE="GPL-2"
 SLOT="0"
-KEYWORDS="~amd64 ~ppc ~ppc64 ~x86"
+KEYWORDS="ppc ppc64 ~x86 ~x86_64"
 
 S=${WORKDIR}/${P/_p*}.orig
 
