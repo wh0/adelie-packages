@@ -9,7 +9,7 @@ SRC_URI="mirror://foxkit/${PN}/${P}.tar.xz"
 
 LICENSE="GPLv2+"
 SLOT="0"
-KEYWORDS="x86 x86_64"
+KEYWORDS="ppc ppc64 x86 x86_64"
 IUSE_APPS="basename cat dirname false fold grep iconv link pwd strings true wc"
 IUSE=""
 
