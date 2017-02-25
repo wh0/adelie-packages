@@ -9,7 +9,7 @@ SRC_URI="mirror://foxkit/${PN}/${P}.tar.bz2"
 
 LICENSE="UoI-NCSA"
 SLOT="0"
-KEYWORDS="ppc x86 x86_64"
+KEYWORDS="arm64 ppc x86 x86_64"
 IUSE=""
 
 DOCS=( CONTRIBUTING.rst LICENSE README.rst )

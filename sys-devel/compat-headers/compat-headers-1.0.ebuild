@@ -11,7 +11,7 @@ SRC_URI="http://git.alpinelinux.org/cgit/aports/plain/main/libc-dev/sys-cdefs.h?
 
 LICENSE="BSD-2 BSD-3 GPL2"
 SLOT="0"
-KEYWORDS="arm mips ppc ppc64 x86 x86_64"
+KEYWORDS="arm arm64 mips ppc ppc64 x86 x86_64"
 IUSE=""
 
 DEPEND="!sys-libs/glibc"
