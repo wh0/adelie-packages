@@ -17,9 +17,11 @@ dev-libs/apr-util openssl
 # Needed for build-tools
 app-crypt/pinentry ncurses
 dev-lang/python sqlite
+dev-libs/boost python
 dev-util/cmake doc ncurses
 dev-vcs/cvs doc
 dev-vcs/git -python
+dev-vcs/subversion -http
 net-misc/curl ssl
 sys-devel/gcc doc fortran libssp
 
@@ -72,8 +74,13 @@ app-text/poppler cairo png qt5 tiff
 dev-libs/libdbusmenu-qt -qt4 qt5
 kde-apps/ark bzip2 lzma zlib
 kde-apps/dolphin thumbnail
+kde-apps/gwenview X kipi
 kde-apps/kmix alsa pulseaudio
 kde-apps/konsole X
+kde-apps/kruler X
+kde-apps/marble -webkit
+kde-apps/okular chm ebook mobi
+kde-apps/spectacle kipi
 kde-frameworks/frameworkintegration X
 kde-frameworks/kcrash X
 kde-frameworks/kdbusaddons X
@@ -94,7 +101,7 @@ kde-frameworks/sonnet hunspell -aspell
 kde-plasma/kde-cli-tools X
 kde-plasma/kde-gtk-config -gtk3
 kde-plasma/kinfocenter ieee1394
-#kde-plasma/ksysguard lm_sensors
+kde-plasma/ksysguard lm_sensors
 kde-plasma/libksysguard X -detailedmemory
 kde-plasma/oxygen-fonts X
 kde-plasma/plasma-desktop -qt4
@@ -102,14 +109,26 @@ kde-plasma/plasma-workspace dbus -geolocation
 kde-plasma/powerdevil -wireless
 kde-plasma/systemsettings gtk
 media-fonts/noto X
+# KPhotoAlbum deps on marble anyway; might as well let digiKam take it too.
+media-gfx/digikam gphoto2 marble -panorama scanner semantic-desktop
 media-gfx/exiv2 png xmp
 media-gfx/fontforge X cairo gtk jpeg png readline svg -python
+media-gfx/imagemagick X bzip2 fontconfig fpx jpeg jpeg2k lcms lzma openexr openmp png postscript svg tiff truetype webp wmf xml zlib
+media-gfx/krita color-management openexr tiff
+media-libs/gd fontconfig jpeg png tiff truetype webp xpm zlib
+media-libs/libgphoto2 exif gd jpeg serial
 media-libs/libsndfile minimal
+media-libs/opencolorio opengl
+media-libs/openimageio ffmpeg gif jpeg2k opengl python
+media-libs/opencv -python -qt4 qt5
 media-libs/phonon -qt4 qt5 pulseaudio vlc
 media-libs/phonon-vlc -qt4 qt5
+media-libs/plotutils X
+media-libs/vigra openexr -python
 media-plugins/alsa-plugins pulseaudio
 media-sound/pulseaudio bluetooth dbus libsamplerate native-headset realtime
 sys-auth/polkit-qt -qt4 qt5
+x11-libs/wxGTK opengl
 
 # Needed for XFCE 4
 app-accessibility/at-spi2-core:2 X
@@ -129,6 +148,9 @@ xfce-base/xfce4-session policykit upower xscreensaver
 xfce-base/xfce4-settings libinput libnotify upower
 xfce-base/xfdesktop libnotify
 xfce-base/xfwm4 dri xcomposite
+
+# Needed for GNOME 3
+media-libs/clutter X
 
 # Other package configuration:
 # User-requested tweaks, recommended flags, and Adélie-specific features.
@@ -157,6 +179,8 @@ media-libs/libsdl X alsa opengl pulseaudio
 media-libs/openal pulseaudio  # WINE.
 media-libs/sdl-sound flac modplug mp3 mpeg vorbis
 media-libs/tiff jpeg zlib
+media-plugins/audacious-plugins aac alsa cdda cue ffmpeg flac fluidsynth http lame libnotify mp3 nls pulseaudio qt5 vorbis
+media-sound/audacious qt5
 media-sound/fluidsynth alsa pulseaudio readline sndfile
 media-sound/timidity++ alsa
 media-video/ffmpeg X cdio cpudetection faac gsm ladspa lzma opus pulseaudio speex theora truetype vaapi vorbis vpx wavpack webp
