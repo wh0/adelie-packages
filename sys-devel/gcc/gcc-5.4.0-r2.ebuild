@@ -1,1 +1,0 @@
-/usr/portage/gentoo/sys-devel/gcc/gcc-5.4.0.ebuild
