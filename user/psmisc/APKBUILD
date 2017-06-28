@@ -8,16 +8,20 @@ pkgdesc="Miscellaneous utilities that use the proc filesystem"
 url="https://gitlab.com/psmisc/psmisc"
 arch="all"
 license="GPLv2+"
-makedepends="ncurses-dev gettext-dev autoconf>=2.69 automake dejagnu"
+makedepends="ncurses-dev gettext-dev autoconf>=2.69 automake"
+checkdepends="dejagnu"
 subpackages="$pkgname-doc $pkgname-lang"
-source="$pkgname-$pkgver.tar.bz2::https://gitlab.com/$pkgname/$pkgname/repository/archive.tar.bz2?ref=v$pkgver"
+source="$pkgname-$pkgver.tar.bz2::https://gitlab.com/$pkgname/$pkgname/repository/archive.tar.bz2?ref=v$pkgver
+	dont-underlink-peekfd.patch
+	fix-peekfd-on-ppc.patch
+	"
 options="!strip"
 builddir="$srcdir/$pkgname-$pkgver"
 
 prepare() {
-	ln -fs $pkgname-v$pkgver-* "$builddir" || return 1
+	ln -fs $pkgname-v$pkgver-* "$builddir"
 
-	default_prepare || return 1
+	default_prepare
 
 	cd "$builddir"
 	sh autogen.sh
@@ -48,4 +52,6 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="d4f1d90fb92f83b7583cd82a3c1027de0e53fbee85253d796878878d03a52fc220bd25beaec34c651a1ed547fc13919c5c014a522124308a7421d3f64238a70f  psmisc-23.0.tar.bz2"
+sha512sums="d4f1d90fb92f83b7583cd82a3c1027de0e53fbee85253d796878878d03a52fc220bd25beaec34c651a1ed547fc13919c5c014a522124308a7421d3f64238a70f  psmisc-23.0.tar.bz2
+a68c75eb3c66a9df0d4e574a9439eeed0cd2dc97b3cad3fcd8b945619c2ec238b73bf479d1b55ddd4821471cd8934ee1fbc7871c92de7ef72c3d3f989ab62c9f  dont-underlink-peekfd.patch
+b16139606e1ccaebd94b7b7a14f49f530b180f1fd24338008e4c4d48761b57953458c46e57b0f7ec191353514f68126f79c281875c4cd56ed2f1220ace131ce1  fix-peekfd-on-ppc.patch"
