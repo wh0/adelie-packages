@@ -10,6 +10,7 @@ license="GPL-2+"
 depends="groff less"
 makedepends="db-dev gettext-dev libpipeline-dev zlib-dev"
 subpackages="$pkgname-lang $pkgname-doc"
+options="!check"  # requires //IGNORE in iconv
 source="http://download.savannah.nongnu.org/releases/man-db/man-db-$pkgver.tar.xz
 	man-db.trigger"
 triggers="man-db.trigger=/usr/share/man"
@@ -28,6 +29,11 @@ build() {
 		--enable-nls \
 		--with-db=db
 	make
+}
+
+check() {
+	cd "$builddir"
+	make check
 }
 
 package() {
