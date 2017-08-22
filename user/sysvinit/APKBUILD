@@ -14,6 +14,7 @@ options="!check"
 provides="/sbin/init"
 subpackages="$pkgname-doc"
 source="http://download.savannah.nongnu.org/releases/sysvinit/sysvinit-${pkgver}dsf.tar.bz2
+	inittab-2.88
 	sysvinit-2.88-posix-header.patch
 	"
 builddir="$srcdir/sysvinit-${pkgver}dsf"
@@ -45,7 +46,9 @@ package() {
 	cd "$builddir"
 	make -C src install ROOT="$pkgdir"
 	rm "$pkgdir"/usr/bin/lastb || true
+	install -D -m644 "$srcdir"/inittab-2.88 "$pkgdir"/etc/inittab
 }
 
 sha512sums="0bd8eeb124e84fdfa8e621b05f796804ee69a9076b65f5115826bfa814ac1d5d28d31a5c22ebe77c86a93b2288edf4891adc0afaecc4de656c4ecda8a83807bf  sysvinit-2.88dsf.tar.bz2
+4582bfe388c376f519f961eff08009bc7a6e62e76fd1141b6b8bd1c3e98994bfc80f6e3a12a707855335028396f764b64daa7560f0617238baa7fbee2ed9d57b  inittab-2.88
 27dfe089660a291cbcba06d8564bad11f7fd7c96629e72c2b005562689dc7d8bb479c760e980590906e98423b991ae0acd048713d3bc372174d55ed894abeb3f  sysvinit-2.88-posix-header.patch"
