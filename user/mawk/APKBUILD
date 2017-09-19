@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=mawk
 pkgver=20161120
-pkgrel=0
+pkgrel=1
 pkgdesc="Pattern scanning and text processing language"
 url="http://invisible-island.net/mawk/mawk.html"
 arch="all"
@@ -26,6 +26,7 @@ build() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
+	ln -s mawk "$pkgdir"/usr/bin/awk
 }
 
 check() {
