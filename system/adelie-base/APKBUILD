@@ -3,19 +3,28 @@
 
 pkgname=adelie-base
 pkgver=0.3.3
-pkgrel=0
+pkgrel=1
 pkgdesc="The Adélie Linux Base System"
 url="http://adelielinux.org/"
 arch="noarch"
 license="NCSA"
-depends="apk-tools shadow sysklogd libarchive-tools zsh binutils at coreutils diffutils fcron file findutils shimmy grep procps util-linux mailx man-db patch sed sharutils bc vim psmisc net-tools kbd less"
+depends="apk-tools shadow
+	libarchive-tools file shimmy grep procps
+	zsh bash
+	binutils coreutils diffutils findutils sharutils
+	util-linux net-tools kbd
+	sysklogd at fcron
+	mailx man-db patch sed bc vim psmisc less"
 makedepends=""
 install=""
 options="!check !fhs"
 subpackages="$pkgname-doc $pkgname-posix $pkgname-lsb dev-kit:devkit"
 source="https://distfiles.adelielinux.org/source/$pkgname/$pkgname-$pkgver.tar.xz
 	group
-	passwd"
+	passwd
+	addgroup
+	adduser
+	"
 
 build() {
 	# taken from Alpine Base Layout
@@ -35,6 +44,11 @@ package() {
 	make install DESTDIR="$pkgdir"
 	install -m644 "$srcdir"/group "$pkgdir"/etc/group
 	install -m644 "$srcdir"/passwd "$pkgdir"/etc/passwd
+
+	# stupid inflatable stupid busybox
+	for i in adduser addgroup; do
+		install -m755 "$srcdir"/$i "$pkgdir"/usr/sbin/$i
+	done
 }
 
 doc() {
@@ -68,4 +82,6 @@ devkit() {
 
 sha512sums="ffa0f9d5d91ab3a5cef021b6f4ab010fa936055146e33002b8741b8302f638439453a2db7544d3d37a8eba9d3d9a3f85856e6cc25950639a4d7a1927072d09c6  adelie-base-0.3.3.tar.xz
 e6775b9e1c6421338aaceee375b3b74aa100fd444e369b280ce45c9167119b76bebc11737d7f929e50e20a553a35e0e25f7d0f71deb0483d3bccc08e319dcf98  group
-9eede0c1cd56a9ffb5227cc9446cdb1bbe73d5f17cd5ee99cf29acca3160f3a96d79e1420311a140f9d9f32950b9823b33ad84dadf7b85921d4f1a945dd5a252  passwd"
+9eede0c1cd56a9ffb5227cc9446cdb1bbe73d5f17cd5ee99cf29acca3160f3a96d79e1420311a140f9d9f32950b9823b33ad84dadf7b85921d4f1a945dd5a252  passwd
+a5035c18efc50be5d0c8dd452619d781da09c9441ed53462c99693170d1ae2b4306a81846e42b616c5ef8cd5b6fbbf047f93ae5ee9613126581cf701b3a6ade7  addgroup
+9e53246d7674279b64962eb45060f07a752f86e9b3cee49b4b05be4dd13113b03c18e62381c92546fae9b05b3dc6100f29cea48c716b3219d973444f71e1fd5a  adduser"
