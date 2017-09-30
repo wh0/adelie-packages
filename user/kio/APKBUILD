@@ -1,0 +1,48 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kio
+pkgver=5.38.0
+pkgrel=0
+pkgdesc="Framework for data and file management"
+url="https://www.kde.org/"
+arch="all"
+license="LGPL-2.1"
+options="!checkroot !check"  # Test requires X11; segfault bug #34
+depends=""
+depends_dev="qt5-qtbase-dev karchive-dev kconfig-dev kcoreaddons-dev
+	kdbusaddons-dev ki18n-dev kservice-dev solid-dev kbookmarks-dev
+	kjobwidgets-dev acl-dev knotifications-dev kwallet-dev"
+makedepends="$depends_dev cmake extra-cmake-modules kdoctools-dev gettext-dev
+	python3"
+install=""
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+source="http://download.kde.org/stable/frameworks/5.38/kio-$pkgver.tar.xz"
+builddir="$srcdir/kio-$pkgver"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="7a35c20d220308f329ba496cabc71f4be44debab09591c3301533ddc348a88bb928f5220ede8500f70fd6f8b50a77ae99877f4ca9544be149e3eb1b7ed785611  kio-5.38.0.tar.xz"
