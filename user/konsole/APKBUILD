@@ -1,0 +1,48 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=konsole
+pkgver=17.08.1
+pkgrel=0
+pkgdesc="Terminal emulator for Qt/KDE"
+url="https://konsole.kde.org/"
+arch="all"
+license="GPL-2.0 LGPL-2.1 Unicode"
+options="!check"  # Requires running DBus session bus.
+depends=""
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev kbookmarks-dev
+	kcompletion-dev kconfig-dev kconfigwidgets-dev kcoreaddons-dev
+	kcrash-dev kguiaddons-dev kdbusaddons-dev gettext-dev python3 ki18n-dev
+	kiconthemes-dev kinit-dev kio-dev knotifications-dev knotifyconfig-dev
+	kparts-dev kpty-dev kservice-dev ktextwidgets-dev kwidgetsaddons-dev
+	kwindowsystem-dev kxmlgui-dev kdbusaddons-dev"
+install=""
+subpackages="$pkgname-doc $pkgname-lang"
+source="http://download.kde.org/stable/applications/$pkgver/src/konsole-$pkgver.tar.xz"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="fac32531e9c0336d9a102b384303b863f9843399393efc6cd2f40ac6b9005e99d46fbd59db8c9ad0db3e57b36d0d826019ebd90f76e82dca0db9aea6be06af63  konsole-17.08.1.tar.xz"
