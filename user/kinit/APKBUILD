@@ -1,0 +1,44 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kinit
+pkgver=5.38.0
+pkgrel=0
+pkgdesc="KDE initialisation routines"
+url="https://www.kde.org/"
+arch="all"
+license="LGPL-2.1"
+options="!check"  # No test suite.
+depends=""
+depends_dev="qt5-qtbase-dev kservice-dev kio-dev ki18n-dev kwindowsystem-dev
+	kcrash-dev kconfig-dev"
+makedepends="$depends_dev cmake extra-cmake-modules libx11-dev libxext-dev
+	libice-dev libxcb-dev kdoctools-dev python3 libcap-dev"
+install=""
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+source="http://download.kde.org/stable/frameworks/5.38/kinit-$pkgver.tar.xz
+	fix-setcap-invocation.patch"
+builddir="$srcdir/kinit-$pkgver"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="e5a6b166c4d20b15c558f1d80a0154ffa40fed4dbf452a7e8af334c013d094da34064c06478e86125e8187d410e02c74115b4e89521562730157576b43c48667  kinit-5.38.0.tar.xz
+84adcd2a0eb19fa9f6e147122159ca6aeb6d4a9d3b1908004743e8b61ac2b7d16a61de543ced1d54a21fc6fb37ceb220a13ce4fadb4324990851eaf793defb9e  fix-setcap-invocation.patch"
