@@ -1,0 +1,49 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kdesignerplugin
+pkgver=5.38.0
+pkgrel=0
+pkgdesc="Qt Designer plugin for KDE widgets"
+url="https://www.kde.org/"
+arch="all"
+license="LGPL-2.1"
+options="!check"  # Test requires accelerated X11 display.
+depends=""
+depends_dev="qt5-qtbase-dev kcoreaddons-dev kconfig-dev kcompletion-dev
+	kconfigwidgets-dev kiconthemes-dev kio-dev kitemviews-dev
+	ktextwidgets-dev kwidgetsaddons-dev kxmlgui-dev sonnet-dev
+	kplotting-dev"
+makedepends="$depends_dev cmake extra-cmake-modules kdoctools-dev
+	qt5-qttools-dev"
+install=""
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+source="http://download.kde.org/stable/frameworks/5.38/kdesignerplugin-$pkgver.tar.xz"
+builddir="$srcdir/kdesignerplugin-$pkgver"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="076b2ec4f673e655f7fb7c5c7c3d397527c2c04c7dba86fc86c3aded71180bba125997321b98053aab8fc93a4bb4113f899415a9353b17889d6a8d03cadd349b  kdesignerplugin-5.38.0.tar.xz"
