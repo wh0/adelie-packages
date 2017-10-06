@@ -1,0 +1,47 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=milou
+pkgver=5.8.7
+pkgrel=0
+pkgdesc="Search and launch plasmoid"
+url="https://www.kde.org/"
+arch="all"
+license="LGPL-2.1 GPL-2.0"
+depends=""
+makedepends="kcoreaddons-dev ki18n-dev kdeclarative-dev kservice-dev
+	plasma-framework-dev krunner-dev
+	cmake extra-cmake-modules python3 gettext-dev"
+install=""
+subpackages="$pkgname-lang"
+source="http://download.kde.org/stable/plasma/$pkgver/milou-$pkgver.tar.xz
+	fix-test-signedness.patch"
+builddir="$srcdir/milou-$pkgver"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="b7c6d4d6d6fc1166fa816ff7e772ed339f92c35be6b888ab9fb7974e2d6f459a37e1f8f12dd4f3e836df338bc414cf233304003c9115721f86957a8528579ff0  milou-5.8.7.tar.xz
+f67b9f4040fa946ab9ededdcdc301cba969754f7b538d7b02ca73f4d72194d0eef18ff9c5963953d225604e46223d193c9f4e20df6157795a20fa5dcdd4dd5ff  fix-test-signedness.patch"
