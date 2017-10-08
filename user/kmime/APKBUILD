@@ -1,0 +1,45 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kmime
+pkgver=17.08.1
+pkgrel=0
+pkgdesc="KDE support library for MIME"
+url="https://www.kde.org/"
+arch="all"
+license="LGPL-2.1"
+depends=""
+depends_dev="qt5-qtbase-dev kcodecs-dev ki18n-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 gettext"
+install=""
+subpackages="$pkgname-dev $pkgname-lang"
+source="http://download.kde.org/stable/applications/$pkgver/src/kmime-$pkgver.tar.xz"
+builddir="$srcdir/kmime-$pkgver"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	# https://bugs.kde.org/show_bug.cgi?id=385479
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E dateformattertest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="3867e1270cb17ba286e4ada04ed1d03c156cdcded1e2385227274ae9096d1298a17b30a6b8c933b206b5fa9da973a07505ff34b036ceb0e7fb7e68ae69137fa2  kmime-17.08.1.tar.xz"
