@@ -1,0 +1,28 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kde-utilities
+pkgver=17.08.1
+pkgrel=0
+pkgdesc="Desktop utiltiies from the KDE Software Collection"
+url="https://www.kde.org/applications/utilities/"
+arch="noarch"
+license="NCSA"
+options="!check"  # Empty meta package, no point in testing.
+# KAlarm, KNotes, and Zanshin are in kde-pim due to Akonadi deps.
+depends="ark kate kcalc kcharselect kfind kgpg kleopatra kmag kmousetool
+	kronometer krusader ktimer okteta rsibreak xdg-utils"
+makedepends=""
+install=""
+subpackages=""
+source="https://distfiles.adelielinux.org/source/meta/kde-utilities-$pkgver.tar.xz"
+build() {
+	cd "$builddir"
+}
+
+package() {
+	cd "$builddir"
+	mkdir -p "$pkgdir"/usr/share/applications
+	cp -pr *.desktop "$pkgdir"/usr/share/applications/
+}
+
+sha512sums="ac7f2534ef34f35ee854544128ce0f8b2b3c38d2087343b22b649ce376876a56c06674e7e8b287b8495dcf477145f6b4e1f4db280d45fa06df9ce6b18280001c  kde-utilities-17.08.1.tar.xz"
