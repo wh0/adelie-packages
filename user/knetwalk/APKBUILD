@@ -1,0 +1,46 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=knetwalk
+pkgver=17.08.1
+pkgrel=0
+pkgdesc="Build up a computer network by placing the wires correctly"
+url="https://www.kde.org/applications/games/knetwalk/"
+arch="all"
+license="GPL-2.0"
+depends=""
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtdeclarative-dev
+	kconfig-dev kconfigwidgets-dev kcoreaddons-dev kcrash-dev kdoctools-dev
+	kdbusaddons-dev ki18n-dev ktextwidgets-dev kwidgetsaddons-dev
+	kxmlgui-dev libkdegames-dev"
+install=""
+subpackages="$pkgname-doc $pkgname-lang"
+source="http://download.kde.org/stable/applications/$pkgver/src/knetwalk-$pkgver.tar.xz"
+builddir="$srcdir/knetwalk-$pkgver"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="33af0182703ad6545ebcb181a0f71935ed502659f49ab8edbe9f6dec81f2aab5cd98a434f9f4088b8f5d02c4587d12503dca870b31c30df3ec5e2155a26c8e42  knetwalk-17.08.1.tar.xz"
