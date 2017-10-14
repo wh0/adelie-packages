@@ -1,0 +1,46 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kmines
+pkgver=17.08.1
+pkgrel=0
+pkgdesc="Classic Minesweeper game"
+url="https://games.kde.org/game.php?game=kmines"
+arch="all"
+license="GPL-2.0"
+depends=""
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev kconfigwidgets-dev
+	kconfig-dev kcoreaddons-dev kcrash-dev kdbusaddons-dev kdoctools-dev
+	ki18n-dev ktextwidgets-dev kwidgetsaddons-dev kxmlgui-dev
+	libkdegames-dev"
+install=""
+subpackages="$pkgname-doc $pkgname-lang"
+source="http://download.kde.org/stable/applications/$pkgver/src/kmines-$pkgver.tar.xz"
+builddir="$srcdir/kmines-$pkgver"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="270747787021cc16ab62f0d4c9b10cdc250ef0672e3f2022c93c7fbd9363036bc5ec91446db4d84cae8f67f7115d62a130500fa64ffd4e5ab87d6c28bdd01e19  kmines-17.08.1.tar.xz"
