@@ -1,0 +1,46 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=khtml
+pkgver=5.38.0
+pkgrel=0
+pkgdesc="The KDE HTML library, ancestor of WebKit"
+url="https://konqueror.org/"
+arch="all"
+license="LGPL-2.1"
+depends=""
+depends_dev="qt5-qtbase-dev karchive-dev kcodecs-dev kglobalaccel-dev ki18n-dev
+	kiconthemes-dev kio-dev kjs-dev kparts-dev libx11-dev libjpeg-turbo-dev
+	libpng-dev giflib-dev zlib-dev phonon-dev openssl-dev gperf"
+makedepends="$depends_dev cmake extra-cmake-modules"
+install=""
+subpackages="$pkgname-dev $pkgname-lang"
+source="https://download.kde.org/stable/frameworks/5.38/portingAids/khtml-$pkgver.tar.xz"
+builddir="$srcdir/khtml-$pkgver"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="0b0c6e4737212ec7fef14a063fe13d6a715c27f56ea3e432b258ac2cce9c5de83f1ce82949a385eb4e904a4ee61d5d6222f476e053addac52cb5a9800cfd162b  khtml-5.38.0.tar.xz"
