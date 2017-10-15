@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=knewstuff
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for discovering and downloading plugins, themes, and more"
 url="https://www.kde.org/"
@@ -9,11 +9,12 @@ arch="all"
 license="LGPL-2.1"
 depends=""
 depends_dev="qt5-qtbase-dev karchive-dev kcompletion-dev kcoreaddons-dev
-	ki18n-dev kiconthemes-dev kio-dev kitemviews-dev kservice-dev
-	ktextwidgets-dev kwidgetsaddons-dev kxmlgui-dev attica-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev"
+	ki18n-dev kiconthemes-dev kitemviews-dev kservice-dev kxmlgui-dev
+	ktextwidgets-dev kwidgetsaddons-dev kio-dev attica-dev kirigami2-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
+	graphviz qt5-qttools-dev"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/knewstuff-$pkgver.tar.xz"
 builddir="$srcdir/knewstuff-$pkgver"
 
@@ -29,6 +30,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -43,4 +45,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="a4a4b21a8ca86740659113901c318061c6ffd07e0f3406a5232d778b14c1e76f03d9890ae07d6115725156451d258453d0c8f7044dddd380e4c986e54bcdb43a  knewstuff-5.38.0.tar.xz"
+sha512sums="7ff97230aea7cdbffe721167a4c42963eb9d620f946f8d8369f040a83937ef211fa5a614cc8ae791c9dfb85b3168313fb44e7376fa19275ab6ee6c7f0af3af6a  knewstuff-5.39.0.tar.xz"
