@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kwidgetsaddons
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework containing ready-made widgets for common tasks"
 url="https://www.kde.org/"
@@ -10,7 +10,8 @@ license="LGPL-2.1"
 options="!check"  # Test suite requires running X11 server (passes on ciall)
 depends=""
 depends_dev="qt5-qtbase-dev"
-makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev doxygen
+	graphviz"
 install=""
 subpackages="$pkgname-dev $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kwidgetsaddons-$pkgver.tar.xz"
@@ -28,6 +29,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -42,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b1f7845662ef8248aaa4824e84eb622886379ab73dccaefa8a007cba22f0e64e215ae6e9061304bf902f90462a709c358e163fea2a6390e9994640c6485457ef  kwidgetsaddons-5.38.0.tar.xz"
+sha512sums="020f5e0e352743e1adb8f09ca419c886819a855c983db8cd114c949f869deb56dbc9cc93d3605d14c6f18503c983dda00f8e79d2225e45bbeab0228bf2de8186  kwidgetsaddons-5.39.0.tar.xz"
