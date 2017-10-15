@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=krunner
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Parallel query system"
 url="https://api.kde.org/frameworks/krunner/html/index.html"
@@ -11,9 +11,10 @@ options="!check"  # Test suite requires DBus and X11 session.
 depends=""
 depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kconfig-dev kcoreaddons-dev
 	ki18n-dev kio-dev plasma-framework-dev threadweaver-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
+	graphviz qt5-qttools-dev"
 install=""
-subpackages="$pkgname-dev"
+subpackages="$pkgname-dev $pkgname-doc"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/krunner-$pkgver.tar.xz"
 builddir="$srcdir/krunner-$pkgver"
 
@@ -29,6 +30,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -43,4 +45,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="609f9bc91921902987e53baa08d985f3efdc707cf164cc87821d5b96541e683eb99e49fa70d577e09e178e8cad299727cc571e74c2f2032719dce489945efc08  krunner-5.38.0.tar.xz"
+sha512sums="2a97e4612b9aba202c143da9de11ba95b3f0f9a9d4d7696376d461427392b8ad4575d2272d684b0bfb8bb276c2648daf8dbc6453756219ec13fd1379116269c5  krunner-5.39.0.tar.xz"
