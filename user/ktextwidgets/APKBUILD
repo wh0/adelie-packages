@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=ktextwidgets
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework providing widgets for text manipulation"
 url="https://www.kde.org/"
@@ -10,9 +10,10 @@ license="LGPL-2.1"
 depends=""
 depends_dev="qt5-qtbase-dev kcompletion-dev kconfigwidgets-dev kiconthemes-dev
 	kservice-dev sonnet-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3"
+makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
+	qt5-qttools-dev"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/ktextwidgets-$pkgver.tar.xz"
 builddir="$srcdir/ktextwidgets-$pkgver"
 
@@ -28,6 +29,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -42,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="809372551c7562bf0c8f613d55368851649f0da75a0e9dee70872be7eb5fc248204c7bd8ca8cfe7ddc40025bfa6738a041d297015575f313e4523fcac911846e  ktextwidgets-5.38.0.tar.xz"
+sha512sums="d5777181f82b73f2acc9ca88c683296419823218885877a2a177b103fcbd178a312210f7849a0938f6123b026111be972d01f9fde3ac0818cfc6d212965f21fd  ktextwidgets-5.39.0.tar.xz"
