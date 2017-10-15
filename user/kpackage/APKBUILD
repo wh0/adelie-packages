@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kpackage
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Frameworks for managing KDE data packages"
 url="https://www.kde.org/"
@@ -11,7 +11,7 @@ options="!check"  # Requires Plasma to be installed, causing circular dep
 depends=""
 depends_dev="qt5-qtbase-dev karchive-dev ki18n-dev kcoreaddons-dev"
 makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev
-	kdoctools-dev"
+	kdoctools-dev qt5-qttools-dev doxygen graphviz"
 install=""
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kpackage-$pkgver.tar.xz"
@@ -29,6 +29,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -43,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="6882610e9e3ebbb7c61e5bd2e5588e63a262322d491b5338becae8dca737c43e14b419d096e5f88cdd27aa66993f0401ea485ddda12a1f79463de058395c4943  kpackage-5.38.0.tar.xz"
+sha512sums="64d26f23911cb6f6d1912e92d9681885e4155b5bd06c284ba30f71ada37c7910e3acc0bcf63e9dd202005e523d1c7e184e46d3660595b174371319ff1c6a7583  kpackage-5.39.0.tar.xz"
