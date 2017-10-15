@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kglobalaccel
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for implementing global shortcuts/accelerators"
 url="https://www.kde.org/"
@@ -10,10 +10,10 @@ license="LGPL-2.1"
 depends=""
 depends_dev="qt5-qtbase-dev kconfig-dev kcoreaddons-dev kcrash-dev
 	kdbusaddons-dev"
-makedepends="$depends_dev cmake extra-cmake-modules xcb-util-keysyms-dev
-	libxcb-dev libx11-dev libxext-dev libice-dev qt5-qttools-dev"
+makedepends="$depends_dev cmake extra-cmake-modules xcb-util-keysyms-dev doxygen
+	libxcb-dev libx11-dev libxext-dev libice-dev qt5-qttools-dev graphviz"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kglobalaccel-$pkgver.tar.xz"
 builddir="$srcdir/kglobalaccel-$pkgver"
 
@@ -29,6 +29,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -43,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="31882fe5b9757ba6c58bbd00b64fe542dff4748e3ce5088c5a47101e75b7d24900d0b857cf951fcf23dbdabba6a01a044270d05af7de0ead1b4b76dd89d10ad0  kglobalaccel-5.38.0.tar.xz"
+sha512sums="82e08df92c39ae5545bbe0e1586797a097b6cfd00e8f18d16ccd1aa6de07c0ddc922e62257f9bcef5ac24dc61a511ee17bd2f25945019a9b304857f72638f18f  kglobalaccel-5.39.0.tar.xz"
