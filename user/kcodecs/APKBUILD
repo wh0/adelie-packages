@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kcodecs
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for manipulating strings in differing encodings"
 url="https://www.kde.org/"
@@ -9,9 +9,10 @@ arch="all"
 license="LGPL-2.1"
 depends=""
 depends_dev="qt5-qtbase-dev"
-makedepends="$depends_dev cmake extra-cmake-modules gperf qt5-qttools-dev"
+makedepends="$depends_dev cmake extra-cmake-modules gperf qt5-qttools-dev
+	doxygen"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kcodecs-$pkgver.tar.xz"
 builddir="$srcdir/kcodecs-$pkgver"
 
@@ -27,6 +28,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -41,4 +43,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="545272128930ef9428732c164d68ed539cecb13f2c6b166d426f387686b25b46ca8b28d1f821413fa1cba43252a3ec260c92001154eae731344f8340935a4c3a  kcodecs-5.38.0.tar.xz"
+sha512sums="66a2b4f73406d826df9e4332c68eb3b10aa1b47a6f3af2f28bfaeb919c9163db9454d517439fa7a8bdef41317e6c2932939b5130aef51a61cff1e8a3235d450f  kcodecs-5.39.0.tar.xz"
