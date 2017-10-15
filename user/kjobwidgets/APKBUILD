@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kjobwidgets
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework providing widgets that show job progress"
 url="https://www.kde.org/"
@@ -11,9 +11,9 @@ depends=""
 depends_dev="qt5-qtbase-dev kcoreaddons-dev kwidgetsaddons-dev
 	qt5-qtx11extras-dev"
 makedepends="$depends_dev cmake extra-cmake-modules libx11-dev libxext-dev
-	libice-dev qt5-qttools-dev"
+	libice-dev qt5-qttools-dev doxygen graphviz"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kjobwidgets-$pkgver.tar.xz"
 builddir="$srcdir/kjobwidgets-$pkgver"
 
@@ -29,6 +29,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -43,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5a6de35e111d6c65ac408e50d40f059761716e998a5dea9bd4e3158917f0ff27e359b3ba008b3a5ec353c4b3320c4aa27ecf8c76a5efe7a56b479b1ede33235d  kjobwidgets-5.38.0.tar.xz"
+sha512sums="569204f80febbbde4d32c0cd105fda5de0bad86258688bcbca6687884a37d2e91bf4aff833a8bca38f4a30e812f9a122d253b1888c626ef5437c767d35746a2f  kjobwidgets-5.39.0.tar.xz"
