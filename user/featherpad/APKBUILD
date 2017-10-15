@@ -1,0 +1,35 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+pkgname=featherpad
+pkgver=0.6
+pkgrel=0
+pkgdesc="Featureful Qt-based text editor"
+url="https://github.com/tsujan/FeatherPad"
+arch="all"
+license="GPL-3.0+"
+depends=""
+makedepends="qt5-qtbase-dev qt5-qtx11extras-dev qt5-qttools-dev qt5-qtsvg-dev libx11-dev libxext-dev"
+install=""
+subpackages="$pkgname-lang"
+source="FeatherPad-$pkgver.tar.gz::https://github.com/tsujan/FeatherPad/archive/V$pkgver.tar.gz"
+builddir="$srcdir/FeatherPad-$pkgver"
+# no tests
+options="!check"
+
+build() {
+	cd "$builddir"
+	qmake-qt5
+	make PREFIX=/usr
+}
+
+lang() {
+	mkdir -p "$subpkgdir"/usr/share/$pkgname
+	mv "$pkgdir"/usr/share/$pkgname/translations "$subpkgdir"/usr/share/$pkgname/translations
+}
+
+package() {
+	cd "$builddir"
+	make INSTALL_ROOT="$pkgdir" PREFIX=/usr install
+}
+
+sha512sums="5cf5f46a3e8a09fa81c247b5731f7fa35b7232ac8db789acd974161f4ad5a2ffc992f62a66f9ee0ff6adb66f99f650a173f12c91938132e11efa6ec0feee26e7  FeatherPad-0.6.tar.gz"
