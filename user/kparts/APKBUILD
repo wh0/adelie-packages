@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kparts
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for user interface components"
 url="https://www.kde.org/"
@@ -12,9 +12,10 @@ depends=""
 depends_dev="qt5-qtbase-dev kconfig-dev kcoreaddons-dev ki18n-dev
 	kiconthemes-dev kio-dev kjobwidgets-dev kservice-dev ktextwidgets-dev
 	kwidgetsaddons-dev kxmlgui-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
+	graphviz qt5-qttools-dev"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kparts-$pkgver.tar.xz"
 builddir="$srcdir/kparts-$pkgver"
 
@@ -30,6 +31,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -44,4 +46,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="7425ae2e272a78c75c384a4770221712d202dbab05b6f22bdf880b96ff25374989c6c7aab28cc9021079c92380a7683c19b3f858d5fc0fff97236fb4b9224427  kparts-5.38.0.tar.xz"
+sha512sums="bd930eac9acae96d3637729b0447ecadb66aef41d38e6b89b6fe5bc45ae368941cb0ca16452aa20ae96cd29ade7ff2214f8ca70e165a3cbbdf2593f4eafb38d2  kparts-5.39.0.tar.xz"
