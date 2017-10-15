@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=knotifyconfig
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for configuring notifications"
 url="https://www.kde.org/"
@@ -11,11 +11,12 @@ options="!check"  # No test suite, despite mentioning testing deps...
 depends=""
 depends_dev="qt5-qtbase-dev kcompletion-dev kconfig-dev ki18n-dev kio-dev
 	phonon-dev"
-makedepends="$depends_dev cmake extra-cmake-modules gettext-dev python3"
+makedepends="$depends_dev cmake extra-cmake-modules gettext-dev python3 doxygen
+	graphviz qt5-qttools-dev"
 checkdepends="kconfigwidgets-dev knotifications-dev kwidgetsaddons-dev
 	kxmlgui-dev"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/knotifyconfig-$pkgver.tar.xz"
 builddir="$srcdir/knotifyconfig-$pkgver"
 
@@ -31,6 +32,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -40,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="11218be988cd21982e0cffcb268996f2c0cf5ae93da860f29fe286522f78c66eb2abca88dd4cd679fd0ff6fc6c0712d3c1bfaa0d5055954e9dee8df7289af182  knotifyconfig-5.38.0.tar.xz"
+sha512sums="25ef22f1e8a8b82eaee27a7de530addad2c6d7028b46eeb3f8b61a4daa9ad3b37457837f5e62ed8d0c3a6cefc92ca6ee71043c3bae56c6b671146f37a4553745  knotifyconfig-5.39.0.tar.xz"
