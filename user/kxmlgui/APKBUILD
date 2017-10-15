@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kxmlgui
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for creating user interfaces using XML"
 url="https://www.kde.org/"
@@ -12,9 +12,10 @@ depends=""
 depends_dev="qt5-qtbase-dev kcoreaddons-dev kitemviews-dev kconfig-dev
 	kconfigwidgets-dev kiconthemes-dev ktextwidgets-dev kglobalaccel-dev
 	attica-dev"
-makedepends="$depends_dev cmake extra-cmake-modules"
+makedepends="$depends_dev cmake extra-cmake-modules doxygen graphviz
+	qt5-qttools-dev"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kxmlgui-$pkgver.tar.xz"
 builddir="$srcdir/kxmlgui-$pkgver"
 
@@ -30,6 +31,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -44,4 +46,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b49a217df51d7b9c56e2d034b2329c0506cc9487474ba05070a8988753a647adb6fc692a14239d0e2e3e0c4160bd66406ec1198bb78aee6ba4bdf72910eaf6c2  kxmlgui-5.38.0.tar.xz"
+sha512sums="6ddb408b452a6687e71fdc8770999361d8c764750779f7afaf222b92ff6faa41a2727fcee4769dc38d9a5433373d8d5ae7126179650e186001658f782ceb64c6  kxmlgui-5.39.0.tar.xz"
