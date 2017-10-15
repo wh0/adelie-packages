@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kwindowsystem
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for introspecting the running X11 window manager"
 url="https://www.kde.org/"
@@ -11,9 +11,10 @@ options="!check"  # Requires X11 running
 depends=""
 depends_dev="qt5-qtbase-dev libx11-dev libxcb-dev xcb-util-keysyms-dev
 	qt5-qtx11extras-dev libxrender-dev"
-makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev doxygen
+	graphviz"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kwindowsystem-$pkgver.tar.xz"
 builddir="$srcdir/kwindowsystem-$pkgver"
 
@@ -29,6 +30,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -43,4 +45,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="9d04b618491cb6675016038168d01a43b1023a65439132b5290080f30997034823c5af536e7f86ccc0be1bbc1e7a73c309bfa3a8eb6f1a4ef7c2ce392c8d5624  kwindowsystem-5.38.0.tar.xz"
+sha512sums="723157c663ed4d9025fe0966c66031f5b2083ddc0cdc5cdbdcc6a4cb3b100ebc72d03356d118683bda666f1cd162004d3782604a29ac0f7a4a7f6ce2b0b74994  kwindowsystem-5.39.0.tar.xz"
