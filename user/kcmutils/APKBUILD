@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kcmutils
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for writing System Settings modules"
 url="https://api.kde.org/frameworks/kcmutils/html/index.html"
@@ -10,9 +10,10 @@ license="LGPL-2.1"
 depends=""
 depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kitemviews-dev kservice-dev
 	kconfigwidgets-dev kiconthemes-dev kdeclarative-dev kxmlgui-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
+	graphviz qt5-qttools-dev"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kcmutils-$pkgver.tar.xz"
 builddir="$srcdir/kcmutils-$pkgver"
 
@@ -28,6 +29,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -42,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="a4cd34168ae7698d625e33e24e15876dfde07f24f7565f7921d16dcdb2421ff3bba17ca37d5f97b0e4f05f1161735b17ed0eb06dc8429ff12d17660ada059560  kcmutils-5.38.0.tar.xz"
+sha512sums="9889ebcbdc043d5a5e00857cbf52736d88da8be5a8126254b5a65b280e3bc97476404a99e053114140fe0ea5afa8c13ecc909c0a46a2add20407d28a2e1af5fd  kcmutils-5.39.0.tar.xz"
