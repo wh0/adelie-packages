@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kdeclarative
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Frameworks for creating KDE components using QML"
 url="https://www.kde.org/"
@@ -11,9 +11,10 @@ options="!check"  # Requires accelerated X11 desktop running
 depends=""
 depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kiconthemes-dev kio-dev
 	kpackage-dev libepoxy-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
+	graphviz qt5-qttools-dev"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kdeclarative-$pkgver.tar.xz"
 builddir="$srcdir/kdeclarative-$pkgver"
 
@@ -29,6 +30,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -43,4 +45,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="72ea8b2f17792e3075800de93882c0a0b03732121eef43ab38285c0d1988e148e079f40dd6d4fc8afef75bda47f2e02a3ac84b9546c6a6991b10aade1dbcb978  kdeclarative-5.38.0.tar.xz"
+sha512sums="442f18403788d7cf137438b8991037369d65b0a1cfe14a6067fabb39dcaaebef91cd0cb59992b7d381fe7f54f00a72d7b3de6d84d02a157e5b3e7f0392bd583a  kdeclarative-5.39.0.tar.xz"
