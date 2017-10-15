@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kdbusaddons
-pkgver=5.38.0
+pkgver=5.39.0
 pkgrel=0
 pkgdesc="Framework for coping with D-Bus"
 url="https://www.kde.org/"
@@ -10,9 +10,9 @@ license="LGPL-2.1"
 options="!check"  # Requires running dbus-daemon
 depends=""
 depends_dev="qt5-qtbase-dev qt5-qtx11extras-dev"
-makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev doxygen"
 install=""
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kdbusaddons-$pkgver.tar.xz"
 builddir="$srcdir/kdbusaddons-$pkgver"
 
@@ -28,6 +28,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -42,4 +43,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="503d3ff5cb0ab738f55aae7fb076dddd36aa2387f0339d83766aacc9a2ea6ef7373e063d3d47701cecab36ae09ac4d735bb09250e0b93d35717dd6732ea8c59d  kdbusaddons-5.38.0.tar.xz"
+sha512sums="0ad0f6221b379ab0f6aa9eb9806a1d4f71110611796f5a0ca0bd729275ccf00065770f74b8bb28e4214b35dd98aa950cbde5c6c09fdbd3a2927e879b5f0b3766  kdbusaddons-5.39.0.tar.xz"
