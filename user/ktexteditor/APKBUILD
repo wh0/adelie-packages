@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=ktexteditor
 pkgver=5.39.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Reusable, programmable text editor widget"
 url="https://www.kde.org/"
 arch="all"
@@ -16,7 +16,8 @@ makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
 	graphviz qt5-qttools-dev"
 install=""
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/ktexteditor-$pkgver.tar.xz"
+source="http://download.kde.org/stable/frameworks/${pkgver%.*}/ktexteditor-$pkgver.tar.xz
+	improper-indentation-fix.patch"
 builddir="$srcdir/ktexteditor-$pkgver"
 
 build() {
@@ -46,4 +47,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="a76828be990bd32275f7de2448e337750aa1766eed669aa7a8c199d3d7db002c9d2193d09cac789c73d7cee783b9b85a21f50563e5beff30fac484f414145f6f  ktexteditor-5.39.0.tar.xz"
+sha512sums="a76828be990bd32275f7de2448e337750aa1766eed669aa7a8c199d3d7db002c9d2193d09cac789c73d7cee783b9b85a21f50563e5beff30fac484f414145f6f  ktexteditor-5.39.0.tar.xz
+0ffae497093583e1cae3a0d65750fc9d687b799d40fe0dd1f27a464ab1b4862fd265cb7ba0d9367e9dcd5d80c324f8453cf928ace619d1e68b3a43f9f3e7d01b  improper-indentation-fix.patch"
