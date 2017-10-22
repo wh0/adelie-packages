@@ -2,12 +2,11 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=sddm
 pkgver=0.16.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Simple Desktop Display Manager"
 url="https://github.com/sddm/sddm/"
 arch="all"
 license="GPL-2.0"
-options="suid"  # needed to drop from sddm user to logged in user
 depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev libxcb-dev upower-dev
 	consolekit2-dev linux-pam-dev qt5-qtdeclarative-dev qt5-qttools-dev"
@@ -17,6 +16,7 @@ pkggroups="sddm"
 subpackages="$pkgname-lang $pkgname-xdm::noarch"
 langdir="/usr/share/sddm/translations"
 source="https://github.com/sddm/sddm/releases/download/v$pkgver/sddm-$pkgver.tar.xz
+	pam-path-fix.patch
 	xdm.confd"
 
 build() {
@@ -46,7 +46,6 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
-	chmod u+s "$pkgdir"/usr/libexec/sddm-helper
 }
 
 xdm() {
@@ -56,4 +55,5 @@ xdm() {
 }
 
 sha512sums="114848909d3910e686f1cd0e0059a6804f7fdb45d391cdb63ce9fc319b395399bf3971534072e351fdcf525a9d2c0ed042e2b8d07679a72fa98bece9685652ca  sddm-0.16.0.tar.xz
+f0b4eb7ef0581701157f9decc637629156f36f6711b9a4bae517f94d7a1df614c81bbd891c918f07ac50e2a3d1519c43ccb9eefd80282c95dd79eca0e8d90904  pam-path-fix.patch
 5a03b3211e9d84ee762523631859a26b869aee2189f6845dc780c7a1e60a6658e2240e9ef9be05858708d2552ae77b594509dabe49794538f88d2ad6578d1fdf  xdm.confd"
