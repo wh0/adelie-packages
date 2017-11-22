@@ -3,22 +3,24 @@
 
 pkgname=build-tools
 pkgver=1.0
-pkgrel=2
+pkgrel=3
 pkgdesc="Meta-package for user development utilities"
 url="https://adelielinux.org/"
 arch="noarch"
 license="NCSA"
 depends="bash
-	man-pages
-	autoconf automake libtool
 	binutils gcc g++
-	cmake make
+	make
 	diffutils patch
 	fortify-headers linux-headers
 	mawk bison flex sed
-	git git-perl
 	bzip2 gzip unzip xz
 	abuild"
+[ "${CBUILD}" != "${CHOST}" ] || depends="$depends
+	git git-perl
+	cmake
+	man-pages
+	autoconf automake libtool"
 makedepends=""
 options="!check"
 provides="build-base"
