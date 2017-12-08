@@ -1,8 +1,8 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=easy-kernel
-pkgver=4.14.0
-pkgrel=0
+pkgver=4.14.4
+pkgrel=1
 pkgdesc="The Linux kernel, packaged for your convenience"
 url="https://kernel.org/"
 arch="all"
@@ -13,16 +13,16 @@ makedepends="lzop openssl-dev"
 install=""
 subpackages="$pkgname-modules $pkgname-src"
 source="https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.14.tar.xz
-	https://distfiles.adelielinux.org/source/linux-4.14-mc0.patch.xz
+	https://mirrormaster.adelielinux.org/source/linux-4.14-mc$pkgrel.patch.xz
 	config-x86_64"
 builddir="$srcdir/linux-4.14"
 
 prepare() {
 	default_prepare
 	cd "$srcdir"
-	cat linux-4.14-mc0.patch.xz | unxz -> linux-4.14-mc0.patch
+	cat linux-4.14-mc$pkgrel.patch.xz | unxz -> linux-4.14-mc$pkgrel.patch
 	cd "$builddir"
-	patch -Np1 <../linux-4.14-mc0.patch
+	patch -Np1 <../linux-4.14-mc$pkgrel.patch
 	cd "$srcdir"
 	cp config-$CARCH linux-4.14/.config
 	cp -pr linux-4.14 linux-src
@@ -53,5 +53,5 @@ src() {
 	mv "$srcdir"/linux-src "$subpkgdir"/usr/src/linux
 }
 sha512sums="77e43a02d766c3d73b7e25c4aafb2e931d6b16e870510c22cef0cdb05c3acb7952b8908ebad12b10ef982c6efbe286364b1544586e715cf38390e483927904d8  linux-4.14.tar.xz
-6a119b2e01e4cc11911c1151cffb068f2a42bd986b280bee44c714879d8ee7dcebf2de51a9bc64c1915964867e98d438c09db89c1d7bd3a98ed845924ee11cfa  linux-4.14-mc0.patch.xz
-022c28240fe687b4bc787e2eb375bff48b3ae94b4080f1fa87bd7d3918658b42001aefb62435c4074ffefbe46fd6ca7736c4e2085d0d35bdf83de0928d35dd07  config-x86_64"
+2f734ba33493f0cf2332b7cd365d8299a237b650a4183c7e136b4f10cc1eac9297640889749438cf3e312d22c48eb6302d4d4e2b2f4c2d5afc392c5ae0bac48d  linux-4.14-mc1.patch.xz
+11ae521472ea979f89549b874101de011c3e51cf6ae094490023c32b2d6cb4dbf122d82c457edb9b984d94b4f0555d7e28884ab2555d5d371fa984030b438503  config-x86_64"
