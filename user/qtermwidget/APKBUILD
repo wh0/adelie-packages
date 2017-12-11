@@ -1,7 +1,7 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=qtermwidget
-pkgver=0.7.1
+pkgver=0.8.0
 pkgrel=0
 pkgdesc="A Qt-based terminal widget, used in QTerminal"
 url="http://lxqt.org"
@@ -9,7 +9,7 @@ arch="all"
 license="GPL-2.0+"
 depends=""
 depends_dev=""
-makedepends="cmake extra-cmake-modules qt5-qtbase-dev lxqt-build-tools $depends_dev"
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qttools-dev lxqt-build-tools $depends_dev"
 install=""
 subpackages="$pkgname-dev"
 source="https://github.com/lxde/qtermwidget/releases/download/$pkgver/qtermwidget-$pkgver.tar.xz"
@@ -29,6 +29,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=Release \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DPULL_TRANSLATIONS=False \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -43,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="a8660ca5355103cf9d9f72ec5213f3c04d02dff44ceaa26297960def07335596eba6b125a7b3ca1a02f8c19a99edffdee68c57ff0c3f357cc3df149d3e9c5c99  qtermwidget-0.7.1.tar.xz"
+sha512sums="2e1354b457d49ae2ad37479259549b279f8bb381ce6bce2d18eb3f845af615e796a9d0bd143156b485a1b2abeffc83e686d85f9ee157611b20c8c1bb3254fe82  qtermwidget-0.8.0.tar.xz"
