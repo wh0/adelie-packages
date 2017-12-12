@@ -1,0 +1,38 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+pkgname=lxmenu-data
+pkgver=0.1.5
+pkgrel=0
+pkgdesc="Menu definition files for LXQt"
+url="http://lxqt.org"
+arch="noarch"
+license="LGPL-2.1+"
+makedepends="automake autoconf intltool gettext-dev glib-dev"
+source="lxmenu-data-$pkgver.tar.gz::https://github.com/lxde/lxmenu-data/archive/$pkgver.tar.gz"
+builddir="$srcdir/lxmenu-data-$pkgver"
+# no tests provided
+options="!check"
+
+prepare() {
+	default_prepare
+	cd "$builddir"
+	./autogen.sh
+}
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man
+	make
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="78c56666a3d8c1e6bc7cadd4f1f9ba3236def216676808f4fa19663bf93ce59ea5b2591b20ad40373167ee3e37634844e20a2e20e445e52b255d3fbfda23f8f3  lxmenu-data-0.1.5.tar.gz"
