@@ -1,20 +1,19 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
-
 pkgname=adelie-base
-pkgver=0.3.4
+pkgver=0.4.0
 pkgrel=0
 pkgdesc="The Adélie Linux Base System"
 url="http://adelielinux.org/"
 arch="noarch"
 license="NCSA"
-depends="apk-tools shadow
+depends="apk-tools shadow debianutils
 	libarchive-tools file shimmy grep procps
 	zsh bash
 	binutils coreutils diffutils findutils sharutils
 	util-linux net-tools kbd
-	sysklogd at debianutils
-	mailx man-db patch sed bc vim psmisc less"
+	sysklogd
+	man-db patch sed vim psmisc less"
 makedepends=""
 install=""
 options="!check !fhs"
@@ -60,7 +59,7 @@ doc() {
 }
 
 posix() {
-	depends="cflow cups ed m4 ncompress pax"
+	depends="at bc cflow cups ed m4 mailx ncompress pax"
 	pkgdesc="$pkgdesc - Additional POSIX tools"
 	mkdir -p "$subpkgdir"
 	return 0
@@ -80,7 +79,7 @@ devkit() {
 	return 0
 }
 
-sha512sums="09d487718b2eb793c3c9a00ee2863c8dce3ca582a1797ac038192eb4134be1e7decfb7dccba2a1208bee420142a00fea5cf40637e6dfe470c06407d3c1f92a3e  adelie-base-0.3.4.tar.xz
+sha512sums="557cc53610c3fed8d570f0c0048370eb633f87b72df52fac73b3f3b4327cf76191419f5fbe12208f45dee15588514509bcda8efa2bb0a2dfa52f4f26dbce0f53  adelie-base-0.4.0.tar.xz
 e6775b9e1c6421338aaceee375b3b74aa100fd444e369b280ce45c9167119b76bebc11737d7f929e50e20a553a35e0e25f7d0f71deb0483d3bccc08e319dcf98  group
 9eede0c1cd56a9ffb5227cc9446cdb1bbe73d5f17cd5ee99cf29acca3160f3a96d79e1420311a140f9d9f32950b9823b33ad84dadf7b85921d4f1a945dd5a252  passwd
 a5035c18efc50be5d0c8dd452619d781da09c9441ed53462c99693170d1ae2b4306a81846e42b616c5ef8cd5b6fbbf047f93ae5ee9613126581cf701b3a6ade7  addgroup
