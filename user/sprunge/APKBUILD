@@ -1,0 +1,57 @@
+# Maintainer: Max Rees <maxcrees@me.com>
+pkgname=sprunge
+pkgver=0.6
+pkgrel=0
+pkgdesc="Helper script to paste things to http://sprunge.us"
+url="http://sprunge.us"
+arch="noarch"
+license="GPL-2.0"
+depends="curl"
+makedepends=
+install=""
+subpackages="tpaste dpaste ix"
+source=""
+builddir="$srcdir"
+options="!check"  # Simple shell scripts; no test required.
+
+build() {
+	cd "$builddir"
+}
+
+package() {
+	cd "$builddir"
+	mkdir -p "$pkgdir"/usr/bin
+	printf "#!/bin/sh\n\nexec curl -F 'sprunge=<-' http://sprunge.us" > \
+		"$pkgdir"/usr/bin/sprunge
+	chmod 755 "$pkgdir"/usr/bin/sprunge
+}
+
+tpaste() {
+	cd "$builddir"
+	url="http://tpaste.us"
+	pkgdesc="Helper script to paste things to $url"
+	mkdir -p "$subpkgdir"/usr/bin
+	printf "#!/bin/sh\n\nexec curl -F 'tpaste=<-' http://tpaste.us" > \
+		"$subpkgdir"/usr/bin/tpaste
+	chmod 755 "$subpkgdir"/usr/bin/tpaste
+}
+
+dpaste() {
+	cd "$builddir"
+	url="http://dpaste.com"
+	pkgdesc="Helper script to paste things to $url"
+	mkdir -p "$subpkgdir"/usr/bin
+	printf "#!/bin/sh\n\nexec curl --silent -F 'content=<-' https://dpaste.de/api/ | sed -e 's/\"//g' -e 's/\$/\/raw\\\n/'" > \
+		"$subpkgdir"/usr/bin/dpaste
+	chmod 755 "$subpkgdir"/usr/bin/dpaste
+}
+
+ix() {
+	cd "$builddir"
+	url="http://ix.io"
+	pkgdesc="Helper script to paste things to $url"
+	mkdir -p "$subpkgdir"/usr/bin
+	printf "#!/bin/sh\n\nexec curl -F f:1='<-' ix.io/" > \
+		 "$subpkgdir"/usr/bin/ix
+	chmod 755 "$subpkgdir"/usr/bin/ix
+}
