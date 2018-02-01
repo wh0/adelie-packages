@@ -37,7 +37,8 @@ build() {
 
 check() {
 	cd "$builddir"
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+	# kmoretoolstest requires X11.
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E 'kmoretoolstest'
 }
 
 package() {
