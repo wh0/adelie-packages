@@ -34,7 +34,8 @@ build() {
 
 check() {
 	cd "$builddir"
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+	# All other tests require X11.
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -R ksortablelisttest
 }
 
 package() {
