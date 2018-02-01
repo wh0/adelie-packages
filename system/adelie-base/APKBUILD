@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-base
 pkgver=0.4.0
-pkgrel=1
+pkgrel=2
 pkgdesc="The Adélie Linux Base System"
 url="http://adelielinux.org/"
 arch="noarch"
@@ -43,6 +43,7 @@ package() {
 	make install DESTDIR="$pkgdir"
 	install -m644 "$srcdir"/group "$pkgdir"/etc/group
 	install -m644 "$srcdir"/passwd "$pkgdir"/etc/passwd
+	install -m640 -g shadow "$builddir"/tree/etc/shadow "$pkgdir"/etc/shadow
 
 	# stupid inflatable stupid busybox
 	for i in adduser addgroup; do
