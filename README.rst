@@ -7,7 +7,7 @@
 :Status:
   Production
 :Copyright:
-  © 2017 Adélie Linux Team.  NCSA open source licence.
+  © 2017-2018 Adélie Linux Team.  NCSA open source licence.
 
 
 
@@ -60,6 +60,14 @@ facilitate sharing of user packages with other APK-based distributions.
 The ``user`` directory contains packages that a user would typically be
 interested in installing.  Desktop applications, server software (also known as
 *daemons*), and other useful packages can be found here.
+
+
+``harmony``: Packages affected by Project Harmony
+`````````````````````````````````````````````````
+The ``harmony`` directory contains packages that are being discussed with
+Alpine Linux for later merging.  These packages may either end up in ``system``
+or Alpine's ``main`` depending on the outcome of discussions.  (These packages
+are always available in the ``system`` repo when built by Adélie.)
 
 
 

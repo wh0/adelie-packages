@@ -6,7 +6,7 @@
 :Status:
   Draft
 :Copyright:
-  © 2017 Adélie Linux Team.  NCSA open source licence.
+  © 2017-2018 Adélie Linux Team.  NCSA open source licence.
 
 
 
@@ -119,4 +119,5 @@ Mailing List
              if you have made three commits, you will use the command
              ``git format-patch HEAD^^^``.
 
-#. Email the resulting patch to the packagers mailing list.
+#. Email the resulting patch to the mailing list, using ``git send-email`` or
+   your mail client.  The mailing list is adelie-pkg@lists.adelielinux.org.
