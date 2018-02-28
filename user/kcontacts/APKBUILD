@@ -34,7 +34,8 @@ build() {
 check() {
 	cd "$builddir"
 	# addresstest requires the library to already be installed.
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E addresstest
+	# picturetest requires X11 running.
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E "(address|picture)test"
 }
 
 package() {
