@@ -2,11 +2,11 @@
 pkgname=abuild
 pkgver=3.1.0
 _ver=${pkgver%_git*}
-pkgrel=1
+pkgrel=2
 pkgdesc="Script to build Alpine Packages"
 url="http://git.alpinelinux.org/cgit/abuild/"
 arch="all"
-license="GPL2"
+license="GPL-2.0"
 depends="fakeroot sudo pax-utils openssl apk-tools>=2.0.7-r1 libc-utils
 	attr libarchive-tools pkgconf patch lzip"
 if [ "$CBUILD" = "$CHOST" ]; then
@@ -23,6 +23,7 @@ pkggroups="abuild"
 source="http://dev.alpinelinux.org/archive/abuild/abuild-$_ver.tar.xz
 	posix-abuild.patch
 	newapkbuild-cmake.patch
+	adelie-customisations.patch
 	0001-abuild-add-env-option-to-require-tests.patch
 	"
 builddir="$srcdir/$pkgname-$_ver"
