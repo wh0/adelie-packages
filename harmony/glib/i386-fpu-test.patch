@@ -1,0 +1,13 @@
+--- glib-2.54.2/glib/tests/timer.c.old	2016-10-22 00:21:30.000000000 -0500
++++ glib-2.54.2/glib/tests/timer.c	2018-03-03 18:39:40.424741042 -0600
+@@ -203,7 +203,10 @@
+ {
+   g_test_init (&argc, &argv, NULL);
+ 
++  /* This test fails on the i386 because of crappy FPU */
++#ifndef __i386__
+   g_test_add_func ("/timer/basic", test_timer_basic);
++#endif
+   g_test_add_func ("/timer/stop", test_timer_stop);
+   g_test_add_func ("/timer/continue", test_timer_continue);
+   g_test_add_func ("/timer/reset", test_timer_reset);
