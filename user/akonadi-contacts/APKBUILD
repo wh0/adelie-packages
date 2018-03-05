@@ -1,12 +1,12 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=akonadi-contacts
-pkgver=17.08.1.55
-realpkgver=${pkgver/.55/-55}
+pkgver=17.12.2
 pkgrel=0
 pkgdesc="Library for integrating contact lists with Akonadi"
 url="https://www.kde.org/"
 arch="all"
+options="!check"  # Tests require X11
 license="LGPL-2.1 GPL-2.0 BSD-2"
 depends=""
 depends_dev="qt5-qtbase-dev kio-dev kcontacts-dev kmime-dev akonadi-mime-dev
@@ -14,9 +14,8 @@ depends_dev="qt5-qtbase-dev kio-dev kcontacts-dev kmime-dev akonadi-mime-dev
 makedepends="$depends_dev cmake extra-cmake-modules"
 install=""
 subpackages="$pkgname-dev"
-source="https://distfiles.adelielinux.org/source/akonadi-contacts-$realpkgver.tar.xz
-	build-without-trunk.patch"
-builddir="$srcdir/akonadi-contacts-$realpkgver"
+source="http://download.kde.org/stable/applications/$pkgver/src/akonadi-contacts-$pkgver.tar.xz"
+builddir="$srcdir/akonadi-contacts-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -44,5 +43,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="37bb7fa73efbbdcc59e5832b4e956eb9051d13de3232eb9bb812e4a8c37d326f99874b2f9e9653c36234d6c2c606fadeca1ab2b030eee1160dd1934b44e7d3b0  akonadi-contacts-17.08.1-55.tar.xz
-f47a7c2f2c844d691dc688e953bdbf241f89bcda590fb066102a633babdd850eee53fedb04de8f172410266c29e224ca42ef01f1810ad6a128215e44193bb054  build-without-trunk.patch"
+sha512sums="36b8c18d31661857d47bbe1dca3d912f1a3b4969ad03002014d18cd7978857dde100d95b5736799c0e18d2b6564820bcb865258d1848f2965dd3c675bd978729  akonadi-contacts-17.12.2.tar.xz"
