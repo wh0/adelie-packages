@@ -2,7 +2,7 @@
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-session
 pkgver=0.12.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Session management utilities for LXQt"
 url="http://lxqt.org"
 arch="all"
@@ -40,6 +40,8 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
+	rm "$pkgdir"/usr/bin/startlxqt
+	rm "$pkgdir"/usr/share/man/man1/start*
 }
 
 sha512sums="035954e684ea7ccc6f9a681150aaa482963b57fb4c97595448af170e9f01b2e60dc890ea08a3fdb81548035bbda1d4564e44b7997ff036ffa5ed77b5cbe7aaab  lxqt-session-0.12.0.tar.xz"
