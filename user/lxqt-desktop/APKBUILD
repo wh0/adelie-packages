@@ -2,7 +2,7 @@
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-desktop
 pkgver=0.12.0
-pkgrel=1
+pkgrel=2
 arch="noarch"
 pkgdesc="Complete LXQt desktop"
 url="https://lxqt.org"
@@ -12,11 +12,11 @@ depends="breeze breeze-icons oxygen ttf-liberation xorg-server dbus-x11 openbox
 	lxqt-panel lxqt-runner lxqt-qtplugin qterminal pcmanfm-qt lxqt-sudo
 	lxqt-session lxqt-powermanagement lxqt-policykit lxqt-openssh-askpass
 	lxqt-notificationd lxqt-globalkeys lxqt-config lxqt-admin lxqt-about
-	lximage-qt lxqt-themes pavucontrol-qt compton-conf"
+	lximage-qt lxqt-themes pavucontrol-qt qt5ct"
 makedepends=""
 install=""
-subpackages=""
-source="org.adelie-linux.about-lxqt.desktop"
+subpackages="$pkgname-doc"
+source="org.adelie-linux.about-lxqt.desktop startlxqt startlxqt.1"
 builddir="$srcdir/$pkgname-$pkgver"
 
 build() {
@@ -27,5 +27,9 @@ package() {
 	cd "$srcdir"
 	install -D -m644 "$srcdir"/org.adelie-linux.about-lxqt.desktop \
 		"$pkgdir"/usr/share/applications/org.adelie-linux.about-lxqt.desktop
+	install -D -m755 "$srcdir"/startlxqt "$pkgdir"/usr/bin/startlxqt
+	install -D -m644 "$srcdir"/startlxqt.1 "$pkgdir"/usr/share/man/man1/startlxqt.1
 }
-sha512sums="e954a41cad44cad7ef3a7695c28396540556ee7bc374ee00f95c4117988d84f6989de7a030ddf11e426b895577e392100f8c5696f0cc3fdc03c2500498580af0  org.adelie-linux.about-lxqt.desktop"
+sha512sums="e954a41cad44cad7ef3a7695c28396540556ee7bc374ee00f95c4117988d84f6989de7a030ddf11e426b895577e392100f8c5696f0cc3fdc03c2500498580af0  org.adelie-linux.about-lxqt.desktop
+f520387e49335df3fb7fa972e3f1336e4841feb24c073dc0b777a400274087a00ec4c9f89bda4556d80a0622854d7131f771c866c921174473456a9a80582a5c  startlxqt
+4a56f5bd9364cac0cb32dd119ff209452249efff9de3be20297c1db6524dd1ef24ed7249f22a738a82dab4e61481e11dcceaf9e9474620fa1ca0b1616aa7dfe7  startlxqt.1"
