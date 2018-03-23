@@ -1,0 +1,28 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kde-graphics
+pkgver=17.12.2
+pkgrel=0
+pkgdesc="Graphics software from the KDE Software Collection"
+url="https://www.kde.org/applications/graphics/"
+arch="noarch"
+license="NCSA"
+options="!check"  # Empty meta package, no point in testing.
+### FIXME: add karbon when calligra is packaged
+depends="digikam gwenview kcolorchooser kgraphviewer kolourpaint
+	kphotoalbum krita kruler kxstitch okular skanlite spectacle
+	symboleditor"
+makedepends=""
+install=""
+subpackages=""
+source="org.adelie-linux.about-graphics.desktop"
+build() {
+	return 0
+}
+
+package() {
+	mkdir -p "$pkgdir"/usr/share/applications
+	cp -pr "$srcdir"/*.desktop "$pkgdir"/usr/share/applications/
+}
+
+sha512sums="03fb3a4894b3d393ad156450880eef22b061b2e7e2e17ab7a2d8498793b7b862c1029583c591e486633a3b37c2ac084c4c314705964ea8f8d1d899aba98da4ca  org.adelie-linux.about-graphics.desktop"
