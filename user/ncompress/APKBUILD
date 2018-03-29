@@ -2,23 +2,26 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=ncompress
 pkgver=4.2.4.4
-pkgrel=0
+pkgrel=1
 pkgdesc="A fast, simple LZW compressor"
 url="https://github.com/vapier/ncompress"
 arch="all"
 license="PD"
 options="!check"  # No test suite.
 subpackages="$pkgname-doc"
-source="http://downloads.sourceforge.net/ncompress/ncompress-$pkgver.tar.gz"
+source="http://downloads.sourceforge.net/ncompress/ncompress-$pkgver.tar.gz
+	fix-9bit-compress.patch"
 
 build() {
 	cd "$builddir"
-	make BINDIR=/usr/bin MANDIR=/usr/share/man/man1
+	make
 }
 
 package() {
 	cd "$builddir"
-	make DESTDIR="$pkgdir" BINDIR=/usr/bin MANDIR=/usr/share/man/man1 install
+	install -D -m755 "$builddir"/compress /usr/bin/compress
+	install -D -m644 "$builddir"/compress.1 /usr/share/man/man1/compress.1
 }
 
-sha512sums="abc7bd96daaab0b83d5ca18ef4b8b4c6528632653a0882a4e0eda4fb3f99e23aae60ee30193e79104ea2ac8fb5816ac3b0bdebb08322db6bde6b8ef1639527be  ncompress-4.2.4.4.tar.gz"
+sha512sums="abc7bd96daaab0b83d5ca18ef4b8b4c6528632653a0882a4e0eda4fb3f99e23aae60ee30193e79104ea2ac8fb5816ac3b0bdebb08322db6bde6b8ef1639527be  ncompress-4.2.4.4.tar.gz
+b2e897679234f391fa3cf4d5b55a3894424cca632a3b16303b0085e908808bc72b66e6a9df3e56e1a26eac79340c0901f7e6ef2378cc61b710e93194d345c2ea  fix-9bit-compress.patch"
