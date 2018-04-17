@@ -1,0 +1,39 @@
+From 6f592a7812de3190f567174bbb4baa40790831dd Mon Sep 17 00:00:00 2001
+From: "A. Wilcox" <AWilcox@Wilcox-Tech.com>
+Date: Wed, 11 Apr 2018 23:22:33 -0500
+Subject: [PATCH 1/2] sysconf: Add _SC_XOPEN_UUCP
+
+We definitely don't /support/ UUCP, so return -1 for it.
+But this value is required to be present in <unistd.h>.
+---
+ include/unistd.h   | 1 +
+ src/conf/sysconf.c | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/include/unistd.h b/include/unistd.h
+index 9485da7a..2b88bbb2 100644
+--- a/include/unistd.h
++++ b/include/unistd.h
+@@ -417,6 +417,7 @@ int eaccess(const char *, int);
+ #define _SC_XOPEN_STREAMS	246
+ #define _SC_THREAD_ROBUST_PRIO_INHERIT	247
+ #define _SC_THREAD_ROBUST_PRIO_PROTECT	248
++#define _SC_XOPEN_UUCP	249
+ 
+ #define _CS_PATH	0
+ #define _CS_POSIX_V6_WIDTH_RESTRICTED_ENVS	1
+diff --git a/src/conf/sysconf.c b/src/conf/sysconf.c
+index 9ce330a5..58830a09 100644
+--- a/src/conf/sysconf.c
++++ b/src/conf/sysconf.c
+@@ -164,6 +164,7 @@ long sysconf(int name)
+ 		[_SC_XOPEN_STREAMS] = JT_ZERO,
+ 		[_SC_THREAD_ROBUST_PRIO_INHERIT] = -1,
+ 		[_SC_THREAD_ROBUST_PRIO_PROTECT] = -1,
++		[_SC_XOPEN_UUCP] = -1,
+ 	};
+ 
+ 	if (name >= sizeof(values)/sizeof(values[0]) || !values[name]) {
+-- 
+2.15.0
+

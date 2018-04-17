@@ -1,0 +1,29 @@
+From da7bab19d59a0ea50e23371462f688329cd6c1a7 Mon Sep 17 00:00:00 2001
+From: "A. Wilcox" <AWilcox@Wilcox-Tech.com>
+Date: Wed, 11 Apr 2018 23:43:19 -0500
+Subject: [PATCH 3/3] pathconf: add _PC_TIMESTAMP_RESOLUTION
+
+Right now, this is a worst-case assumption; some kernels may actually
+have a value of 100000 here (100 Hz timers).  This is considered the
+easiest implementation.
+
+This is required to be present in <unistd.h>.
+---
+ include/unistd.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/include/unistd.h b/include/unistd.h
+index 68686dfd..1bdd3292 100644
+--- a/include/unistd.h
++++ b/include/unistd.h
+@@ -274,6 +274,7 @@ int eaccess(const char *, int);
+ #define _PC_ALLOC_SIZE_MIN	18
+ #define _PC_SYMLINK_MAX	19
+ #define _PC_2_SYMLINKS	20
++#define _PC_TIMESTAMP_RESOLUTION 21
+ 
+ #define _SC_ARG_MAX	0
+ #define _SC_CHILD_MAX	1
+-- 
+2.15.0
+
