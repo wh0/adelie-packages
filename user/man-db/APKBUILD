@@ -8,8 +8,9 @@ url="http://www.nongnu.org/man-db/"
 arch="all"
 license="GPL-2+"
 depends="groff less"
-makedepends="db-dev gettext-dev libpipeline-dev zlib-dev"
-subpackages="$pkgname-lang $pkgname-doc"
+makedepends_host="db-dev gettext-dev libpipeline-dev zlib-dev"
+subpackages="$pkgname-doc"
+[ "$CBUILD" != "$CHOST" ] || subpackages="$subpackages $pkgname-lang"
 options="!check"  # requires //IGNORE in iconv
 source="http://download.savannah.nongnu.org/releases/man-db/man-db-$pkgver.tar.xz
 	man-db.trigger
