@@ -1,0 +1,46 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=krdc
+pkgver=17.12.2
+pkgrel=0
+pkgdesc="View and control remote desktops (RDP and VNC)"
+url="https://www.kde.org/applications/internet/krdc/"
+arch="all"
+license="GPL-2.0-only"
+depends=""
+depends_dev="qt5-qtbase-dev kwallet-dev kconfig-dev kcoreaddons-dev"
+makedepends="cmake extra-cmake-modules kcmutils-dev kdnssd-dev kiconthemes-dev
+	knotifications-dev kbookmarks-dev kdoctools-dev kxmlgui-dev ki18n-dev
+	kcompletion-dev kwallet-dev kwidgetsaddons-dev knotifyconfig-dev
+	libvncserver-dev $depends_dev"
+install=""
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+source="http://download.kde.org/stable/applications/$pkgver/src/krdc-$pkgver.tar.xz"
+
+build() {
+	cd "$builddir"
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS}
+	make
+}
+
+check() {
+	cd "$builddir"
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="b9a861754d87761ffc96ea10fcfdb5dec51a343515736054acb4c37675d02624cebcc3de061efb84f6492221ab4c1bf6b84ae885ec428f268245a2dc6b944779  krdc-17.12.2.tar.xz"
