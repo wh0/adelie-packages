@@ -6,17 +6,15 @@ pkgrel=0
 pkgdesc="Enlightenment, Blackbox, Openbox, Fluxbox and WindowMaker Menu Generator"
 url="https://f00l.de/genmenu/"
 arch="noarch"
-license="GPLv2"
+license="GPL-2.0+"
 depends="bash"
 makedepends=""
-install=""
 subpackages=""
 options="!check" # this is literally just a bash script
 source="https://f00l.de/$pkgname/$pkgname-$pkgver.tar.bz2"
-builddir="$srcdir/$pkgname-$pkgver"
 
 package() {
-	cd "$builddir"
+	cd "$srcdir/$pkgname-$pkgver"
 	install -D -o root -g root -m 644 -t $pkgdir/bin/ genmenu
 }
 
