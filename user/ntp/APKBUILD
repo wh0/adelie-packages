@@ -1,5 +1,6 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Dan Theisen <djt@hxx.in>
+# TODO: split oneoff client packages to subpackage, add openrc subpackage, add sample config with no listeners
 pkgname=ntp
 pkgver=4.2.8p11
 pkgrel=0
@@ -8,7 +9,7 @@ url="http://www.ntp.org/"
 arch="all"
 license="BSD-2-Clause"
 depends=""
-makedepends="openssl-dev libedit-dev"
+makedepends="openssl-dev libedit-dev libevent-dev"
 subpackages="$pkgname-dbg $pkgname-doc"
 source="http://www.eecis.udel.edu/~ntp/ntp_spool/ntp4/$pkgname-${pkgver%.*}/$pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$pkgname-$pkgver"
@@ -23,6 +24,7 @@ build() {
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
 		--with-lineeditlibs=edit \
+		--enable-system-libevent \
 		--enable-debugging \
 		--enable-ipv6 \
 		--with-crypto \
