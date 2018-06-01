@@ -1,0 +1,13 @@
+--- redis-4.0.2/src/Makefile.old	2017-09-21 09:12:52.000000000 -0500
++++ redis-4.0.2/src/Makefile	2018-05-26 18:45:23.494413590 -0500
+@@ -109,6 +109,10 @@
+ # Include paths to dependencies
+ FINAL_CFLAGS+= -I../deps/hiredis -I../deps/linenoise -I../deps/lua/src
+ 
++ifeq ($(uname_M),ppc)
++	FINAL_LIBS+= -latomic
++endif
++
+ ifeq ($(MALLOC),tcmalloc)
+ 	FINAL_CFLAGS+= -DUSE_TCMALLOC
+ 	FINAL_LIBS+= -ltcmalloc
