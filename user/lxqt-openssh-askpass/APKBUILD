@@ -1,7 +1,7 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-openssh-askpass
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=0
 pkgdesc="Graphical LXQt utility for querying for passwords on behalf of SSH agents"
 url="http://lxqt.org"
@@ -9,7 +9,7 @@ arch="all"
 license="LGPL-2.1+"
 depends=""
 depends_dev=""
-makedepends="cmake extra-cmake-modules lxqt-build-tools liblxqt-dev>=0.12.0 qt5-qttools-dev kwindowsystem-dev $depends_dev"
+makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.5.0 liblxqt-dev>=0.12.0 qt5-qttools-dev kwindowsystem-dev $depends_dev"
 install=""
 subpackages=""
 source="https://github.com/lxde/lxqt-openssh-askpass/releases/download/$pkgver/lxqt-openssh-askpass-$pkgver.tar.xz"
@@ -22,6 +22,7 @@ build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
+	mkdir -p build && cd build
 	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
@@ -30,18 +31,18 @@ build() {
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DPULL_TRANSLATIONS=False \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} ..
 	make
 }
 
 check() {
-	cd "$builddir"
+	cd "$builddir"/build
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
+	cd "$builddir"/build
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="8ac47e7cb2ba8d5c9b47fed3aee531b4a9b08a94d6b76651ee250699a6fad4765c27e94fd6f8e3aa7c59e2d9ea271641cd31db2e6611002d53e8cc037ae2ddf6  lxqt-openssh-askpass-0.12.0.tar.xz"
+sha512sums="2ef92c8a75139d8827e38e0f406f9f9f52717b0918ff511baa376825cfb586f2821186692e1e63bd4c569c441ea4eff63a11f59b89a90f47738ece86a898e761  lxqt-openssh-askpass-0.13.0.tar.xz"
