@@ -7,6 +7,12 @@ ext/standard/tests/file/006_error.phpt
 # TEST_PHP_EXECUTABLE=sapi/cli/php sapi/cli/php run-tests.php -c test.ini $f
 Zend/tests/unset_cv05.phpt
 Zend/tests/unset_cv06.phpt
+# Tests undefined behavior (integer underflow or overflow)
+Zend/tests/dval_to_lval_32.phpt
+Zend/tests/int_underflow_32bit.phpt
+ext/date/tests/bug53437_var3.phpt
+ext/date/tests/bug53437_var5.phpt
+ext/date/tests/bug53437_var6.phpt
 
 # General glibc/musl incompatibility related failures
 # stdout printed in wrong order
@@ -76,11 +82,10 @@ ext/standard/tests/strings/crypt_des_error.phpt
 # crypt() *missing* deprecation warnings for invalid DES salt
 ext/standard/tests/crypt/des_fallback_invalid_salt.phpt
 
-# "Number overflow!?"
-ext/date/tests/bug53437_var5.phpt
-ext/date/tests/bug53437_var6.phpt
-
 # These two are marked as XFAIL and do as such normally
 # But with --enable-debug, they pass...
 #sapi/fpm/tests/010.phpt
 #sapi/fpm/tests/015.phpt
+
+# Times out on builders but runs fine manually
+ext/zlib/tests/inflate_add_basic.phpt
