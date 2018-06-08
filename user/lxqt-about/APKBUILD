@@ -1,16 +1,16 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-about
-pkgver=0.12.0
+pkgver=0.13.0
 pkgrel=0
 pkgdesc="Dialog window providing information about LXQt and the system it runs on."
 url="http://lxqt.org"
 arch="all"
 license="LGPL-2.1+"
 depends=""
-makedepends="cmake extra-cmake-modules qt5-qttools-dev kwindowsystem-dev lxqt-build-tools liblxqt-dev>=0.12.0"
+makedepends="cmake extra-cmake-modules qt5-qttools-dev kwindowsystem-dev lxqt-build-tools>=0.5.0 liblxqt-dev>=0.12.0"
 install=""
-source="https://github.com/lxde/lxqt-about/releases/download/$pkgver/lxqt-about-$pkgver.tar.xz"
+source="https://github.com/lxqt/lxqt-about/releases/download/$pkgver/lxqt-about-$pkgver.tar.xz"
 builddir="$srcdir/lxqt-about-$pkgver"
 # no tests
 options="!check"
@@ -20,6 +20,7 @@ build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
+	mkdir -p build && cd build
 	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
@@ -28,14 +29,13 @@ build() {
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DPULL_TRANSLATIONS=False \
-		-DLXQT_VERSION="0.11.1" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} ..
 	make
 }
 
 package() {
-	cd "$builddir"
+	cd "$builddir"/build
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="31f35dc70d9738739a5d28cfa0d0ff3991534b2f4d91ba579ed0898a6b797b48a1c3728f1b92ef92204124c48e4d20ef358f22e1aaffd5a430a5a97702b8db07  lxqt-about-0.12.0.tar.xz"
+sha512sums="5ba1106a66115f791597b12173be5b8f340c275e21ee53acd77aa7f10c409ad9b0bb83e24479fba6ff4265e6261ba90dde98ce10331b00fc01e87196fa506214  lxqt-about-0.13.0.tar.xz"

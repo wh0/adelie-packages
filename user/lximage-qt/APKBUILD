@@ -1,7 +1,7 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lximage-qt
-pkgver=0.6.0
+pkgver=0.7.0
 pkgrel=0
 pkgdesc="Image viewer & screenshot tool for LXQt"
 url="http://lxqt.org"
@@ -9,10 +9,10 @@ arch="all"
 license="GPL-2.0+"
 depends=""
 depends_dev=""
-makedepends="cmake extra-cmake-modules lxqt-build-tools libfm-qt-dev>=0.12.0 libexif-dev qt5-qtx11extras-dev qt5-qttools-dev qt5-qtsvg-dev kwindowsystem-dev $depends_dev"
+makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.5.0 libfm-qt-dev>=0.12.0 libexif-dev qt5-qtx11extras-dev qt5-qttools-dev qt5-qtsvg-dev kwindowsystem-dev $depends_dev"
 install=""
 subpackages=""
-source="https://github.com/lxde/lximage-qt/releases/download/$pkgver/lximage-qt-$pkgver.tar.xz"
+source="https://github.com/lxqt/lximage-qt/releases/download/$pkgver/lximage-qt-$pkgver.tar.xz"
 builddir="$srcdir/lximage-qt-$pkgver"
 # no tests
 options="!check"
@@ -22,6 +22,7 @@ build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
+	mkdir -p build && cd build
 	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
@@ -30,18 +31,18 @@ build() {
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DPULL_TRANSLATIONS=False \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} ..
 	make
 }
 
 check() {
-	cd "$builddir"
+	cd "$builddir"/build
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
+	cd "$builddir"/build
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="13136ac165af8e68d33dcada815110b360cbf47f46e1861a9a6b9eee46ae3898ea298eb4c549ec1a603dd1473c0f5224552b1db602bd02202eccde910ea6bd23  lximage-qt-0.6.0.tar.xz"
+sha512sums="a31185562dec1aa720287ab3f9fb79b9bccfcf0f2069aa404bd469852edbe2507f8c24cf8af0cbe2ef7013e4dab8ca51c00ac7a348254f1bf20458decd3c82b4  lximage-qt-0.7.0.tar.xz"
