@@ -62,14 +62,6 @@ interested in installing.  Desktop applications, server software (also known as
 *daemons*), and other useful packages can be found here.
 
 
-``harmony``: Packages affected by Project Harmony
-`````````````````````````````````````````````````
-The ``harmony`` directory contains packages that are being discussed with
-Alpine Linux for later merging.  These packages may either end up in ``system``
-or Alpine's ``main`` depending on the outcome of discussions.  (These packages
-are always available in the ``system`` repo when built by Adélie.)
-
-
 
 
 Usage
