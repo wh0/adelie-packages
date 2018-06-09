@@ -1,0 +1,52 @@
+# Contributor: Carlo Landmeter <clandmeter@gmail.com>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=x265
+pkgver=2.6
+pkgrel=0
+pkgdesc="Open Source H265/HEVC video encoder"
+url="http://x265.org"
+arch="all"
+license="GPL"
+options="textrels"
+makedepends="cmake yasm" # 2.6+ will use nasm instead of yasm
+subpackages="$pkgname-dev"
+source="$pkgname-$pkgver.tar.gz::https://bitbucket.org/multicoreware/$pkgname/downloads/${pkgname}_${pkgver}.tar.gz
+	x265-unbreak-my-arm.patch"
+builddir="$srcdir/${pkgname}_v$pkgver"
+
+build() {
+	cd "$builddir"/build/linux
+
+	# It has textrel on x86 so we disable asm.
+	local cmake_opts=""
+	case "$CARCH" in
+		x86) cmake_opts="-DENABLE_ASSEMBLY=OFF";;
+		ppc*) cmake_opts="-DENABLE_ALTIVEC=OFF -DCPU_POWER8=OFF";;
+	esac
+
+	cmake \
+		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_VERBOSE_MAKEFILE=ON \
+		$cmake_opts \
+		../../source
+	make
+}
+
+check() {
+	cd "$builddir"/build/linux
+
+	# LEAVE THIS.
+	# every breakage so far has been SIGILL, which IS detected by this.
+	# LEAVE IT!
+	./x265 --version
+}
+
+package() {
+	cd "$builddir"/build/linux
+
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="35c3716313e3dfd1555dd725b60f2b3b00a615d8b8d8267439722b52021d47e34eebf94b837b92a92d40c7ffab7b3198d6391365d62672b257c0a87d1db8a736  x265-2.6.tar.gz
+ac3ecc613fe4da11672de8f397b5541fe2af29b7dd91a48859bfe8824934a5966c41ca30de242564c46f1a0cdd2a0da9331d9f547fc21120066fb3c45347c4c4  x265-unbreak-my-arm.patch"
