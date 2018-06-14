@@ -101,7 +101,7 @@ Adélie mirrors.  You may add a repository named above to
   https://distfiles.adelielinux.org/adelie/$version/$repo
 
 Where ``$version`` is the version of Adélie Linux you are running, or
-``current`` for automatic stable upgrades, or ``dev`` for a rolling-release
+``stable`` for automatic stable upgrades, or ``current`` for a rolling-release
 style distribution (which may be unstable - you have been warned!).
 
 ``$repo`` should be replaced with the name of the repository you are wanting
