@@ -1,16 +1,16 @@
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=acl
 pkgver=2.2.52
-pkgrel=4
+pkgrel=5
 pkgdesc="Access control list utilities"
 url="https://savannah.nongnu.org/projects/acl"
 arch="all"
-license="LGPL-2.1-or-later AND GPL-2.0-or-later"
+license="LGPL-2.1+ AND GPL-2.0+"
 depends=""
-makedepends_build="gzip"
-makedepends_host="attr-dev"
+makedepends_build="gzip gettext-tiny"
+makedepends_host="attr-dev gettext-tiny-dev"
 makedepends="$makedepends_build $makedepends_host"
-subpackages="$pkgname-dev $pkgname-doc libacl"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang libacl"
 # depends on order of nftw, and requires test machine to have ACLs enabled on FS
 options="!check"
 source="http://download.savannah.nongnu.org/releases/acl/acl-$pkgver.src.tar.gz"
@@ -38,8 +38,7 @@ build() {
 		--host=$CHOST \
 		--prefix=/usr \
 		--libdir=/lib \
-		--libexecdir=/usr/lib \
-		--disable-gettext
+		--libexecdir=/usr/lib
 	make
 }
 
