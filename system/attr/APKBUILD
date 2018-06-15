@@ -1,16 +1,16 @@
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=attr
 pkgver=2.4.47
-pkgrel=7
+pkgrel=8
 pkgdesc="Utilities for managing filesystem extended attributes"
 url="https://savannah.nongnu.org/projects/attr"
 arch="all"
-license="GPL2+ LGPL2+"
-depends=""
+license="GPL-2.0+ AND LGPL-2.1+"
 options="!checkroot"
-makedepends="libtool autoconf automake bash gzip"
+depends=""
+makedepends="libtool autoconf automake bash gzip gettext-tiny gettext-tiny-dev"
 checkdepends="perl"
-subpackages="$pkgname-dev $pkgname-doc libattr"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang libattr"
 source="http://download.savannah.nongnu.org/releases/attr/attr-$pkgver.src.tar.gz
 	fix-decls.patch
 	fix-throw.patch
@@ -41,8 +41,7 @@ build() {
 		--libexecdir=/usr/lib \
 		--includedir=/usr/include \
 		--mandir=/usr/share/man \
-		--datadir=/usr/share \
-		--disable-gettext
+		--datadir=/usr/share
 	make
 }
 
