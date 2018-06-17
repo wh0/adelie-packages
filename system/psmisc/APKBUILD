@@ -7,9 +7,9 @@ pkgrel=0
 pkgdesc="Miscellaneous utilities that use the proc filesystem"
 url="https://gitlab.com/psmisc/psmisc"
 arch="all"
-license="GPLv2+"
-makedepends_build="autoconf>=2.69 automake gettext-dev"
-makedepends_host="ncurses-dev gettext-dev"
+license="GPL-2.0+"
+makedepends_build="autoconf>=2.69 automake"
+makedepends_host="ncurses-dev"
 checkdepends="dejagnu"
 subpackages="$pkgname-doc"
 [ "$CBUILD" != "$CHOST" ] || subpackages="$subpackages $pkgname-lang"
@@ -18,8 +18,6 @@ source="$pkgname-$pkgver.tar.bz2::https://gitlab.com/$pkgname/$pkgname/repositor
 	fix-peekfd-on-ppc.patch
 	musl_ptregs.patch
 	"
-options="!strip"
-builddir="$srcdir/$pkgname-$pkgver"
 
 prepare() {
 	ln -fs $pkgname-v$pkgver-* "$builddir"
