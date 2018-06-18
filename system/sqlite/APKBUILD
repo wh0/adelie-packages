@@ -17,13 +17,13 @@ esac
 [ $_d -lt 10 ] && _d=0$_d
 _ver=${_a}${_b}${_c}${_d}
 
-pkgrel=0
+pkgrel=1
 pkgdesc="C library that implements an SQL database engine"
 url="https://sqlite.org/"
 arch="all"
 license="Public-Domain"
 depends=""
-makedepends="readline-dev"
+makedepends="libedit-dev"
 source="http://www.sqlite.org/2018/$pkgname-autoconf-$_ver.tar.gz
 	license.txt"
 subpackages="$pkgname-doc $pkgname-dev $pkgname-libs"
@@ -50,7 +50,7 @@ build() {
 		--prefix=/usr \
 		--enable-threadsafe \
 		--disable-static \
-		--enable-readline \
+		--enable-editline \
 		--enable-dynamic-extensions
 
 	# rpath removal
