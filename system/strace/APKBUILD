@@ -1,11 +1,11 @@
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=strace
-pkgver=4.19
+pkgver=4.23
 pkgrel=0
 pkgdesc="A useful diagnositic, instructional, and debugging tool"
 url="https://strace.io/"
 arch="all"
-license="BSD"
+license="BSD-3-Clause"
 depends=""
 makedepends="linux-headers autoconf automake"
 subpackages="$pkgname-doc"
@@ -33,12 +33,15 @@ build() {
 		# for struct sigcontext.
 		export CFLAGS="$CFLAGS -D__SIGNAL_FRAMESIZE=160"
 		;;
+	ppc64* | x86_64 | aarch64)
+		# kill multilib support since it breaks everything
+		export st_cv_m32_mpers=no
+		;;
 	esac
 
 	./bootstrap
 
 	ac_cv_have_long_long_off_t=yes \
-	st_cv_m32_mpers=no \
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -59,7 +62,7 @@ package() {
 	make -j1 DESTDIR="$pkgdir" install
 }
 
-sha512sums="fbf953d64b43785648e2df0eb6beee409c6b6f6c6a4d227b54c02a049031c5ff3a3a6af52a68a2980d89eb06dcafc36be5f8784728e9a28348145cdb4a7764f9  strace-4.19.tar.gz
+sha512sums="f7694c18a32fcdcfee8f54f866ff8102b6b1797c89d97daf91e62d8c8f642b937ffcbb5ee4c027b1eb3163125e2b65ab063e856657aff056c70b0dbfc46f0aea  strace-4.23.tar.gz
 273b92ebf0069f19bef7ec26c7860e2af7ef01e782255c70ded1ae5e967f8f6bf031ecba96612c6083bf58f46278ba4ab3ec0fb35b08c8c8d668191f97adee52  disable-fortify.patch
 b70cee89dd49a2b5a69dc2a56c3a11169d3306e1a73981155188b574486965c034aa52b4ac1c6edff5ef55c9d52f27750acb242fac095a8a9f69689b51b3fad1  fix-ppc-pt-regs-collision.patch
 44b1872cf996caa4970fa6c2875a3a2cffe4a38455e328d968bd7855ef9a05cf41190794dc137bc8667576635f5271057cf0e6cde9a6c7aee66afd1dba9bdba0  nlattr-fix.patch"
