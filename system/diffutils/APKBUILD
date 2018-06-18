@@ -1,16 +1,15 @@
-# Maintainer: Leonardo Arena <rnalrd@alpinelinux.org>
+# Maintainer: 
 pkgname=diffutils
 pkgver=3.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Show differences among files"
-subpackages="$pkgname-doc"
+subpackages="$pkgname-doc $pkgname-lang"
 url="http://www.gnu.org/software/diffutils/"
 arch="all"
-license="GPL3+"
+license="GPL-3.0+"
 source="http://ftp.gnu.org/pub/gnu/$pkgname/$pkgname-$pkgver.tar.xz
 	disable-mbrtowc-test.patch
 	"
-builddir=$srcdir/$pkgname-$pkgver
 
 prepare() {
 	cd "$builddir"
@@ -28,8 +27,7 @@ build() {
 		--host=$CHOST \
 		--prefix=/usr \
 		--mandir=/usr/share/man \
-		--infodir=/usr/share/info \
-		--disable-nls
+		--infodir=/usr/share/info
 	make
 }
 
