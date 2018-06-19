@@ -1,4 +1,4 @@
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: William Pitcock <nenolod@dereferenced.org>
 pkgname=openrc
 pkgver=0.24.1
 _ver=${pkgver/_git*/}
@@ -6,7 +6,7 @@ pkgrel=6
 pkgdesc="OpenRC manages the services, startup and shutdown of a host"
 url="http://git.overlays.gentoo.org/gitweb/?p=proj/openrc.git"
 arch="all"
-license='BSD-2'
+license="BSD-2-Clause"
 depends="psmisc /sbin/init"
 makedepends="bsd-compat-headers"
 subpackages="$pkgname-doc $pkgname-dev"
@@ -69,6 +69,9 @@ package() {
 		j=${i##*/}
 		install -Dm644 $i "$pkgdir"/etc/conf.d/${j%.confd}
 	done
+
+	# we do not use their default networking stuff
+	rm "$pkgdir"/etc/conf.d/network
 
 	install -Dm644 "$srcdir/$pkgname.logrotate" "$pkgdir/etc/logrotate.d/$pkgname"
 	install -d "$pkgdir"/etc/local.d "$pkgdir"/run
