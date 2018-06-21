@@ -1,14 +1,14 @@
 # Contributor: Valery Kartel <valery.kartel@gmail.com>
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=cmake
-pkgver=3.9.5
+pkgver=3.11.4
 pkgrel=0
-pkgdesc="CMake is a cross-platform open-source make system"
+pkgdesc="Cross-platform build system"
 url="http://www.cmake.org"
 arch="all"
 license="CMake"
 makedepends="ncurses-dev curl-dev expat-dev zlib-dev bzip2-dev libarchive-dev
-    libuv-dev xz-dev rhash-dev"
+	libuv-dev xz-dev rhash-dev"
 options="!checkroot"
 checkdepends="musl-utils file"
 subpackages="$pkgname-doc"
@@ -19,7 +19,6 @@ case $pkgver in
 esac
 
 source="http://www.cmake.org/files/$_v/cmake-${pkgver}.tar.gz"
-builddir="$srcdir/$pkgname-$pkgver"
 
 _parallel_opt() {
 	local i n
@@ -52,8 +51,8 @@ check() {
 }
 
 package() {
-	cd $startdir/src/$pkgname-$pkgver
+	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="71a0848a0c7048c210fe16fbd2b0c2870bd4c2140098225e94fac13a53059f4ae610139115ab8c153989886baa087d506b9ffbc7b91ddc157b0c85e3223828a0  cmake-3.9.5.tar.gz"
+sha512sums="c5d03ad66a004292038e49e391c390ebc328fbb089ea699742a9b75f0ada9398c3dc971b868f75d8438bf437ecbeaa62541beb53cae14a699bf244ad101a2290  cmake-3.11.4.tar.gz"
