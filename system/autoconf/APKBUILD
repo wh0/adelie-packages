@@ -1,10 +1,10 @@
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=autoconf
 pkgver=2.69
-pkgrel=1
+pkgrel=2
 pkgdesc="A GNU tool for automatically configuring source code"
 arch="noarch"
-license="GPL2+"
+license="GPL-2.0+"
 url="http://www.gnu.org/software/autoconf"
 depends="m4 perl"
 subpackages="$pkgname-doc"
@@ -12,7 +12,6 @@ source="ftp://ftp.gnu.org/pub/gnu/$pkgname/$pkgname-$pkgver.tar.gz
 	autoconf-2.69-fix-perl-regex.patch
 	"
 
-builddir="$srcdir"/$pkgname-$pkgver
 prepare() {
 	update_config_sub
 	default_prepare
@@ -20,7 +19,7 @@ prepare() {
 
 build() {
 	cd "$builddir"
-	M4=/usr/bin/m4 ./configure \
+	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr
