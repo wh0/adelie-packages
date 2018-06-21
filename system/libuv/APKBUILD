@@ -1,0 +1,50 @@
+# Contributor: Jose-Luis Rivas <ghostbar@riseup.net>
+# Conttributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=libuv
+pkgver=1.19.1
+pkgrel=0
+pkgdesc="Cross-platform asychronous I/O"
+url="http://libuv.org"
+arch="all"
+license="MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC"
+makedepends="automake autoconf libtool linux-headers"
+subpackages="$pkgname-dev"
+source="https://dist.libuv.org/dist/v$pkgver/$pkgname-v$pkgver.tar.gz
+	disable-setuid-test.patch
+	"
+builddir="$srcdir/$pkgname-v$pkgver"
+
+prepare() {
+	default_prepare
+
+	cd "$builddir"
+	sh autogen.sh
+}
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var
+	make CFLAGS="$CFLAGS -D__USE_MISC" BUILDTYPE=Release
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+	install -Dm644 LICENSE \
+		"$pkgdir"/usr/share/licenses/$pkgname/LICENSE
+}
+
+sha512sums="516b17afe5ea12f5c53abe68ea5fac9853f20c89fff754c054c041bb9d88a55e5a691842e509348617444f6080311c963707dd272c91c7ff7baf2c4d516b2d7f  libuv-v1.19.1.tar.gz
+478d25c8905cd393b9ced0f1b16e70794a7ef20fb9eb212fd74e50beca3f5a33a6a5267616abecf470426ed3d00efec51df468745ff43c0de05c0ad8234f1eb3  disable-setuid-test.patch"
