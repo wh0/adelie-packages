@@ -1,12 +1,13 @@
-# Maintainer: Leonardo Arena <rnalrd@alpinelinux.org>
+# Contributor: Leonardo Arena <rnalrd@alpinelinux.org>
+# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=weechat
-pkgver=1.9.1
-pkgrel=1
+pkgver=2.1
+pkgrel=0
 pkgdesc="A fast, light, extensible ncurses-based chat client"
 url="http://www.weechat.org"
 arch="all"
 license="GPL-3.0+"
-options="!check"  # Requires itself until 2.0.
+options="!check"  # requires all plugins be built.
 depends_dev="cmake gettext-dev ncurses-dev gnutls-dev libgcrypt-dev curl-dev
 	aspell-dev guile-dev lua5.3-dev perl-dev python3-dev zlib-dev"
 makedepends="$depends_dev"
@@ -16,7 +17,8 @@ subpackages="$pkgname-dev $pkgname-aspell:_plugin $pkgname-lua:_plugin
 	$pkgname-guile:_plugin $pkgname-lang"
 source="http://www.weechat.org/files/src/$pkgname-$pkgver.tar.gz
 	fix-python-linking.patch
-	libintl-fix.patch"
+	libintl-fix.patch
+	"
 builddir="$srcdir/$pkgname-$pkgver"
 
 # secfixes:
@@ -61,6 +63,6 @@ check() {
 	ctest -V
 }
 
-sha512sums="e52bb5239e24477ec38f2ad71cb2274e0ffc4226fc36ec00beeb7cf7e754a8c58d9bbc424cb0900e7c803ed47b0956e8f420eaa4cc9cf407ab6dd4769ec94326  weechat-1.9.1.tar.gz
+sha512sums="36b18d194bfc1dc3a9e0c5d009d66154d222d3c357935efe98b8bb5bb9bb8aa37de426f6863eabdbf8cedbaf78af7d5d5ca4882120ed2dfbe4c60a6bf20077c2  weechat-2.1.tar.gz
 23b1e3fa9fcade74738d9013b533a0be01dbadabe8a7d82c97d338cdf3e4efe0943b9671f6ec47ac4838d3ad29ab4fd2ce0e6b3c74b4c7280abfd7b040407678  fix-python-linking.patch
 59841bc343b1d10a542631eb01380789f96cac896380dbb3b159444c4806bd6367952e457b9ffd42fb87c1e19fc77eba78c38fd2178ef202ab9f7f1a543417ca  libintl-fix.patch"
