@@ -1,0 +1,36 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+pkgname=perl-uri
+pkgver=1.74
+pkgrel=0
+pkgdesc="Perl library for URI manipulation"
+url="https://metacpan.org/pod/URI"
+arch="noarch"
+license="GPL-1.0+ OR Artistic-1.0"
+depends="perl"
+makedepends="$depends"
+checkdepends="perl-test-needs"
+install=""
+subpackages="$pkgname-doc"
+provides="perl-uri-escape"
+source="https://cpan.metacpan.org/authors/id/E/ET/ETHER/URI-$pkgver.tar.gz"
+sha512sums="b537bd09c355989a2bb1919e2c228cf189e57f993add4246fa482d8ee5ec814266c6fb3229befce2f294456ee784a819d9a54013c43a2ad41b5d8914fabf046b  URI-1.74.tar.gz"
+builddir="$srcdir/URI-$pkgver"
+
+build() {
+	cd "$builddir"
+	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+	make
+}
+
+check() {
+	cd "$builddir"
+	make test
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
+}
+
