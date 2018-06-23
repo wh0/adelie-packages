@@ -6,10 +6,10 @@ pkgrel=0
 pkgdesc="A file transfer program to keep remote files in sync"
 url="https://rsync.samba.org/"
 arch="all"
-license="GPL3"
+license="GPL-3.0+"
 options="!checkroot"
 makedepends="perl acl-dev attr-dev popt-dev"
-subpackages="$pkgname-doc $pkgname-openrc rrsync"
+subpackages="$pkgname-doc $pkgname-openrc rrsync::noarch"
 source="https://download.samba.org/pub/$pkgname/$pkgname-$pkgver.tar.gz
 	rsyncd.initd
 	rsyncd.confd
@@ -53,7 +53,6 @@ package() {
 rrsync() {
 	pkgdesc="Restricted rsync, restricts rsync to a subdir declared in .ssh/authorized_keys"
 	depends="rsync perl"
-	arch="noarch"
 
 	cd "$builddir"
 	install -D -m 755 ./support/rrsync "$subpkgdir"/usr/bin/rrsync
