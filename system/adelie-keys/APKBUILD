@@ -1,0 +1,16 @@
+# Maintainer: Adelie Platform Group <adelie-devel@lists.adelielinux.org>
+pkgname=adelie-keys
+pkgver=1.0
+pkgrel=0
+pkgdesc="Adélie Linux's official signing keys"
+url="https://www.adelielinux.org/"
+arch="noarch"
+options="!check"  # No test suite
+license="Public-Domain"  # there is no way to copyright key files
+source="packages@adelielinux.org.pub"
+
+package() {
+	install -D -m 644 "$srcdir"/packages@adelielinux.org.pub \
+		"$pkgdir"/etc/apk/keys/packages@adelielinux.org.pub
+}
+sha512sums="d4e083e02c181079bfc6e2ff10773d0b987523851b9aa963b2c75b136ebc8bd9e17cde7f7a660f21552cddc80aed9be162930e50a45ce548f353a4c2b9aa72f4  packages@adelielinux.org.pub"
