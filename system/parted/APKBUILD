@@ -1,16 +1,17 @@
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Contributor: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer:
 pkgname=parted
 pkgver=3.2
-pkgrel=7
+pkgrel=8
 pkgdesc="Utility to create, destroy, resize, check and copy partitions"
 url="http://www.gnu.org/software/parted/parted.html"
 arch="all"
-license="GPL3"
+options="!checkroot"
+license="GPL-3.0+"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 depends=
-makedepends="readline-dev ncurses-dev lvm2-dev bash util-linux-dev gettext-dev autoconf automake"
+makedepends="ncurses-dev lvm2-dev bash util-linux-dev autoconf automake"
 checkdepends="check-dev python3"
-options="!checkroot"
 source="ftp://ftp.gnu.org/pub/gnu/$pkgname/$pkgname-$pkgver.tar.xz
 	disable-two-tests.patch
 	fix-includes.patch
@@ -18,8 +19,6 @@ source="ftp://ftp.gnu.org/pub/gnu/$pkgname/$pkgname-$pkgver.tar.xz
 	tests-call-name-correctly.patch
 	tests-python3.patch
 	"
-
-builddir="$srcdir"/$pkgname-$pkgver
 
 prepare() {
 	cd "$builddir"
@@ -37,7 +36,7 @@ build() {
 		--disable-static \
 		--enable-shared \
 		--enable-device-mapper \
-		--with-readline
+		--without-readline
 	make
 }
 
