@@ -2,12 +2,12 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-base
 pkgver=0.7.0
-pkgrel=0
+pkgrel=1
 pkgdesc="The Adélie Linux Base System"
 url="http://adelielinux.org/"
 arch="noarch"
 license="NCSA"
-depends="apk-tools ca-certificates shadow debianutils
+depends="apk-tools adelie-keys shadow debianutils
 	libarchive-tools file shimmy grep procps
 	zsh bash
 	binutils coreutils diffutils findutils sharutils
@@ -28,18 +28,18 @@ source="https://distfiles.adelielinux.org/source/$pkgname/$pkgname-$pkgver.tar.x
 	"
 
 build() {
-	# taken from Alpine Base Layout
-
-	# generate shadow
+	# taken from Alpine Base Layout: generate shadow
 	awk -F: '{
 		pw = ":!:"
 		if ($1 == "root") { pw = "::" }
 		print($1 pw ":0:::::")
 	}' "$srcdir"/passwd > "$builddir"/tree/etc/shadow
 	chmod 640 "$builddir"/tree/etc/shadow
-	rm "$builddir"/tree/dev/.dirkeep
-	rm "$builddir"/tree/proc/.dirkeep
-	rm "$builddir"/tree/sys/.dirkeep
+
+	# kill files that sometimes get in release.tar
+	rm "$builddir"/tree/dev/.dirkeep || true
+	rm "$builddir"/tree/proc/.dirkeep || true
+	rm "$builddir"/tree/sys/.dirkeep || true
 }
 
 package() {
@@ -51,12 +51,14 @@ package() {
 	install -m640 -g shadow "$builddir"/tree/etc/shadow "$pkgdir"/etc/shadow
 
 	# stupid inflatable stupid busybox
+	local i
 	for i in adduser addgroup; do
 		install -m755 "$srcdir"/$i "$pkgdir"/usr/sbin/$i
 	done
 }
 
 doc() {
+	local _doc DOCS
 	DOCS="CONTRIBUTING.rst LICENSE README.rst"
 	for _doc in $DOCS; do
 		install -Dm644 "$srcdir"/$pkgname-$pkgver/$_doc \
