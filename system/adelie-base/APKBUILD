@@ -2,23 +2,24 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-base
 pkgver=0.7.0
-pkgrel=1
+pkgrel=2
 pkgdesc="The Adélie Linux Base System"
 url="http://adelielinux.org/"
 arch="noarch"
 license="NCSA"
-depends="apk-tools adelie-keys shadow debianutils
-	libarchive-tools file shimmy grep procps
-	zsh bash
-	binutils coreutils diffutils findutils sharutils
-	util-linux net-tools kbd
+_core_depends="apk-tools adelie-keys shadow
+	shimmy grep procps bash
+	coreutils diffutils findutils sharutils
+	util-linux net-tools
 	sysklogd
-	man-db patch sed vim psmisc less"
+	patch sed vim psmisc less"
+depends="adelie-core debianutils libarchive-tools file zsh binutils
+	console-setup sysklogd man-db"
 makedepends=""
 makedepends_host="$depends"
 install=""
 options="!check !fhs"
-subpackages="$pkgname-doc $pkgname-posix $pkgname-lsb dev-kit:devkit"
+subpackages="adelie-core:core $pkgname-doc $pkgname-posix $pkgname-lsb dev-kit:devkit"
 provides="alpine-base"
 source="https://distfiles.adelielinux.org/source/$pkgname/$pkgname-$pkgver.tar.xz
 	group
@@ -55,6 +56,14 @@ package() {
 	for i in adduser addgroup; do
 		install -m755 "$srcdir"/$i "$pkgdir"/usr/sbin/$i
 	done
+}
+
+core() {
+	core="The Adélie Linux minimal runtime environment"
+	depends=$_core_depends
+	replaces="adelie-base"
+	mkdir -p "$subpkgdir"
+	mv -i "$pkgdir"/* "$subpkgdir"/
 }
 
 doc() {
