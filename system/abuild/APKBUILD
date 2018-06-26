@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=abuild
 pkgver=3.2.0_rc1
-pkgrel=2
+pkgrel=3
 pkgdesc="Script to build APK packages"
 url="https://code.foxkit.us/adelie/aports"
 arch="all"
@@ -15,8 +15,8 @@ makedepends_build="pkgconfig"
 makedepends_host="openssl-dev zlib-dev"
 makedepends="$makedepends_host $makedepends_build"
 install="$pkgname.pre-install $pkgname.pre-upgrade"
-subpackages="apkbuild-cpan:cpan:noarch apkbuild-gem-resolver:gems:noarch
-             abuild-rootbld:_rootbld:noarch $pkgname-doc"
+subpackages="apkbuild-cpan:cpan:noarch abuild-rootbld:_rootbld:noarch
+	$pkgname-doc"
 options="suid !check"
 pkggroups="abuild"
 source="https://distfiles.adelielinux.org/source/abuild-$pkgver+adelie.tar.xz
@@ -45,6 +45,9 @@ package() {
 
 	install -m 644 abuild.conf "$pkgdir"/etc/abuild.conf
 	install -d -m 775 -g abuild "$pkgdir"/var/cache/distfiles
+	# hardcoded to use Alpine repositories and URLs.
+	# maybe rewrite some day, pending user demand.
+	rm "$pkgdir"/usr/bin/apkbuild-gem-resolver
 }
 
 cpan() {
@@ -53,14 +56,6 @@ cpan() {
 
 	mkdir -p "$subpkgdir"/usr/bin
 	mv "$pkgdir"/usr/bin/apkbuild-cpan "$subpkgdir"/usr/bin/
-}
-
-gems() {
-	pkgdesc="APKBUILD dependency resolver for RubyGems"
-	depends="ruby ruby-augeas"
-
-	mkdir -p "$subpkgdir"/usr/bin
-	mv "$pkgdir"/usr/bin/apkbuild-gem-resolver "$subpkgdir"/usr/bin/
 }
 
 _rootbld() {
