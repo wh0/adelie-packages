@@ -6,6 +6,7 @@ pkgrel=0
 pkgdesc="Set up console font and keyboard layout"
 url="https://salsa.debian.org/installer-team/console-setup"
 arch="noarch"
+options="!check"  # No test suite.
 license="MIT AND GPL-2.0+ AND BSD-3-Clause"
 depends="perl"
 makedepends="perl"
@@ -21,11 +22,6 @@ builddir="$srcdir/$pkgname"
 build() {
 	cd "$builddir"
 	make build-linux
-}
-
-check() {
-	cd "$builddir"
-	make check
 }
 
 package() {
