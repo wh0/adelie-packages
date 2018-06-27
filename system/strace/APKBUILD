@@ -5,11 +5,11 @@ pkgrel=0
 pkgdesc="A useful diagnositic, instructional, and debugging tool"
 url="https://strace.io/"
 arch="all"
+options="!check"  # test suite requires mpers, which requires multilib
 license="BSD-3-Clause"
 depends=""
 makedepends="linux-headers autoconf automake"
 subpackages="$pkgname-doc"
-options="!checkroot"
 source="$pkgname-$pkgver.tar.gz::https://github.com/strace/$pkgname/archive/v$pkgver.tar.gz
 	disable-fortify.patch
 	fix-ppc-pt-regs-collision.patch
@@ -33,10 +33,6 @@ build() {
 		# for struct sigcontext.
 		export CFLAGS="$CFLAGS -D__SIGNAL_FRAMESIZE=160"
 		;;
-	ppc64* | x86_64 | aarch64)
-		# kill multilib support since it breaks everything
-		export st_cv_m32_mpers=no
-		;;
 	esac
 
 	./bootstrap
@@ -48,7 +44,8 @@ build() {
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
-		--localstatedir=/var
+		--localstatedir=/var \
+		--disable-mpers
 	make
 }
 
