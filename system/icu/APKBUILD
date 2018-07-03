@@ -6,12 +6,12 @@ pkgver=62.1
 # convert x.y.z to x_y_z
 _ver=${pkgver//./_}
 
-pkgrel=2
+pkgrel=3
 pkgdesc="International Components for Unicode library"
 url="http://www.icu-project.org/"
 arch="all"
 license="ICU"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-libs"
+subpackages="$pkgname-static $pkgname-dev $pkgname-doc $pkgname-libs"
 depends=
 checkdepends="diffutils"
 makedepends=
@@ -55,6 +55,8 @@ build() {
 		--host=$CHOST \
 		--prefix=/usr \
 		--sysconfdir=/etc \
+		--enable-shared \
+		--enable-static \
 		--with-data-packaging=library \
 		--disable-samples \
 		--mandir=/usr/share/man
@@ -79,6 +81,12 @@ package() {
 libs() {
 	default_libs
 	replaces="icu"
+}
+
+static() {
+	pkgdesc="$pkgdesc (Static libraries)"
+	mkdir -p "$subpkgdir"/usr/lib
+	mv "$pkgdir"/usr/lib/*.a "$subpkgdir"/usr/lib/
 }
 
 sha512sums="8295f2754fb6907e2cc8f515dccca05530963b544e89a2b8e323cd0ddfdbbe0c9eba8b367c1dbc04d7bb906b66b1003fd545ca05298939747c832c9d4431cf2a  icu4c-62_1-src.tgz
