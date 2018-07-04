@@ -2,13 +2,13 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=sysvinit
 pkgver=2.88
-pkgrel=3
+pkgrel=4
 pkgdesc="System V-style init programs"
 url="https://savannah.nongnu.org/projects/sysvinit"
 arch="all"
 license="GPL-2.0+"
 depends=""
-makedepends="linux-headers"
+makedepends="linux-headers utmps-dev"
 install="sysvinit.post-upgrade"
 options="!check"
 provides="/sbin/init"
@@ -16,6 +16,7 @@ subpackages="$pkgname-doc"
 source="http://download.savannah.nongnu.org/releases/sysvinit/sysvinit-${pkgver}dsf.tar.bz2
 	inittab-2.88
 	sysvinit-2.88-posix-header.patch
+	utmpx.patch
 	"
 builddir="$srcdir/sysvinit-${pkgver}dsf"
 
@@ -27,6 +28,12 @@ prepare() {
 	sed -i -r \
 		-e '/^(USR)?S?BIN/s:\<(last|lastb|mesg)\>::g' \
 		-e '/^MAN[18]/s:\<(last|lastb|mesg)[.][18]\>::g' \
+		src/Makefile
+
+	# broken
+	sed -i -r \
+		-e '/^USRBIN/s:utmpdump::g' \
+		-e '/^MAN1/s:utmpdump\.1::g' \
 		src/Makefile
 
 	# procps
@@ -51,4 +58,5 @@ package() {
 
 sha512sums="0bd8eeb124e84fdfa8e621b05f796804ee69a9076b65f5115826bfa814ac1d5d28d31a5c22ebe77c86a93b2288edf4891adc0afaecc4de656c4ecda8a83807bf  sysvinit-2.88dsf.tar.bz2
 3866d377873b44fb7675b9f05e28190b99b7fedddd9463a0bf41de6ff7cad90e0a4273a9908b1f5c77abea85aa867e2f20ce4d466ce97607863cd9b122f8e9b0  inittab-2.88
-27dfe089660a291cbcba06d8564bad11f7fd7c96629e72c2b005562689dc7d8bb479c760e980590906e98423b991ae0acd048713d3bc372174d55ed894abeb3f  sysvinit-2.88-posix-header.patch"
+27dfe089660a291cbcba06d8564bad11f7fd7c96629e72c2b005562689dc7d8bb479c760e980590906e98423b991ae0acd048713d3bc372174d55ed894abeb3f  sysvinit-2.88-posix-header.patch
+3605f88ac3faf7d12bf2269ca5d8625850d53e8583b573ab280fa17066c8e4e5217a0d17b94e47ea67a153ad3b88b433471a77544bd085f01f7d9d353ac16aae  utmpx.patch"
