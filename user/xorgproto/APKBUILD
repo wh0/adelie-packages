@@ -1,0 +1,76 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=xorgproto
+pkgver=2018.4
+pkgrel=0
+pkgdesc="X11 protocol headers (combination)"
+url="https://www.X.Org/"
+arch="noarch"
+license="X11 AND MIT AND BSD-2-Clause"
+depends=""
+depends_dev="util-macros"
+makedepends="$depends_dev"
+install=""
+subpackages="$pkgname-dev $pkgname-doc"
+# Taken from the .pc.in files.  Check these at every bump!
+provides="bigreqsproto=1.1.2
+	compositeproto=0.4.2
+	damageproto=1.2.1
+	dmxproto=2.3.1
+	dri2proto=2.8
+	dri3proto=1.2
+	fixesproto=5.0
+	fontsproto=2.1.3
+	glproto=1.4.17
+	inputproto=2.3.2
+	kbproto=1.0.7
+	presentproto=1.2
+	printproto=1.0.5
+	randrproto=1.6.0
+	recordproto=1.14.2
+	renderproto=0.11.1
+	resourceproto=1.2.0
+	scrnsaverproto=1.2.2
+	trapproto=3.4.3
+	videoproto=2.3.3
+	xcmiscproto=1.2.2
+	xextproto=7.3.0
+	xf86bigfontproto=1.2.0
+	xf86dgaproto=2.1
+	xf86driproto=2.1.1
+	xf86miscproto=0.9.3
+	xf86vidmodeproto=2.3.1
+	xineramaproto=1.2.1
+	xproto=7.0.32
+	xproxymngproto=1.0.3
+"
+replaces="bigreqsproto compositeproto damageproto dri2proto dri3proto
+	fixesproto fontsproto glproto inputproto kbproto presentproto printproto
+	randrproto recordproto renderproto resourceproto scrnsaverproto
+	videoproto xcmiscproto xextproto xf86bigfontproto xf86dgaproto
+	xf86driproto xf86miscproto xf86vidmodeproto xineramaproto xproto"
+source="https://xorg.freedesktop.org/archive/individual/proto/xorgproto-$pkgver.tar.bz2"
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var
+	make
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="2db682d10280ca58cdc04d8eb9fef30c111d4cd379de9fec86cff317865b859a576de5426447be9231d24be9762cc1d684c57383a99ad499398e8b7d62b1c03c  xorgproto-2018.4.tar.bz2"
