@@ -1,0 +1,28 @@
+# Contributor: Carlo Landmeter <clandmeter@gmail.com>
+# Maintainer: 
+pkgname=highlight
+pkgver=3.43
+pkgrel=0
+pkgdesc="Fast and flexible source code highlighter"
+url="http://www.andre-simon.de/doku/highlight/highlight.html"
+arch="all"
+options="!check"  # No test suite.
+license="GPL-3.0+"
+makedepends="boost-dev lua5.3-dev"
+subpackages="$pkgname-doc"
+source="http://www.andre-simon.de/zip/$pkgname-$pkgver.tar.bz2
+	lua.patch
+	"
+
+build() {
+	cd "$builddir"
+	make cli
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="77ad159963de64ef3c4732ad70c63ceafe7002c43d8b045e61361f52e56467933790c70e88570e0c866503a621496de2c80934c7f8141721545ff43c807968d1  highlight-3.43.tar.bz2
+8eb742410761dd73e35abbde30f7d30f6d8d86c0f02c27c0ffbe45d1297a1ca40e9e725d52e50bd134c61259e1740515cbdd67a3baf44ee5f73d267af386cb4c  lua.patch"
