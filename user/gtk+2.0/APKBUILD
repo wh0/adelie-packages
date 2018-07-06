@@ -1,7 +1,7 @@
 # Maintainer: 
 pkgname=gtk+2.0
 pkgver=2.24.32
-pkgrel=0
+pkgrel=1
 subpkg=gtk-update-icon-cache
 pkgdesc="The GTK+ Toolkit (v2)"
 url="https://www.gtk.org/"
@@ -14,17 +14,14 @@ replaces="gtk+"
 replaces_dev="gtk+-dev"
 replaces_doc="gtk+-doc"
 
-depends_dev="
-	atk-dev
-	cairo-dev
-	libxdamage-dev
-	pango-dev
-	"
+depends_dev="libxdamage-dev"
 # we add hicolor-icon-theme because the subpackage gtk-update-icon-cache
 # needs it. We need to force hicolor-icon-cache to be built before gtk+.2.0
 makedepends="
 	autoconf automake libtool
 	$depends_dev
+	atk-dev
+	cairo-dev
 	cups-dev
 	expat-dev
 	gdk-pixbuf-dev
@@ -41,6 +38,7 @@ makedepends="
 	libxfixes-dev
 	libxrandr-dev
 	libxi-dev
+	pango-dev
 	zlib-dev"
 source="https://download.gnome.org/sources/gtk+/${pkgver%.*}/gtk+-$pkgver.tar.xz
 	xid-collision-debug.patch
