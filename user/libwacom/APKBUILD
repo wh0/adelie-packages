@@ -1,0 +1,41 @@
+# Contributor: Ivan Tham <pickfire@riseup.net>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=libwacom
+pkgver=0.30
+pkgrel=0
+pkgdesc="Tablet description library"
+url="http://linuxwacom.sourceforge.net/"
+arch="all"
+license="MIT"
+depends=""
+makedepends="libgudev-dev"
+checkdepends="bash findutils"
+install=""
+subpackages="$pkgname-dev"
+source="https://github.com/linuxwacom/libwacom/releases/download/$pkgname-$pkgver/$pkgname-$pkgver.tar.bz2"
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--disable-static
+	make
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+	install -Dm644 COPYING "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+	install -dm755 "$pkgdir"/usr/lib/udev/rules.d/
+	tools/generate-udev-rules
+		> "$pkgdir"/usr/lib/udev/rules.d/65-libwacom.rules
+}
+
+sha512sums="863df2bca6778181b8cbe2546d4766143f78b3f9e555d6ac62ffe7f6ce53729dd78badfd1d795f217b0d4a335b600921932850c1ca2bfe832614bf22f93e09ae  libwacom-0.30.tar.bz2"
