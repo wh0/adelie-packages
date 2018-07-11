@@ -2,26 +2,25 @@
 # Maintainer: William Pitcock <nenolod@dereferenced.org>
 pkgname=libnih
 pkgver=1.0.3
-pkgrel=5
-pkgdesc="glib-like library for embedded use"
-url="http://launchpad.net/libnih"
+pkgrel=6
+pkgdesc="GLib-like library for embedded use"
+url="https://launchpad.net/libnih"
 arch="all"
-license="LGPL"
 options="!checkroot"
+license="GPL-2.0-only"
 depends=
 depends_dev="dbus-dev expat-dev"
-makedepends="$depends_dev gettext-dev"
-checkdepends="dbus-x11 linux-headers"
+makedepends="$depends_dev"
+checkdepends="dbus linux-headers"
 install=""
 subpackages="$pkgname-dev $pkgname-doc"
-source="http://launchpad.net/libnih/${pkgver%.*}/${pkgver}/+download/${pkgname}-${pkgver}.tar.gz
+source="https://launchpad.net/libnih/${pkgver%.*}/${pkgver}/+download/${pkgname}-${pkgver}.tar.gz
 	musl-fix-signals.patch
 	disable-broken-test.patch
 	musl-enomem-message.patch
 	parse-test-fix.patch
 	"
 
-builddir="${srcdir}/${pkgname}-${pkgver}"
 prepare() {
 	cd "$builddir"
 	update_config_sub
@@ -30,7 +29,7 @@ prepare() {
 
 build() {
 	cd "$builddir"
-	LIBS="-lintl" ./configure \
+	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
