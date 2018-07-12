@@ -1,0 +1,44 @@
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=libxfont2
+pkgver=2.0.3
+pkgrel=1
+pkgdesc="X11 font library from X.Org"
+url="https://www.X.Org/"
+arch="all"
+license="MIT AND X11 AND BSD-4-Clause"
+depends=""
+makedepends="freetype-dev libfontenc-dev util-macros xorgproto-dev xtrans
+	zlib-dev"
+subpackages="$pkgname-dev"
+source="https://www.X.Org/pub/individual/lib/libXfont2-$pkgver.tar.bz2"
+builddir="$srcdir/libXfont2-$pkgver"
+
+# secfixes:
+#   2.0.3-r0:
+#     - CVE-2017-16611
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var \
+		--disable-static \
+		--without-fop
+	make
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="648b664e2aa58cbc7366a1b05873aa06bd4a38060f64085783043388244af8ceced77b29a22c3ac8b6d34cd226e093bbbcc785ea1748ea65720fe7ea05b4b44b  libXfont2-2.0.3.tar.bz2"
