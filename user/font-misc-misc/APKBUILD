@@ -1,0 +1,40 @@
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=font-misc-misc
+pkgver=1.1.2
+pkgrel=2
+pkgdesc="Miscellaneous fonts included with X.Org"
+url="https://www.X.Org/"
+arch="noarch"
+options="!check"  # Can't test fonts.
+license="Public-Domain"
+depends="encodings font-alias fontconfig mkfontdir mkfontscale util-macros"
+makedepends="bdftopcf font-util-dev"
+source="https://www.X.Org/releases/individual/font/$pkgname-$pkgver.tar.bz2"
+
+prepare() {
+	cd "$builddir"
+	update_config_sub
+	default_prepare
+}
+
+build() {
+	cd "$_builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--with-fontdir=/usr/share/fonts/misc
+	make
+}
+
+package() {
+	cd "$builddir"
+	make -j1 \
+		DESTDIR="$pkgdir" \
+		MKFONTDIR=: \
+		MKFONTSCALE=: \
+		FCCACHE=: \
+		install
+}
+
+sha512sums="d0bf74142f9621746846ea7a6fe9ae298a303a09c65e05c7decb4f37b2f513a88d727bf3dc5a3566c30de83b83493f164be0118b41d704464f75700b55018c74  font-misc-misc-1.1.2.tar.bz2"
