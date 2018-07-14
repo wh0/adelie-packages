@@ -1,23 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kcrash
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Framework for gracefully handling software errors~"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
 options="!checkroot !check"  # Requires running KDE Plasma 5 session
+license="LGPL-2.1+"
 depends=""
 depends_dev="qt5-qtbase-dev libx11-dev libxext-dev libice-dev kcoreaddons-dev
 	kwindowsystem-dev"
 makedepends="$depends_dev cmake extra-cmake-modules doxygen graphviz
 	qt5-qttools-dev"
 checkdepends="xkeyboard-config"
-install=""
 subpackages="$pkgname-dev $pkgname-doc"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kcrash-$pkgver.tar.xz"
-builddir="$srcdir/kcrash-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -46,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b286e3d396d31c52deffd250d064795166a9ad6b19de63bca3eba1c37d8919bc0e31e2238c30f901403cac19dc956fb6515c8ee5a1a73287a14b79d674048b39  kcrash-5.46.0.tar.xz"
+sha512sums="981052624090b05db21683895ac8517f2530c7393bc206d2932e19b5293c138315d8b53fdbb10fb5ddf085a5d488d909c893c25046b34249eb317355d1388372  kcrash-5.47.0.tar.xz"
