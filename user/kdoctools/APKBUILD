@@ -1,20 +1,18 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kdoctools
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Tools to generate user-readable documentation from DocBook XML"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
+license="LGPL-2.1-only OR LGPL-3.0-only"
 depends="libxml2-utils docbook-xml docbook-xsl"
 depends_dev="qt5-qtbase-dev karchive-dev libxml2-dev ki18n-dev libxslt-dev
-	gettext-dev perl-uri-escape"
+	perl-uri-escape"
 makedepends="$depends_dev cmake extra-cmake-modules python3"
-install=""
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kdoctools-$pkgver.tar.xz"
-builddir="$srcdir/kdoctools-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -42,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="bbba5359bf2ad3c8e321c8142608dec57c577ee7f7418a600f7e15cac853f50b857a846dd1676a349d9b544ff60ab6162bd21819b4be34468a8e3d119a7c32d8  kdoctools-5.46.0.tar.xz"
+sha512sums="dd37ad49af0c0159692d2d24e0c206d757995b13afe5bb44a11295f6f397114b4dcbc75a0369b40cb9747e43c46f64fa77ac10cf13e4a54f52f07342703944c1  kdoctools-5.47.0.tar.xz"
