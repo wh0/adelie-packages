@@ -1,33 +1,24 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=qt5-qtx11extras
-pkgver=5.9.3
+_pkgname=qtx11extras-opensource-src
+pkgver=5.9.6
 pkgrel=0
-pkgdesc="Qt5 - Extra libraries for X11 support"
-url="http://qt-project.org/"
+pkgdesc="Qt 5 - Extra libraries for X11 support"
+url="https://qt.io/"
 arch="all"
-license="LGPLv2 with exceptions or GPLv3 with exceptions"
 options="!check"
+license="LGPLv2 with exceptions OR GPLv3 with exceptions"
 depends=""
 makedepends="qt5-qtbase-dev"
-install=""
 subpackages="$pkgname-dev"
+source="https://download.qt.io/official_releases/qt/${pkgver%.*}/$pkgver/submodules/$_pkgname-$pkgver.tar.xz"
+builddir="$srcdir"/$_pkgname-$pkgver
 
-_ver=${pkgver/_/-}
-_ver=${_ver/beta0/beta}
-_ver=${_ver/rc0/rc}
-_V=${_ver/rc/RC}
-case $pkgver in
-*_beta*|*_rc*) _rel=development_releases;;
-*) _rel=official_releases;;
-esac
-
-source="http://download.qt-project.org/$_rel/qt/${pkgver%.*}/$_ver/submodules/qtx11extras-opensource-src-$_V.tar.xz"
-
-builddir="$srcdir"/qtx11extras-opensource-src-$_V
 build() {
 	cd "$builddir"
-	qmake-qt5 && make
+	qmake
+	make
 }
 
 package() {
@@ -35,4 +26,4 @@ package() {
 	make install INSTALL_ROOT="$pkgdir"
 }
 
-sha512sums="0d1547e25f5d051daa8b20f54ca146bc5a6ad6fdae2c9b9e90dae574840a350bc3ac82b05ddb93b7a544e689fc06e633e57a40f31475cd118e156fad78e91d6c  qtx11extras-opensource-src-5.9.3.tar.xz"
+sha512sums="22bb33a40e242f54caca075ef53e1401ed82f094f87526bb24e8c85227ef56364c78b0c8287a173c38aabc7ca3be833d13d5156f3b3553a57bf74ceab1831be1  qtx11extras-opensource-src-5.9.6.tar.xz"
