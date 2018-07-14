@@ -1,23 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kxmlgui
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Framework for creating user interfaces using XML"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
 options="!check"  # Test suite requires OpenGL-accelerated X11 session
+license="LGPL-2.1-only AND LGPL-2.1+"
 depends=""
 depends_dev="qt5-qtbase-dev kcoreaddons-dev kitemviews-dev kconfig-dev
 	kconfigwidgets-dev kiconthemes-dev ktextwidgets-dev kglobalaccel-dev
 	attica-dev"
 makedepends="$depends_dev cmake extra-cmake-modules doxygen graphviz
 	qt5-qttools-dev"
-install=""
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kxmlgui-$pkgver.tar.xz"
-builddir="$srcdir/kxmlgui-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -46,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="2b1595a83957fa2a9c974ba991fb17a83032e52c06bbb76c7aa0331af0d27efb1509fbbeba66e6c2292f674903b20b82b570aa32ee524b2c3f5d8e76c7d25848  kxmlgui-5.46.0.tar.xz"
+sha512sums="4c21f2a255cc71142cfc70788c80e547a4cc36733e924e2a2590ae0843e20d880ef299f7899dc36cd78c0b1d95ada21ca6030807574acec24df6dfd610102dd6  kxmlgui-5.47.0.tar.xz"
