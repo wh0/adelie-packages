@@ -1,20 +1,18 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=karchive
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Framework for manipulating archive files"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
+license="LGPL-2.0-only AND LGPL-2.1+"
 depends=""
-depends_dev="qt5-qtbase-dev zlib-dev bzip2-dev xz-dev"
+depends_dev="qt5-qtbase-dev"
 makedepends="$depends_dev cmake extra-cmake-modules doxygen graphviz
-	qt5-qttools-dev"
-install=""
+	qt5-qttools-dev zlib-dev bzip2-dev xz-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/karchive-$pkgver.tar.xz"
-builddir="$srcdir/karchive-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -43,4 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="ab218a2d629ce7e9847cfe78b7a7c6c329d52e8ad270013a0c8e6bed70c425ad55b18ced015a833b27f8dcd1428e61c63c31d60db85c283f672e1f58a7ffc265  karchive-5.46.0.tar.xz"
+sha512sums="d115eeae96fec151342c18a2012c4bdb59d5b86e0429efe79e8c6ffbb31249c2eb24fccfbe59430e32fdf76aee8e72211de34689a2e63927d2978a1a0c65f4c6  karchive-5.47.0.tar.xz"
