@@ -1,22 +1,20 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=knewstuff
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Framework for discovering and downloading plugins, themes, and more"
 url="https://www.kde.org/"
 arch="all"
 license="LGPL-2.1"
 depends=""
-depends_dev="qt5-qtbase-dev karchive-dev kcompletion-dev kcoreaddons-dev
-	ki18n-dev kiconthemes-dev kitemviews-dev kservice-dev kxmlgui-dev
-	ktextwidgets-dev kwidgetsaddons-dev kio-dev attica-dev kirigami2-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
-	graphviz qt5-qttools-dev"
-install=""
+depends_dev="qt5-qtbase-dev attica-dev kconfig-dev kservice-dev openssl-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
+	qt5-qttools-dev karchive-dev kcompletion-dev kcoreaddons-dev kio-dev
+	ki18n-dev kiconthemes-dev kirigami2-dev kitemviews-dev kxmlgui-dev
+	ktextwidgets-dev kwidgetsaddons-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/knewstuff-$pkgver.tar.xz"
-builddir="$srcdir/knewstuff-$pkgver"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/knewstuff-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -46,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="fd18011f28e9dabf66e02504c6756e79c16f47a5e840a3f75419a0d6c4610c3a9723a803d55c3b77a159be28d61d2c45d8673683c77c5053c330307b4a4a78d1  knewstuff-5.46.0.tar.xz"
+sha512sums="3927cdf95134e7f33957dab5ee74b7003eed0223ba8ec3d5b17bd8d95ce86bf5036ceb271f8ef3acf368ffb706f4e14659b2260021b5ff269d0eb62745728203  knewstuff-5.47.0.tar.xz"
