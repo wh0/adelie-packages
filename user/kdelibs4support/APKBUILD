@@ -1,23 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kdelibs4support
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Legacy support for KDE 4 software"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
 options="!check suid"  # Test requires running X11 session.
+license="LGPL-2.1+ AND MIT AND LGPL-2.1-only AND LGPL-2.0-only AND (LGPL-2.1-only OR LGPL-3.0-only) AND (LGPL-2.0-only OR LGPL-3.0-only)"
 depends=""
 depends_dev="qt5-qtbase-dev qt5-qtsvg-dev qt5-qttools-dev kcompletion-dev
 	kconfigwidgets-dev kcrash-dev kdesignerplugin kdesignerplugin-dev
 	kemoticons-dev kparts-dev kunitconversion-dev kinit kded kded-dev
-	kitemmodels-dev"
+	kitemmodels-dev knotifications-dev sonnet-dev threadweaver-dev"
 makedepends="$depends_dev cmake extra-cmake-modules"
-install=""
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/portingAids/kdelibs4support-$pkgver.tar.xz"
-builddir="$srcdir/kdelibs4support-$pkgver"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/portingAids/kdelibs4support-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -45,4 +43,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b07f89be77ec878d0e52af5d256339631cd1f125af6c8454a50064c50609346c8fe78ec2cd90047d8d5c4cbbdf2d331c38415e444eb91b6279e65d6a89c9d3d2  kdelibs4support-5.46.0.tar.xz"
+sha512sums="2376180ac7cf8c9ad8f3a7a96c54fe9c5bfe580d3ed0a9f9e53c24975447cc31b454b18f14c969373bf1ee06fc493d99796b14533bbfa81e14f58eb5f390f81b  kdelibs4support-5.47.0.tar.xz"
