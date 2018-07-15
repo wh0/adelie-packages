@@ -1,19 +1,17 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kjs
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Independent, free JavaScript engine"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
+license="LGPL-2.1+ AND BSD-3-Clause AND MIT"
 depends=""
-depends_dev="qt5-qtbase-dev"
-makedepends="$depends_dev cmake extra-cmake-modules kdoctools-dev perl pcre-dev"
-install=""
+depends_dev="qt5-qtbase-dev pcre-dev libxml2-dev icu-dev"
+makedepends="$depends_dev cmake extra-cmake-modules kdoctools-dev perl"
 subpackages="$pkgname-dev $pkgname-doc"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/portingAids/kjs-$pkgver.tar.xz"
-builddir="$srcdir/kjs-$pkgver"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/portingAids/kjs-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -41,4 +39,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="d0b322d7195a67d8b04be47c5ac0354689f44b884cc0eb3df5c32f4ce9dae34bf47fb5681d8444de41de86716bc8b89a98ceb6d4a51438209b6e3e0550c6f78b  kjs-5.46.0.tar.xz"
+sha512sums="08948c50539fd067bf06f3bc93c88264fdf2dc3f2a4ccfa2aa85b734928fd172eb202bf73ef836d83b5dff9cc41f55227f54b169fbd7b3879e72464cbe788925  kjs-5.47.0.tar.xz"
