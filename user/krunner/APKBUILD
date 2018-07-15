@@ -1,22 +1,20 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=krunner
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Parallel query system"
 url="https://api.kde.org/frameworks/krunner/html/index.html"
 arch="all"
-license="LGPL-2.1"
 options="!check"  # Test suite requires DBus and X11 session.
+license="LGPL-2.1-only AND LGPL-2.1+"
 depends=""
-depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kconfig-dev kcoreaddons-dev
-	ki18n-dev kio-dev plasma-framework-dev threadweaver-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
-	graphviz qt5-qttools-dev"
-install=""
+depends_dev="qt5-qtbase-dev kconfig-dev kservice-dev plasma-framework-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
+	qt5-qttools-dev qt5-qtdeclarative-dev kcoreaddons-dev ki18n-dev kio-dev
+	kpackage-dev threadweaver-dev"
 subpackages="$pkgname-dev $pkgname-doc"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/krunner-$pkgver.tar.xz"
-builddir="$srcdir/krunner-$pkgver"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/krunner-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -45,4 +43,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="57a461fe3dc035fac5efa7f8ece11c4e9aa374b0838617883f51373f36f1c79910c228c07b8d0e88fea2bbbc147779ceeddddc7c9c00619cf78c5bcd5860abf0  krunner-5.46.0.tar.xz"
+sha512sums="a53a86e1457adae4f17ecfeb5e5475e88a70c9c414d024827fe577b111fe05e8cd40e80e010264d1501f32948e502f07077abc731c14d3bcae028ba4f33ba00f  krunner-5.47.0.tar.xz"
