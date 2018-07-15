@@ -1,24 +1,23 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kio
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Framework for data and file management"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
 options="!checkroot !check"  # Test requires X11; segfault bug #34
+license="LGPL-2.1-only AND LGPL-2.1+ AND (LGPL-2.1-only OR LGPL-3.0-only)"
 depends=""
-depends_dev="qt5-qtbase-dev karchive-dev kconfig-dev kcoreaddons-dev
-	kdbusaddons-dev ki18n-dev kservice-dev solid-dev kbookmarks-dev
-	kjobwidgets-dev acl-dev knotifications-dev kwallet-dev"
-makedepends="$depends_dev cmake extra-cmake-modules kdoctools-dev gettext-dev
-	python3 qt5-qttools-dev doxygen graphviz"
-install=""
+depends_dev="qt5-qtbase-dev attica-dev kbookmarks-dev kcompletion-dev
+	kconfig-dev kcoreaddons-dev kiconthemes-dev kitemviews-dev
+	kjobwidgets-dev kservice-dev kwidgetsaddons-dev solid-dev"
+makedepends="$depends_dev cmake extra-cmake-modules kdoctools-dev python3
+	qt5-qttools-dev doxygen graphviz karchive-dev kdbusaddons-dev ki18n-dev
+	knotifications-dev kwallet-dev acl-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kio-$pkgver.tar.xz
 	strcpy-ppc.patch"
-builddir="$srcdir/kio-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -47,5 +46,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="64ea3c5cd27990a03f693eb6add5a9d148f16ef5c4b4e4e7118fe841258f2b8d4062697a9922cfabb3ac84d015e1fcc4e342bcce91fc80e55027cc7f8d8c78d9  kio-5.46.0.tar.xz
+sha512sums="2f0003fb8f6d755cb101e82841f1b4d7f0b464759624794ad6289aff4cd1ddfcaa2d5605b00733e021955cf5b601058f06f09c7e154934735fbbbd785fdc4c8e  kio-5.47.0.tar.xz
 280b2a610613786e688c06f4d4b51d3b9d583472bf1941b7b5873fece31b5df0b2f8f08f8de677ebb39fc906c57a2fa50d7890105c0aeb930b82986e0b504623  strcpy-ppc.patch"
