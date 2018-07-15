@@ -1,20 +1,18 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kpty
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Framework for implementing terminal emulation"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1 GPL-2.0+"
+license="LGPL-2.1-only GPL-2.0+"
 depends=""
-depends_dev="qt5-qtbase-dev kcoreaddons-dev ki18n-dev" # libutempter-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
-	graphviz qt5-qttools-dev"
-install=""
+depends_dev="qt5-qtbase-dev kcoreaddons-dev ki18n-dev libutempter-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
+	qt5-qttools-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kpty-$pkgver.tar.xz"
-builddir="$srcdir/kpty-$pkgver"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kpty-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -43,4 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="7e7aa6ac36feeb77a9b0c4423028c9a209949ddaace14fdab3bef0374a59b231ae9a0b9cb47a9aa74abfff921b0c3a6584f010ef84edbb18fa28450a1f1b0efe  kpty-5.46.0.tar.xz"
+sha512sums="ebca6663ef9cd8b5bcc89a8a5e597b9e655508e9cd78c5dbebb4d52165c23893ef86abdec77900df5f6308c03c39e3c37312c9ea80d100b5dfeec27b2916407b  kpty-5.47.0.tar.xz"
