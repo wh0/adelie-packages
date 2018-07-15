@@ -1,29 +1,28 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kactivities
-pkgver=5.46.0
-pkgrel=1
+pkgver=5.47.0
+pkgrel=0
 pkgdesc="Runtime and library to organize work into separate activities"
 url="https://api.kde.org/frameworks/kactivities/html/index.html"
 arch="all"
-license="GPL-2.0 LGPL-2.1"
+license="GPL-2.0+ AND LGPL-2.1+ AND (LGPL-2.1-only OR LGPL-3.0-only)"
 depends="kactivitymanagerd"
-depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev boost-dev kconfig-dev
-	kcoreaddons-dev kwindowsystem-dev"
-makedepends="$depends_dev cmake extra-cmake-modules doxygen graphviz
-	qt5-qttools-dev"
-install=""
+depends_dev="qt5-qtbase-dev"
+makedepends="$depends_dev cmake extra-cmake-modules doxygen graphviz boost-dev
+	qt5-qttools-dev qt5-qtdeclarative-dev kconfig-dev kcoreaddons-dev
+	kwindowsystem-dev"
 subpackages="$pkgname-dev $pkgname-doc"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kactivities-$pkgver.tar.xz"
-builddir="$srcdir/kactivities-$pkgver/build"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kactivities-$pkgver.tar.xz"
 
 prepare() {
-	mkdir -p "$builddir"
+	cd "$builddir"
 	default_prepare
+	mkdir -p build
 }
 
 build() {
-	cd "$builddir"
+	cd "$builddir"/build
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -40,13 +39,13 @@ build() {
 }
 
 check() {
-	cd "$builddir"
+	cd "$builddir"/build
 	make test
 }
 
 package() {
-	cd "$builddir"
+	cd "$builddir"/build
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="9a51cc011764a959a82f45b150d05e0171444dcbdcfa1320fe67bfa97a1cdda4faddbdab3e97496485a7025a44536614b359876fd93c976c6289820f7ada285c  kactivities-5.46.0.tar.xz"
+sha512sums="72822c656a69998efd9724b43abacffd656fe5593d914ace5105fbb8bd438c3f40c69cff20d01880c935bc541b780b3c3600ee6dfb4075f7f6e3f242ae14c49b  kactivities-5.47.0.tar.xz"
