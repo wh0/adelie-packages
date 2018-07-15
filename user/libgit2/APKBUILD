@@ -1,24 +1,26 @@
 # Contributor: Sergei Lukin <sergej.lukin@gmail.com>
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
 # Contributor: Pierre-Gilas MILLON <pgmillon@gmail.com>
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libgit2
-pkgver=0.26.0
+pkgver=0.27.3
 pkgrel=0
-pkgdesc="A linkable library for Git"
+pkgdesc="Pure C re-entrant library for custom Git applications"
 url="https://libgit2.github.com/"
 arch="all"
-license="GPL-2.0"
+license="GPL-2.0-only"
 depends=""
 depends_dev="curl-dev libssh2-dev"
 makedepends="$depends_dev python3 cmake zlib-dev openssl-dev"
 subpackages="$pkgname-dev"
 source="$pkgname-$pkgver.tar.gz::https://github.com/$pkgname/$pkgname/archive/v$pkgver.tar.gz
-	build-both-static-dynamic.patch
 	"
-builddir="$srcdir/$pkgname-$pkgver"
 
 # secfixes:
+#   0.27.3-r0:
+#   - CVE-2018-10887
+#   - CVE-2018-10888
+#   - CVE-2018-11235
 #   0.25.1-r0:
 #   - CVE-2016-10128
 #   - CVE-2016-10129
@@ -48,5 +50,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b6e51f2216c7c23f352572b780ea1325a25a517396709f036bb573295c2bd02aa505ba616846ac7e07863e99e640e7d47fefc5727478a257b283da99060ee47c  libgit2-0.26.0.tar.gz
-39534d10f38f394446f93df810233464807fca3b0e903ee40067971ecbe1d78102bbe04283435032f757f970e6846ecf279eb727ab137c01e84427bd16913ee6  build-both-static-dynamic.patch"
+sha512sums="e470050b89289908ec64dafaa954ad9bfc8f557ba7dafcab440d9efde474f736c025d8202bfd81a508070d9cf678f3fb1f3687d72a849ce86edd1ee90ad13c3b  libgit2-0.27.3.tar.gz"
