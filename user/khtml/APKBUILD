@@ -1,22 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=khtml
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="The KDE HTML library, ancestor of WebKit"
 url="https://konqueror.org/"
 arch="all"
 options="!check"  # Tests require X11.
-license="LGPL-2.1"
+license="LGPL-2.1+ AND LGPL-2.1-only"
 depends=""
-depends_dev="qt5-qtbase-dev karchive-dev kcodecs-dev kglobalaccel-dev ki18n-dev
-	kiconthemes-dev kio-dev kjs-dev kparts-dev libx11-dev libjpeg-turbo-dev
-	libpng-dev giflib-dev zlib-dev phonon-dev openssl-dev gperf"
-makedepends="$depends_dev cmake extra-cmake-modules"
-install=""
+depends_dev="qt5-qtbase-dev kcodecs-dev ki18n-dev kparts-dev ktextwidgets-dev"
+makedepends="$depends_dev cmake extra-cmake-modules giflib-dev gperf kio-dev
+	karchive-dev kglobalaccel-dev kiconthemes-dev kjs-dev kwallet-dev
+	knotifications-dev libjpeg-turbo-dev libpng-dev libx11-dev openssl-dev
+	phonon-dev zlib-dev"
 subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/portingAids/khtml-$pkgver.tar.xz"
-builddir="$srcdir/khtml-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -44,4 +43,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="c4daad56f9ec40f9ffb902e507e311f912744019a434588beb11bc197a3683845565ce6de6324030d169141ed0f09b96bc3e77001d8942f40a5ffa20809de886  khtml-5.46.0.tar.xz"
+sha512sums="f6f2132b196cd19f11a9be855bf7788afd6e70fbe671df4f0bae3cecb0d09ff898f1469c5ab4aa2ef01d939e4d22aab5d5afe8d983776a1c2d7f1367465d0552  khtml-5.47.0.tar.xz"
