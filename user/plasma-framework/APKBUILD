@@ -1,25 +1,24 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=plasma-framework
-pkgver=5.46.0
-pkgrel=1
+pkgver=5.47.0
+pkgrel=0
 pkgdesc="Frameworks for the KDE Plasma 5 desktop environment"
 url="https://www.kde.org/"
 arch="all"
-license="GPL-2.0 LGPL-2.1"
 options="!check"  # Requires accelerated X11 *and* system DBus running.
+license="LGPL-2.1+ AND GPL-2.0+"
 depends="qt5-qtquickcontrols"
-depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev qt5-qtsvg-dev kactivities-dev
-	karchive-dev kconfigwidgets-dev kdbusaddons-dev kdeclarative-dev kio-dev
-	kconfig-dev kglobalaccel-dev kguiaddons-dev kiconthemes-dev ki18n-dev
-	kservice-dev kwindowsystem-dev knotifications-dev kpackage-dev
-	kwayland-dev qt5-qtquickcontrols2-dev kirigami2-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
-	kdoctools-dev libx11-dev libxcb-dev graphviz qt5-qttools-dev"
-install=""
+depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kconfig-dev kcoreaddons-dev
+	kservice-dev kwindowsystem-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen libx11-dev
+	libxcb-dev graphviz qt5-qtsvg-dev qt5-qttools-dev kdoctools-dev kio-dev
+	kactivities-dev karchive-dev kconfigwidgets-dev kdbusaddons-dev
+	kdeclarative-dev kglobalaccel-dev kguiaddons-dev kiconthemes-dev
+	kirigami2-dev ki18n-dev knotifications-dev kpackage-dev kwayland-dev
+	qt5-qtquickcontrols2-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/plasma-framework-$pkgver.tar.xz"
-builddir="$srcdir/plasma-framework-$pkgver"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/plasma-framework-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -48,4 +47,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="1e6f9c28f7c9a4e2e8004df3cad5d78bbb5234e1dac2e29dccbbe22b4e9c6d8a1d192f7ee2657c9f47ae8c84acb412901c55d806d838fe0378eaef4827dde762  plasma-framework-5.46.0.tar.xz"
+sha512sums="6f8f3083c7130831e41b372c9c229620fb36ca899fe1353899b7b0d8eeac49444642809705199f0f6d5523b6283813324071241e65d745c1c52916aa78dc0c0c  plasma-framework-5.47.0.tar.xz"
