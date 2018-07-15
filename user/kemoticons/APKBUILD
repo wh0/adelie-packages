@@ -1,21 +1,19 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kemoticons
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Emoticons to express emotions in KDE"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
 options="!check"  # Test requires accelerated X11 environment.
+license="LGPL-2.1+ AND (LGPL-2.1-only OR LGPL-3.0-only)"
 depends=""
 depends_dev="qt5-qtbase-dev karchive-dev kconfig-dev kservice-dev"
 makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev doxygen
 	graphviz"
-install=""
 subpackages="$pkgname-dev $pkgname-doc"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/kemoticons-$pkgver.tar.xz"
-builddir="$srcdir/kemoticons-$pkgver"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kemoticons-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -44,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="3ba95305efec79d71d06c363d75b42ea1833c3154dc5fadf37ed597af6bc07cbb15339675c385010d87316c08d43f8b632f66a0757d1b1aa24be85e4d429bc47  kemoticons-5.46.0.tar.xz"
+sha512sums="31af53008f63bfa0e8d2bd09aa8c639948bb6d90f7916088a0ae8367ea5a63d84ee5c48ef9da7c9e264a206116221fdbf550255f8f12fab446465e1b3377439d  kemoticons-5.47.0.tar.xz"
