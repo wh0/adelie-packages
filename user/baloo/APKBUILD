@@ -1,12 +1,11 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=baloo
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Semantic desktop search framework"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
 # Test #4 in the suite, bin/querytest:
 # Test cleanup method is not run after testTermEqual.
 # This leaves a `db` handle stale, which is using the single-reader-per-thread
@@ -20,16 +19,15 @@ license="LGPL-2.1"
 # This may be a bug in libQtTest, or in musl.  I have not debugged further.
 # This has already taken up two days of my time and I just want to ship Plasma
 options="!check"
+license="(LGPL-2.1-only OR LGPL-3.0-only) AND LGPL-2.1+"
 depends=""
-depends_dev="qt5-qtbase-dev kcoreaddons-dev kconfig-dev kdbusaddons-dev lmdb-dev
-	ki18n-dev kidletime-dev solid-dev kfilemetadata-dev kcrash-dev kio-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev doxygen
-	graphviz qt5-qttools-dev"
-install=""
+depends_dev="kcoreaddons-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
+	qt5-qtbase-dev qt5-qttools-dev kconfig-dev kcrash-dev kdbusaddons-dev
+	kfilemetadata-dev ki18n-dev kidletime-dev kio-dev lmdb-dev solid-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/baloo-$pkgver.tar.xz
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/baloo-$pkgver.tar.xz
 	initialise-variable.patch"
-builddir="$srcdir/baloo-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -58,5 +56,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b47a2da7b53aac66fd624955bd222b3dfa2cdb220f80b10abc19a396f69463c38e0a2cb8200700255e2393b3645b2035a19225f27097940ccded5486afb4c96c  baloo-5.46.0.tar.xz
+sha512sums="4f273e032d97dbdd441a796e293f196b11b6da285459740a7f39a9ac258b5a09ad8e67be7ac1c98071b0084757a9d3fdf02658aa50d24158405c379121fbec75  baloo-5.47.0.tar.xz
 5622f1eb7a692c0ebd5d904b421612292375d3ea3f4ffdc4624fa8e2dc4a5fe56e5636f11a388224642be03c8fc28a678cffb9b167eb3de48ff4ae2979e6435e  initialise-variable.patch"
