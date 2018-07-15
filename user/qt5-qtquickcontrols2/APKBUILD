@@ -1,33 +1,24 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=qt5-qtquickcontrols2
-pkgver=5.9.3
+_pkgname=qtquickcontrols2-opensource-src
+pkgver=5.9.6
 pkgrel=0
-pkgdesc="Qt5 - QtQuick controls 2.0"
-url="http://qt-project.org/"
+pkgdesc="Qt 5 - Quick Controls 2.0"
+url="https://qt.io/"
 arch="all"
-license="LGPLv2 with exceptions or GPLv3 with exceptions"
-options="!check"
+options="!check"  # Impossible to test with accelerated X desktop
+license="LGPLv2 with exceptions OR GPLv3 with exceptions"
 depends=""
 makedepends="qt5-qtbase-dev qt5-qtdeclarative-dev"
-install=""
 subpackages="$pkgname-dev"
+source="https://download.qt.io/official_releases/qt/${pkgver%.*}/$pkgver/submodules/$_pkgname-$pkgver.tar.xz"
+builddir="$srcdir"/$_pkgname-$pkgver
 
-_ver=${pkgver/_/-}
-_ver=${_ver/beta0/beta}
-_ver=${_ver/rc0/rc}
-_V=${_ver/rc/RC}
-case $pkgver in
-*_beta*|*_rc*) _rel=development_releases;;
-*) _rel=official_releases;;
-esac
-
-source="http://download.qt-project.org/$_rel/qt/${pkgver%.*}/$_ver/submodules/qtquickcontrols2-opensource-src-$_V.tar.xz"
-
-builddir="$srcdir"/qtquickcontrols2-opensource-src-$_V
 build() {
 	cd "$builddir"
-	qmake-qt5 && make
+	qmake
+	make
 }
 
 package() {
@@ -35,4 +26,4 @@ package() {
 	make install INSTALL_ROOT="$pkgdir"
 }
 
-sha512sums="34bec1d3c68eb86ff078fded6d19f463ee78f4929adae54beb2a1c0b1dc3f5b1a7e73210ac05e3a7e3391919c37892dde4aff88cf20e2fb148cb2a03401856ee  qtquickcontrols2-opensource-src-5.9.3.tar.xz"
+sha512sums="46817c31a62de3cce4179869c3080e12d2dcb3859af9020fc476baddc184ef7a7b8dfb0ccd2501c72e689c5d64c3d9135eeb1f7dfc821f06aa124addc4dc4d7d  qtquickcontrols2-opensource-src-5.9.6.tar.xz"
