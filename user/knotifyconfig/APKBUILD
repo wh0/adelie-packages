@@ -1,24 +1,22 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=knotifyconfig
-pkgver=5.46.0
+pkgver=5.47.0
 pkgrel=0
 pkgdesc="Framework for configuring notifications"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
 options="!check"  # No test suite, despite mentioning testing deps...
+license="LGPL-2.0-only"
 depends=""
-depends_dev="qt5-qtbase-dev kcompletion-dev kconfig-dev ki18n-dev kio-dev
-	phonon-dev"
-makedepends="$depends_dev cmake extra-cmake-modules gettext-dev python3 doxygen
-	graphviz qt5-qttools-dev"
+depends_dev="qt5-qtbase-dev"
+makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
+	qt5-qttools-dev kcompletion-dev kconfig-dev ki18n-dev kio-dev
+	knotifications-dev phonon-dev"
 checkdepends="kconfigwidgets-dev knotifications-dev kwidgetsaddons-dev
 	kxmlgui-dev"
-install=""
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/frameworks/${pkgver%.*}/knotifyconfig-$pkgver.tar.xz"
-builddir="$srcdir/knotifyconfig-$pkgver"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/knotifyconfig-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -42,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="c5909c3b252416d7d0df52b5d3db2715c899330cb74c6ae63d75bf47103c5f683cff5f86fa6133f9386c7abc3ea56d051b3372355c491b690ad2cfc3238d2093  knotifyconfig-5.46.0.tar.xz"
+sha512sums="e02302adb0e4f147ef613728379bd444dea05a5879de8d0658917997687937c1b9f4f2aed446623625fa261836e3c4dfc79aba8d764ed908dac72c9e8f2f0b01  knotifyconfig-5.47.0.tar.xz"
