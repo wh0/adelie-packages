@@ -1,26 +1,24 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libkdegames
-pkgver=18.04.1
+pkgver=18.04.3
 pkgrel=0
 pkgdesc="Library for common routines shared between KDE games"
 url="https://www.kde.org/applications/games/"
 arch="all"
 options="!check"  # Tests require X11
-license="LGPL-2.0"
+license="LGPL-2.1-only"
 depends=""
-depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev qt5-qtsvg-dev kcoreaddons-dev
-	kconfig-dev kwidgetsaddons-dev kcodecs-dev karchive-dev kdbusaddons-dev
-	kdnssd-dev kdeclarative-dev ki18n-dev kguiaddons-dev kservice-dev
-	kconfigwidgets-dev kitemviews-dev kiconthemes-dev kcompletion-dev
-	kjobwidgets-dev ktextwidgets-dev kglobalaccel-dev kxmlgui-dev
-	kcrash-dev kbookmarks-dev kio-dev knewstuff-dev openal-soft-dev
-	libsndfile-dev"
-makedepends="$depends_dev cmake extra-cmake-modules"
-install=""
-subpackages="$pkgname-dev $pkgname-lang $pkgname-carddecks"
-source="http://download.kde.org/stable/applications/$pkgver/src/libkdegames-$pkgver.tar.xz"
-builddir="$srcdir/libkdegames-$pkgver"
+depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kcompletion-dev"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qtsvg-dev
+	libsndfile-dev openal-soft-dev
+	karchive-dev kbookmarks-dev kcodecs-dev kconfig-dev kconfigwidgets-dev
+	kcoreaddons-dev kcrash-dev kdbusaddons-dev kdeclarative-dev kdnssd-dev
+	kglobalaccel-dev kguiaddons-dev ki18n-dev kiconthemes-dev kio-dev
+	kitemviews-dev kjobwidgets-dev knewstuff-dev kservice-dev kxmlgui-dev
+	ktextwidgets-dev kwidgetsaddons-dev"
+subpackages="$pkgname-dev $pkgname-lang $pkgname-carddecks::noarch"
+source="https://download.kde.org/stable/applications/$pkgver/src/libkdegames-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -54,4 +52,4 @@ carddecks() {
 	mv "$pkgdir"/usr/share/carddecks "$subpkgdir"/usr/share/
 }
 
-sha512sums="b2999a525de23312f28d146af590fad363ecf828449b892fd1a6c2d2d628d8fba9e998b7596fde8c88a090045a71c5f86f8b4c24528057ef7f5ee4350ea46a09  libkdegames-18.04.1.tar.xz"
+sha512sums="ac31eb0c7308bfbf9d55f2cbfaea6a50d3f6b1c70420c17e2dcb9269b67831738bb1ddbb254f30bf4c6e34b90272b6c254d2bb5387452d0e6615a87a7be40c46  libkdegames-18.04.3.tar.xz"
