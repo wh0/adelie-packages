@@ -1,18 +1,18 @@
 # Contributor: Łukasz Jendrysik <scadu@yandex.com>
 # Contributor: Oliver Smith <ollieparanoid@bitmessage.ch>
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: 
 pkgname=busybox
 pkgver=1.28.4
-pkgrel=0
+pkgrel=1
 pkgdesc="Size optimized toolbox of many common UNIX utilities"
-url=http://busybox.net
+url="http://busybox.net"
 arch="all"
-license="GPL-2.0-only GPL-2.0+"
+license="GPL-2.0-only AND GPL-2.0+"
 makedepends_build="openssl-dev"
 makedepends_host="linux-headers"
 makedepends="$makedepends_build $makedepends_host"
 checkdepends="zip"
-provides="/bin/sh"
+provides="/sbin/init"
 install="$pkgname.post-install $pkgname.post-upgrade
 	$pkgname-extras.post-install $pkgname-extras.pre-deinstall"
 subpackages="$pkgname-static $pkgname-suid $pkgname-extras"
@@ -183,6 +183,16 @@ static() {
 	mkdir -p "$subpkgdir"/bin
 	install -m755 "$_staticdir"/busybox.static \
 		"$subpkgdir"/bin/busybox.static
+}
+
+binsh() {
+	pkgdesc="Provide /bin/sh with BusyBox ash"
+	depends="${pkgname}"
+	provides="/bin/sh"
+	provider_priority=0
+
+	mkdir -p "$subpkgdir"/bin
+	mv "$pkgdir"/bin/sh "$subpkgdir"/bin
 }
 
 sha512sums="92471617fcf3c1e28b468f3de2c83a1041f5ba5106580cc791e9c4cd602b7ccffabc51ce0807881ed734a89c3089113048265d6659a4d595528bd9150288d2ed  busybox-1.28.4.tar.bz2
