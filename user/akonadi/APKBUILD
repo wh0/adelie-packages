@@ -1,25 +1,23 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=akonadi
-pkgver=18.04.1
+pkgver=18.04.3
 pkgrel=0
 pkgdesc="Libraries and storage system for PIM data"
 url="https://community.kde.org/KDE_PIM/Akonadi"
 arch="all"
-license="LGPL-2.1"
 options="!check"  # Test suite requires running D-Bus session.
+license="LGPL-2.1+ AND (LGPL-2.1-only OR LGPL-3.0-only)"
 depends="qt5-qtbase-postgresql"
-depends_dev="qt5-qtbase-dev qt5-qttools-dev ki18n-dev kcompletion-dev kio-dev
-	kconfig-dev kconfigwidgets-dev kcoreaddons-dev kdbusaddons-dev boost-dev
-	kiconthemes-dev kitemmodels-dev kitemviews-dev kwidgetsaddons-dev
-	kwindowsystem-dev kxmlgui-dev kcrash-dev kdesignerplugin-dev"
-makedepends="$depends_dev cmake extra-cmake-modules sqlite-dev libxml2-dev
-	libxslt-dev shared-mime-info"
-install=""
+depends_dev="qt5-qtbase-dev boost-dev kconfig-dev kconfigwidgets-dev
+	kcoreaddons-dev kio-dev kitemmodels-dev libxml2-dev"
+makedepends="$depends_dev cmake extra-cmake-modules libxslt-dev qt5-qttools-dev
+	libxslt-dev shared-mime-info sqlite-dev kcompletion-dev kcrash-dev
+	kdesignerplugin-dev ki18n-dev kiconthemes-dev kitemviews-dev kio-dev
+	kwidgetsaddons-dev kwindowsystem-dev kxmlgui-dev"
 subpackages="$pkgname-dev $pkgname-lang"
-source="http://download.kde.org/stable/applications/$pkgver/src/akonadi-$pkgver.tar.xz
+source="https://download.kde.org/stable/applications/$pkgver/src/akonadi-$pkgver.tar.xz
 	akonadiserverrc"
-builddir="$srcdir/akonadi-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -51,5 +49,5 @@ package() {
 		"$pkgdir"/usr/share/config/akonadi
 }
 
-sha512sums="db76bbe6e31ff8fa2b0a59a43bd86e86fd73e17c0c30f3e8ce64ba90d2c2f284b1b3422ed00fbdae83d43124cae57aa39a0d80ee116978ccdb6fa38dd7a9a07e  akonadi-18.04.1.tar.xz
+sha512sums="dc4111d2198c5ac8a11613c60e4cc330b1d337179c917354a059c3f843b218e5c465bb44ae924a9db712f985d0d044625a56634481faa474a0e92888d098e49c  akonadi-18.04.3.tar.xz
 b0c333508da8ba5c447827b2bad5f36e3dc72bef8303b1526043b09c75d3055790908ac9cbb871e61319cfd4b405f4662d62d2d347e563c9956f4c8159fca9ab  akonadiserverrc"
