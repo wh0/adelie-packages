@@ -1,18 +1,18 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=analitza
-pkgver=18.04.1
-pkgrel=1
+pkgver=18.04.3
+pkgrel=0
 pkgdesc="Mathematical object library"
 url="https://api.kde.org/4.x-api/kdeedu-apidocs/analitza/html/index.html"
 arch="all"
 license="LGPL-2.0+"
 depends=""
-depends_dev="qt5-qtbase-dev qt5-qtsvg-dev qt5-qtdeclarative-dev eigen-dev"
-makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev"
-install=""
+depends_dev="qt5-qtbase-dev"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev eigen-dev
+	qt5-qtsvg-dev qt5-qtdeclarative-dev"
 subpackages="$pkgname-dev $pkgname-lang"
-source="http://download.kde.org/stable/applications/$pkgver/src/analitza-$pkgver.tar.xz
+source="https://download.kde.org/stable/applications/$pkgver/src/analitza-$pkgver.tar.xz
 	pmmx-test-failure.patch"
 
 build() {
@@ -27,6 +27,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DEIGEN3_INCLUDE_DIR=/usr/include/eigen3
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -41,5 +42,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="76547578bf2ac88123ba70ff8f35643cf17c14acf72b720f1dee9cd73f4033741cc99157ec1284cd3ae8d60162a40b202c3bbe3d3f3f6ba22090deb0449b7c11  analitza-18.04.1.tar.xz
+sha512sums="1eabdba287830723ad6d6c30299c6bebe902a5d0236c70c0435a9abb83442604010fdea064e91a023e7fc8a85e32c6ffc83dc9ae31d287cc71a828cd77dd83e9  analitza-18.04.3.tar.xz
 c38ce1f8265224aebfa8dcf8ef93a83bb2abd4eb757add3a7578660753bf9f16cbd497c9d696f22a6345602585a06bf4bad2bd89b2ea75e70baf9f8739198da9  pmmx-test-failure.patch"
