@@ -1,20 +1,18 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kleopatra
-pkgver=18.04.1
+pkgver=18.04.3
 pkgrel=0
 pkgdesc="Certificate manager and cryptography GUI"
 url="https://www.kde.org/applications/utilities/kleopatra/"
 arch="all"
-license="GPL-2.0"
 options="!check"  # Test requires D-Bus session bus.
+license="GPL-2.0-only"
 depends=""
-makedepends="cmake extra-cmake-modules qt5-qtbase-dev kcmutils-dev
-	kitemmodels-dev gpgme-dev libkleo-dev kmime-dev"
-install=""
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev libkleo-dev kcmutils-dev
+	libassuan-dev kitemmodels-dev kmime-dev knotifications-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/applications/$pkgver/src/kleopatra-$pkgver.tar.xz"
-builddir="$srcdir/kleopatra-$pkgver"
+source="https://download.kde.org/stable/applications/$pkgver/src/kleopatra-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -42,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="d4e404ef7ac8d6a97c57dd25fddfd0ca4f00cfbdbd158cdeb803f880137b583fa201fd1a60b4e00b083935a4784de9cd6d28961acce71eaaf36481f253950ad9  kleopatra-18.04.1.tar.xz"
+sha512sums="6f74ad1d5da2c1e2c22b42212010768af2dbcf108b337dbca9f21e2cb2a88e4899fec692667cc1515a46dbe8e942eef5cb86551a3f605b9d048345fc31277061  kleopatra-18.04.3.tar.xz"
