@@ -1,22 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=marble
-pkgver=18.04.1
+pkgver=18.04.3
 pkgrel=0
 pkgdesc="Free, open-source map and virtual globe"
 url="https://marble.kde.org/"
 arch="all"
 options="!check"  # Test suite requires package to be already installed.
-license="LGPL-2.1-only GPL-2.0-only"
+license="LGPL-2.1-only AND GPL-2.0-only"
 depends="shared-mime-info"
 depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev qt5-qtsvg-dev"
 makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev zlib-dev
 	qt5-qtwebkit-dev krunner-dev kcoreaddons-dev kwallet-dev knewstuff-dev
 	kio-dev kparts-dev kcrash-dev ki18n-dev phonon-dev plasma-framework-dev
-	"
-install=""
+	qt5-qtpositioning-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang $pkgname-libs"
-source="http://download.kde.org/stable/applications/$pkgver/src/marble-$pkgver.tar.xz"
+source="https://download.kde.org/stable/applications/$pkgver/src/marble-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -39,4 +38,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="e5839042c80b6cd854a5c350ba87f3fc3193eda52c36caf5effe013b702f524facddba29a236883e4f12c889c01d28c270fd9d9ce424bfd7076dcbbf58e53332  marble-18.04.1.tar.xz"
+sha512sums="26a29e6648516e99c6ae33a6253fa4922271a412eba14212af24cf33dcab8845533eb4c1a8fea11b61f20c0a5c34007ed9e0db8edb3590b01a01404ac4493704  marble-18.04.3.tar.xz"
