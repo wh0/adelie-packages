@@ -1,24 +1,22 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kate
-pkgver=18.04.1
+pkgver=18.04.3
 pkgrel=1
 pkgdesc="Advanced text editor with autocomplete, syntax highlighting, and more"
 url="https://kate-editor.org/"
 arch="all"
 options="!check"  # All tests require X11.
-license="LGPL-2.1 LGPL-3.0 GPL-3.0"
-depends=""
+license="(LGPL-2.1-only OR LGPL-3.0-only) AND GPL-3.0+"
 makedepends="$depends_dev cmake extra-cmake-modules qt5-qtbase-dev python3
 	qt5-qtscript-dev kconfig-dev kcrash-dev ki18n-dev kjobwidgets-dev
 	kio-dev kparts-dev ktexteditor-dev kwindowsystem-dev kxmlgui-dev
 	kiconthemes-dev kdoctools-dev kwallet-dev kservice-dev kitemmodels-dev
-	knewstuff-dev threadweaver-dev libgit2-dev"
-install=""
+	knewstuff-dev threadweaver-dev libgit2-dev kactivities-dev
+	plasma-framework-dev"
 subpackages="kwrite kwrite-doc:kwrite_doc kwrite-lang:kwrite_lang
 	$pkgname-doc $pkgname-lang $pkgname-project"
-source="http://download.kde.org/stable/applications/$pkgver/src/kate-$pkgver.tar.xz"
-builddir="$srcdir/kate-$pkgver"
+source="https://download.kde.org/stable/applications/$pkgver/src/kate-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -94,4 +92,4 @@ kwrite_lang() {
 	done
 }
 
-sha512sums="c892c90e2f01b1540bd8eb6bc8e23532dff680bd5d8980f69b18ece3a7cfd8fd695653cd461f9f9676d1990f8eda18a89710ae536696f17442e16bd60432542f  kate-18.04.1.tar.xz"
+sha512sums="7a41ef21e28e275a448fa80f6d6a7890e221669343c30f946a4522e7f9b4812407ff5b168939508568ce17965fa2dea965aa63062f4fe059a2612021f877694e  kate-18.04.3.tar.xz"
