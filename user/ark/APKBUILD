@@ -1,22 +1,20 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=ark
-pkgver=18.04.1
+pkgver=18.04.3
 pkgrel=0
 pkgdesc="Graphical file compression/decompression utility with support for multiple formats"
 url="https://utils.kde.org/projects/ark/"
 arch="all"
-license="GPL-2.0"
 options="!check"  # requires other formats not packaged and manual user input
+license="GPL-2.0-only"
 depends="lzop unrar unzip zip"
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev karchive-dev kconfig-dev
 	kcrash-dev kdbusaddons-dev kdoctools-dev ki18n-dev kiconthemes-dev
 	kitemmodels-dev kio-dev kservice-dev kparts-dev kpty-dev libarchive-dev
-	kwidgetsaddons-dev"
-install=""
+	kwidgetsaddons-dev xz-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="http://download.kde.org/stable/applications/$pkgver/src/ark-$pkgver.tar.xz"
-builddir="$srcdir/ark-$pkgver"
+source="https://download.kde.org/stable/applications/$pkgver/src/ark-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -44,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="0a6a390f3771c4dc1d6386fcb17eac0416bc7494f6517d60a8007a676322b1986f6ff526ba8514a9f68913bd67f2105dfe9bfd1aa24feb2f19f67b442b1d1f8e  ark-18.04.1.tar.xz"
+sha512sums="39348d3cbd3ed044ecc40a235c3e93dacb638e3ea867f814c722630786fbf7ea48643f967fb46f3358c64966a250306f11ab2a76c9147bc135ba826bcce9d33d  ark-18.04.3.tar.xz"
