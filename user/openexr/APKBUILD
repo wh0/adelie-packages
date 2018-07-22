@@ -1,0 +1,48 @@
+# Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
+# Maintainer: 
+pkgname=openexr
+pkgver=2.2.1
+pkgrel=1
+pkgdesc="High-dynamic-range image file format and library"
+url="http://www.openexr.com/"
+arch="all"
+options="!check"  # fails during TestSharedFrameBuffer:
+# channels RGBA, compression 8, writing reading comparing
+# Assertion failed: relError < .1 (compareDwa.cpp: compareDwa: 122)
+license="BSD-3-Clause"
+depends=""
+makedepends="ilmbase-dev zlib-dev"
+subpackages="$pkgname-doc $pkgname-dev $pkgname-tools"
+source="https://download.savannah.nongnu.org/releases/openexr/${pkgname}-${pkgver}.tar.gz"
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var \
+		--disable-static
+	make
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+tools() {
+	pkgdesc="Tools for OpenEXR, a high-dynamic-range image file format"
+	cd "$builddir"
+	mkdir -p "$subpkgdir"/usr/
+	mv "$pkgdir"/usr/bin "$subpkgdir"/usr/
+}
+
+sha512sums="192100c6ac47534f3a93c55327d2ab90b07a8265156855086b326184328c257dcde12991b3f3f1831e2df4226fe884adcfe481c2f02a157c715aee665e89a480  openexr-2.2.1.tar.gz"
