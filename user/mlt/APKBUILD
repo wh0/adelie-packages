@@ -1,21 +1,20 @@
 # Contributor: Carlo Landmeter <clandmeter@gmail.com>
 # Maintainer:
 pkgname=mlt
-pkgver=6.8.0
+pkgver=6.10.0
 pkgrel=0
-pkgdesc="MLT Multimedia Framework"
+pkgdesc="MLT multimedia framework"
 url="https://www.mltframework.org/"
-arch="all !s390x" # depends on fftw which does not work on s390x
+arch="all"
 options="!check"  # No test suite.
-license="LGPL-2.1"
-makedepends="ffmpeg-dev libsamplerate-dev sox-dev gtk+2.0-dev sdl_image-dev
-	frei0r-plugins-dev libxml2-dev fftw-dev sdl2-dev sdl-dev libexif-dev
-	bsd-compat-headers qt5-qttools-dev qt5-qtsvg-dev"
+license="LGPL-2.1+ AND GPL-3.0+"
+makedepends="bsd-compat-headers ffmpeg-dev fftw-dev frei0r-plugins-dev
+	gtk+2.0-dev libexif-dev libsamplerate-dev libxml2-dev sdl-dev sdl2-dev
+	qt5-qtbase-dev qt5-qtsvg-dev sdl_image-dev sox-dev"
 subpackages="$pkgname-dev"
 source="https://github.com/mltframework/mlt/releases/download/v$pkgver/mlt-$pkgver.tar.gz
 	mlt-6.8.0-locale-header.patch
 	"
-builddir="$srcdir/mlt-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -39,5 +38,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5f88d82b0b1656875d19c7cd322181cf974e1cad36692854835ae313723dfd412e6ba4fbb6cca9d70756ca83b512b0f78e95df517cfa007c76f94b26a9901ec8  mlt-6.8.0.tar.gz
+sha512sums="d0c353e961bb77a4ff952dd40f7f8dac37743e7027d6928b880a02ec65a98a42503e5de33275357ab256be8fa11ee2d7a53cbd2b1a7c777d711fef18980aa8c5  mlt-6.10.0.tar.gz
 c7c9fe70475ccf78c719c1ca6e1a7f2189e08abe04d556fe558dd787799bd7808d61326cfb2818eefe4a6868eed300b0c0d1480aa3df302b65b79a9a9aacc1b1  mlt-6.8.0-locale-header.patch"
