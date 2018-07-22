@@ -1,20 +1,19 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=breeze
-pkgver=5.12.5
+pkgver=5.12.6
 pkgrel=0
 pkgdesc="Default KDE Plasma 5 style"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
+license="(GPL-2.0-only AND GPL-3.0-only) AND MIT AND GPL-2.0+"
 depends=""
-depends_dev="kdecoration-dev kcoreaddons-dev kguiaddons-dev kconfigwidgets-dev
-	kwindowsystem-dev ki18n-dev kcmutils-dev kpackage-dev kwayland-dev"
-makedepends="$depends_dev cmake extra-cmake-modules python3 gettext-dev"
-install=""
+depends_dev="extra-cmake-modules"
+makedepends="$depends_dev cmake extra-cmake-modules python3 kcmutils-dev
+	kconfigwidgets-dev kcoreaddons-dev kdecoration-dev kguiaddons-dev
+	ki18n-dev kpackage-dev kwayland-dev kwindowsystem-dev"
 subpackages="$pkgname-dev $pkgname-lang"
-source="http://download.kde.org/stable/plasma/$pkgver/breeze-$pkgver.tar.xz"
-builddir="$srcdir/breeze-$pkgver"
+source="https://download.kde.org/stable/plasma/$pkgver/breeze-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -42,4 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5d21fe948c8a480ce04c45ce21b56a3b2517c7642de588debfd1e76d2b53bd1e1ef1204cbb28398d5a673a986698baf91dbfb49d95e8810188f21c104e185d46  breeze-5.12.5.tar.xz"
+sha512sums="8353ff97a4a85e5c21bb2e5b234f60a272679d0ec204a30a9afe808fdd3ccf92df10dc8fd04bb87ff8f885460813bbac08f5a92d592d002a2f3a44539f00d4bf  breeze-5.12.6.tar.xz"
