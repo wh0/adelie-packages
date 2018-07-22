@@ -1,20 +1,19 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
-pkgname=kalarmcal
-pkgver=18.04.1
+pkgname=kcalutils
+pkgver=18.04.3
 pkgrel=0
-pkgdesc="Calendar library to integrate with your alarm clock"
+pkgdesc="Utility library for managing a calendar of events"
 url="https://www.kde.org/"
 arch="all"
+options="!check"  # Tests require X11 now
 license="LGPL-2.1"
 depends=""
-depends_dev="qt5-qtbase-dev kcalcore-dev kidentitymanagement-dev kholidays-dev
-	kdelibs4support-dev akonadi-dev kcalutils-dev"
+depends_dev="qt5-qtbase-dev kcoreaddons-dev kconfig-dev ki18n-dev kcodecs-dev
+	kdelibs4support-dev grantlee-dev kcalcore-dev kidentitymanagement-dev"
 makedepends="$depends_dev cmake extra-cmake-modules"
-install=""
 subpackages="$pkgname-dev $pkgname-lang"
-source="http://download.kde.org/stable/applications/$pkgver/src/kalarmcal-$pkgver.tar.xz"
-builddir="$srcdir/kalarmcal-$pkgver"
+source="https://download.kde.org/stable/applications/$pkgver/src/kcalutils-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -34,7 +33,8 @@ build() {
 
 check() {
 	cd "$builddir"
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+	# Missing template
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E kcalutils-testincidenceformatter
 }
 
 package() {
@@ -42,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="d2e03a8630850488246f3bcf1dc6d4aa808358096dc08abccd33992bac7d1587137eb78a8772cef0b488a69b582d6084c7c23acdd88d54a9dca0fe641b4094e1  kalarmcal-18.04.1.tar.xz"
+sha512sums="8105755af6ee6ff08f072ac58f66ed688bb9c43a6d1947e68234dcbe6e784346b15410fe136d13df822e3ec3f56cef1d1be59dc3ba70a415c1a860f38a0d962a  kcalutils-18.04.3.tar.xz"
