@@ -1,23 +1,20 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=systemsettings
-pkgver=5.12.5
-pkgrel=1
+pkgver=5.12.6
+pkgrel=0
 pkgdesc="KDE system settings configuration utility"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
+license="GPL-2.0+"
 depends="kirigami2"
-depends_dev="qt5-qtbase-dev kauth-dev kcmutils-dev kcompletion-dev kconfig-dev
-	kconfigwidgets-dev kcoreaddons-dev kdbusaddons-dev ki18n-dev kio-dev
-	kiconthemes-dev kitemviews-dev kservice-dev kwidgetsaddons-dev
-	kwindowsystem-dev kxmlgui-dev kactivities-dev kactivities-stats-dev
-	khtml-dev kirigami2-dev"
-makedepends="$depends_dev cmake extra-cmake-modules"
-install=""
+depends_dev="qt5-qtbase-dev kitemviews-dev kservice-dev kwidgetsaddons-dev"
+makedepends="$depends_dev cmake extra-cmake-modules kactivities-stats-dev
+	kactivities-dev kauth-dev kcmutils-dev kcompletion-dev kconfig-dev
+	kconfigwidgets-dev kcoreaddons-dev kdbusaddons-dev khtml-dev ki18n-dev
+	kiconthemes-dev kio-dev kirigami2-dev kwindowsystem-dev kxmlgui-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/systemsettings-$pkgver.tar.xz"
-builddir="$srcdir/systemsettings-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -45,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="c08170379d776724d2bb3d0426483b841f4e491c0c410ac7e258f9c43461791102ab5209674e50ce716f01ad528d1e4d942e13d16caf67b9c53e21905ff716c9  systemsettings-5.12.5.tar.xz"
+sha512sums="a34cf8277751f956d9d7369c99d9999d8315f34b1d0975dbed375a12b35727dcaefd78582ba627f2c649fdf3371fa99acddcfe7fe262545795b4a7f10c4f53b3  systemsettings-5.12.6.tar.xz"
