@@ -2,23 +2,20 @@
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=bzflag
 pkgver=2.4.12
-pkgrel=0
-pkgdesc="a 3D networked multi-player multi-platform tank battle game"
+pkgrel=1
+pkgdesc="3D networked multi-player multi-platform tank battle game"
 url="https://www.bzflag.org/"
 arch="all"
-license="LGPL-2.1+ MPL-2.0"
+license="LGPL-2.1+ AND MPL-2.0"
 depends=""
-depends_dev="zlib-dev c-ares-dev curl-dev ncurses-dev sdl2-dev glew-dev"
-makedepends="$depends_dev"
-install=""
+makedepends="c-ares-dev curl-dev glew-dev ncurses-dev sdl2-dev zlib-dev"
 subpackages="$pkgname-doc"
 source="https://download.bzflag.org/bzflag/source/$pkgver/$pkgname-$pkgver.tar.bz2
 	defineAddrLen.patch"
-builddir="$srcdir/$pkgname-$pkgver"
 
 build() {
 	cd "$builddir"
-	./configure \
+	LIBS="-ltinfo" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
