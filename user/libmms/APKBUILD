@@ -1,0 +1,43 @@
+# Contributor: Carlo Landmeter
+# Maintainer: 
+pkgname=libmms
+pkgver=0.6.4
+pkgrel=1
+pkgdesc="MMS stream protocol library"
+url="https://sourceforge.net/projects/libmms/"
+arch="all"
+options="!check"  # No test suite.
+license="LGPL-2.1+"
+depends=""
+makedepends=""
+subpackages="$pkgname-dev"
+source="https://downloads.sourceforge.net/$pkgname/$pkgname-$pkgver.tar.gz
+	remove-glib-dep.patch
+	"
+
+prepare() {
+	cd "$builddir"
+	update_config_sub
+	default_prepare
+}
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--infodir=/usr/share/info \
+		--disable-static
+	make
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="9771c697515f5232eaeaff79e68fe15e34d8aa38aa5d3d68525216357223f314c544d71b5fe18d79a77682f41b1b5d9fb5e7c3c99d0cba5723d2e3de31faec96  libmms-0.6.4.tar.gz
+1dc8de8f1851e9ffefc86482fa251d7117a500b153606ead7cd3972da354a4d85e3fb6d13faf098c0ce7ab8547e2117bfc6eacafce57b5784154fc547d3d0003  remove-glib-dep.patch"
