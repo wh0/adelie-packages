@@ -1,21 +1,19 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=oxygen
-pkgver=5.12.5
+pkgver=5.12.6
 pkgrel=0
 pkgdesc="'Oxygen' theme for KDE"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1"
+license="MIT AND (GPL-2.0-only OR GPL-3.0-only) AND LGPL-2.1-only AND GPL-2.0+ AND (LGPL-2.1-only OR LGPL-3.0-only) AND LGPL-2.1+"
 depends=""
-depends_dev="qt5-qtbase-dev ki18n-dev kconfig-dev kguiaddons-dev kservice-dev
-	kwidgetsaddons-dev kcompletion-dev frameworkintegration-dev
-	kwindowsystem-dev kwayland-dev kdecoration-dev kcmutils-dev"
-makedepends="$depends_dev cmake extra-cmake-modules libxcb-dev"
-install=""
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev libxcb-dev
+	frameworkintegration-dev kcmutils-dev kcompletion-dev kconfig-dev
+	kdecoration-dev kguiaddons-dev ki18n-dev kservice-dev
+	kwidgetsaddons-dev kwindowsystem-dev"
 subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/oxygen-$pkgver.tar.xz"
-builddir="$srcdir/oxygen-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -43,4 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="92acb2cc2033a8b07a0ac75772f696f5c1196e0c5a424ba6146d576bc956fcfc172b4a65a79551b2d43be4b56d5289bee091ebb837fe40dc60f076ca7d5898b4  oxygen-5.12.5.tar.xz"
+sha512sums="7f558f92dc218a8218c6b87fd432985ef446d88e7a73911bc557481bd7d0ccdda7a9ebb350c6f71547f3c35cda1f844cda8aa735e0fcbdb413aedb25b9d0d8de  oxygen-5.12.6.tar.xz"
