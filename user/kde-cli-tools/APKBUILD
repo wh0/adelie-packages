@@ -1,22 +1,20 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kde-cli-tools
-pkgver=5.12.5
+pkgver=5.12.6
 pkgrel=0
 pkgdesc="KDE command-like utilities"
 url="https://www.kde.org/"
 arch="all"
-license="LGPL-2.1 GPL-2.0"
 options="!check"  # MIME types for some reason think .doc == .txt
+license="(GPL-2.0-only OR GPL-3.0-only) AND GPL-2.0+ AND GPL-2.0-only AND LGPL-2.1-only"
 depends=""
-makedepends="qt5-qtbase-dev qt5-qtsvg-dev kconfig-dev kiconthemes-dev kinit-dev
-	ki18n-dev kcmutils-dev kio-dev kwindowsystem-dev kdelibs4support-dev
-	kactivities-dev kdesu-dev qt5-qtx11extras-dev
-	cmake extra-cmake-modules kdoctools-dev"
-install=""
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtsvg-dev
+	qt5-qtx11extras-dev kactivities-dev kcmutils-dev kconfig-dev
+	kdelibs4support-dev kdesu-dev kdoctools-dev ki18n-dev kiconthemes-dev
+	kinit-dev kio-dev kwindowsystem-dev"
 subpackages="$pkgname-lang $pkgname-doc"
 source="https://download.kde.org/stable/plasma/$pkgver/kde-cli-tools-$pkgver.tar.xz"
-builddir="$srcdir/kde-cli-tools-$pkgver"
 
 build() {
 	cd "$builddir"
@@ -44,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="821cc978ad460f357dcb994de0cd92f0ef52c8de70731533a624ec62c6daf24846ef603eb9142f94712527cc9aaeaa4ef0b62c03f798ef53b7afbfec1f33cb6c  kde-cli-tools-5.12.5.tar.xz"
+sha512sums="f45a0781660609bbbfa3a7b1cf3fe16cc8a29797061f0ddaeab1182d3065442c167a5fdfa43fab84d5dcc382a6b393138d63ea68e5615fbd93c5cd76b121872d  kde-cli-tools-5.12.6.tar.xz"
