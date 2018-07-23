@@ -1,20 +1,19 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libkscreen
-pkgver=5.12.5
+pkgver=5.12.6
 pkgrel=0
 pkgdesc="KDE Plasma screen management software"
 url="https://www.kde.org/"
 arch="all"
-license="GPL-2.0"
 options="!check"  # Requires dbus-x11 and both of them running
+license="LGPL-2.1+ AND GPL-2.0+ AND (GPL-2.0-only OR GPL-3.0-only)"
 depends=""
-depends_dev="qt5-qtbase-dev qt5-qtx11extras-dev kwayland-dev"
-makedepends="$depends_dev cmake extra-cmake-modules"
-install=""
+depends_dev="qt5-qtbase-dev"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qtx11extras-dev
+	kwayland-dev"
 subpackages="$pkgname-dev"
-source="http://download.kde.org/stable/plasma/$pkgver/libkscreen-$pkgver.tar.xz"
-builddir="$srcdir/libkscreen-$pkgver"
+source="https://download.kde.org/stable/plasma/$pkgver/libkscreen-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
@@ -42,4 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="67d74a8b422559099bbaa55b547bc4de05952512dfb76ad73cfe209b8f3e13ba09e23b64f4fc4f2a992dd04e47d99f8dced9a24583349067fde8d9949dfb1ad3  libkscreen-5.12.5.tar.xz"
+sha512sums="71c600e0a5d310fe075c9a82360ee176c575b7860e15372882126847e9b7a103ed088a5d616a0168139c7b36f81312ad1f5fd6371894e56d7a900db81c8e2316  libkscreen-5.12.6.tar.xz"
