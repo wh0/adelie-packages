@@ -1,0 +1,40 @@
+# Maintainer: 
+pkgname=giblib
+pkgver=1.2.4
+pkgrel=10
+pkgdesc="Graphics library built atop Imlib2"
+url="http://linuxbrit.co.uk/details.html"
+arch="all"
+license="MIT-feh"
+subpackages="$pkgname-doc $pkgname-dev"
+depends=""
+depends_dev="freetype-dev imlib2-dev libx11-dev libxext-dev zlib-dev"
+makedepends="$depends_dev"
+source="https://distfiles.gentoo.org/distfiles/$pkgname-$pkgver.tar.gz"
+
+prepare() {
+	cd "$builddir"
+	update_config_sub
+	default_prepare
+}
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr
+	make
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" docsdir=/usr/share/doc/giblib install
+	install -Dm644 COPYING $pkgdir/usr/share/licenses/$pkgname/COPYING
+}
+sha512sums="4866df223e6d219a5c9a327874bcd67260c83fba8f99862222df41ef86fb31efa0172a777bf46c853ca380dc2a64bbd41bf4fd658fcb84a924cab4e0f525dcfd  giblib-1.2.4.tar.gz"
