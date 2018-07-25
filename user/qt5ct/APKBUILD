@@ -6,19 +6,15 @@ pkgrel=0
 pkgdesc="GUI utility for configuring Qt5"
 url="https://sourceforge.net/projects/qt5ct/"
 arch="all"
+options="!check"  # Test suite requires X11.
 license="BSD-2-Clause"
 depends=""
-depends_dev=""
-makedepends="qt5-qtbase-dev qt5-qtsvg-dev qt5-qttools-dev $depends_dev"
-install=""
+makedepends="qt5-qtbase-dev qt5-qtsvg-dev qt5-qttools-dev"
 source="https://sourceforge.net/projects/qt5ct/files/qt5ct-$pkgver.tar.bz2"
-builddir="$srcdir/qt5ct-$pkgver"
-# test requires X
-options="!check"
 
 build() {
 	cd "$builddir"
-	qmake-qt5 PREFIX=/usr
+	qmake PREFIX=/usr
 	make
 }
 
