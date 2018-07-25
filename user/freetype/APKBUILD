@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=freetype
 pkgver=2.9.1
-pkgrel=1
+pkgrel=2
 pkgdesc="TrueType font rendering library"
 url="https://www.freetype.org/"
 arch="all"
@@ -11,7 +11,7 @@ options="!check"
 depends=""
 depends_dev=""
 makedepends="$depends_dev zlib-dev libpng-dev bzip2-dev"
-subpackages="$pkgname-dev"
+subpackages="$pkgname-dev $pkgname-doc"
 source="http://download.savannah.gnu.org/releases/freetype/freetype-$pkgver.tar.bz2
 	40-memcpy-fix.patch
 	0001-Enable-table-validation-modules.patch
@@ -37,7 +37,8 @@ build() {
 		--sysconfdir=/etc \
 		--disable-static \
 		--with-bzip2 \
-		--with-png
+		--with-png \
+		--enable-freetype-config
 	make
 }
 
@@ -47,6 +48,11 @@ package() {
 
 	install -Dm644 "$srcdir"/freetype-profile.sh \
 		"$pkgdir"/etc/profile.d/freetype.sh
+}
+
+doc() {
+	gzip "$pkgdir/usr/share/man/man1/freetype-config.1"
+	default_doc
 }
 
 sha512sums="856766e1f3f4c7dc8afb2b5ee991138c8b642c6a6e5e007cd2bc04ae58bde827f082557cf41bf541d97e8485f7fd064d10390d1ee597f19d1daed6c152e27708  freetype-2.9.1.tar.bz2
