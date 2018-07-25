@@ -1,22 +1,25 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=quassel
-pkgver=0.12.4
+pkgver=0.12.5
 pkgrel=0
 pkgdesc="Modern, cross-platform IRC client"
 url="https://quassel-irc.org/"
 arch="all"
-license="GPL-3.0+"
+license="(GPL-2.0-only OR GPL-3.0-only) AND GPL-2.0+ AND LGPL-2.0+"
 depends="$pkgname-client $pkgname-core"
 makedepends="qt5-qtbase-dev qt5-qtmultimedia-dev libdbusmenu-qt-dev sonnet-dev
 	extra-cmake-modules kconfigwidgets-dev kcoreaddons-dev kxmlgui-dev
 	knotifications-dev knotifyconfig-dev ktextwidgets-dev qt5-qtscript-dev
 	kwidgetsaddons-dev qca-dev qt5-qttools-dev zlib-dev libexecinfo-dev"
-install=""
 langdir="/usr/share/quassel/translations"
 subpackages="$pkgname-core $pkgname-client $pkgname-lang"
 source="https://quassel-irc.org/pub/quassel-$pkgver.tar.bz2"
-builddir="$srcdir/quassel-$pkgver"
+
+# secfixes:
+#   0.12.5-r0:
+#     - CVE-2018-1000178
+#     - CVE-2018-1000179
 
 build() {
 	cd "$builddir"
@@ -71,4 +74,4 @@ core() {
 	mv "$pkgdir"/usr/bin/quasselcore "$subpkgdir"/usr/bin/
 }
 
-sha512sums="66bc12a9634534e6492787172a199c774ef1642d1ddb268c24ed96608698628bca7b278021a006a4db76783b19b1e1dead9d019bb8a6cbe1e12b8857792e7b92  quassel-0.12.4.tar.bz2"
+sha512sums="3a0263d7bec9ef4b0d8ef6ea53784f95e0efbadc0f03b49005908411b0b53543ebc66189fb4100c117d87264b648f2a1b01be48c371f926b9f326b1ffc870685  quassel-0.12.5.tar.bz2"
