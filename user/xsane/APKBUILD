@@ -2,19 +2,21 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=xsane
 pkgver=0.999
-pkgrel=0
+pkgrel=1
 pkgdesc="Graphical scanning software"
-url="http://xsane.org/"
+url=" "
 arch="all"
 options="!check"  # No test suite.
 license="GPL-2.0+"
 depends=""
-makedepends="gettext-dev gtk+2.0-dev lcms-dev libjpeg-turbo-dev libpng-dev
-	sane-dev tiff-dev"
+makedepends="gtk+2.0-dev lcms2-dev libjpeg-turbo-dev libpng-dev sane-dev
+	tiff-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="http://www.xsane.org/download/xsane-$pkgver.tar.gz
-	xsane-0.999-libpng16.patch"
-builddir="$srcdir/xsane-$pkgver"
+langdir="/usr/lib/locale"
+source="https://distfiles.gentoo.org/distfiles/xsane-$pkgver.tar.gz
+	xsane-0.999-lcms2.patch
+	xsane-0.999-libpng16.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -34,4 +36,5 @@ package() {
 }
 
 sha512sums="73ec961fce1a86b5d6f5bac0995d222785eb4b077dc8e72492b092d2bf4500455426e80e4d27233721cd38ec84f77fb9f92190a6afe45bdaf7ffd1ee50b431ed  xsane-0.999.tar.gz
+4734fd4599e2fed7b86a94836a40725fafb70e9252885faf092495fabfbaa02a7c245b3cacea19e5e1c455a3a74b475ad8cb215fbba3fa64bc066068abddbb29  xsane-0.999-lcms2.patch
 6b271360b9cb7e2db165fbd67eed95fdfa9a2e52d61ce54679f5a6a0bdc6cee79be3224063da22907f6eaa6e6645d321ccddd9b37484156ba55aef8977e25738  xsane-0.999-libpng16.patch"
