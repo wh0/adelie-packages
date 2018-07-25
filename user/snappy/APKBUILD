@@ -1,18 +1,16 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
-# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: 
 pkgname=snappy
 pkgver=1.1.7
 pkgrel=0
 pkgdesc="Fast compression and decompression library"
-url="http://google.github.io/snappy/"
+url="https://google.github.io/snappy/"
 arch="all"
+[ "$CARCH" = "armhf" ] && options="!check"     # does not pass testsuite on armhf
 license="BSD-3-Clause"
 subpackages="$pkgname-dbg $pkgname-dev"
 source="snappy-$pkgver.tar.gz::https://github.com/google/snappy/archive/$pkgver.tar.gz
 	"
-[ "$CARCH" = "armhf" ] && options="!check"     # does not pass testsuite on armhf
-
-builddir="$srcdir/$pkgname-$pkgver"
 
 build() {
 	cd "$builddir"
