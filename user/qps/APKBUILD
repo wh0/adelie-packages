@@ -6,17 +6,14 @@ pkgrel=0
 pkgdesc="Qt-based task manager"
 url="https://github.com/QtDesktop"
 arch="all"
+options="!check"  # No test suite.
 license="GPL-2.0+"
 depends=""
-depends_dev=""
-makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtx11extras-dev qt5-qttools-dev libxrender-dev $depends_dev"
-install=""
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtx11extras-dev
+	qt5-qttools-dev libxrender-dev"
 subpackages="$pkgname-doc"
 source="https://github.com/lxqt/qps/releases/download/$pkgver/qps-$pkgver.tar.xz
 	qps-1.10.17-compile-fixes.patch"
-builddir="$srcdir/qps-$pkgver"
-# no tests provided
-options="!check"
 
 build() {
 	cd "$builddir"
