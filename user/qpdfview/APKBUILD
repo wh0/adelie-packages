@@ -6,19 +6,18 @@ pkgrel=0
 pkgdesc="A tabbed document viewer"
 url="https://launchpad.net/qpdfview"
 arch="all"
+options="!check"  # No test suite.
 license="GPL-2.0+"
 depends=""
-makedepends="poppler-qt5-dev qt5-qttools-dev qt5-qtbase-dev qt5-qtsvg-dev pkgconf cups-dev gnutls-dev"
-install=""
+makedepends="cups-dev gnutls-dev poppler-qt5-dev qt5-qttools-dev qt5-qtbase-dev
+	qt5-qtsvg-dev"
 subpackages="$pkgname-doc"
 source="$url/trunk/$pkgver/+download/qpdfview-$pkgver.tar.gz"
-builddir="$srcdir/$pkgname-$pkgver"
-options="!check"  # No test suite.
 
 build() {
 	cd "$builddir"
-	lrelease-qt5 qpdfview.pro
-	qmake-qt5 CONFIG+="without_ps without_djvu" qpdfview.pro
+	lrelease qpdfview.pro
+	qmake CONFIG+="without_ps without_djvu" qpdfview.pro
 	make
 }
 
