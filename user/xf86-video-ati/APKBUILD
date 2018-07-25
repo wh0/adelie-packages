@@ -1,19 +1,17 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=xf86-video-ati
 pkgver=18.0.1
-pkgrel=0
-pkgdesc="ATI video driver"
-url="http://xorg.freedesktop.org/"
+pkgrel=1
+pkgdesc="ATI video driver for X11"
+url="https://www.X.Org/"
 arch="all"
+options="!check"  # No test suite.
 license="MIT"
 subpackages="$pkgname-doc"
 depends="mesa-dri-ati"
-makedepends="xorg-server-dev libxi-dev fontsproto randrproto util-macros
-	videoproto renderproto libdrm-dev xf86driproto glproto mesa-dev
-	xineramaproto eudev-dev pixman-dev"
-options="!check"
-source="http://www.x.org/releases/individual/driver/$pkgname-$pkgver.tar.bz2"
-builddir="$srcdir"/$pkgname-$pkgver
+makedepends="eudev-dev libdrm-dev libxi-dev mesa-dev pixman-dev util-macros
+	xorg-server-dev"
+source="https://www.X.Org/releases/individual/driver/$pkgname-$pkgver.tar.bz2"
 
 build() {
 	cd "$builddir"
