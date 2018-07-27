@@ -12,7 +12,7 @@ depends="bc"
 depends_dev="$pkgname-tools"
 makedepends="libtool doxygen ncurses-dev pcre2-dev"
 install="$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-tools::noarch"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang $pkgname-tools::noarch"
 source="https://github.com/fish-shell/fish-shell/releases/download/$pkgver/$pkgname-$pkgver.tar.gz"
 
 build() {
@@ -50,7 +50,7 @@ doc() {
 
 tools() {
 	pkgdesc="$pkgdesc (tools)"
-	depends="$pkgname python"
+	depends="$pkgname python3"
 
 	mkdir -p "$subpkgdir"/usr/share/$pkgname
 	mv "$pkgdir"/usr/share/$pkgname/tools "$subpkgdir"/usr/share/$pkgname
