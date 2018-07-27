@@ -2,20 +2,20 @@
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=qtermwidget
 pkgver=0.9.0
-pkgrel=0
-pkgdesc="A Qt-based terminal widget, used in QTerminal"
-url="http://lxqt.org"
+pkgrel=1
+pkgdesc="Qt-based terminal widget, used in QTerminal"
+url="https://lxqt.org/"
 arch="all"
+options="!check"  # No test suite.
 license="GPL-2.0+"
 depends=""
-depends_dev=""
-makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qttools-dev lxqt-build-tools>0.5.0 $depends_dev"
-install=""
+depends_dev="libutempter-dev"
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qttools-dev
+	lxqt-build-tools>0.5.0 $depends_dev"
 subpackages="$pkgname-dev"
-source="https://github.com/lxqt/qtermwidget/releases/download/$pkgver/qtermwidget-$pkgver.tar.xz"
-builddir="$srcdir/qtermwidget-$pkgver"
-# no tests
-options="!check"
+source="https://github.com/lxqt/qtermwidget/releases/download/$pkgver/qtermwidget-$pkgver.tar.xz
+	fix-linking.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -27,10 +27,11 @@ build() {
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DBUILD_SHARED_LIBS=True \
-		-DCMAKE_BUILD_TYPE=Release \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DPULL_TRANSLATIONS=False \
+		-DQTERMWIDGET_USE_UTEMPTER=True \
 		${CMAKE_CROSSOPTS} ..
 	make
 }
@@ -45,4 +46,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="fc7286dc3494bd1ccdd95fae3cee7cc8dd39b51eab58e697d939d5fb85c930545d79b984769815708852335e460ad063b684291b200e1e7f90c13195ea5e66dc  qtermwidget-0.9.0.tar.xz"
+sha512sums="fc7286dc3494bd1ccdd95fae3cee7cc8dd39b51eab58e697d939d5fb85c930545d79b984769815708852335e460ad063b684291b200e1e7f90c13195ea5e66dc  qtermwidget-0.9.0.tar.xz
+f2d43f12479a3a3a01be9ebee9ce349b0f4e60b07dfc79e8666ed913d5682987f81b08a397ee8ca628c36f5770ddfe63f5abafa94dff6c1c1e090adc1637af35  fix-linking.patch"
