@@ -2,13 +2,13 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=xfsprogs
 pkgver=4.17.0
-pkgrel=0
+pkgrel=1
 pkgdesc="XFS filesystem utilities"
 url="http://xfs.org/index.php/Main_Page"
 arch="all"
 options="!check"  # No test suite.
 license="GPL-1.0-only"
-makedepends="attr-dev bash linux-headers util-linux-dev"
+makedepends="attr-dev bash icu-dev libedit-dev linux-headers util-linux-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-libs"
 source="https://www.kernel.org/pub/linux/utils/fs/xfs/$pkgname/$pkgname-$pkgver.tar.gz
 	no-utmp-header.patch
@@ -24,7 +24,7 @@ build() {
 		--prefix=/usr \
 		--sbindir=/sbin \
 		--libexecdir=/usr/lib \
-		--enable-gettext=no
+		--enable-editline
 	make SHELL=/bin/bash
 }
 
