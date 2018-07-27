@@ -5,19 +5,19 @@ pkgrel=0
 pkgdesc="GObject-based wrapper library for libudev"
 url="https://wiki.gnome.org/Projects/libgudev"
 arch="all"
-[ -z "$BOOTSTRAP" ] || options="!check"  # Tests require umockdev.
+options="!check"  # Tests require umockdev.
 license="LGPL-2.0+"
 depends=""
 makedepends="eudev-dev glib-dev gobject-introspection-dev"
-[ -n "$BOOTSTRAP" ] || makedepends="$makedepends umockdev-dev"
+[ -n "$BOOTSTRAP" ] || checkdepends="$makedepends umockdev-dev"
 subpackages="$pkgname-dev"
 source="https://download.gnome.org/sources/libgudev/$pkgver/libgudev-$pkgver.tar.xz"
 
 build() {
 	cd "$builddir"
 
-	local myconf=""
-	[ -z "$BOOTSTRAP" ] || myconf="--disable-umockdev"
+	#local myconf=""
+	#[ -z "$BOOTSTRAP" ] || myconf="--disable-umockdev"
 
 	./configure \
 		--build=$CBUILD \
@@ -26,7 +26,7 @@ build() {
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
-		$myconf
+		--disable-umockdev
 	make
 }
 
