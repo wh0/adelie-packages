@@ -4,15 +4,14 @@ pkgver=2.2.4
 pkgrel=0
 pkgdesc="Portable, embeddable Scheme implementation written in C"
 url="https://www.gnu.org/software/guile/"
-arch="all"
+arch="all !ppc"  # https://debbugs.gnu.org/cgi/bugreport.cgi?bug=26854
 options="!check !dbg"  # Requires actual LC_COLLATE and LC_MONETARY support.
 license="LGPL-3.0+ AND GPL-3.0+"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-libs"
-makedepends="gmp-dev libtool ncurses-dev texinfo libunistring-dev libffi-dev
-	gc-dev"
-depends=
+depends=""
 depends_dev="guile gc-dev"
-install=
+makedepends="gc-dev gmp-dev libffi-dev libtool libunistring-dev ncurses-dev
+	texinfo"
 source="ftp://ftp.gnu.org/pub/gnu/$pkgname/$pkgname-$pkgver.tar.gz
 	0002-Mark-mutex-with-owner-not-retained-threads-test-as-u.patch
 	"
