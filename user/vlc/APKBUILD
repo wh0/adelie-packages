@@ -3,7 +3,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=vlc
 pkgver=3.0.3
-pkgrel=2
+pkgrel=3
 pkgdesc="Multi-platform MPEG, VCD/DVD, and DivX player"
 triggers="vlc-libs.trigger=/usr/lib/vlc/plugins"
 pkgusers="vlc"
@@ -55,7 +55,7 @@ makedepends="autoconf automake bison eudev-dev flex libarchive-dev
 	libcddb-dev libdc1394-dev>=2.1.0 libdca-dev libdvbpsi-dev libdvdnav-dev
 	libdvdread-dev libmad-dev libmatroska-dev libmpeg2-dev libogg-dev
 	libraw1394-dev>=2.0.1 librsvg-dev libshout-dev libtheora-dev libva-dev
-	libvdpau-dev libvorbis-dev libvpx-dev live-media-dev>=2012.01.26
+	libvdpau-dev libvorbis-dev live-media-dev>=2012.01.26
 	opus-dev pulseaudio-dev speex-dev speexdsp-dev taglib-dev v4l-utils-dev
 	x264-dev x265-dev gstreamer-dev gst-plugins-base-dev
 	"
@@ -97,6 +97,7 @@ build() {
 		--enable-optimizations \
 		--enable-optimize-memory \
 		--disable-rpath \
+		--disable-vpx \
 		--disable-wayland \
 		--enable-dbus \
 		--enable-notify \
@@ -138,7 +139,6 @@ build() {
 		--enable-vdpau \
 		--enable-vlm \
 		--enable-vorbis \
-		--enable-vpx \
 		--enable-wma-fixed \
 		--enable-x264 \
 		--enable-x265 \
