@@ -2,7 +2,7 @@
 # Maintainer:
 pkgname=opencv
 pkgver=3.4.1
-pkgrel=0
+pkgrel=1
 pkgdesc="Computer vision and machine learning software library"
 url="https://opencv.org"
 arch="all"
@@ -11,8 +11,7 @@ license="BSD-3-Clause"
 depends=""
 makedepends="cmake doxygen ffmpeg-dev gst-plugins-base-dev gtk+2.0-dev
 	gtk+3.0-dev jasper-dev libdc1394-dev libgomp libgphoto2-dev
-	libjpeg-turbo-dev libpng-dev libwebp-dev openexr-dev tiff-dev
-	v4l-utils-dev"
+	libjpeg-turbo-dev libpng-dev libwebp-dev tiff-dev v4l-utils-dev"
 subpackages="$pkgname-dev $pkgname-libs"
 source="opencv-$pkgver.tar.gz::https://github.com/opencv/opencv/archive/$pkgver.tar.gz"
 
@@ -44,7 +43,8 @@ build() {
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DENABLE_PRECOMPILED_HEADERS=OFF \
 		-DWITH_OPENMP=ON \
-		-WITH_OPENCL=ON \
+		-DWITH_OPENCL=ON \
+		-DWITH_OPENEXR=OFF \
 		-DWITH_IPP=OFF \
 		$_sse \
 		..
