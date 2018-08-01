@@ -1,0 +1,49 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+pkgname=yubikey-personalization
+pkgver=1.19.0
+pkgrel=0
+pkgdesc="Cross-platform library & tools for personalizing YubiKey devices"
+url="https://developers.yubico.com/yubikey-personalization/"
+arch="all"
+license="BSD-2-Clause AND Public-Domain"
+depends=""
+depends_dev=""
+makedepends="yubico-c-dev libusb-dev json-c-dev $depends_dev"
+install=""
+subpackages="$pkgname-dev $pkgname-doc"
+source="yubikey-personalization-$pkgver.tar.gz::https://github.com/Yubico/yubikey-personalization/archive/v$pkgver.tar.gz
+	use-asciidoctor.patch
+	we-are-linux.patch"
+
+prepare() {
+	cd "$builddir"
+	default_prepare
+	autoreconf -vif
+}
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var
+	make A2X=asciidoctor
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir/" install
+}
+
+sha512sums="413f81325782f0d71501d3dbf5aaaf646bd5dc02d87308a7f650044dfe860dc13b7cef11afa8794df3049c729e10da33ffad86e3f148ac429ee64685bf0fe56e  yubikey-personalization-1.19.0.tar.gz
+d6777a43e5e57430268bb50ab704641465a7314b15fc821d8bfa7f0c6510829d0118ced426cd5f8730589efe6264df6b82fc70e8bfe3d8b7d735e51339a25af2  use-asciidoctor.patch
+87d6280ca847da03a89aeccd966fe9da7e6feed360485e1423bbad8ebac461f25d718cf424a5ba3b91e87843263bc59b856cc5c8f04daf3872d706ab0aa695e6  we-are-linux.patch"
