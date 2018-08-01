@@ -8,12 +8,11 @@ url="http://www.codesink.org/mimetic_mime_library.html"
 arch="all"
 license="MIT"
 depends=""
-depends_dev=""
-makedepends="$depends_dev"
-install=""
+makedepends="doxygen"
 subpackages="$pkgname-dev"
 source="http://www.codesink.org/download/mimetic-$pkgver.tar.gz
 	fix-compile.patch
+	signedness.patch
 	"
 
 prepare() {
@@ -43,10 +42,7 @@ package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
-doc() {
-	depends="doxygen"
-	default_doc
-}
 
 sha512sums="4157eecb3e26af314d475c91192a357d6da35271a07a07b037d5037e9af84952ce2636874e86df0e94e8887dcfdb8f594a1ba04e6448181e436b0e2675f48f58  mimetic-0.9.8.tar.gz
-26badbaea0e9392080ece1cfda41d16a4fa87850e92edb4120e0a080fcebeeebaf28adb0fc73ba56ecacfc670bc315b2255c9c101471beb09068b1b4c4c8c473  fix-compile.patch"
+26badbaea0e9392080ece1cfda41d16a4fa87850e92edb4120e0a080fcebeeebaf28adb0fc73ba56ecacfc670bc315b2255c9c101471beb09068b1b4c4c8c473  fix-compile.patch
+d92c719134064e545e7b63f56bfc6b2898c82766a4540230ac5273b1380ef4546d220d95faa99d7b9c01508650a361b7473ad74c9a79262cb423277ca83a36b2  signedness.patch"
