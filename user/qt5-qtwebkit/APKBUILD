@@ -35,8 +35,13 @@ prepare() {
 }
 
 build() {
+	local _maybe_smaller=""
 	cd "$builddir"
-	qmake
+
+	case "$CARCH" in
+		pmmx)  _maybe_smaller="QMAKE_CXXFLAGS_DEBUG+=-g0"
+	esac
+	qmake $_maybe_smaller
 
 	# /usr/include/fortify/stdlib.h:20:25: fatal error: stdlib.h: No such file or directory
 	# see: http://stackoverflow.com/questions/37218953/isystem-on-a-system-include-directory-causes-errors
