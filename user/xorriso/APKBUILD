@@ -1,0 +1,37 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=xorriso
+pkgver=1.4.9
+pkgrel=0
+pkgdesc="ISO 9660 Rock Ridge filesystem manipulator"
+url="https://www.gnu.org/software/xorriso/"
+arch="all"
+license="GPL-3.0+"
+depends=""
+makedepends="acl-dev bzip2-dev zlib-dev"
+subpackages="$pkgname-doc"
+source="https://www.gnu.org/software/xorriso/xorriso-$pkgver.tar.gz"
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var
+	make
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="ca22e40f56e7ab61a6f4ac4a8d4189f68cce427a10d63e3b26af88b64bbd1c76ec6e3fa21818b7c2b6de5ce482caccc8b9de0fc16d8bfd7c9681fccfc8c8dd83  xorriso-1.4.9.tar.gz"
