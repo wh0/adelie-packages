@@ -11,8 +11,10 @@ license="GPL-2.0-only"
 depends=""
 makedepends="freealut-dev glew-dev glu-dev openal-soft-dev physfs-dev sdl2-dev
 	sdl2_image-dev"
+subpackages="$pkgname-doc"
 source="https://downloads.sourceforge.net/trigger-rally/trigger-rally-$pkgver.tar.gz
 	dont-strip.patch
+	trigger-rally.desktop
 	"
 
 build() {
@@ -21,9 +23,22 @@ build() {
 }
 
 package() {
+	local _icon=""
+
 	cd "$builddir"/src
 	make OPTIMS="$CXXFLAGS" DESTDIR="$pkgdir" prefix=/usr install
+
+	install -D -m644 "$srcdir"/trigger-rally.desktop \
+		"$pkgdir"/usr/share/applications/trigger-rally.desktop
+
+	for _icon in 16 22 24 32 36 48 64 72 96 128 192 256; do
+		install -D -m644 "$builddir"/data/icon/trigger-$_icon.png \
+			"$pkgdir"/usr/share/icons/hicolor/${_icon}x${_icon}/apps/trigger.png
+	done
+	install -D -m644 "$builddir"/data/icon/trigger-rally-icons.svg \
+		"$pkgdir"/usr/share/icons/hicolor/scalable/apps/trigger.svg
 }
 
 sha512sums="59f48c116b20e47559b4c07107fa4055a9ad516e9c147763e4ba5d2ead3a4a5101f7d690483a1ef0df847ca647c0f750937512ee579f4ae06908157d9eabf184  trigger-rally-0.6.5.tar.gz
-a81781058177e012daaad58d72e4bdbdbc2730b1df76941ba03f06367545b213ba82a33bab46deba31570973deb1802a3d459704c3a963c38eec69ef82f228d5  dont-strip.patch"
+a81781058177e012daaad58d72e4bdbdbc2730b1df76941ba03f06367545b213ba82a33bab46deba31570973deb1802a3d459704c3a963c38eec69ef82f228d5  dont-strip.patch
+807f0c99cc148e34cfe29af13f62375ee7f79f079f29cfda3b90045e0ad8676944d9e8031ab7037429a93d7547da53740e8ce002c4d3c46d93c3d8c9eb2e4ae9  trigger-rally.desktop"
