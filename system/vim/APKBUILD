@@ -5,7 +5,7 @@
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=vim
 pkgver=8.1.0204
-pkgrel=1
+pkgrel=2
 pkgdesc="advanced text editor"
 url="http://www.vim.org"
 arch="all"
@@ -35,7 +35,7 @@ prepare() {
 build() {
 	local _onlynative
 	cd "$builddir"
-	[ "$CBUILD" != "$CHOST" ] || _onlynative="--enable-perlinterp --enable-python3interp=dynamic"
+	[ "$CBUILD" != "$CHOST" ] || _onlynative="--enable-perlinterp=dynamic --enable-python3interp=dynamic"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
