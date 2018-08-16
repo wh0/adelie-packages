@@ -22,7 +22,8 @@ source="https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.14.tar.xz
 	config-ppc
 	config-x86_64
 	config-pmmx
-	config-aarch64"
+	config-aarch64
+	"
 builddir="$srcdir/linux-4.14"
 
 prepare() {
@@ -78,6 +79,7 @@ modules() {
 headers() {
 	pkgdesc="System headers provided by the Linux kernel"
 	cd "$builddir"
+	patch -Np1 -i "$srcdir"/../revert-broken-uapi.patch
 
 	mkdir -p "$subpkgdir"/usr
 	make headers_install INSTALL_HDR_PATH="$subpkgdir/usr"
