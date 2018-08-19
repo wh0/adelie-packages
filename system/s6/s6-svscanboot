@@ -40,6 +40,17 @@ if
 }
 
 
+# Also link the early services defined in sysinit, if any
+
+if
+{
+  if -t { test -d /run/early-services }
+  forbacktickx -pnd"\n" i { ls -1 -U /run/early-services }
+    importas -u i i
+    ln -nsf ../early-services/$i /run/service/$i
+}
+
+
 # Create the catch-all logger servicedir directly in the scandir
 # (It's too fundamental to be made configurable as an early service.)
 
