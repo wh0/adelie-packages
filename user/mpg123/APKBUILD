@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=mpg123
 pkgver=1.25.10
-pkgrel=0
+pkgrel=1
 pkgdesc="Real time MPEG Audio player for Layers 1, 2 and 3"
 url="https://www.mpg123.org/"
 arch="all"
@@ -9,7 +9,7 @@ options="libtool textrels"
 license="LGPL-2.1-only"
 subpackages="$pkgname-dev $pkgname-doc"
 depends=""
-makedepends="alsa-lib-dev libtool linux-headers"
+makedepends="alsa-lib-dev libtool linux-headers pulseaudio-dev"
 source="https://www.mpg123.org/download/$pkgname-$pkgver.tar.bz2"
 
 build() {
@@ -21,7 +21,7 @@ build() {
 		--disable-dependency-tracking \
 		--with-ipv6 \
 		--with-pic \
-		--with-audio="alsa"
+		--with-audio="alsa,oss,pulse"
 	make
 }
 
