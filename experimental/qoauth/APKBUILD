@@ -1,0 +1,28 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=qoauth
+pkgver=2.0.0
+pkgrel=0
+pkgdesc="Qt-based C++ library for OAuth authorisation"
+url="https://ayoy.lighthouseapp.com/projects/32547-qoauth/overview"
+arch="all"
+license="LGPL-2.1+"
+depends=""
+depends_dev=""
+makedepends="$depends_dev qt5-qtbase-dev qca-dev"
+install=""
+subpackages="$pkgname-dev $pkgname-doc"
+source="qoauth-$pkgver.tar.gz::https://github.com/ayoy/qoauth/archive/v$pkgver.tar.gz"
+
+build() {
+	cd "$builddir"
+	qmake-qt5
+	make
+}
+
+package() {
+	cd "$builddir"
+	make install INSTALL_ROOT="$pkgdir"
+}
+
+sha512sums="06da01d38e4c1bc236e66bbad425fcaa1ca3bd78cd9eab4774e68dab1ab6d07bbd7919419c71d11a10c52dd3e9c08f149695e0aab83e3d8f67d1919876d26fcf  qoauth-2.0.0.tar.gz"

@@ -20,7 +20,13 @@ builddir="$srcdir/dosbox-x-dosbox-x-wip-20180513-1316"
 build() {
 	cd "$builddir"
 	./autogen.sh
-	./configure --prefix=/usr --enable-debug --enable-core-inline --enable-sdl2
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--enable-debug \
+		--enable-core-inline \
+		--enable-sdl2
 	make 
 }
 
