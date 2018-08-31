@@ -50,7 +50,6 @@ install="$pkgname.pre-install $pkgname.post-install"
 # suid needed for qemu-bridge-helper
 # strip fails on .img files
 # some tests does not run on our builders
-# ROMs confuse dbg
 options="suid !strip !check"
 subpackages="$pkgname-doc $pkgname-lang $pkgname-guest-agent:guest
 	$pkgname-user $pkgname-system"
@@ -127,6 +126,8 @@ done
 case "$CARCH" in
 	x86) _arch=i386 ;;
 	x86_64) _arch=x86_64 ;;
+	ppc64) _arch=ppc64 ;;
+	ppc) _arch=ppc ;;
 	*) _arch="" ;;
 esac
 if [ -n "$_arch" ]; then
@@ -203,7 +204,8 @@ _compile_common() {
 		--sysconfdir=/etc \
 		--libexecdir=/usr/lib/qemu \
 		--disable-glusterfs \
-		--disable-debug-info \
+		--enable-debug-info \
+		--disable-strip \
 		--disable-bsd-user \
 		--disable-werror \
 		--disable-sdl \
@@ -217,6 +219,7 @@ _compile_common() {
 _compile_system() {
 	_compile_common \
 		--audio-drv-list=oss,alsa \
+		--enable-debug-tcg \
 		--enable-kvm \
 		--enable-vde \
 		--enable-virtfs \
