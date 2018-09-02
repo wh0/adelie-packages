@@ -2,7 +2,7 @@
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=netqmail
 pkgver=1.06
-pkgrel=1
+pkgrel=2
 pkgdesc="The qmail mail transfer agent (community version)"
 url="http://www.qmail.org/$pkgname/"
 arch="all"
@@ -92,6 +92,7 @@ build() {
 	ln -s ../../var/qmail/bin/sendmail "$pkgdir"/usr/sbin/
 	ln -s ../../var/qmail/control "$pkgdir"/etc/qmail/control
 	rm -rf "$pkgdir"/var/qmail/boot "$pkgdir"/var/qmail/man/cat?
+	rm -f "$pkgdir"/var/qmail/bin/qbiff "$pkgdir"/var/qmail/man/man1/qbiff.*
 	mv -f "$pkgdir"/var/qmail/man "$pkgdir"/usr/share/man
 	mv -f "$pkgdir"/var/qmail/doc "$pkgdir/usr/share/doc/$pkgname-$pkgver"
 	echo 255 > "$pkgdir"/var/qmail/control/concurrencylocal
