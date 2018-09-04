@@ -1,8 +1,5 @@
 #!/bin/sh
-chgrp video /sys/class/backlight/*/brightness || true
-chmod g+w /sys/class/backlight/*/brightness || true
-chgrp video /sys/class/leds/*/brightness || true
-chmod g+w /sys/class/leds/*/brightness || true
+udevadm trigger -s backlight -c add
 
 echo "*"
 echo "* Any user wishing to use xbacklight must be in the 'video' group."
