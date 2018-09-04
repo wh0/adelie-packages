@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=attr
-pkgver=2.4.47
-pkgrel=9
+pkgver=2.4.48
+pkgrel=0
 pkgdesc="Utilities for managing filesystem extended attributes"
 url="https://savannah.nongnu.org/projects/attr"
 arch="all"
@@ -11,9 +11,7 @@ depends=""
 makedepends="libtool autoconf automake bash gettext-tiny gettext-tiny-dev"
 checkdepends="perl"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang libattr"
-source="http://download.savannah.nongnu.org/releases/attr/attr-$pkgver.src.tar.gz
-	fix-decls.patch
-	fix-throw.patch
+source="http://download.savannah.nongnu.org/releases/attr/attr-$pkgver.tar.gz
 	test-runner-musl.patch
 	test-runner-perl.patch
 	"
@@ -21,24 +19,18 @@ source="http://download.savannah.nongnu.org/releases/attr/attr-$pkgver.src.tar.g
 prepare() {
 	cd "$builddir"
 	default_prepare
-	update_config_sub
-
-	sed -i -e '/HAVE_ZIPPED_MANPAGES/s:=.*:=false:' \
-		include/builddefs.in
 }
 
 build() {
 	cd "$builddir"
 
-	OPTIMIZER="${CFLAGS}" DEBUG=-DNDEBUG INSTALL_USER=root INSTALL_GROUP=root ./configure \
+	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
-		--prefix=/ \
+		--prefix=/usr \
 		--exec-prefix=/ \
-		--sbindir=/bin \
-		--bindir=/usr/bin \
+		--sbindir=/sbin \
 		--libdir=/lib \
-		--libexecdir=/usr/lib \
 		--includedir=/usr/include \
 		--mandir=/usr/share/man \
 		--datadir=/usr/share
@@ -47,17 +39,12 @@ build() {
 
 check() {
 	cd "$builddir"
-	make tests
+	make check
 }
 
 package() {
 	cd "$builddir"
-	make -j1 DESTDIR="$pkgdir" \
-		install install-lib install-dev
-
-	# provided by man-pages
-	rm -r "$pkgdir"/usr/share/man/man2 \
-		"$pkgdir"/usr/share/man/man5/attr.5
+	make -j1 DESTDIR="$pkgdir" install
 }
 
 libattr() {
@@ -67,8 +54,6 @@ libattr() {
 	mv "$pkgdir"/lib/lib*.so.* "$subpkgdir"/lib/
 }
 
-sha512sums="2a333f63655758298650cf8f89c175efdc0112dcc4013e8d023e2a9a69f177e4bcb1f1d10b6666d6f2027dca4dec0833d54749952ab153d28367e1a72e6e2831  attr-2.4.47.src.tar.gz
-fa7925f63c611e39b28adbf8fa3838bd91c245e4694957c1a8e212cb8f289eb62e04f50806227f6c1947d432ddf7633a471c13dd08d513d1e2b8a9ac1906cb33  fix-decls.patch
-d758b864bac9bdbc3360df2e7a3bc7d04e06789975cf539b8e2b98b1d874744b55c80f0502e283f7233d6ec41f8a39624fe07b512a7fdc6af8d19dd3af5f9f5a  fix-throw.patch
+sha512sums="75f870a0e6e19b8975f3fdceee786fbaff3eadaa9ab9af01996ffa8e50fe5b2bba6e4c22c44a6722d11b55feb9e89895d0151d6811c1d2b475ef4ed145f0c923  attr-2.4.48.tar.gz
 da4b903ae0ba1c72bae60405745c1135d1c3c1cefd7525fca296f8dc7dac1e60e48eeba0ba80fddb035b24b847b00c5a9926d0d586c5d7989d0428e458d977d3  test-runner-musl.patch
 d10821cc73751171c6b9cc4172cf4c85be9b6e154782090a262a16fd69172a291c5d5c94587aebcf5b5d1e02c27769245d88f0aa86478193cf1a277ac7f4f18e  test-runner-perl.patch"
