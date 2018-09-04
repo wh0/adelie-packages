@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kwave
-pkgver=18.04.3
+pkgver=18.08.0
 pkgrel=0
 pkgdesc="Sound editor built for KDE"
 url="https://kwave.sourceforge.net/"
@@ -31,6 +31,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DWITH_OSS=OFF \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -45,5 +46,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="30fdfdf681bdf2f339a0b8ca91899e4b3e447075a7454f352f897745af2b671a5412c37ff372563a5f80cb3545295a5c4849b3243386ab86831e325867f7ef23  kwave-18.04.3.tar.xz
+sha512sums="1389f4467221e2f5d57006ad1126efa15112e2993018a51df021082beccf813fbb1324c87a87b6f7f187d8f366f0e74a79cf56bd7cda18df67f20fefdb7ee1e8  kwave-18.08.0.tar.xz
 43474f73281a7e3e97e2aa9e8c5b7aac50c8153c4ec09345a9ff43eb3c90a17c1dd9fbd2c630967ff87a5b21139f4efd0ecc44f36052549cc2036fd1db1dfac4  remove-msgcat.patch"
