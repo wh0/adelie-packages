@@ -2,10 +2,11 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libdbusmenu-qt
-pkgver=0.9.3_pre20160218
-pkgrel=2
+pkgver=0.9.3.16.04.20160218
+_realver=${pkgver/.16.04/+16.04}
+pkgrel=0
 pkgdesc="library to export QMenu over DBusMenu protocol"
-url="http://people.canonical.com/~agateau/dbusmenu/index.html"
+url="https://launchpad.net/libdbusmenu-qt/"
 arch="all"
 options="!check"  # requires as-of-yet unpkg'd qjson, may require dbus?
 license="LGPL-2.1+"
@@ -13,8 +14,8 @@ depends=""
 depends_dev="qt5-qtbase-dev"
 makedepends="$depends_dev cmake doxygen"
 subpackages="$pkgname-dev $pkgname-doc"
-source="https://launchpad.net/ubuntu/+archive/primary/+files/${pkgname}_${pkgver/_pre/+16.04.}.orig.tar.gz"
-builddir="$srcdir"/"$pkgname-0.9.3+16.04.20160218"
+source="https://launchpad.net/ubuntu/+archive/primary/+files/"$pkgname"_"$_realver".orig.tar.gz"
+builddir="$srcdir"/$pkgname-$_realver
 
 prepare() {
 	cd "$builddir"
