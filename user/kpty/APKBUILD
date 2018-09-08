@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kpty
-pkgver=5.48.0
+pkgver=5.50.0
 pkgrel=0
 pkgdesc="Framework for implementing terminal emulation"
 url="https://www.kde.org/"
@@ -27,6 +27,7 @@ build() {
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DBUILD_QCH:BOOL=ON \
+		-DUTEMPTER_EXECUTABLE=/usr/lib/utempter/utempter \
 		${CMAKE_CROSSOPTS}
 	make
 }
@@ -41,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="71bf28660812e8ab0b94fd658995c377075459712d16af7002031d926e2b1fbd64615a3be57063cbd5d86e64a0a5249bdf957598ee86a470383daed97e5093e9  kpty-5.48.0.tar.xz"
+sha512sums="22b394b8d53ab5aae05a51470a3a9ed209c8533425da6f1d6fdb26c82cc5fc1fec2c6869caa5192f067bb60a819a4ce6c19784c5fb8b7bb1691b507e77aae54d  kpty-5.50.0.tar.xz"

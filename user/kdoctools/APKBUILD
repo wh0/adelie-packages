@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kdoctools
-pkgver=5.48.0
+pkgver=5.50.0
 pkgrel=0
 pkgdesc="Tools to generate user-readable documentation from DocBook XML"
 url="https://www.kde.org/"
@@ -32,7 +32,8 @@ build() {
 
 check() {
 	cd "$builddir"
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+	# Requires catalogue files to be already installed
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E 'kdoctools_install'
 }
 
 package() {
@@ -40,4 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="40b50dfbd2f1590bdfa75dd276e9060d84988608398d0567dad3f798fcaa8782c23974256cf0ef7cb529c5b93bc54107d6219551458b608b576c922e83529729  kdoctools-5.48.0.tar.xz"
+sha512sums="cb09a6c0a990b074e66161171e947f18b0036621da075a4f66452fb2a8f5985bee45b371e1e3303cc4afa73d376b89a839ac42e8b479c71911f7f89845422e86  kdoctools-5.50.0.tar.xz"
