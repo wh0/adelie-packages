@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=polkit
 pkgver=0.115
-pkgrel=0
+pkgrel=1
 pkgdesc="Toolkit for controlling system-wide privileges"
 url="https://www.freedesktop.org/wiki/Software/polkit/"
 arch="all"
@@ -12,7 +12,9 @@ depends=""
 makedepends="glib-dev gobject-introspection-dev gtk-doc intltool linux-pam-dev
 	mozjs-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-pkgusers="polkit"
+pkgusers="polkitd"
+pkggroups="polkitd"
+install="$pkgname.pre-install"
 source="https://www.freedesktop.org/software/polkit/releases/polkit-$pkgver.tar.gz
 	0001-make-netgroup-support-optional.patch
 	fix-consolekit-db-stat.patch
