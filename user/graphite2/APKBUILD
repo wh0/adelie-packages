@@ -21,6 +21,10 @@ builddir="$srcdir"/$_realname-$pkgver
 
 build() {
 	cd "$builddir"
+
+	# Fix linking error on 32-bit platforms
+	sed -i -e 's/\-nodefaultlibs//g' src/CMakeLists.txt
+
 	mkdir build && cd build
 	cmake -G "Unix Makefiles" .. \
 		-DCMAKE_C_FLAGS:STRING="${CFLAGS}" \
