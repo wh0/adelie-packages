@@ -12,7 +12,8 @@ depends=""
 depends_dev="openssl-dev"
 # we need perl-net-snmp in make depends for bootstrapping issues
 # net-snmp-gui subpackage has perl-net-snmp as depends
-makedepends="file linux-headers openssl-dev perl-dev perl-net-snmp utmps-dev"
+makedepends="file linux-headers ncurses-dev openssl-dev perl-dev perl-net-snmp
+	utmps-dev"
 subpackages="$pkgname-doc $pkgname-dev $pkgname-libs $pkgname-agent-libs:alibs
 	$pkgname-openrc $pkgname-perl:pl $pkgname-gui $pkgname-tools"
 source="https://downloads.sourceforge.net/$pkgname/$pkgname-$pkgver.tar.gz
@@ -37,7 +38,7 @@ build() {
 
 	export lt_cv_sys_max_cmd_len=8192
 
-	./configure \
+	LIBS="-ltinfow" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
