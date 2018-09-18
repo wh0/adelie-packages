@@ -4,7 +4,7 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=bind
-pkgver=9.12.1_p2
+pkgver=9.13.2
 _p=${pkgver#*_p}
 _ver=${pkgver%_p*}
 _major=${pkgver%%.*}
@@ -15,7 +15,11 @@ url="https://www.isc.org/downloads/bind/"
 arch="all"
 # NOTE: The tests were not run because they require that
 # the IP addresses 10.53.0.1 through 10.53.0.8 are configured
-#  as alias addresses on the loopback interface.
+# as alias addresses on the loopback interface.
+# To test, run:
+#  cd $builddir
+#  sudo bin/tests/system/ifconfig.sh up
+#  make check
 options="!check"
 license="ISC AND Apache-2.0 AND OpenSSL AND BSD-2-Clause AND BSD-3-Clause AND BSD-4-Clause"
 pkgusers="named"
@@ -36,6 +40,8 @@ source="https://ftp.isc.org/isc/${pkgname}${_major}/$_ver/$pkgname-$_ver.tar.gz
 builddir="$srcdir/$pkgname-$_ver"
 
 # secfixes:
+#   9.13.2:
+#     - CVE-2018-5738
 #   9.12.1_p2-r0:
 #     - CVE-2018-5737
 #     - CVE-2018-5736
@@ -138,7 +144,7 @@ tools() {
 	done
 }
 
-sha512sums="de47eef272c437316444c4f585a2f98ae9169fc118fd057464a5cd064bb9079ffc07145dabf388cd240f56a5ad6d3ad78cf8d98fc37609681eba5d87e18a4f9a  bind-9.12.1-P2.tar.gz
+sha512sums="d4a3e818fc9dd858489d42058b7c3c853848da40e2498b282ba1e6bb2cb8ec612ed2e47cf0afbeea19ddb898a3d87e0a57b2339befe5a8d11f5a3b7c0b715082  bind-9.13.2.tar.gz
 7167dccdb2833643dfdb92994373d2cc087e52ba23b51bd68bd322ff9aca6744f01fa9d8a4b9cd8c4ce471755a85c03ec956ec0d8a1d4fae02124ddbed6841f6  bind.so_bsdcompat.patch
 196c0a3b43cf89e8e3547d7fb63a93ff9a3306505658dfd9aa78e6861be6b226580b424dd3dd44b955b2d9f682b1dc62c457f3ac29ce86200ef070140608c015  named.initd
 127bdcc0b5079961f0951344bc3fad547450c81aee2149eac8c41a8c0c973ea0ffe3f956684c6fcb735a29c43d2ff48c153b6a71a0f15757819a72c492488ddf  named.confd
