@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=debianutils
 pkgver=4.8.6
-pkgrel=0
+pkgrel=1
 pkgdesc="Useful utilities from Debian"
 url="https://packages.qa.debian.org/d/debianutils.html"
 arch="all"
@@ -35,6 +35,9 @@ which() {
 	provides_priority="10"
 	mkdir -p "$subpkgdir"/usr/bin
 	mv "$pkgdir"/usr/bin/which "$subpkgdir"/usr/bin/
+	# This will emit a warning about docs on abuild, but this is expected.
+	mkdir -p "$subpkgdir"/usr/share/man/man1
+	mv "${pkgdir}-doc"/usr/share/man/man1/which* "$subpkgdir"/usr/share/man/man1/
 }
 
 sha512sums="5913729cc3c56962e8939b71803258952df0d7204df8090a7504fbefc7f5d1da8e749d606fe23148ea3294909ef172bc1f4f821690169e861729caab70921a2f  debianutils_4.8.6.tar.xz"
