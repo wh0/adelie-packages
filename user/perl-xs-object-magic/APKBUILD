@@ -1,0 +1,36 @@
+# Contributor: Dan Theisen <djt@hxx.in>
+# Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
+pkgname=perl-xs-object-magic
+pkgver=0.04
+pkgrel=0
+pkgdesc="Opaque, extensible XS pointer backed objects using sv_magic"
+url="https://metacpan.org/pod/XS::Object::Magic"
+arch="all"
+license="Artistic-1.0-Perl AND GPL-2.0"
+depends="perl perl-module-install perl-extutils-depends"
+depends_dev=""
+makedepends="$depends_dev perl-dev"
+checkdepends="perl-test-fatal"
+install=""
+subpackages="$pkgname-dev $pkgname-doc"
+source="https://cpan.metacpan.org/authors/id/F/FL/FLORA/XS-Object-Magic-$pkgver.tar.gz"
+sha512sums="315288496c0bab79f16d010f7f140dc1483bb3a1053a7fc41a048308aa1f9ae01b03795be28f132c856360176372d2251315ae62db950e377be88ff222a441dd  XS-Object-Magic-0.04.tar.gz"
+builddir="$srcdir/XS-Object-Magic-$pkgver"
+
+build() {
+	cd "$builddir"
+	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+	make
+}
+
+check() {
+	cd "$builddir"
+	make test
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
+}
+
