@@ -1,0 +1,39 @@
+# Contributor: Dan Theisen <djt@hxx.in>
+# Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
+pkgname=perl-module-build-xsutil
+pkgver=0.19
+pkgrel=0
+pkgdesc="A Module::Build class for building XS modules"
+url="https://metacpan.org/pod/Module::Build::XSUtil"
+arch="noarch"
+license="Artistic-1.0-Perl AND GPL-2.0"
+depends="perl perl-module-build perl-devel-checkcompiler"
+makedepends="perl-dev"
+checkdepends="perl-capture-tiny perl-cwd-guard perl-file-copy-recursive-reduced"
+install=""
+subpackages="$pkgname-doc"
+source="https://cpan.metacpan.org/authors/id/H/HI/HIDEAKIO/Module-Build-XSUtil-$pkgver.tar.gz"
+builddir="$srcdir/Module-Build-XSUtil-$pkgver"
+
+prepare() {
+	cd "$builddir"
+	perl Build.PL installdirs=vendor
+}
+
+build() {
+	cd "$builddir"
+	./Build
+}
+
+check() {
+	cd "$builddir"
+	./Build test
+}
+
+package() {
+	cd "$builddir"
+	./Build install destdir="$pkgdir"
+	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
+}
+
+sha512sums="187f504c3f26d15b96cdc5b682d3487a31cf124475160b7fe5dce727d5d6ec5de5a58d09535adb62a1a95b3030fb62951b2cc0eca860eb03c66a48042cea8819  Module-Build-XSUtil-0.19.tar.gz"
