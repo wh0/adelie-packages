@@ -32,16 +32,18 @@
  #if HAVE(QOS_CLASSES)
      pthread_attr_set_qos_class_np(&attr, QOS_CLASS_USER_INITIATED, 0);
  #endif
---- qtwebkit-5.212.0-alpha2/Source/JavaScriptCore/runtime/Options.h.old	2017-06-04 15:16:05.000000000 -0500
-+++ qtwebkit-5.212.0-alpha2/Source/JavaScriptCore/runtime/Options.h	2018-09-04 22:29:51.050000000 -0500
+--- qtwebkit-5.212.0-alpha2/Source/JavaScriptCore/runtime/Options.h.old	2017-06-04 20:16:05.000000000 +0000
++++ qtwebkit-5.212.0-alpha2/Source/JavaScriptCore/runtime/Options.h	2018-09-26 03:02:39.700000000 +0000
 @@ -112,9 +112,9 @@
      \
      v(bool, reportMustSucceedExecutableAllocations, false, nullptr) \
      \
 -    v(unsigned, maxPerThreadStackUsage, 4 * MB, nullptr) \
-+    v(unsigned, maxPerThreadStackUsage, 1 * MB, nullptr) \
-     v(unsigned, reservedZoneSize, 128 * KB, nullptr) \
-     v(unsigned, errorModeReservedZoneSize, 64 * KB, nullptr) \
+-    v(unsigned, reservedZoneSize, 128 * KB, nullptr) \
+-    v(unsigned, errorModeReservedZoneSize, 64 * KB, nullptr) \
++    v(unsigned, maxPerThreadStackUsage, 512 * KB, nullptr) \
++    v(unsigned, reservedZoneSize, 32 * KB, nullptr) \
++    v(unsigned, errorModeReservedZoneSize, 16 * KB, nullptr) \
      \
      v(bool, crashIfCantAllocateJITMemory, false, nullptr) \
      v(unsigned, jitMemoryReservationSize, 0, "Set this number to change the executable allocation size in ExecutableAllocatorFixedVMPool. (In bytes.)") \
