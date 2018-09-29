@@ -16,17 +16,18 @@ builddir="$srcdir"/lgi-$pkgver
 
 build() {
 	cd "$builddir"
-	make PREFIX=/usr LUA_CFLAGS="$(pkg-config --cflags lua)"
+	make PREFIX=/usr LUA_VERSION="5.3" \
+		LUA_CFLAGS="$(pkg-config --cflags lua)"
 }
 
 check() {
-        cd "$builddir"
+	cd "$builddir"
 	make check
 }
 
 package() {
 	cd "$builddir"
-	make install PREFIX=/usr DESTDIR="$pkgdir"
+	make install PREFIX=/usr LUA_VERSION="5.3" DESTDIR="$pkgdir"
 	
 	mkdir -p "$pkgdir"/usr/share/doc/lua-lgi
 	cp -r docs/* samples "$pkgdir"/usr/share/doc/lua-lgi/
