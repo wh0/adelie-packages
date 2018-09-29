@@ -9,11 +9,11 @@ arch="all"
 license="MIT"
 options="!check" # checks require dbus
 depends=""
-makedepends="glib-dev gobject-introspection-dev libffi-dev"
+makedepends="glib-dev gobject-introspection-dev libffi-dev lua5.3-dev"
 subpackages="$pkgname-doc"
 source="lgi-$pkgver.tar.gz::https://github.com/pavouk/lgi/archive/$pkgver.tar.gz"
-
 builddir="$srcdir"/lgi-$pkgver
+
 build() {
 	cd "$builddir"
 	make PREFIX=/usr LUA_CFLAGS="$(pkg-config --cflags lua)"
@@ -21,7 +21,7 @@ build() {
 
 check() {
         cd "$builddir"
-	make -C "$srcdir"/build-$_i check
+	make check
 }
 
 package() {
