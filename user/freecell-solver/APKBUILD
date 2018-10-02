@@ -7,10 +7,9 @@ pkgdesc="Library for solving card games"
 url="http://fc-solve.shlomifish.org/"
 arch="all"
 license="MIT"
-depends=""
-depends_dev=""
-makedepends="$depends_dev perl gperf python3 py3-random2"
-install=""
+depends="python3"
+makedepends="gperf perl perl-task-freecellsolver-testing python3 py3-random2"
+checkdepends="gmp-dev libtap-dev perl-dev py3-cffi the_silver_searcher valgrind"
 subpackages="$pkgname-dev $pkgname-doc"
 source="http://fc-solve.shlomifish.org/downloads/fc-solve/freecell-solver-$pkgver.tar.xz"
 
@@ -21,13 +20,14 @@ build() {
 	fi
 	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
-		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DBUILD_SHARED_LIBS=True \
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		${CMAKE_CROSSOPTS}
-	make
+	# The build system generates header files; jobs >1 may cause failures
+	# because .h don't exist yet.
+	make -j1
 }
 
 check() {
