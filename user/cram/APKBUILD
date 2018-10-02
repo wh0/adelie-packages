@@ -1,0 +1,31 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=cram
+pkgver=0.6
+pkgrel=0
+pkgdesc="Functional testing framework for command line applications"
+url="https://bitheap.org/cram/"
+arch="noarch"
+license="GPL-2.0-only"
+depends="python3"
+makedepends=""
+subpackages=""
+source="https://bitheap.org/cram/cram-$pkgver.tar.gz"
+builddir="$srcdir/cram-$pkgver"
+
+build() {
+	cd "$builddir"
+	python3 setup.py build
+}
+
+check() {
+	cd "$builddir"
+	python3 setup.py -q test
+}
+
+package() {
+	cd "$builddir"
+	python3 setup.py install --prefix=/usr --root="$pkgdir"
+}
+
+sha512sums="502f2531c0c813ad849720d8e3c134e9e12a94bd4be065a2410c6d0adce102c35b42e42a35dbc3c6c6327e3dc0fa98ccb94ca490c706d5f3639f80cceed74d4c  cram-0.6.tar.gz"
