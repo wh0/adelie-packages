@@ -1,18 +1,17 @@
 # Contributor: Christian Kampka <christian@kampka.net>
 # Maintainer: 
 pkgname=po4a
-pkgver=0.51
-pkgrel=1
-_dlid=4214
+pkgver=0.54
+pkgrel=0
 pkgdesc="Tools for helping translation of documentation"
-url="https://po4a.alioth.debian.org"
+url="https://po4a.org"
 arch="noarch"
-options="!check"  # comments changed format, it fails
+options="!check"  # massive incompetence
 license="GPL-2.0-only"
-depends="perl gettext-tiny"
+depends="perl gettext-tiny perl-sgmls perl-unicode-linebreak"
 makedepends="docbook-xsl perl-module-build diffutils"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://alioth.debian.org/frs/download.php/file/${_dlid}/${pkgname}-${pkgver}.tar.gz"
+source="https://github.com/mquinson/po4a/releases/download/v$pkgver/po4a-$pkgver.tar.gz"
 
 build() {
 	cd "$builddir"
@@ -32,4 +31,4 @@ package() {
 	find ${pkgdir} -name .packlist -o -name perllocal.pod -delete
 }
 
-sha512sums="dd4ecf4eab59c41466b11828b7a4e5e06cfa8b8a188f808b05ef5aa163ba463ebf44485225c4bbdefcdd42b56d5956d9bc96c34dba12557f098723b7edde18b6  po4a-0.51.tar.gz"
+sha512sums="5d97a169c73bcb872247599af477ecca9112b9ff576dfb93a2aa06b9891464a1837d799304f1a3ea8344ad46a4529ec19568584b7914761deccc09a9099e3130  po4a-0.54.tar.gz"
