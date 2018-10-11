@@ -1,18 +1,16 @@
-From 4ed9e0630eafd839c9b22e8ed56ecacccc913bdf Mon Sep 17 00:00:00 2001
+From 72a9bf3841f3c07db121f6d41ccd448d73aa1c01 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Sun, 16 Sep 2018 16:38:48 +0000
-Subject: [PATCH 24/28] Ignore broken and non-applicable tests
+Subject: [PATCH 25/29] Ignore broken and non-applicable tests
 
-long-linker-command-lines: takes more than 10 minutes to run
-nil-enum: GDB output changed in a questionable way
+long-linker-command-lines: takes >10 minutes to run (but still passes)
 sparc-struct-abi: no sparc target
 sysroot-crates-are-unstable: can't run rustc without rpath
 ---
  src/test/codegen/sparc-struct-abi.rs                            | 1 +
- src/test/debuginfo/nil-enum.rs                                  | 2 +-
  src/test/run-make-fulldeps/long-linker-command-lines/Makefile   | 1 -
  src/test/run-make-fulldeps/sysroot-crates-are-unstable/Makefile | 2 +-
- 4 files changed, 3 insertions(+), 3 deletions(-)
+ 3 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/src/test/codegen/sparc-struct-abi.rs b/src/test/codegen/sparc-struct-abi.rs
 index d3b7a5cd59..5e0f94cdf9 100644
@@ -26,19 +24,6 @@ index d3b7a5cd59..5e0f94cdf9 100644
  #![feature(no_core, lang_items)]
  #![no_core]
  
-diff --git a/src/test/debuginfo/nil-enum.rs b/src/test/debuginfo/nil-enum.rs
-index 94377421c0..bce2b98447 100644
---- a/src/test/debuginfo/nil-enum.rs
-+++ b/src/test/debuginfo/nil-enum.rs
-@@ -10,7 +10,7 @@
- 
- // LLDB can't handle zero-sized values
- // ignore-lldb
--
-+// ignore-test
- 
- // compile-flags:-g
- // gdb-command:run
 diff --git a/src/test/run-make-fulldeps/long-linker-command-lines/Makefile b/src/test/run-make-fulldeps/long-linker-command-lines/Makefile
 index 5876fbc94b..e9f5c33b77 100644
 --- a/src/test/run-make-fulldeps/long-linker-command-lines/Makefile
