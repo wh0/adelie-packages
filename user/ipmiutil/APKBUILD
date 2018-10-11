@@ -13,9 +13,17 @@ subpackages="$pkgname-dev $pkgname-doc $pkgname-openrc"
 source="https://downloads.sourceforge.net/project/ipmiutil/ipmiutil-$pkgver.tar.gz
 	ipmiutil-3.0.7-fix-sha256.patch"
 
+prepare() {
+	cd "$builddir"
+	default_prepare
+	update_config_sub
+}
+
 build() {
 	cd "$builddir"
 	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		--libdir=/usr/lib \
