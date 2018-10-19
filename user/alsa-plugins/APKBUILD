@@ -1,7 +1,7 @@
 # Contributor: Taner Tas <taner76@gmail.com>
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=alsa-plugins
-pkgver=1.1.6
+pkgver=1.1.7
 pkgrel=0
 pkgdesc="Advanced Linux Sound Architecture (ALSA) plugins"
 url="https://www.alsa-project.org/main/index.php/Main_Page"
@@ -34,25 +34,36 @@ package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" -name '*.la' -type f -delete
+	rm "$pkgdir"/etc/alsa/conf.d/*.conf
 }
 
 lavcrate() {
 	pkgdesc="FFmpeg samplerate conversion plugins for ALSA"
-	mkdir -p "$subpkgdir"/usr/lib/alsa-lib/
-	mv "$pkgdir"/usr/lib/alsa-lib/*lavcrate* "$subpkgdir"/usr/lib/alsa-lib/
+	mkdir -p "$subpkgdir"/usr/lib/alsa-lib/ \
+		"$subpkgdir"/usr/share/alsa/alsa.conf.d/
+	mv "$pkgdir"/usr/lib/alsa-lib/*lavrate* "$subpkgdir"/usr/lib/alsa-lib/
+	mv "$pkgdir"/usr/share/alsa/alsa.conf.d/*rate-lav* \
+		"$subpkgdir"/usr/share/alsa/alsa.conf.d/
 }
 
 pulse() {
 	pkgdesc="PulseAudio support for ALSA-only applications"
-	mkdir -p "$subpkgdir"/usr/lib/alsa-lib/
+	mkdir -p "$subpkgdir"/usr/lib/alsa-lib/ \
+		"$subpkgdir"/usr/share/alsa/alsa.conf.d/
 	mv "$pkgdir"/usr/lib/alsa-lib/*pulse.so "$subpkgdir"/usr/lib/alsa-lib/
-	mv "$pkgdir"/usr/share "$subpkgdir"/usr/
+	mv "$pkgdir"/usr/share/alsa/alsa.conf.d/*pulse* \
+		"$subpkgdir"/usr/share/alsa/alsa.conf.d/
+	mv "$pkgdir"/etc/alsa/conf.d/*pulse* \
+		"$subpkgdir"/usr/share/alsa/alsa.conf.d/
 }
 
 a52() {
 	pkgdesc="S16 linear sound format to A52 compressed format for SPDIF output"
-	mkdir -p "$subpkgdir"/usr/lib/alsa-lib/
+	mkdir -p "$subpkgdir"/usr/lib/alsa-lib/ \
+		"$subpkgdir"/usr/share/alsa/alsa.conf.d/
 	mv "$pkgdir"/usr/lib/alsa-lib/*a52.so "$subpkgdir"/usr/lib/alsa-lib/
+	mv "$pkgdir"/usr/share/alsa/alsa.conf.d/*a52* \
+		"$subpkgdir"/usr/share/alsa/alsa.conf.d/
 }
 
-sha512sums="f01633cd7166a2fba4c5b4d5d786b5a2122f6a810f5b5b7209c42033759d116a4515174e7ee57973d5de716be88a246d733dc5a2daf92b72377c274b04db401b  alsa-plugins-1.1.6.tar.bz2"
+sha512sums="c3bb22ec3c5a167fb246cfc94131d53800e321b486ab743c3395a9d91dee0ff9703f6e4a2feaea5a4ee42a7e486d835d48ab880c784c5c34bb4eb5e9ded06d8e  alsa-plugins-1.1.7.tar.bz2"
