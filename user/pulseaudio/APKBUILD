@@ -3,7 +3,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=pulseaudio
 pkgver=12.2
-pkgrel=0
+pkgrel=1
 pkgdesc="A featureful, general-purpose sound server"
 url="https://www.freedesktop.org/wiki/Software/PulseAudio"
 pkgusers="pulse"
@@ -91,6 +91,7 @@ bluez() {
 
 alsa() {
 	pkgdesc="PulseAudio ALSA support"
+	install_if="$pkgname=$pkgver-r$pkgrel alsa-lib"
 	mkdir -p "$subpkgdir"/usr/lib/pulse-$pkgver/modules
 	mv "$pkgdir"/usr/lib/pulse-$pkgver/modules/*alsa*.so \
 		"$subpkgdir"/usr/lib/pulse-$pkgver/modules/
