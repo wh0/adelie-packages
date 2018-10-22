@@ -56,10 +56,24 @@ check() {
 }
 
 package() {
+	local _dir _file
 	cd "$builddir"/build
 
 	make DESTDIR="$pkgdir" install
 	install -m 644 lib/libclang.a "$pkgdir"/usr/lib
+
+	# mozilla will never be happy
+	mkdir -p "$pkgdir"/usr/lib/llvm$_llvmver/bin
+	mkdir -p "$pkgdir"/usr/lib/llvm$_llvmver/lib
+	for _dir in bin lib; do
+		pushd "$pkgdir"/usr/$_dir
+		for _file in *; do
+			[ -f $_file ] || continue
+			ln -s "../../../$_dir/$_file" \
+				"$pkgdir"/usr/lib/llvm$_llvmver/$_dir/$_file
+		done
+		popd
+	done
 }
 
 static() {
