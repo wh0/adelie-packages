@@ -6,12 +6,11 @@ pkgver=4.3.0
 pkgrel=0
 pkgdesc="More routines for operating on iterables, beyond itertools"
 url="https://pypi.org/project/more-itertools"
-options="!check"  # Circular dependency with py3-pytest. Passes on x86_64
 arch="noarch"
+# Certified net clean
 license="MIT"
-depends="python3"
+depends="python3 py3-six"
 makedepends=""
-#checkdepends="py3-tox"
 source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/m/$_pkgname/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
@@ -22,7 +21,7 @@ build() {
 
 check() {
 	cd "$builddir"
-	tox -e py36
+	python3 -m unittest discover -v
 }
 
 package() {

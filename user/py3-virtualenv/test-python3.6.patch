@@ -72,3 +72,25 @@
  import os, sys
  
  expected_site_packages = os.path.join(os.environ['TESTENV'], 'lib','python%s' % sys.version[:3], 'site-packages')
+--- virtualenv-16.0.0/setup.py	2018-05-16 19:36:07.000000000 -0400
++++ virtualenv-16.0.0/setup.py	2018-10-22 20:56:04.691681656 -0400
+@@ -33,7 +33,7 @@ try:
+         },
+         'zip_safe': False,
+         'cmdclass': {'test': PyTest},
+-        'tests_require': ['pytest', 'mock'],
++        'tests_require': ['pytest'],
+     }
+ except ImportError:
+     from distutils.core import setup
+--- virtualenv-16.0.0/tests/test_virtualenv.py	2018-05-16 19:36:07.000000000 -0400
++++ virtualenv-16.0.0/tests/test_virtualenv.py	2018-10-22 20:56:38.771682266 -0400
+@@ -7,7 +7,7 @@ import tempfile
+ import pytest
+ import platform  # noqa
+ 
+-from mock import patch, Mock
++from unittest.mock import patch, Mock
+ 
+ 
+ def test_version():
