@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=umbrello
 pkgver=18.08.2
-pkgrel=0
+pkgrel=1
 pkgdesc="Software modelling tool and code generator"
 url="https://umbrello.kde.org/"
 arch="all"
@@ -14,7 +14,9 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtsvg-dev kconfig-dev
 	kcrash-dev kdoctools-dev kiconthemes-dev kdelibs4support-dev kio-dev
 	ktexteditor-dev kwindowsystem-dev kwidgetsaddons-dev kxmlgui-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/umbrello-$pkgver.tar.xz"
+source="https://download.kde.org/stable/applications/$pkgver/src/umbrello-$pkgver.tar.xz
+	hax.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -42,4 +44,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="55941afe05b72085aefac3604ac9a9023f46149e5aad0784fa14942907c21009fb20919750a969abb8c398bcb2f99f3e23e3b91eed06f0cb5a8897563aaa52b8  umbrello-18.08.2.tar.xz"
+sha512sums="55941afe05b72085aefac3604ac9a9023f46149e5aad0784fa14942907c21009fb20919750a969abb8c398bcb2f99f3e23e3b91eed06f0cb5a8897563aaa52b8  umbrello-18.08.2.tar.xz
+fcbe03a49d5420bf17383e5e6d4bac4377c1abfcafacea20ac37409457471537067efe3236647fb3570abfa410a4a3870b1638bb1ef880a24e6f60e2b189a562  hax.patch"
