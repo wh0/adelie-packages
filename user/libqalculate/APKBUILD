@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libqalculate
-pkgver=2.6.2
+pkgver=2.8.0
 pkgrel=0
 pkgdesc="Library implementing a powerful, versatile desktop calculator"
 url="https://qalculate.github.io/"
@@ -12,7 +12,9 @@ depends=""
 depends_dev="gmp-dev mpfr-dev"
 makedepends="$depends_dev curl-dev icu-dev intltool libxml2-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang qalc"
-source="https://github.com/Qalculate/libqalculate/releases/download/v$pkgver/libqalculate-$pkgver.tar.gz"
+source="https://github.com/Qalculate/libqalculate/releases/download/v$pkgver/libqalculate-$pkgver.tar.gz
+	without-readline.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -42,4 +44,5 @@ qalc() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr/
 }
 
-sha512sums="cf7acdfba786ec8c3b9c07a89e605b2f021d63d43dde3f36081e54a0a4826f5f2b0bf9092ec69a3a34ae5aca229d1330c84c786dfdf3869bde6e8d07457e8f93  libqalculate-2.6.2.tar.gz"
+sha512sums="4e38b2086850b7f4ce4de0061232ac36bcdb83f0be3c6d412183087b2c7f94955b08054ad572a1f0dabff732cb82ee41c387eb906209ccadba6477cc019a3e72  libqalculate-2.8.0.tar.gz
+9bedf6666a761411ab95add94fd1936864d3f1b6d0aeff4e304f272b7fcd2aec07f830f3bb27956bf792b2b5069fd9e20c7d920d3903e4d89be163b6f1ea2474  without-readline.patch"
