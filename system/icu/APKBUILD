@@ -1,20 +1,20 @@
 # Contributor: Sergey Lukin <sergej.lukin@gmail.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=icu
-pkgver=62.1
+pkgver=63.1
 
 # convert x.y.z to x_y_z
 _ver=${pkgver//./_}
 
-pkgrel=3
+pkgrel=0
 pkgdesc="International Components for Unicode library"
 url="http://www.icu-project.org/"
 arch="all"
 license="ICU"
 subpackages="$pkgname-static $pkgname-dev $pkgname-doc $pkgname-libs"
-depends=
+depends=""
 checkdepends="diffutils"
-makedepends=
+makedepends=""
 source="http://download.icu-project.org/files/icu4c/${pkgver}/${pkgname}4c-$_ver-src.tgz
 	icu-60.2-always-use-utf8.patch
 	"
@@ -78,16 +78,11 @@ package() {
 		"$pkgdir"/usr/share/licenses/icu/license.html
 }
 
-libs() {
-	default_libs
-	replaces="icu"
-}
-
 static() {
 	pkgdesc="$pkgdesc (Static libraries)"
 	mkdir -p "$subpkgdir"/usr/lib
 	mv "$pkgdir"/usr/lib/*.a "$subpkgdir"/usr/lib/
 }
 
-sha512sums="8295f2754fb6907e2cc8f515dccca05530963b544e89a2b8e323cd0ddfdbbe0c9eba8b367c1dbc04d7bb906b66b1003fd545ca05298939747c832c9d4431cf2a  icu4c-62_1-src.tgz
+sha512sums="9ab407ed840a00cdda7470dcc4c40299a125ad246ae4d019c4b1ede54781157fd63af015a8228cd95dbc47e4d15a0932b2c657489046a19788e5e8266eac079c  icu4c-63_1-src.tgz
 f86c62422f38f6485c58d4766e629bab69e4b0e00fa910854e40e7db1ace299152eaefa99ae2fbab7465e65d3156cbea7124612defa60680db58ab5c34d6262f  icu-60.2-always-use-utf8.patch"
