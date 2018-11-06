@@ -1,14 +1,14 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=usbutils
 pkgver=010
-pkgrel=0
+pkgrel=1
 pkgdesc="USB utilities"
 url="http://linux-usb.sourceforge.net/"
 arch="all"
 license="GPL-2.0+ AND GPL-2.0-only"
 subpackages="$pkgname-doc"
-depends="hwdata-usb"
-makedepends="libusb-dev eudev-dev"
+depends="hwids-udev"
+makedepends="eudev-dev libusb-dev"
 source="https://mirrors.kernel.org/pub/linux/utils/usb/usbutils/$pkgname-$pkgver.tar.xz
 	hwdata.patch
 	"
@@ -19,9 +19,7 @@ build() {
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
-		--datadir=/usr/share/hwdata \
-		--disable-usbids \
-		--disable-zlib
+		--datadir=/usr/share/hwdata
 	make
 }
 
