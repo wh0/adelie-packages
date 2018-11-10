@@ -1,33 +1,19 @@
-From 763b30d1e146fc04f7de2a8b1d6b17dcd94e3e0f Mon Sep 17 00:00:00 2001
+From c83f072f61eb7034f415eab21b094c6936bed2a4 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Mon, 10 Sep 2018 01:35:35 +0000
-Subject: [PATCH 16/29] Add powerpc-unknown-linux-musl target
+Subject: [PATCH 07/24] Add powerpc-unknown-linux-musl target
 
 ---
- src/bootstrap/native.rs                       |  1 +
  src/librustc_target/spec/mod.rs               |  1 +
  .../spec/powerpc_unknown_linux_musl.rs        | 34 +++++++++++++++++++
- src/tools/build-manifest/src/main.rs          |  1 +
- 4 files changed, 37 insertions(+)
+ 2 files changed, 35 insertions(+)
  create mode 100644 src/librustc_target/spec/powerpc_unknown_linux_musl.rs
 
-diff --git a/src/bootstrap/native.rs b/src/bootstrap/native.rs
-index 18c3dba233..7c32b8b546 100644
---- a/src/bootstrap/native.rs
-+++ b/src/bootstrap/native.rs
-@@ -634,6 +634,7 @@ impl Step for Openssl {
-             "mipsel-unknown-linux-musl" => "linux-mips32",
-             "powerpc-unknown-linux-gnu" => "linux-ppc",
-             "powerpc-unknown-linux-gnuspe" => "linux-ppc",
-+            "powerpc-unknown-linux-musl" => "linux-ppc",
-             "powerpc-unknown-netbsd" => "BSD-generic32",
-             "powerpc64-unknown-linux-gnu" => "linux-ppc64",
-             "powerpc64le-unknown-linux-gnu" => "linux-ppc64le",
 diff --git a/src/librustc_target/spec/mod.rs b/src/librustc_target/spec/mod.rs
-index c5d21cdc46..f09e5a7465 100644
+index 3c68b5a7ab..2e396b99e0 100644
 --- a/src/librustc_target/spec/mod.rs
 +++ b/src/librustc_target/spec/mod.rs
-@@ -272,6 +272,7 @@ supported_targets! {
+@@ -297,6 +297,7 @@ supported_targets! {
      ("mipsel-unknown-linux-gnu", mipsel_unknown_linux_gnu),
      ("powerpc-unknown-linux-gnu", powerpc_unknown_linux_gnu),
      ("powerpc-unknown-linux-gnuspe", powerpc_unknown_linux_gnuspe),
@@ -75,18 +61,6 @@ index 0000000000..48340da514
 +        options: base,
 +    })
 +}
-diff --git a/src/tools/build-manifest/src/main.rs b/src/tools/build-manifest/src/main.rs
-index 83b2895e1d..7659d24f47 100644
---- a/src/tools/build-manifest/src/main.rs
-+++ b/src/tools/build-manifest/src/main.rs
-@@ -86,6 +86,7 @@ static TARGETS: &'static [&'static str] = &[
-     "mipsel-unknown-linux-musl",
-     "powerpc-unknown-linux-gnu",
-     "powerpc-unknown-linux-gnuspe",
-+    "powerpc-unknown-linux-musl",
-     "powerpc64-unknown-linux-gnu",
-     "powerpc64le-unknown-linux-gnu",
-     "powerpc64le-unknown-linux-musl",
 -- 
 2.18.0
 

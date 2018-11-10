@@ -1,7 +1,7 @@
-From d8c25e109fbf44a3dc18ae0ea8da50cc6ee6b312 Mon Sep 17 00:00:00 2001
+From c2de5d142209be7fca8024ba82911ee180d861d0 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Mon, 17 Sep 2018 02:09:10 +0000
-Subject: [PATCH 27/29] Move debugger scripts to /usr/share/rust
+Subject: [PATCH 23/24] Move debugger scripts to /usr/share/rust
 
 ---
  src/bootstrap/dist.rs | 2 +-
@@ -10,10 +10,10 @@ Subject: [PATCH 27/29] Move debugger scripts to /usr/share/rust
  3 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/src/bootstrap/dist.rs b/src/bootstrap/dist.rs
-index c6b39a52ae..ca21e87c9d 100644
+index 2d94704fda..809d16fa0e 100644
 --- a/src/bootstrap/dist.rs
 +++ b/src/bootstrap/dist.rs
-@@ -575,7 +575,7 @@ impl Step for DebuggerScripts {
+@@ -584,7 +584,7 @@ impl Step for DebuggerScripts {
      fn run(self, builder: &Builder) {
          let host = self.host;
          let sysroot = self.sysroot;
@@ -23,7 +23,7 @@ index c6b39a52ae..ca21e87c9d 100644
          let cp_debugger_script = |file: &str| {
              builder.install(&builder.src.join("src/etc/").join(file), &dst, 0o644);
 diff --git a/src/etc/rust-gdb b/src/etc/rust-gdb
-index 6835d6aa90..dbdee6af31 100755
+index 743952a5be..71694ddb87 100755
 --- a/src/etc/rust-gdb
 +++ b/src/etc/rust-gdb
 @@ -14,7 +14,7 @@ set -e
@@ -36,17 +36,17 @@ index 6835d6aa90..dbdee6af31 100755
  # Run GDB with the additional arguments that load the pretty printers
  # Set the environment variable `RUST_GDB` to overwrite the call to a
 diff --git a/src/etc/rust-lldb b/src/etc/rust-lldb
-index f70ab65bce..621546bd3f 100755
+index 6ed8210349..f115587ce1 100755
 --- a/src/etc/rust-lldb
 +++ b/src/etc/rust-lldb
-@@ -33,7 +33,7 @@ trap "rm -f $TMPFILE; exit" INT TERM EXIT
- RUSTC_SYSROOT=`rustc --print sysroot`
+@@ -35,7 +35,7 @@ display the contents of local variables!"
+ fi
  
- # Write the LLDB script to the tempfile
--echo "command script import \"$RUSTC_SYSROOT/lib/rustlib/etc/lldb_rust_formatters.py\"" >> $TMPFILE
-+echo "command script import \"$RUSTC_SYSROOT/share/rust/lldb_rust_formatters.py\"" >> $TMPFILE
- echo "type summary add --no-value --python-function lldb_rust_formatters.print_val -x \".*\" --category Rust" >> $TMPFILE
- echo "type category enable Rust" >> $TMPFILE
+ # Prepare commands that will be loaded before any file on the command line has been loaded
+-script_import="command script import \"$RUSTC_SYSROOT/lib/rustlib/etc/lldb_rust_formatters.py\""
++script_import="command script import \"$RUSTC_SYSROOT/share/rust/lldb_rust_formatters.py\""
+ category_definition="type summary add --no-value --python-function lldb_rust_formatters.print_val -x \".*\" --category Rust"
+ category_enable="type category enable Rust"
  
 -- 
 2.18.0

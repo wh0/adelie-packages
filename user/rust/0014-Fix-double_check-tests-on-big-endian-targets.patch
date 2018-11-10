@@ -1,22 +1,22 @@
-From 55549ca3d760200dc6037fecc7e5b8816558c5b1 Mon Sep 17 00:00:00 2001
+From 2a347ba6131fa5b1eedb3236fe25a6ca25842e19 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
-Date: Sun, 16 Sep 2018 16:37:58 +0000
-Subject: [PATCH 21/29] Fix double_check tests on big-endian targets
+Date: Sun, 16 Sep 2018 18:27:56 +0000
+Subject: [PATCH 14/24] Fix double_check tests on big-endian targets
 
 Since the enums get optimized down to 1 byte long, the bits
 set in the usize member don't align with the enums on big-endian
 machines. Avoid this issue by shrinking the integer member to the
 same size as the enums.
 ---
- src/test/ui/const-eval/double_check.rs      | 8 ++++----
- src/test/ui/const-eval/double_check2.rs     | 8 ++++----
- src/test/ui/const-eval/double_check2.stderr | 4 ++--
+ src/test/ui/consts/const-eval/double_check.rs      | 8 ++++----
+ src/test/ui/consts/const-eval/double_check2.rs     | 8 ++++----
+ src/test/ui/consts/const-eval/double_check2.stderr | 4 ++--
  3 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/src/test/ui/const-eval/double_check.rs b/src/test/ui/const-eval/double_check.rs
+diff --git a/src/test/ui/consts/const-eval/double_check.rs b/src/test/ui/consts/const-eval/double_check.rs
 index 81f6e7ddd2..76f9276c05 100644
---- a/src/test/ui/const-eval/double_check.rs
-+++ b/src/test/ui/const-eval/double_check.rs
+--- a/src/test/ui/consts/const-eval/double_check.rs
++++ b/src/test/ui/consts/const-eval/double_check.rs
 @@ -21,12 +21,12 @@ enum Bar {
  union Union {
      foo: &'static Foo,
@@ -34,10 +34,10 @@ index 81f6e7ddd2..76f9276c05 100644
  )};
  
  fn main() {}
-diff --git a/src/test/ui/const-eval/double_check2.rs b/src/test/ui/const-eval/double_check2.rs
+diff --git a/src/test/ui/consts/const-eval/double_check2.rs b/src/test/ui/consts/const-eval/double_check2.rs
 index b661ee9247..701632362c 100644
---- a/src/test/ui/const-eval/double_check2.rs
-+++ b/src/test/ui/const-eval/double_check2.rs
+--- a/src/test/ui/consts/const-eval/double_check2.rs
++++ b/src/test/ui/consts/const-eval/double_check2.rs
 @@ -19,12 +19,12 @@ enum Bar {
  union Union {
      foo: &'static Foo,
@@ -55,10 +55,10 @@ index b661ee9247..701632362c 100644
  )};
  
  fn main() {}
-diff --git a/src/test/ui/const-eval/double_check2.stderr b/src/test/ui/const-eval/double_check2.stderr
-index 2a0a674e23..d0f44a627b 100644
---- a/src/test/ui/const-eval/double_check2.stderr
-+++ b/src/test/ui/const-eval/double_check2.stderr
+diff --git a/src/test/ui/consts/const-eval/double_check2.stderr b/src/test/ui/consts/const-eval/double_check2.stderr
+index 2102587734..78a112304e 100644
+--- a/src/test/ui/consts/const-eval/double_check2.stderr
++++ b/src/test/ui/consts/const-eval/double_check2.stderr
 @@ -2,8 +2,8 @@ error[E0080]: this static likely exhibits undefined behavior
    --> $DIR/double_check2.rs:25:1
     |
@@ -68,7 +68,7 @@ index 2a0a674e23..d0f44a627b 100644
 +LL | |     Union { u8: &BAR }.foo,
 +LL | |     Union { u8: &BAR }.bar,
  LL | | )};
-    | |___^ type validation failed: encountered 5 at (*.1).TAG, but expected something in the range 42..=99
+    | |___^ type validation failed: encountered invalid enum discriminant 5 at .1.<deref>
     |
 -- 
 2.18.0

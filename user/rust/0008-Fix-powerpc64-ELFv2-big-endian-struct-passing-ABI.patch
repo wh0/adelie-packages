@@ -1,7 +1,7 @@
-From c99f30986f8486cc24dda5630b685dd932d510d4 Mon Sep 17 00:00:00 2001
+From 5dbfa6690a13f6959e81082e45c5bf8218239069 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Sun, 16 Sep 2018 16:34:15 +0000
-Subject: [PATCH 18/29] Fix powerpc64 ELFv2 big-endian struct-passing ABI
+Subject: [PATCH 08/24] Fix powerpc64 ELFv2 big-endian struct-passing ABI
 
 The requirements here are not "ELFv1" requirements, but big-endian
 requirements, as the extension or non-extension of the argument is
@@ -10,15 +10,15 @@ Parameter passing in the ELFv2 ABI needs these same transformations.
 Since this code makes no difference on little-endian machines, simplify
 it to use the same code path everywhere.
 ---
- src/librustc_target/abi/call/powerpc64.rs | 36 ++++++++++-------------
+ src/librustc_target/abi/call/powerpc64.rs | 29 ++++++++++-------------
  src/librustc_target/abi/mod.rs            |  2 +-
- 2 files changed, 17 insertions(+), 21 deletions(-)
+ 2 files changed, 13 insertions(+), 18 deletions(-)
 
 diff --git a/src/librustc_target/abi/call/powerpc64.rs b/src/librustc_target/abi/call/powerpc64.rs
-index 4851b25fe7..9e616c034e 100644
+index 0c5ec77a39..934d2b1138 100644
 --- a/src/librustc_target/abi/call/powerpc64.rs
 +++ b/src/librustc_target/abi/call/powerpc64.rs
-@@ -76,7 +76,9 @@ fn classify_ret_ty<'a, Ty, C>(cx: C, ret: &mut ArgType<'a, Ty>, abi: ABI)
+@@ -75,7 +75,9 @@ fn classify_ret_ty<'a, Ty, C>(cx: C, ret: &mut ArgType<'a, Ty>, abi: ABI)
      let size = ret.layout.size;
      let bits = size.bits();
      if bits <= 128 {
@@ -29,7 +29,7 @@ index 4851b25fe7..9e616c034e 100644
              Reg::i8()
          } else if bits <= 16 {
              Reg::i16()
-@@ -111,22 +113,15 @@ fn classify_arg_ty<'a, Ty, C>(cx: C, arg: &mut ArgType<'a, Ty>, abi: ABI)
+@@ -110,22 +112,15 @@ fn classify_arg_ty<'a, Ty, C>(cx: C, arg: &mut ArgType<'a, Ty>, abi: ABI)
      }
  
      let size = arg.layout.size;
@@ -61,22 +61,8 @@ index 4851b25fe7..9e616c034e 100644
      };
  
      arg.cast_to(Uniform {
-@@ -139,9 +134,10 @@ pub fn compute_abi_info<'a, Ty, C>(cx: C, fty: &mut FnType<'a, Ty>)
-     where Ty: TyLayoutMethods<'a, C> + Copy,
-           C: LayoutOf<Ty = Ty, TyLayout = TyLayout<'a, Ty>> + HasDataLayout + HasTargetSpec
- {
--    let abi = match cx.target_spec().target_env {
--        "musl" => ELFv2,
--        _ => match cx.data_layout().endian {
-+    let abi = if cx.target_spec().target_env == "musl" {
-+        ELFv2
-+    } else {
-+        match cx.data_layout().endian {
-             Endian::Big => ELFv1,
-             Endian::Little => ELFv2
-         }
 diff --git a/src/librustc_target/abi/mod.rs b/src/librustc_target/abi/mod.rs
-index dac4738e2b..35b1ceb967 100644
+index 5c4cd849f8..bdbc592b6b 100644
 --- a/src/librustc_target/abi/mod.rs
 +++ b/src/librustc_target/abi/mod.rs
 @@ -214,7 +214,7 @@ impl<'a> HasDataLayout for &'a TargetDataLayout {

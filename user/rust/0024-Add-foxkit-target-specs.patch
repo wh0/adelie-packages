@@ -1,7 +1,7 @@
-From 2a651859050ef1826fd1dd15e2bb272a67c03438 Mon Sep 17 00:00:00 2001
+From 0a6fb2cbb5ca1a9a07bcd426e0ec81975fe16682 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Mon, 17 Sep 2018 02:29:06 +0000
-Subject: [PATCH 28/29] Add foxkit target specs
+Subject: [PATCH 24/24] Add foxkit target specs
 
 ---
  src/bootstrap/native.rs                       | 10 ++++++--
@@ -21,10 +21,10 @@ Subject: [PATCH 28/29] Add foxkit target specs
  create mode 100644 src/librustc_target/spec/x86_64_foxkit_linux_musl.rs
 
 diff --git a/src/bootstrap/native.rs b/src/bootstrap/native.rs
-index 186ef75189..9122eeb785 100644
+index a0329910be..f1ee4ed882 100644
 --- a/src/bootstrap/native.rs
 +++ b/src/bootstrap/native.rs
-@@ -652,6 +652,12 @@ impl Step for Openssl {
+@@ -685,6 +685,12 @@ impl Step for Openssl {
              "x86_64-unknown-linux-gnux32" => "linux-x32",
              "x86_64-unknown-linux-musl" => "linux-x86_64",
              "x86_64-unknown-netbsd" => "BSD-x86_64",
@@ -37,7 +37,7 @@ index 186ef75189..9122eeb785 100644
              _ => panic!("don't know how to configure OpenSSL for {}", target),
          };
          configure.arg(os);
-@@ -666,7 +672,7 @@ impl Step for Openssl {
+@@ -699,7 +705,7 @@ impl Step for Openssl {
              configure.arg("-fomit-frame-pointer");
          }
          // OpenSSL ships incompatible ELFv1 ABI assembly code
@@ -46,7 +46,7 @@ index 186ef75189..9122eeb785 100644
              configure.arg("no-asm");
          }
          if target == "sparc64-unknown-netbsd" {
-@@ -681,7 +687,7 @@ impl Step for Openssl {
+@@ -714,7 +720,7 @@ impl Step for Openssl {
          // Make PIE binaries
          // Non-PIE linker support was removed in Lollipop
          // https://source.android.com/security/enhancements/enhancements50
@@ -139,13 +139,13 @@ index 0000000000..e0284d96e6
 +    Ok(base)
 +}
 diff --git a/src/librustc_target/spec/mod.rs b/src/librustc_target/spec/mod.rs
-index 94aa07abb6..1187afbb60 100644
+index 9ee761fd51..0ee10e3d33 100644
 --- a/src/librustc_target/spec/mod.rs
 +++ b/src/librustc_target/spec/mod.rs
-@@ -375,6 +375,13 @@ supported_targets! {
-     ("armv7-unknown-cloudabi-eabihf", armv7_unknown_cloudabi_eabihf),
-     ("i686-unknown-cloudabi", i686_unknown_cloudabi),
-     ("x86_64-unknown-cloudabi", x86_64_unknown_cloudabi),
+@@ -414,6 +414,13 @@ supported_targets! {
+     ("riscv32imac-unknown-none-elf", riscv32imac_unknown_none_elf),
+ 
+     ("aarch64-unknown-none", aarch64_unknown_none),
 +
 +    ("aarch64-foxkit-linux-musl", aarch64_foxkit_linux_musl),
 +    ("armv7-foxkit-linux-musleabihf", armv7_foxkit_linux_musleabihf),
