@@ -21,4 +21,11 @@ _src_etc_profile
 export EDITOR=${EDITOR:-/usr/bin/vim}
 export PAGER=${PAGER:-/usr/bin/less}
 
+if [ -d /etc/zprofile.d ]; then
+  for i in /etc/zprofile.d/*.zsh; do
+    [ -r $i ] && . $i
+  done
+  unset i
+fi
+
 unset -f _src_etc_profile
