@@ -3,9 +3,9 @@
 # Contributor: Jeizsm <jeizsm@gmail.com>
 # Maintainer: Samuel Holland <samuel@sholland.org>
 pkgname=rust
-pkgver=1.29.2
+pkgver=1.30.1
 _bootcargover=0.30.0
-_bootver=1.29.1
+_bootver=1.29.2
 _llvmver=6
 pkgrel=0
 pkgdesc="The Rust Programming Language"
@@ -44,35 +44,32 @@ source="https://static.rust-lang.org/dist/rustc-$pkgver-src.tar.xz
 	https://distfiles.adelielinux.org/source/rust/cargo-$_bootcargover-$CBUILD.tar.xz
 	https://distfiles.adelielinux.org/source/rust/rust-std-$_bootver-$CBUILD.tar.xz
 	https://distfiles.adelielinux.org/source/rust/rustc-$_bootver-$CBUILD.tar.xz
-	0001-Require-static-native-libraries-when-linking-static-.patch
-	0002-Don-t-pass-CFLAGS-to-the-C-compiler.patch
-	0003-Fix-LLVM-build.patch
-	0004-test-sysroot-crates-are-unstable-Fix-test-when-rpath.patch
+	0001-Don-t-pass-CFLAGS-to-the-C-compiler.patch
+	0002-Fix-LLVM-build.patch
+	0003-Allow-rustdoc-to-work-when-cross-compiling-on-musl.patch
+	0004-Require-static-native-libraries-when-linking-static-.patch
 	0005-Remove-nostdlib-and-musl_root-from-musl-targets.patch
 	0006-Prefer-libgcc_eh-over-libunwind-for-musl.patch
-	0007-runtest-Fix-proc-macro-tests-on-musl-hosts.patch
-	0008-Allow-rustdoc-to-work-when-cross-compiling-on-musl.patch
-	0009-Add-missing-OpenSSL-configurations-for-musl-targets.patch
-	0010-test-linkage-visibility-dlsym-only-sees-exported-sym.patch
-	0011-test-invalid_const_promotion-Accept-SIGTRAP-as-a-val.patch
-	0015-flock-Fix-F_SETLK-F_SETLKW-on-32-bit-O_LARGEFILE.patch
-	0016-Add-powerpc-unknown-linux-musl-target.patch
-	0017-Use-the-ELFv2-ABI-on-powerpc64-musl.patch
-	0018-Fix-powerpc64-ELFv2-big-endian-struct-passing-ABI.patch
-	0019-Add-powerpc64-unknown-linux-musl-target.patch
-	0020-run-pass-const-endianness-negate-before-to_le.patch
-	0021-Fix-double_check-tests-on-big-endian-targets.patch
-	0022-x.py-Use-python3-instead-of-python.patch
-	0023-test-target-feature-gate-Only-run-on-relevant-target.patch
-	0024-test-use-extern-for-plugins-Don-t-assume-multilib.patch
-	0025-Ignore-broken-and-non-applicable-tests.patch
-	0026-Link-stage-2-tools-dynamically-to-libstd.patch
-	0027-Move-debugger-scripts-to-usr-share-rust.patch
-	0028-Add-foxkit-target-specs.patch
+	0007-Add-powerpc-unknown-linux-musl-target.patch
+	0008-Fix-powerpc64-ELFv2-big-endian-struct-passing-ABI.patch
+	0009-Use-the-ELFv2-ABI-on-powerpc64-musl.patch
+	0010-Add-powerpc64-unknown-linux-musl-target.patch
+	0011-Add-missing-OpenSSL-configurations-for-musl-targets.patch
+	0012-rustc_data_structures-use-libc-types-constants-in-fl.patch
+	0013-runtest-Fix-proc-macro-tests-on-musl-hosts.patch
+	0014-Fix-double_check-tests-on-big-endian-targets.patch
+	0015-test-invalid_const_promotion-Accept-SIGTRAP-as-a-val.patch
+	0016-test-linkage-visibility-Ensure-symbols-are-visible-t.patch
+	0017-x.py-Use-python3-instead-of-python.patch
+	0018-test-target-feature-gate-Only-run-on-relevant-target.patch
+	0019-test-use-extern-for-plugins-Don-t-assume-multilib.patch
+	0020-test-sysroot-crates-are-unstable-Fix-test-when-rpath.patch
+	0021-Ignore-broken-and-non-applicable-tests.patch
+	0022-Link-stage-2-tools-dynamically-to-libstd.patch
+	0023-Move-debugger-scripts-to-usr-share-rust.patch
+	0024-Add-foxkit-target-specs.patch
 	0030-liblibc-linkage.patch
-	0031-liblibc-0163a7ce20b5.patch
-	0035-rand-5b9e5c39d857.patch
-	0036-rand-checksums.patch
+	0031-liblibc-1b130d4c349d.patch
 	0040-rls-atomics.patch
 	"
 builddir="$srcdir/rustc-$pkgver-src"
@@ -305,37 +302,34 @@ _mv() {
 	mkdir -p "$dest"
 	mv "$@"
 }
-sha512sums="d8fa9501764348ace8f60f2069bcd016925abe56c8bbc2b87fb52ff796e4bc7284c1fccbb1671416437bb82fde7d9240eeae875d6099914e27e75cfe050e2d38  rustc-1.29.2-src.tar.xz
-bd1fd3694947fc192419dab1e1e314fb5a9d7266715b5765dd1766507a234b6ad93bd097f531d560adc8b9f71534f53c440e6986e63b322319fcd0c24325d979  cargo-0.30.0-powerpc64-foxkit-linux-musl.tar.xz
-d6ce24de73131702b623e8a146435526457b6d766fe6192df7471f1942119a6396b85121ce2250da3c3ec21b44aaff316e5c0387796654129d074d29d60a25b2  rust-std-1.29.1-powerpc64-foxkit-linux-musl.tar.xz
-b649fc30dee7510f656c53f3a5737a66d59726e24be7085134504f0202a899e549274df417c814487e5fbd8bbb69470411c9ed770dbc37af15a99a63f913a508  rustc-1.29.1-powerpc64-foxkit-linux-musl.tar.xz
-a242a6cdc95ecfa402e1457bc9e3b98305b8a5bcb5f54904807382cc98720e2a8fd16cee311edba84eb64129c591a58ed1f70798269832ccf19f1af79efe8b70  0001-Require-static-native-libraries-when-linking-static-.patch
-2b2dc29d31351e21e10808a0223b8b43d3804f0fbef6a97d6016958bb982850d0a63b73f1133ca4e70ad5c5901a3357c279e40a5c60379eb8ac070a9fb78a203  0002-Don-t-pass-CFLAGS-to-the-C-compiler.patch
-6f291642e2ce0cbe57e5354d4eff2745b651b3308771fd122edcb75ff7b809a34ee98c5ab2b64699b60e6be1007a383b29e0f991a9539f85a4c6c19e239c7654  0003-Fix-LLVM-build.patch
-4f1a716e22126d65f4b32be6210293a32e54c3b4c8655097962e2d0d44c1b976cb923fc99dbf8d6487541518e9c8ed73d3d2efb6da3b881513d8243808de7adf  0004-test-sysroot-crates-are-unstable-Fix-test-when-rpath.patch
-7ff0c4cfc040f47b9dcf28d64bbcdf45d674bbd3a05e7d3646474044e0713d80d878d8cc39dd5029cd6f7c2c6d53c08ea445eacf147ccf14de1d729bf6a83734  0005-Remove-nostdlib-and-musl_root-from-musl-targets.patch
-f1b9d68d4685db660b6c09cfa5ce0f818a3146e458973b942ac7991cfdd849976da7bc4e7245b9aa0ace498b51c9dbe9def3f2ffc277f52d2883f8b8fd0c47ef  0006-Prefer-libgcc_eh-over-libunwind-for-musl.patch
-14cd3ff8d3e1d41014008ec8da958b72383c5fab6066d4dd21f4c02043fbea9ef159a1a76b718ec54c135fe971c7269d88b9703692706d23ed409022b0e57221  0007-runtest-Fix-proc-macro-tests-on-musl-hosts.patch
-e7de9eec874e08d3aaaa1389ed827ccb201659f792d4b64bf430a1b972b1d1f793fb14131d60df92d84af35da01eee4d59f6b8f631acfef95284688cde45fe04  0008-Allow-rustdoc-to-work-when-cross-compiling-on-musl.patch
-8c2cbe4c0a99c38e4c7f05b30d396acfbe0511c06b433a468c35477cda73e77a4a0d61f809465d29e92bf3960dc25d5d860d28c79be42ac25f336aea40a24881  0009-Add-missing-OpenSSL-configurations-for-musl-targets.patch
-38085c8f79a3fda0f31cc733044c50fdfb1bff82da4f4cb40f280bf0924c53cfb1fab31a8345e40ae2960f1c1b495570d8219c9c9958db4da184f7120e07a4ad  0010-test-linkage-visibility-dlsym-only-sees-exported-sym.patch
-93faeccf86b7920d48aba11e3345459e828a47a2b709ac65bc1ed71ef928ae18539040390f394c58fadbe0f44459248018c3cf0b0ac64aedd0f27a5ae866d69e  0011-test-invalid_const_promotion-Accept-SIGTRAP-as-a-val.patch
-c2208400ee5a9f0f7b7897effe536f5937e05c0c4214f5974194ef8c41fc3013ca5224594add1b9fb83f50c9372bd659b7a34442fc3462d43fe8fe6dbdceb1ad  0015-flock-Fix-F_SETLK-F_SETLKW-on-32-bit-O_LARGEFILE.patch
-157b6e658ad39d01a7bcee16de5a7b4cb0c8a95a55ace9ca24ac499dee343db7de5d7455443f868cd02f612ef9f6787001ee8e53d8b046304d451507e25ca7ce  0016-Add-powerpc-unknown-linux-musl-target.patch
-2f353c5e29e00f9e8f28b6c9010b204138a6913565674afd40ab79f2b434ed8af8296d2fe92459c103eb6262579466c44be2280e5ec46e129855fcb06f314e32  0017-Use-the-ELFv2-ABI-on-powerpc64-musl.patch
-c63ce49e7041991e78921d4b6f36e037fbcf478eb30a8590fbb0349bc55ead4639ebf95f8d90d7d572244dbf14f74471c192cc2c7dd020fb8f274e885f130c29  0018-Fix-powerpc64-ELFv2-big-endian-struct-passing-ABI.patch
-96d6473a9a1aed1df0911da4583ff8377ecf9cea920aaeafdbf4f4db652027e2937e1108eb21aafc044c0b45a6cd1f152393c5fa527cdabd4ce4e70f69fe15c6  0019-Add-powerpc64-unknown-linux-musl-target.patch
-133f2b57e351dd6a75ac3abe3d980c3e1e40af4cdfe7fc4a05ed3e45029ae69ab979db7edb2b890742c107120f436404fc720e20df52fd9d5ff14d22a7d82aa4  0020-run-pass-const-endianness-negate-before-to_le.patch
-652420d7bdc9be4e6136577e375e9b43f7c4086b3f0c1b4739c7eb6303c7826df84f40da7811618f296edcf712357e4b046e477b748605d066ab6d8015c6a619  0021-Fix-double_check-tests-on-big-endian-targets.patch
-7eb0c8eb095ca0201b26444b275005a89921731e87fb7a82d3d46215f14acc8b987134288955fc90f9d419ebe0cb26e09589906aa954bcbe229e25b737c64c7d  0022-x.py-Use-python3-instead-of-python.patch
-231d37dcd04787300a38122f1482b616970e070a4a87349aeaf5ec9f7d15563feeaa88be9cfc0863640b22596f5c2e2acfe7f9b22e43e6f1ee90f3b4730e746b  0023-test-target-feature-gate-Only-run-on-relevant-target.patch
-b6c34f9982d6f5b59acc716391a63f922accf69bdcf2631ab57ce3279a62e1874bceb7d0707fdd5290a17ec88e948d803c567476f904f96b7e5d7a240a4ee53c  0024-test-use-extern-for-plugins-Don-t-assume-multilib.patch
-cf8d642afcfd27fbc8c982a27d7d09f6097f1d0bfb67251d3a51323bd86743f584ebbd1cb4a8e872bd7711610929aa4bd514a107956fb89dd14f6dc50e9bdd26  0025-Ignore-broken-and-non-applicable-tests.patch
-9b9f4625d0a56417fa72d58982e55449b8fb5ed103799327a9017976ddd8ec431e81f592d3f843927068bd0e68e8e5a589650f18fb37bd275100f17bb65a1560  0026-Link-stage-2-tools-dynamically-to-libstd.patch
-35fc80eb99d818f8d4c67a5dc72c1acc56a26b529b5a24cad7aa0d5ea4e872384c4eb07084caa3436140cdf377ed0bbcb920e40473a65f2ff90e3ddc1e20e390  0027-Move-debugger-scripts-to-usr-share-rust.patch
-b53bc78603b9953a7aecf947b32e209e56dc20f5a8d2d64b5a10c4c3a98c66500119851e49775f35e2ff9697ed7815894c39837f04dc59616f37c8d4be8448fe  0028-Add-foxkit-target-specs.patch
+sha512sums="e466db81b9a82239670c48b876dc7390fcdda28c6390308691ddf2e0c12a39b57bd5ddb18322d1b4cd58165f69a666c7d83bee6573049da3b94e401657459bf5  rustc-1.30.1-src.tar.xz
+0f7c92e69f15cb014a1a6c263df2d0675842db9a3789467aa0d8811130adb1ffb3e0a344cfb59c069f5aa0f99b1f2422536ec96064b71374a3077b3a2a02d0fa  cargo-0.30.0-powerpc64-foxkit-linux-musl.tar.xz
+95f447bd698177732f4105ddcf4e60d5695a4345f6eb49d5d49ff2402de6d28199ca1aba1a630088beee40b8063477bed4dd47532c53cbb72de3ee5687a9c689  rust-std-1.29.2-powerpc64-foxkit-linux-musl.tar.xz
+a140b9f524205a756192fed740492bbc01205ce77196dd44244752a99d8e6ede03cb9b8ef0d986e23ea882ebf24e773d6e426054c5840989379d81427ad37f07  rustc-1.29.2-powerpc64-foxkit-linux-musl.tar.xz
+4ffea7a1e90eed9a69630ea2724450ffc5012593050c0109fff45dc70aec6d5b215f52777d4ecb72a6a78e2ba7ac0bea9117b68adc0e729ae482749462f0a83a  0001-Don-t-pass-CFLAGS-to-the-C-compiler.patch
+e87a7ac69a007cc21cbdd6a8ec36003989803be55f1f96a5866ff07b113286ecc6fb9cec6614b1b5e63ca07b84d6c167b1e3d2bd1e104dab02d24597a176b31d  0002-Fix-LLVM-build.patch
+03c3edd924a8751407c41a9ab67b5d2848e56c5b3da3556d1f83b72d33e982c97dabbec36a8ab4f8ec22143efeb2c77fabc922c9b0f11fee02c6f04868d2d90b  0003-Allow-rustdoc-to-work-when-cross-compiling-on-musl.patch
+2a8b1f4d5f3ff49d74b2308cf8e4e6e04d0af0f9a7d29b3ae25c94c24ded7ce59f16b5277ec946f1a5fa61dcac857a897b63883d8f5ed753ba36f109498aee80  0004-Require-static-native-libraries-when-linking-static-.patch
+1c41ff8163119c49116a7c6a1e4934fcfac36ad6240672ebded65e04dd478d86cb2627f47ae0b7871435bf8b30844fa10caaec03d2d3d27313b777b7be22bc4e  0005-Remove-nostdlib-and-musl_root-from-musl-targets.patch
+58c14405cd27d3f825689d8df06f04cebf8b149132ede3317915059dbca2eb9599eb224105f4120a75df52bdc0e77a6412bf3a34f803752787c7bd3a25622046  0006-Prefer-libgcc_eh-over-libunwind-for-musl.patch
+8cfb9ce9bdbf5ff75e85780af202caa431408d362a8e1f3119975275e00dfa8dc5724146625dc04ad9c31bb061d141857f693e4fb7611330e42277faa9a0f83e  0007-Add-powerpc-unknown-linux-musl-target.patch
+b9f9cb032805614c7d30d426a8e1ce0d83658175bc1d173946673b614a3577abf89ae029a91ec8d55e77114fc45a48db4f750fd95294259f19ef1e60431ad8d7  0008-Fix-powerpc64-ELFv2-big-endian-struct-passing-ABI.patch
+c5b1315ac9c622d32e9721cb807971fada8187a097be9923f09556da4828aa780b51509a7d95b3f2debd91a1a4ea1ecd40c641f23b426a2586a2a48a78671280  0009-Use-the-ELFv2-ABI-on-powerpc64-musl.patch
+ed231ff4bfa3e4fd7dfb185f0af347ef6fe40d4c788ee38f064a8b6ebcb0767565a94cd4759664864b5c70508bd5e60008dde94b35d67a800baae118a351419c  0010-Add-powerpc64-unknown-linux-musl-target.patch
+5a32ed9c224765a44635ff88f9d1d071868b27417d1a60c1f9db40d1557d8152f8858c760cda638952aa2c13ffd412aac516833460975339de5d0b79345a4d2c  0011-Add-missing-OpenSSL-configurations-for-musl-targets.patch
+27f71d6849abb00a788326e28b01f92e238101b2cb9270275b6bd6042c38138fc92faf2ed9df1e3658ebb74686058ef748fdf9c6f211f38fa786355830552dba  0012-rustc_data_structures-use-libc-types-constants-in-fl.patch
+d3b595f6d4561594efa170ce737f9b330d540a617272baaf8f7a22494fc15bfbdb3b0bfc381a50995ac79d99fbf11a7f786ffa71f8d88701ba1b247a2bb5fd3a  0013-runtest-Fix-proc-macro-tests-on-musl-hosts.patch
+b8d62857b0260fe2566757686c9346245df2977aa8b09713e66f3d6626a5493fa23cbb80576627d4ce3b164ec6aabd2a3281c109a68bd5494a42a0fc1e786fe8  0014-Fix-double_check-tests-on-big-endian-targets.patch
+cd9c0ab80c111b7a30d1d7887e746ff095083a31570723bd316e1f2772303484cf18f418368205585d86e6f142b2e102d34131990fcc5af0010e2b10237911ad  0015-test-invalid_const_promotion-Accept-SIGTRAP-as-a-val.patch
+cd7894b166d230713e2bd55ffa8edcc91626170439e956ce87e0fead4ae80fcf20770a611f6ac0b0b5f12008f8d3d31bb36d708d7b970fb800d39b9056cd0f65  0016-test-linkage-visibility-Ensure-symbols-are-visible-t.patch
+fbed66fd91f86ab24315170003bdb15d083de41b284fc20ada5d26c71a11b60ee9d2040b1ce5688801d02a2c4f0b183bd02444f7f7265ed0070ac083e293b7b4  0017-x.py-Use-python3-instead-of-python.patch
+9a466ada691a3b05801bdfd6af3416817cc9bb9cc3018ec5bda47f7cbe2475f13b1928be5a34f919d34a1e304595c06a98ca337d259c17a2813a01ca38264734  0018-test-target-feature-gate-Only-run-on-relevant-target.patch
+841c6f67f01a3e0714ae46b3ab14de6bb072bf9fbdc10e9b58eb0b0102786cad5667356fafa51e03eadcf12c0f5efe85106ef1b325906a3a4cb6a009cacc6f34  0019-test-use-extern-for-plugins-Don-t-assume-multilib.patch
+e3f7b9d7b605156d14afc7e6012f0b19053eb4cf23d2f708860fb5de7390bb245910a03d844ba0dce933dddff8bac015361435cdfb8ce695687994344a2542c2  0020-test-sysroot-crates-are-unstable-Fix-test-when-rpath.patch
+34ba04178ddd3f8d632ff45a274b4a4352fdc867829aee9635bd26224c49728e7c46e683f814fce09b11d6e30e3739bc7098cb4bb48fa97785570cf19c763dd2  0021-Ignore-broken-and-non-applicable-tests.patch
+3e298b3040e5a5ae2ac794d375302d7277d59758101831ca3646c40f3eea42454a3a8793a2a41879dfdf623f63603815b0923209b0068170d63c9d28580c1228  0022-Link-stage-2-tools-dynamically-to-libstd.patch
+86be931b629a5212be2821c918d95753686afa5ac9923f234186bd460545d094c38d63c680aa32dd1f90ae2a477f06bbe4343fbfa6a3d02ad43e6bdd3d3f4f9f  0023-Move-debugger-scripts-to-usr-share-rust.patch
+5ce1947cdd51d5221c03fefe1d2bef8700b560a889e09ec7a3e7d906146111049864c9ed5688005e215a18f1102a01f3987db606d4a9a05ec83f1619d1d901e9  0024-Add-foxkit-target-specs.patch
 f94abe390798b968bccfba1c908ab5895220ed0d167314b790a9c28b10cac81fb2e3b08760b4e8551ad5a5d02cd052d3d0d647ad8f8634e97f4d3b0470a21c42  0030-liblibc-linkage.patch
-9b761388e3e7d4ac7ced81bf2572439724f4ce3190b49429b92249f4b858cc9bbb79d72e25365825cbd25cb9b3352c627dcc88cc643e5abeb917cf14755cab0b  0031-liblibc-0163a7ce20b5.patch
-94ee746f50ba3d88e409cd6b840a0995fa40d38e6a3c4a7e9fa32430242c492f35f6fb95ee22e0da6dba84f39dc83f0196a0921c5ec2bc602ea220b017c78be2  0035-rand-5b9e5c39d857.patch
-5e409a7e45afd2104e1bbbcedb0cc2a04b2c3838d820bb3dc6e879a3d4619f0cce562d2bf2b0c55b780375bf26f0d4d4d6b0acdac199e1c39b2d94543d35e017  0036-rand-checksums.patch
-9182408b7a87fc2f01dc12a36440e43a721f7693da00310806f6306e711c04b34d43b6ab348ae523656937f61389adb6a5a2b8ff46dec5424ad20c29652d4edf  0040-rls-atomics.patch"
+ba7b8c3504b7d24d6686d2dea2819d2def75c268848128a7beb63108f9a4e5610352ef5bdda7a9956193f0786c3bdd9ea39eedd6fe733e6243b08af36810ed24  0031-liblibc-1b130d4c349d.patch
+41ab9d6f361ee2fba267c9836c1a382dc86101d1bfb59cd942be8e8fc526ad65d845c9395cba7f760808d345d107f32e75af9057d67c450b8fbdd8a73636fb2e  0040-rls-atomics.patch"
