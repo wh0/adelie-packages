@@ -2,8 +2,8 @@
 # Contributor: Leonardo Arena <rnalrd@alpinelinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=tiff
-pkgver=4.0.9
-pkgrel=2
+pkgver=4.0.10
+pkgrel=0
 pkgdesc="Library to read, create, and manipulate TIFF image files"
 url="http://www.libtiff.org/"
 arch="all"
@@ -13,7 +13,6 @@ depends_dev="zlib-dev libjpeg-turbo-dev"
 makedepends="libtool autoconf automake $depends_dev"
 subpackages="$pkgname-doc $pkgname-dev $pkgname-tools"
 source="http://download.osgeo.org/libtiff/$pkgname-$pkgver.tar.gz
-	CVE-2017-18013.patch
 	"
 # secfixes:
 #   4.0.9-r1:
@@ -35,12 +34,6 @@ source="http://download.osgeo.org/libtiff/$pkgname-$pkgver.tar.gz
 #     - CVE-2017-7602
 #   4.0.7-r1:
 #     - CVE-2017-5225
-
-prepare() {
-	cd "$builddir"
-	update_config_sub
-	default_prepare
-}
 
 build() {
 	cd "$builddir"
@@ -71,5 +64,4 @@ tools() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr/
 }
 
-sha512sums="04f3d5eefccf9c1a0393659fe27f3dddd31108c401ba0dc587bca152a1c1f6bc844ba41622ff5572da8cc278593eff8c402b44e7af0a0090e91d326c2d79f6cd  tiff-4.0.9.tar.gz
-2baa66963302ff51e34774d6e0703f769ba1ca7f527456ae13ea230af69280e024440390df9b5a51776fc29cb6d2d40713431a2c2d98f29e50e3f8f5a7f4d73b  CVE-2017-18013.patch"
+sha512sums="d213e5db09fd56b8977b187c5a756f60d6e3e998be172550c2892dbdb4b2a8e8c750202bc863fe27d0d1c577ab9de1710d15e9f6ed665aadbfd857525a81eea8  tiff-4.0.10.tar.gz"
