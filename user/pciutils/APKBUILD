@@ -2,14 +2,14 @@
 # Maintainer: 
 pkgname=pciutils
 pkgver=3.6.2
-pkgrel=0
+pkgrel=1
 pkgdesc="PCI bus configuration space access library and tools"
 url="http://mj.ucw.cz/pciutils.html"
 arch="all"
 options="!check"  # No test suite.
 license="GPL-2.0-only"
-depends="hwdata-pci"
-makedepends="linux-headers"
+depends="hwids-pci"
+makedepends="eudev-dev kmod-dev linux-headers cmd:which"
 subpackages="$pkgname-doc $pkgname-dev $pkgname-libs"
 source="https://www.kernel.org/pub/software/utils/$pkgname/$pkgname-$pkgver.tar.gz
 	fix-linking-pci-malloc-Makefile.patch
@@ -33,15 +33,11 @@ package() {
 		SHARED=yes \
 		SHAREDIR="$pkgdir"/usr/share/hwdata \
 		MANDIR="$pkgdir"/usr/share/man \
-		install
+		install install-lib
 
-	install -d "$pkgdir"/usr/lib
-	ln -s libpci.so.${pkgver%%.*} "$pkgdir"/usr/lib/libpci.so
-	install -D -m 644 lib/libpci.pc "$pkgdir"/usr/lib/pkgconfig/libpci.pc
-	for i in config.h header.h pci.h types.h; do
-		install -D -m 644 lib/${i} "$pkgdir"/usr/include/pci/${i}
-	done
-
+	rm "$pkgdir"/usr/sbin/update-pciids
+	rm "$pkgdir"/usr/share/man/man8/update-pciids.8
+	rm -r "$pkgdir"/usr/share/hwdata
 }
 
 sha512sums="a9332f07755ab8af6ba99a5fa3cf739b0f3688276902673b9fe981955c4fa732c3d0ccaa150942ecaf4b263a10c2653f5454aa87492cac1dd805f33500fac489  pciutils-3.6.2.tar.gz
