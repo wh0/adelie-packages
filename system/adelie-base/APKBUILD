@@ -1,21 +1,20 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-base
-pkgver=0.9.0
-pkgrel=1
+pkgver=0.9.1
+pkgrel=0
 pkgdesc="The Adélie Linux Base System"
-url="http://adelielinux.org/"
+url="https://www.adelielinux.org/"
 arch="noarch"
 options="!check !fhs"
 license="NCSA"
 _core_depends="apk-tools adelie-keys musl-utils shadow
 	shimmy grep procps bash
-	coreutils diffutils findutils sharutils
+	coreutils diffutils findutils
 	util-linux net-tools
-	sysklogd
-	patch sed nvi psmisc less"
-depends="adelie-core debianutils libarchive-tools file zsh binutils
-	console-setup sysklogd man-db tzdata gettys-openrc"
+	nvi sed psmisc less tzdata"
+depends="adelie-core binutils console-setup debianutils file gettys-openrc
+	libarchive-tools man-db patch sed sharutils sysklogd zsh"
 makedepends=""
 makedepends_host="$depends"
 subpackages="adelie-core:core $pkgname-doc $pkgname-posix $pkgname-lsb dev-kit:devkit"
@@ -87,13 +86,13 @@ lsb() {
 }
 
 devkit() {
-	depends="build-tools fakeroot gzip libarchive-tools mawk xz"
+	depends="build-tools libarchive-tools"
 	pkgdesc="The Adélie Linux Development Kit"
 	mkdir -p "$subpkgdir"
 	return 0
 }
 
-sha512sums="6afa6750162d91d005fa1a0a789e06e9599be7063ed6847376c3b740a22afb273d405760f52249de233476c8b578c469a6e2d17b8f01d7f7ef8dd7b4fc5f9a4c  adelie-base-0.9.0.tar.xz
+sha512sums="be6f4375d4bc3f014b33a536c24c84ab288c6d3fb525a7a069723e8e522342ce6c6cd800417ada28ecb6f31550c73c12075e2e1eb9e7734fc0d37bb3e9471434  adelie-base-0.9.1.tar.xz
 37260d9315fd8d8b0df3dfb5bd3e1035a47ba1e43f33aa195e3feca6d169da282c1b067ef4603e7e9acaedbfef8b58cf490c00bdca444d43c9d570355ad29eac  group
 1288d9d1ee77e1159bacbc94a44b2ae9c6dff94c5001be6e560cd5859f86181c47341317025d4999bc7d57cfcebb7974804514d981b7bd66ffd00c5edaf5360c  passwd
 5b87e0c73e7d73715467b09c9c228b14abfdc1567b3d8a3e6ef86694a9d016c798c22411c9c8ccf41920fbe185199f6d6dbd45d4bceb6652ab4a7bea87c4fe51  addgroup
