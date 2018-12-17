@@ -1,0 +1,26 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+pkgname=aspell-dict-es
+pkgver=1.11
+_pkgver=$pkgver-2
+pkgrel=0
+pkgdesc="Spanish dictionaries for aspell"
+url="http://aspell.net"
+arch="noarch"
+options="!check" # no tests
+license="GPL-2.0-only"
+depends="aspell"
+makedepends="debianutils-which"
+source="ftp://ftp.gnu.org/gnu/aspell/dict/es/aspell6-es-$_pkgver.tar.bz2"
+builddir="$srcdir/aspell6-es-$_pkgver"
+
+build() {
+    cd "$builddir"
+    ./configure --vars DESTDIR="$pkgdir"
+}
+
+package() {
+    cd "$builddir"
+    make DESTDIR="$pkgdir" install
+}
+sha512sums="5d0159f24d6bff43db682a4beb25e82dd362c205acf7c9e0d728808c0e54a8a566befe26316f384099c72e6c429713f8ad7d2dc66a8f04a15e1d5a9cfe2290d8  aspell6-es-1.11-2.tar.bz2"
