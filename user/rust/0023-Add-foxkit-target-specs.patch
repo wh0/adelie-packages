@@ -1,10 +1,9 @@
-From 0a6fb2cbb5ca1a9a07bcd426e0ec81975fe16682 Mon Sep 17 00:00:00 2001
+From 8094b006c75c38ab0e5d44d9b5c12a973949e512 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Mon, 17 Sep 2018 02:29:06 +0000
-Subject: [PATCH 24/24] Add foxkit target specs
+Subject: [PATCH 23/23] Add foxkit target specs
 
 ---
- src/bootstrap/native.rs                       | 10 ++++++--
  .../spec/aarch64_foxkit_linux_musl.rs         | 21 +++++++++++++++++
  .../spec/armv7_foxkit_linux_musleabihf.rs     | 21 +++++++++++++++++
  .../spec/i586_foxkit_linux_musl.rs            | 23 +++++++++++++++++++
@@ -12,7 +11,7 @@ Subject: [PATCH 24/24] Add foxkit target specs
  .../spec/powerpc64_foxkit_linux_musl.rs       | 21 +++++++++++++++++
  .../spec/powerpc_foxkit_linux_musl.rs         | 23 +++++++++++++++++++
  .../spec/x86_64_foxkit_linux_musl.rs          | 21 +++++++++++++++++
- 8 files changed, 145 insertions(+), 2 deletions(-)
+ 7 files changed, 137 insertions(+)
  create mode 100644 src/librustc_target/spec/aarch64_foxkit_linux_musl.rs
  create mode 100644 src/librustc_target/spec/armv7_foxkit_linux_musleabihf.rs
  create mode 100644 src/librustc_target/spec/i586_foxkit_linux_musl.rs
@@ -20,41 +19,6 @@ Subject: [PATCH 24/24] Add foxkit target specs
  create mode 100644 src/librustc_target/spec/powerpc_foxkit_linux_musl.rs
  create mode 100644 src/librustc_target/spec/x86_64_foxkit_linux_musl.rs
 
-diff --git a/src/bootstrap/native.rs b/src/bootstrap/native.rs
-index a0329910be..f1ee4ed882 100644
---- a/src/bootstrap/native.rs
-+++ b/src/bootstrap/native.rs
-@@ -685,6 +685,12 @@ impl Step for Openssl {
-             "x86_64-unknown-linux-gnux32" => "linux-x32",
-             "x86_64-unknown-linux-musl" => "linux-x86_64",
-             "x86_64-unknown-netbsd" => "BSD-x86_64",
-+            "aarch64-foxkit-linux-musl" => "linux-aarch64",
-+            "armv7-foxkit-linux-musleabihf" => "linux-armv4",
-+            "i586-foxkit-linux-musl" => "linux-elf",
-+            "powerpc-foxkit-linux-musl" => "linux-ppc",
-+            "powerpc64-foxkit-linux-musl" => "linux-ppc64",
-+            "x86_64-foxkit-linux-musl" => "linux-x86_64",
-             _ => panic!("don't know how to configure OpenSSL for {}", target),
-         };
-         configure.arg(os);
-@@ -699,7 +705,7 @@ impl Step for Openssl {
-             configure.arg("-fomit-frame-pointer");
-         }
-         // OpenSSL ships incompatible ELFv1 ABI assembly code
--        if target == "powerpc64-unknown-linux-musl" {
-+        if target == "powerpc64-unknown-linux-musl" || target == "powerpc64-foxkit-linux-musl" {
-             configure.arg("no-asm");
-         }
-         if target == "sparc64-unknown-netbsd" {
-@@ -714,7 +720,7 @@ impl Step for Openssl {
-         // Make PIE binaries
-         // Non-PIE linker support was removed in Lollipop
-         // https://source.android.com/security/enhancements/enhancements50
--        if target == "i686-linux-android" {
-+        if target == "i686-linux-android" || target == "i586-foxkit-linux-musl" {
-             configure.arg("no-asm");
-         }
-         configure.current_dir(&obj);
 diff --git a/src/librustc_target/spec/aarch64_foxkit_linux_musl.rs b/src/librustc_target/spec/aarch64_foxkit_linux_musl.rs
 new file mode 100644
 index 0000000000..18ad2c2f31
@@ -139,7 +103,7 @@ index 0000000000..e0284d96e6
 +    Ok(base)
 +}
 diff --git a/src/librustc_target/spec/mod.rs b/src/librustc_target/spec/mod.rs
-index 9ee761fd51..0ee10e3d33 100644
+index f75c4940c6..d4e0f04144 100644
 --- a/src/librustc_target/spec/mod.rs
 +++ b/src/librustc_target/spec/mod.rs
 @@ -414,6 +414,13 @@ supported_targets! {
@@ -240,5 +204,5 @@ index 0000000000..801dd8d6f4
 +    Ok(base)
 +}
 -- 
-2.18.0
+2.19.2
 
