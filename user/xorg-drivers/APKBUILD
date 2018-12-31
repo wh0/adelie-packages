@@ -1,0 +1,21 @@
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=xorg-drivers
+pkgver=1.0
+pkgrel=0
+pkgdesc="Drivers for X.Org systems"
+url="https://www.X.Org/"
+arch="all"
+license="MIT"
+options="!check !dbg"  # Metapacakge
+subpackages=""
+depends="xf86-input-evdev xf86-input-libinput xf86-input-synaptics
+	xf86-video-ati xf86-video-fbdev xf86-video-nouveau"
+case $CTARGET_ARCH in
+	x86_64 | pmmx)
+		depends="$depends xf86-video-intel" ;;
+esac
+source=""
+
+package() {
+	mkdir -p $pkgdir
+}
