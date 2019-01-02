@@ -7,8 +7,8 @@ pkgdesc="100dpi Lucida Typewriter X11 font from Bigelow & Holmes"
 url="https://www.X.Org/"
 arch="noarch"
 license="Lucida"
-depends="encodings font-alias fontconfig"
-makedepends="bdftopcf font-util-dev mkfontdir util-macros"
+depends="encodings font-alias fontconfig mkfontdir"
+makedepends="bdftopcf font-util-dev util-macros"
 subpackages=""
 source="https://www.x.org/releases/individual/font/font-bh-lucidatypewriter-100dpi-$pkgver.tar.bz2"
 
@@ -38,6 +38,7 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
+	find "$pkgdir" -name fonts.dir -exec rm {} +
 }
 
 sha512sums="1862003c20aa7709ea07487a4326c619e2beb33b7069d644f438d64182b41a06039c69e2867921b4d12939612a4b8e1e1727fd15851aeab9a0361060183e3b0f  font-bh-lucidatypewriter-100dpi-1.0.3.tar.bz2"

@@ -5,10 +5,10 @@ pkgrel=3
 pkgdesc="Miscellaneous X11 fonts included with X.Org"
 url="https://www.X.Org/"
 arch="noarch"
-options="!check"  # Can't test fonts.
 license="Public-Domain"
-depends="encodings font-alias fontconfig"
-makedepends="bdftopcf font-util-dev mkfontdir mkfontscale util-macros"
+depends="encodings font-alias fontconfig mkfontdir mkfontscale"
+makedepends="bdftopcf font-util-dev util-macros"
+subpackages=""
 source="https://www.X.Org/releases/individual/font/$pkgname-$pkgver.tar.bz2"
 
 prepare() {
@@ -26,9 +26,15 @@ build() {
 	make
 }
 
+check() {
+	cd "$builddir"
+	make check
+}
+
 package() {
 	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
+	find "$pkgdir" -name fonts.dir -exec rm {} +
 }
 
 sha512sums="d0bf74142f9621746846ea7a6fe9ae298a303a09c65e05c7decb4f37b2f513a88d727bf3dc5a3566c30de83b83493f164be0118b41d704464f75700b55018c74  font-misc-misc-1.1.2.tar.bz2"

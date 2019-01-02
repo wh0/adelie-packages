@@ -13,8 +13,8 @@ arch="noarch"
 # [1]: https://fedoraproject.org/wiki/Legal_considerations_for_fonts
 # [2]: https://src.fedoraproject.org/cgit/rpms/xorg-x11-fonts.git/tree/xorg-x11-fonts.spec
 license="Utopia"
-depends="encodings font-alias fontconfig"
-makedepends="bdftopcf font-util-dev mkfontdir util-macros"
+depends="encodings font-alias fontconfig mkfontdir"
+makedepends="bdftopcf font-util-dev util-macros"
 subpackages=""
 source="https://www.x.org/releases/individual/font/font-adobe-utopia-100dpi-$pkgver.tar.bz2"
 
@@ -44,6 +44,7 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
+	find "$pkgdir" -name fonts.dir -exec rm {} +
 }
 
 sha512sums="fecb9a9bde99a82787d12779ea579c8696dcce168acd74b478a879ae24d421d5978d5f69da651e8ff3b25dca355960aaa19f69f2bf61e540464887e546a7b94b  font-adobe-utopia-100dpi-1.0.4.tar.bz2"

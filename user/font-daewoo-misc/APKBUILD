@@ -7,8 +7,8 @@ pkgdesc="X11 fonts from Daewoo"
 url="https://www.X.Org/"
 arch="noarch"
 license="X11"
-depends="encodings font-alias fontconfig"
-makedepends="bdftopcf mkfontdir util-macros"
+depends="encodings font-alias fontconfig mkfontdir"
+makedepends="bdftopcf util-macros"
 subpackages=""
 source="https://www.x.org/releases/individual/font/font-daewoo-misc-$pkgver.tar.bz2"
 
@@ -38,6 +38,7 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
+	find "$pkgdir" -name fonts.dir -exec rm {} +
 }
 
 sha512sums="7e97bc580f66a1316e366617d34e1dbefd576b47b9373ef34833aaaf2fdefc50befc2add5f038915db0b45fbdd56b77304a8a980bb72726479d429085c406f06  font-daewoo-misc-1.0.3.tar.bz2"

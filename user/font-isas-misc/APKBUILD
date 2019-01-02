@@ -7,8 +7,8 @@ pkgdesc="Chinese X11 fonts from Academia Sinica"
 url="https://www.X.Org/"
 arch="noarch"
 license="MIT"
-depends="encodings font-alias fontconfig"
-makedepends="bdftopcf mkfontdir util-macros"
+depends="encodings font-alias fontconfig mkfontdir"
+makedepends="bdftopcf util-macros"
 subpackages=""
 source="https://www.x.org/releases/individual/font/font-isas-misc-$pkgver.tar.bz2"
 
@@ -38,6 +38,7 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
+	find "$pkgdir" -name fonts.dir -exec rm {} +
 }
 
 sha512sums="be6fb1d2c53550a462d1ab010fa7ac913990e83a22d4580c93b8f1f087aa6caa0e46bc87debca2b13b10e5611bd2fe7f6b4240367fb24f59b37f68ffb0e2586b  font-isas-misc-1.0.3.tar.bz2"

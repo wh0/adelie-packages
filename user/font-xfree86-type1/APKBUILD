@@ -7,8 +7,8 @@ pkgdesc="Type 1 X11 fonts from the XFree86 project"
 url="https://www.X.Org/"
 arch="noarch"
 license="X11"
-depends="fontconfig"
-makedepends="mkfontdir mkfontscale util-macros"
+depends="fontconfig mkfontdir mkfontscale"
+makedepends="util-macros"
 subpackages=""
 source="https://www.x.org/releases/individual/font/font-xfree86-type1-$pkgver.tar.bz2"
 
@@ -38,6 +38,8 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
+	find "$pkgdir" -name fonts.dir -exec rm {} +
+	find "$pkgdir" -name fonts.scale -exec rm {} +
 }
 
 sha512sums="2b4afc6cbb7953f8ba4aab7862d16b7b988ea6a4df6de8d41c8340d35a1cd53d6fcc26479ff88189d1de9f42804e4f56d70e9dbd7e75820eab4ac6ae3a96840c  font-xfree86-type1-1.0.4.tar.bz2"
