@@ -3,7 +3,7 @@
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=ttf-noto-cjk
 pkgver=20170601
-pkgrel=0
+pkgrel=1
 pkgdesc="Noto fonts for Chinese, Japanese, and Korean"
 url="https://www.google.com/get/noto/help/cjk/"
 arch="noarch"
@@ -25,11 +25,11 @@ source="https://dev.sick.bike/$pkgname-$pkgver.tar.xz
 	"
 
 package() {
-	mkdir -p "$pkgdir"/usr/share/fonts/truetype/"$pkgname" \
+	mkdir -p "$pkgdir"/usr/share/fonts/"$pkgname" \
 		"$pkgdir"/etc/fonts/conf.d \
 		"$pkgdir"/etc/fonts/conf.avail
 
-	cp "$builddir"/*.ttc "$pkgdir"/usr/share/fonts/truetype/"$pkgname"
+	cp "$builddir"/*.ttc "$pkgdir"/usr/share/fonts/"$pkgname"
 
 	cp "$srcdir"/90-ttf-noto-cjk.conf "$pkgdir"/etc/fonts/conf.avail
 	cd "$pkgdir"/etc/fonts/conf.d
