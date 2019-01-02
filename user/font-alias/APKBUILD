@@ -1,18 +1,19 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=font-alias
 pkgver=1.0.3
-pkgrel=2
+pkgrel=3
 pkgdesc="Font alias definitions from X.Org"
 url="https://www.X.Org/"
 arch="noarch"
-license="unknown:BSD-Style"
+license="MIT"
 depends=""
 makedepends="util-macros"
 source="https://www.X.Org/releases/individual/font/$pkgname-$pkgver.tar.bz2"
 
 prepare() {
-	update_config_sub
+	cd "$builddir"
 	default_prepare
+	update_config_sub
 }
 
 build() {
@@ -20,8 +21,7 @@ build() {
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
-		--prefix=/usr \
-		--with-fontrootdir=/usr/share/fonts
+		--prefix=/usr
 	make
 }
 
