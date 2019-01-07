@@ -9,7 +9,7 @@ case $pkgver in
 	*.*) _v=$pkgver;;
 esac
 
-pkgrel=0
+pkgrel=1
 pkgdesc="Official Linux system management utilities"
 url="http://git.kernel.org/cgit/utils/util-linux/util-linux.git"
 arch="all"
@@ -43,8 +43,8 @@ prepare() {
 build() {
 	cd "$builddir"
 
-	# login utils are provided by shadow (with PAM) or busybox (no PAM) --nenolod
-	./configure \
+	# login utils are provided by shadow
+	LIBS="-lutmps -lskarnet" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--with-sysroot=$CBUILDROOT \
@@ -54,7 +54,6 @@ build() {
 		--disable-tls \
 		--disable-kill \
 		--disable-login \
-		--disable-last \
 		--disable-sulogin \
 		--disable-su \
 		--without-python
