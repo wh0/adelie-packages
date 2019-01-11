@@ -1,7 +1,7 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=icewm
-pkgver=1.4.2
+pkgver=1.5.1
 pkgrel=0
 pkgdesc="A window manager designed for speed, usability, and consistency"
 url="https://github.com/bbidulock/icewm"
@@ -10,14 +10,11 @@ options="!check" # no tests
 license="LGPL-2.0-only AND MirOS"
 depends=""
 makedepends="libxft-dev libxinerama-dev libxpm-dev libjpeg-turbo-dev
-	libxrandr-dev glib-dev fribidi-dev gdk-pixbuf-dev $depends_dev"
+	libxrandr-dev glib-dev fribidi-dev gdk-pixbuf-dev librsvg-dev
+	alsa-lib-dev libsndfile-dev libao-dev asciidoctor $depends_dev"
 install=""
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://github.com/bbidulock/icewm/releases/download/$pkgver/icewm-$pkgver.tar.bz2
-	guard-string-funcs.patch
-	portable-ylocale.patch
-	fix-globit.patch
-	"
+source="https://github.com/ice-wm/icewm/releases/download/$pkgver/icewm-$pkgver.tar.xz"
 
 prepare() {
 	default_prepare
@@ -47,7 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="0d227d75d2e3e6e5314eb0990375b85a34496e61e8b504ee023decb52b0c3a20bfd65c0d491b738d3742ddf3f21acfabfc8e4d43df51d137f568580b6c5ed0cd  icewm-1.4.2.tar.bz2
-07bbaff552d26828089d6c0aaa4a70d321c2e1b21a70545232c31b464281a857c267ba93b23d8267c4cc7e599067be6508554d2b9aea3aa2b18372c9bb7b4dfe  guard-string-funcs.patch
-d7389a2ee6627612280991765c9c4a3c3d8305624b28bef0aa9b7d8316fc4708bd8e32dc5777fb3abed61cec8546e905257fe1cdb6ad7e3da2c169e747199173  portable-ylocale.patch
-1cadda6a5ac03ebe7671e173af4bff43be9ba4680d015edf4222fd739b6d11c1d6b1ca058f6cf5c350d5bf7d587298a23e178b660d121c517e8bc551f3fec5aa  fix-globit.patch"
+sha512sums="e7329ccf87da5ad12402c70a3946303f58c76563d25319b9e8f6d153b34a67df0e17612874f8af3bea701b52d15168557842e8ffce0a5a255c59e67bd2022a01  icewm-1.5.1.tar.xz"
