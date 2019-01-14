@@ -12,9 +12,9 @@ makedepends="dbus-dev fontconfig-dev freetype-dev lcms2-dev libice-dev
 	libjpeg-turbo-dev libpaper-dev libpng-dev libx11-dev libxext-dev
 	libxt-dev tiff-dev zlib-dev"
 subpackages="$pkgname-doc"
-source="ftp://ftp.gnu.org/gnu/ghostscript/gnu-ghostscript-$pkgver.tar.xz"
-sha512sums="658f6ae14b29965c7959b9bd1463760d7fb03b35251446fc37101dbe7ee2866c74a0803e22b2f4488be3221d026578be1d6be7b562ff240036134fbf83edabf9  gnu-ghostscript-9.14.1.tar.xz"
-builddir="$srcdir/gnu-ghostscript-$pkgver"
+source="ftp://ftp.gnu.org/gnu/ghostscript/gnu-ghostscript-$pkgver.tar.xz
+	do-not-use-sprintf.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -38,3 +38,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
+sha512sums="658f6ae14b29965c7959b9bd1463760d7fb03b35251446fc37101dbe7ee2866c74a0803e22b2f4488be3221d026578be1d6be7b562ff240036134fbf83edabf9  gnu-ghostscript-9.14.1.tar.xz
+2c1d3a487ff7ee65855d3c587747bd8bf0f5a61ef30f4c84e6df237d6680a88ba72f328c7294eee0058eb69f770f3e539f29cb2ea4c55bcac98f22c5bd203020  do-not-use-sprintf.patch"
