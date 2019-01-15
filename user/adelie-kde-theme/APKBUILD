@@ -2,22 +2,27 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-kde-theme
 pkgver=1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="The Adélie Linux official KDE theme"
 url="https://adelielinux.org/"
 arch="noarch"
 options="!check"  # No test suite.
 license="NCSA"
-depends="corindon-red papirus-icons"
+depends="adelie-wallpapers papirus-icons"
 source="kdeglobals
-	kwinrc"
+	kscreenlockerrc
+	adelie-kde-theme.js
+	"
 builddir="$srcdir/"
 
 package() {
 	cd "$builddir"
-	install -D -m644 kwinrc "$pkgdir"/etc/xdg/kwinrc
-	install -m 644 kdeglobals "$pkgdir"/etc/xdg/kdeglobals
+	install -D -m644 kdeglobals "$pkgdir"/etc/xdg/kdeglobals
+	install -m644 kscreenlockerrc "$pkgdir"/etc/xdg/kscreenlockerrc
+	install -D -m644 adelie-kde-theme.js \
+		"$pkgdir"/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/adelie-kde-theme.js
 }
 
-sha512sums="f54683f11ff8fd800a936a2072626a5020d4519b7796a52a193be28a0961c64294441553ed14d7c91d12a336449e6735364509ac4f1bf8213af97d29708d4b4e  kdeglobals
-b889ed3b4e79cc4c073947042f10505ab044c4740fea2391e1d8dfec1aaff75e65420a2872a787b321e4862dded6b2f6aea806b5027ba86be2808f79786efe93  kwinrc"
+sha512sums="ed5dfa83a4d2f6b171b3a3238dea626b9ca9e1afd72ae026ef680a5eef0c3fff4aaf7c82f4bf394c26d002fde7517a4c842f9bdb9059107200d17f48e432b940  kdeglobals
+b94c261d2ce098af1c1856f92b20485167be4f59b66fd3a47379d339a21b4c7a9c274dca2964bbc5f2adff74e514eb73e988db749e22d35817f37b10303fecca  kscreenlockerrc
+05a4649938755b3b3c058d6a7507065e07ba29ac448d314db3fc93623008eb1903ae5bcc9c62d0b29b37dd0e85246bc2dbfc2792c69e0f387e99683275db09cd  adelie-kde-theme.js"
