@@ -1,25 +1,22 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=pidgin
 pkgver=2.13.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Multi-protocol instant messaging client"
 url="http://pidgin.im/"
 arch="all"
 license="GPL-2.0-only"
-depends=
+depends="gst-plugins-base"
 makedepends="gtk+-dev perl-dev libsm-dev startup-notification-dev gtkspell-dev
 	libxml2-dev libidn-dev gnutls-dev dbus-dev dbus-glib-dev gstreamer-dev
 	cyrus-sasl-dev ncurses-dev nss-dev tcl-dev tk-dev intltool
-	"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang
-	libpurple-oscar:_oscar
-	finch libpurple
-	"
+	gst-plugins-base-dev farstream-dev"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang finch libpurple"
 source="https://bitbucket.org/pidgin/main/downloads/$pkgname-$pkgver.tar.bz2"
 
 build() {
 	cd "$builddir"
-	LIBS="-ltinfo" ./configure \
+	LIBS="-lX11 -ltinfo" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -31,13 +28,14 @@ build() {
 		--disable-meanwhile \
 		--disable-nm \
 		--enable-perl \
+		--disable-python \
 		--disable-schemas-install \
 		--disable-screensaver \
 		--enable-tcl \
-		--disable-vv \
+		--enable-vv \
 		--enable-gstreamer \
 		--enable-gstreamer-interfaces \
-		--disable-farstream \
+		--enable-farstream \
 		--enable-cyrus-sasl \
 		--enable-nss
 	make
@@ -68,24 +66,6 @@ libpurple() {
 	mv "$pkgdir"/usr/lib/*purple* "$subpkgdir"/usr/lib/
 	mv "$pkgdir"/usr/share/purple "$pkgdir"/usr/share/sounds \
 		"$subpkgdir"/usr/share/
-}
-
-_mv_purple() {
-	pkgdesc="$1"
-	shift
-	mkdir -p "$subpkgdir"/usr/lib/purple-2/
-	for i; do
-		mv "$pkgdir"/usr/lib/purple-2/${i}.* \
-			"$subpkgdir"/usr/lib/purple-2/
-	done
-}
-
-_bonjour() {
-	_mv_purple "Bonjour (Zeroconf) plugin for libpurple" libbonjour
-}
-
-_oscar() {
-	_mv_purple "AIM and ICQ plugins for libpurple" liboscar libaim libicq
 }
 
 sha512sums="68b3d1eefee111544c7eb347386d0aea4f47c3e320d5963a4e0d833ed6af7b1be243a7bcd6a38c9234b58601d10a9aebf8541f1d97decfeca754fa78dc693047  pidgin-2.13.0.tar.bz2"
