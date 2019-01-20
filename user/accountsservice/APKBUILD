@@ -10,8 +10,10 @@ license="GPL-3.0+ AND GPL-2.0+"
 depends="dbus"
 makedepends="cmake dbus-dev glib-dev gobject-introspection-dev meson ninja
 	polkit-dev utmps-dev xmlto"
-subpackages="$pkgname-doc"
-source="https://www.freedesktop.org/software/accountsservice/accountsservice-$pkgver.tar.xz"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+source="https://www.freedesktop.org/software/accountsservice/accountsservice-$pkgver.tar.xz
+	disable-msgfmt
+	"
 
 build() {
 	cd "$builddir"
@@ -29,6 +31,7 @@ build() {
 	# msgfmt(1) XML error
 	cp data/org.freedesktop.accounts.policy.in \
 		output/data/org.freedesktop.accounts.policy
+	patch -Np1 < "$srcdir"/disable-msgfmt
 	ninja -C output
 }
 
@@ -42,4 +45,5 @@ package() {
 	DESTDIR="$pkgdir" ninja -C output install
 }
 
-sha512sums="5fbcccc286dba60efba905aa79b1b51a5478fe52bf2e256d40d9fc2d7a311aea4ce397365045659a4ef2ecb2cc079130fb1d0107749c3c906c394517056ac1c0  accountsservice-0.6.54.tar.xz"
+sha512sums="5fbcccc286dba60efba905aa79b1b51a5478fe52bf2e256d40d9fc2d7a311aea4ce397365045659a4ef2ecb2cc079130fb1d0107749c3c906c394517056ac1c0  accountsservice-0.6.54.tar.xz
+d3cd21c871f66359aae0b4688aeb5f31ba124579212350870540344a489299413a13ad4b66872a9fb549ed3b3664dfbadd03c9b20df3714cb4d26e3f2cf107ce  disable-msgfmt"
