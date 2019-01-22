@@ -4,7 +4,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=ffmpeg
 pkgver=4.1
-pkgrel=0
+pkgrel=1
 pkgdesc="Record, convert, and stream audio and video"
 url="https://ffmpeg.org/"
 arch="all"
@@ -12,11 +12,12 @@ license="GPL-2.0-only"
 options="!check textrels"  # Test suite requires proper licensing headers on all files,
 			   # which upstream does not provide.
 subpackages="$pkgname-dev $pkgname-doc $pkgname-libs"
-makedepends="gnutls-dev lame-dev libvorbis-dev xvidcore-dev zlib-dev libvdpau-dev
-	imlib2-dev libtheora-dev coreutils bzip2-dev perl-dev x264-dev
-	pulseaudio-dev sdl2-dev libxfixes-dev libva-dev alsa-lib-dev rtmpdump-dev
-	v4l-utils-dev yasm opus-dev x265-dev xz-dev freetype-dev speex-dev
-	ladspa-dev libcdio-dev libcdio-paranoia-dev wavpack-dev libwebp-dev"
+makedepends="alsa-lib-dev bzip2-dev freetype-dev gnutls-dev imlib2-dev
+	ladspa-dev lame-dev libcdio-dev libcdio-paranoia-dev libmodplug-dev
+	libtheora-dev libva-dev libvdpau-dev libvorbis-dev libwebp-dev
+	libxfixes-dev opus-dev perl-dev pulseaudio-dev rtmpdump-dev sdl2-dev
+	speex-dev v4l-utils-dev wavpack-dev x264-dev x265-dev xvidcore-dev
+	xz-dev yasm zlib-dev"
 source="https://ffmpeg.org/releases/ffmpeg-$pkgver.tar.xz
 	0001-libavutil-clean-up-unused-FF_SYMVER-macro.patch
 	"
@@ -54,6 +55,7 @@ build() {
 		--enable-gnutls \
 		--enable-gpl \
 		--enable-libmp3lame \
+		--enable-libmodplug \
 		--enable-librtmp \
 		--enable-libvorbis \
 		--disable-libvpx \
