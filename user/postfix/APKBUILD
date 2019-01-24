@@ -2,7 +2,7 @@
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=postfix
 pkgver=3.3.2
-pkgrel=0
+pkgrel=1
 pkgdesc="Mail server (MTA) that is Sendmail outside and Qmail inside"
 url="http://www.postfix.org/"
 arch="all"
@@ -12,8 +12,8 @@ depends=""
 makedepends="cyrus-sasl-dev db-dev icu-dev linux-pam-dev lmdb-dev openldap-dev
 	openssl-dev pcre-dev perl postgresql-dev sqlite-dev"
 install="$pkgname.pre-install"
-subpackages="$pkgname-doc $pkgname-ldap $pkgname-lmdb $pkgname-pgsql
-	$pkgname-sqlite"
+subpackages="$pkgname-doc $pkgname-ldap $pkgname-lmdb $pkgname-openrc
+	$pkgname-pgsql $pkgname-sqlite"
 pkgusers="postfix"
 pkggroups="postfix postdrop"
 source="http://www.namesdir.com/mirrors/postfix-release/official/postfix-$pkgver.tar.gz
@@ -52,12 +52,16 @@ package() {
 		!var/spool/postfix
 	EOF
 
+	chown -R root:postfix \
+		"$pkgdir"/var/lib/postfix
 	chown -R postfix:postfix \
-		"$pkgdir"/var/lib/postfix \
 		"$pkgdir"/var/spool/postfix
+	chgrp postdrop "$pkgdir"/var/spool/postfix/{public,maildrop}
 	chmod 0750 "$pkgdir"/var/lib/postfix
 	chgrp postdrop "$pkgdir"/usr/sbin/postdrop "$pkgdir"/usr/sbin/postqueue
 	chmod 2755 "$pkgdir"/usr/sbin/postdrop "$pkgdir"/usr/sbin/postqueue
+
+	install -D -m755 "$srcdir"/postfix.initd "$pkgdir"/etc/init.d/postfix
 }
 
 _database() {
