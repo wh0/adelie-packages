@@ -1,16 +1,18 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-runner
-pkgver=0.13.0
-pkgrel=1
+pkgver=0.14.0
+pkgrel=0
 pkgdesc="Qt-based application launcher for LXQt"
 url="https://lxqt.org"
 arch="all"
 license="LGPL-2.1+"
 depends=""
-makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.5.0 liblxqt-dev
-	muparser-dev kwindowsystem-dev menu-cache-dev lxqt-globalkeys-dev
-	qt5-qttools-dev qt5-qtsvg-dev"
+makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.6.0
+	liblxqt-dev>=${pkgver%.*}.0 lxqt-globalkeys-dev>=${pkgver%.*}.0
+	muparser-dev kwindowsystem-dev menu-cache-dev qt5-qttools-dev
+	qt5-qtsvg-dev"
+subpackages="$pkgname-doc"
 source="https://github.com/lxqt/lxqt-runner/releases/download/$pkgver/lxqt-runner-$pkgver.tar.xz"
 
 build() {
@@ -26,7 +28,6 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		-DPULL_TRANSLATIONS=False \
 		${CMAKE_CROSSOPTS} ..
 	make
 }
@@ -41,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="fed007134f252f10d215266005a03354f70960cbe77ad37bb00db27e0054b0c508e5dd15a07630525b134c2ecb7db2e36f6304c9cbff60dcf4c3831dd31641c7  lxqt-runner-0.13.0.tar.xz"
+sha512sums="862af180efbfa9be699bec16c6ab72520546922947e20465759bb1194ae3014459672ecd201a58e9e770828e2558b80a68b719afb9a71d7cb292beb614568970  lxqt-runner-0.14.0.tar.xz"

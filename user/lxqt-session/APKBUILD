@@ -1,15 +1,15 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-session
-pkgver=0.13.0
-pkgrel=1
+pkgver=0.14.0
+pkgrel=0
 pkgdesc="Session management utilities for LXQt"
 url="https://lxqt.org"
 arch="all"
 license="LGPL-2.1+"
 depends="xdg-user-dirs"
-makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.5.0 eudev-dev
-	liblxqt-dev>=0.12.0 qt5-qttools-dev kwindowsystem-dev"
+makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.6.0 eudev-dev
+	liblxqt-dev>=${pkgver%.*}.0 qt5-qttools-dev kwindowsystem-dev"
 subpackages="$pkgname-doc"
 source="https://github.com/lxde/lxqt-session/releases/download/$pkgver/lxqt-session-$pkgver.tar.xz"
 
@@ -26,7 +26,6 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		-DPULL_TRANSLATIONS=False \
 		${CMAKE_CROSSOPTS} ..
 	make
 }
@@ -43,4 +42,4 @@ package() {
 	rm "$pkgdir"/usr/share/man/man1/start*
 }
 
-sha512sums="3ab6161ee75340f823ec82d20ead9eacf7441fd675e2f8a295fc301187e027013c8a2a4e7ca1262795e9b07d3231dbab032363cadde3bf334865260142529316  lxqt-session-0.13.0.tar.xz"
+sha512sums="583a6249734571624ecf51d23b4f7b01caa601e1e776f3acb8b8f4d884e714c1664b95fa18bb4c420fe7ad208e2ffac9d942fc2196945e3df0fd3cc2027f6138  lxqt-session-0.14.0.tar.xz"
