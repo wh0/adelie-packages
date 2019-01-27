@@ -1,16 +1,16 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-globalkeys
-pkgver=0.13.0
-pkgrel=1
+pkgver=0.14.0
+pkgrel=0
 pkgdesc="Daemon and configuration utility for global shortcuts in LXQt"
 url="https://lxqt.org"
 arch="all"
 options="!check"  # No test suite.
 license="LGPL-2.1+"
 depends=""
-makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.5.0 liblxqt-dev
-	qt5-qttools-dev kwindowsystem-dev"
+makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.6.0
+	liblxqt-dev>=${pkgver%.*}.0 qt5-qttools-dev kwindowsystem-dev"
 subpackages="$pkgname-dev"
 source="https://github.com/lxqt/lxqt-globalkeys/releases/download/$pkgver/lxqt-globalkeys-$pkgver.tar.xz"
 
@@ -27,7 +27,6 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		-DPULL_TRANSLATIONS=False \
 		${CMAKE_CROSSOPTS} ..
 	make
 }
@@ -42,4 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5350e91a03fa6928ecefb935302fe87bfa38e6f61bea564222739f4f2896ffab85304d7c0afe6dbfc78912e944c25f32892f35bfb08a904395fda24b9d58b3ad  lxqt-globalkeys-0.13.0.tar.xz"
+sha512sums="2005e7f034e28eb295352825f95066163f2aac1f558066f765a6ab8692fd17b8750ac16f7ec3b25384410f0e41e0a6fe43d88f102d3e84dad44ae6f71eb62f87  lxqt-globalkeys-0.14.0.tar.xz"
