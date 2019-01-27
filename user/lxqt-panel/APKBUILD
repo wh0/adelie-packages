@@ -1,18 +1,18 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-panel
-pkgver=0.13.0
-pkgrel=1
+pkgver=0.14.0
+pkgrel=0
 pkgdesc="Panel for LXQt desktop"
 url="https://lxqt.org"
 arch="all"
 license="LGPL-2.1+"
 depends=""
-makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.5.0 kguiaddons-dev
+makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.6.0 kguiaddons-dev
 	libdbusmenu-qt-dev kwindowsystem-dev solid-dev menu-cache-dev
-	lxmenu-data liblxqt-dev lxqt-globalkeys-dev alsa-lib-dev pulseaudio-dev
-	lm_sensors-dev libstatgrab-dev libsysstat-dev qt5-qttools-dev
-	libxkbcommon-dev libxcomposite-dev"
+	lxmenu-data liblxqt-dev>=${pkgver%.*}.0 alsa-lib-dev pulseaudio-dev
+	lxqt-globalkeys-dev>=${pkgver%.*}.0 lm_sensors-dev libstatgrab-dev
+	libsysstat-dev qt5-qttools-dev libxkbcommon-dev libxcomposite-dev"
 subpackages="$pkgname-doc"
 source="https://github.com/lxqt/lxqt-panel/releases/download/$pkgver/lxqt-panel-$pkgver.tar.xz"
 
@@ -29,7 +29,6 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		-DPULL_TRANSLATIONS=False \
 		${CMAKE_CROSSOPTS} ..
 	make
 }
@@ -44,4 +43,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="f9ea21a24aa8fc0898c756349256a9a84f4e8469743383ce4372f5ab3719170c84ec731d661f7b3355b7501f16fa862ef9d64b7b346e8abd4cbceb547fcb18e3  lxqt-panel-0.13.0.tar.xz"
+sha512sums="771383c2bade7f5928d2a206b7a148afd7427a574e875c3129135c8cc4b08a77f8ab1ce469e1b1ee1902d984c17605b62f2f7aacac2ca415c9021b314d18dfe3  lxqt-panel-0.14.0.tar.xz"
