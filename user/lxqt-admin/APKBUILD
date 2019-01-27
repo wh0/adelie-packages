@@ -1,8 +1,8 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=lxqt-admin
-pkgver=0.13.0
-pkgrel=1
+pkgver=0.14.0
+pkgrel=0
 pkgdesc="Administrative tools for LXQt"
 url="https://lxqt.org"
 arch="all"
@@ -10,7 +10,7 @@ options="!check"  # No test suite.
 license="LGPL-2.1+"
 depends="lxqt-policykit"
 makedepends="cmake extra-cmake-modules qt5-qttools-dev kwindowsystem-dev
-	lxqt-build-tools>=0.5.0 liblxqt-dev polkit-qt-1-dev"
+	lxqt-build-tools>=0.6.0 liblxqt-dev>=${pkgver%.*}.0 polkit-qt-1-dev"
 source="https://github.com/lxqt/lxqt-admin/releases/download/$pkgver/lxqt-admin-$pkgver.tar.xz"
 
 build() {
@@ -26,7 +26,6 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		-DPULL_TRANSLATIONS=False \
 		${CMAKE_CROSSOPTS} ..
 	make
 }
@@ -36,4 +35,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="fc84f2cffd28ea87833194b36654016d426c3b0e7a468468568f35153b208129d504200b31c17516298444882bc54ad7e3bc1cbef2b67459515eaac3dc77dea7  lxqt-admin-0.13.0.tar.xz"
+sha512sums="d5fcf91d3af94294f586e11bd43da03a6834314099a1d258b11153a8b86c4a87908eaeb68e5cb0b2cfa111bd6f82681680ac8f82298bbf781ffc1dd6e15ae392  lxqt-admin-0.14.0.tar.xz"
