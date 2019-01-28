@@ -1,0 +1,24 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+pkgname=otf-exo
+pkgver=2
+pkgrel=0
+pkgdesc="Sans serif font with a geometric design"
+url="http://ndiscovered.com/"
+arch="noarch"
+options="!check" # No tests
+license="OFL-1.1"
+depends="fontconfig"
+makedepends=""
+source="http://ndiscovered.com/archives/exo-$pkgver.zip"
+builddir="$srcdir"
+
+package() {
+	cd "$builddir"
+	mkdir -p "$pkgdir"/usr/share/X11/OTF/${pkgname#*-}
+	for i in *.otf; do
+		install -Dm644 "$i" "$pkgdir"/usr/share/X11/OTF/${pkgname#*-}
+	done
+}
+
+sha512sums="b6d7c749f555b0ab9cfa759b631c7c6d88d31d207fd404ec0d06942cb4b6f53c17ada4dce08aede61f16213ace73dae0a176f71a808be0a5cf5e2166060276e6  exo-2.zip"
