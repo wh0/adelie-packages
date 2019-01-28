@@ -2,8 +2,8 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=cantarell-fonts
 pkgver=0.111
-pkgrel=0
-pkgdesc="Humanist sans-serif typeface from GNOME"
+pkgrel=1
+pkgdesc="Humanist sans-serif typeface, designed for GNOME Shell"
 url=" "
 arch="noarch"
 options="!check"  # Impossible to test font
@@ -15,12 +15,8 @@ replaces="ttf-cantarell"
 source="https://download.gnome.org/sources/cantarell-fonts/$pkgver/cantarell-fonts-$pkgver.tar.xz"
 
 package() {
-	local _otf
 	cd "$builddir"/prebuilt
-	mkdir -p "$pkgdir"/usr/share/fonts/$pkgname
-	for _otf in *.otf; do
-		install -m644 "$_otf" "$pkgdir"/usr/share/fonts/$pkgname/$_otf
-	done
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/OTF/ *.otf
 }
 
 sha512sums="638298a6381a3ede862d1b100fcfea943bebb5e1c0dc4f1597ab2f841e933b484436b139090a669c770c02483a24f2b92bbd12bce71d7a40eb4c325573e3df9e  cantarell-fonts-0.111.tar.xz"
