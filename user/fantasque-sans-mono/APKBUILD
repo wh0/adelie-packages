@@ -1,0 +1,22 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=fantasque-sans-mono
+pkgver=1.7.2
+pkgrel=0
+pkgdesc="Monospace typeface with unique accents, designed for programming"
+url="https://fontlibrary.org/en/font/fantasque-sans-mono"
+arch="noarch"
+options="!check"  # No test suite.
+license="OFL-1.1"
+depends="fontconfig"
+makedepends=""
+subpackages=""
+source="$pkgname-$pkgver.tar.gz::https://github.com/belluzj/fantasque-sans/releases/download/v$pkgver/FantasqueSansMono-Normal.tar.gz"
+builddir="$srcdir"/OTF
+
+package() {
+	cd "$builddir"
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/OTF/ *.otf
+}
+
+sha512sums="f854de5a5e0464d7f69b484c4ae0f59cfdcaa65d357b9935eda1df8cb90781f78c6b6ab0a96ac5099a6464a52de14cf26630d3db5dad8228e86e44033b32c228  fantasque-sans-mono-1.7.2.tar.gz"
