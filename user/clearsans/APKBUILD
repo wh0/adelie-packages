@@ -1,0 +1,22 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=clearsans
+pkgver=1.00
+pkgrel=0
+pkgdesc="Typeface designed for screen and Web"
+url="https://01.org/clear-sans"
+arch="noarch"
+options="!check"  # No test suite.
+license="Apache-2.0"
+depends="fontconfig"
+makedepends=""
+subpackages=""
+source="https://01.org/sites/default/files/downloads/clear-sans/clearsans-$pkgver.zip"
+builddir="$srcdir"
+
+package() {
+	cd "$builddir"
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF/ TTF/*.ttf
+}
+
+sha512sums="83faebae8b1041ab16bb3c6586574374f70ad1da406ad5d20f07f14b65e00e8645c5393471cea0194b14f2c2d926d6de814f745299062a4dccef2581e6de332d  clearsans-1.00.zip"
