@@ -1,0 +1,21 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=hunkyfonts
+pkgver=0.3.1
+pkgrel=0
+pkgdesc="Typefaces based on Vera with support for more scripts"
+url="https://sourceforge.net/projects/hunkyfonts/"
+arch="noarch"
+options="!check"  # No test suite.
+license="Bitstream AND Public-Domain"
+depends="fontconfig"
+makedepends=""
+subpackages=""
+source="https://downloads.sourceforge.net/hunkyfonts/hunkyfonts-$pkgver.tar.bz2"
+
+package() {
+	cd "$builddir"
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF/ TTF/*.ttf
+}
+
+sha512sums="0e9a5cff20c467ae441c442f269d3b8a9ea5d2534cbabcf08f65a594121840727003bdb038981e983430602306147e5dca146503b310a742d3c6e44d36ae7375  hunkyfonts-0.3.1.tar.bz2"
