@@ -1,0 +1,22 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=glass-tty-vt220
+pkgver=001.3
+pkgrel=0
+pkgdesc="Typeface that mimics DEC VT220 glyphs"
+url="http://sensi.org/~svo/glasstty/"
+arch="noarch"
+options="!check"  # No test suite.
+license="Public-Domain"
+depends="fontconfig"
+makedepends=""
+subpackages=""
+source="http://sensi.org/~svo/glasstty/Glass_TTY_VT220.ttf"
+builddir="$srcdir"
+
+package() {
+	cd "$builddir"
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF Glass_TTY_VT220.ttf
+}
+
+sha512sums="0b3b598bbdcc8f1177b48a7cedd2ad035a8a95d17d162d868e7c988a9d918f2756a8fe674bef3f30357225a87ea4e3adde01889502540d6920210161edc37023  Glass_TTY_VT220.ttf"
