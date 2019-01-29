@@ -1,0 +1,22 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=fontawesome
+pkgver=5.7.0
+pkgrel=0
+pkgdesc="Typeface for iconography"
+url="https://fontawesome.com"
+arch="noarch"
+options="!check"  # No test suite.
+license="CC-BY-3.0 AND OFL-1.1"
+depends="fontconfig"
+makedepends=""
+subpackages=""
+source="https://use.fontawesome.com/releases/v$pkgver/fontawesome-free-$pkgver-desktop.zip"
+builddir="$srcdir/fontawesome-free-5.7.0-desktop/otfs"
+
+package() {
+	cd "$builddir"
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/OTF/ *.otf
+}
+
+sha512sums="34f9e3c4bbf03f1d3cd247717a6c2ea19b83321a0c4db6587cba2276ccf7d59e982dd2696d58da8d212c4f30ab87b58601edc1b98bd33339f1fd45eef1e18a0d  fontawesome-free-5.7.0-desktop.zip"
