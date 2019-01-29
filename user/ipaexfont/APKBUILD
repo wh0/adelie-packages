@@ -1,0 +1,22 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=ipaexfont
+pkgver=003.01
+pkgrel=0
+pkgdesc="Standard Japanese typefaces"
+url="https://ipafont.ipa.go.jp/"
+arch="noarch"
+options="!check"  # No test suite.
+license="IPA"
+depends="fontconfig"
+makedepends=""
+subpackages=""
+source="https://oscdl.ipa.go.jp/IPAexfont/IPAexfont${pkgver/./}.zip"
+builddir="$srcdir/IPAexfont${pkgver/./}"
+
+package() {
+	cd "$builddir"
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF/ *.ttf
+}
+
+sha512sums="92df9f6a1002ea68cfd88f2b1fe4a5a5d6dfdb0ac4be7f4c0815200ce1962d3db7330ec17e7380efe4ba0735a55e0f5160b0cd6c1553a79fc8a860c434958388  IPAexfont00301.zip"
