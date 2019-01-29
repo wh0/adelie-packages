@@ -1,0 +1,22 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=ers-symbols
+pkgver=2.20
+pkgrel=0
+pkgdesc="Emergency response symbology typefaces, made by US government"
+url="https://www.fgdc.gov/HSWG/"
+arch="noarch"
+options="!check"  # No test suite.
+license="Public-Domain"
+depends="fontconfig"
+makedepends=""
+subpackages=""
+source="https://www.fgdc.gov/HSWG/symbol_downloads/ers_v220.zip"
+builddir="$srcdir"/ersSymbolsVersion0202/ersV2sym
+
+package() {
+	cd "$builddir"
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF *.ttf
+}
+
+sha512sums="f34b11f13df250d85758c1980f0782033d2ed6874980d51a3b225ca348d0cf8f722e28fab9f9ffc81720ba637928dfa126eb7b1e8227743fb58bb18960407717  ers_v220.zip"
