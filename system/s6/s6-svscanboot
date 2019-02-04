@@ -12,14 +12,19 @@ umask 022
 
 if { rm -rf /run/service /run/services }
 if { mkdir -p -m 0755 /run/service/.s6-svscan /run/service/s6-svscan-log }
-if { ln -sf /bin/false /run/service/.s6-svscan/crash }
+if
+{
+  redirfd -w 1 /run/service/.s6-svscan/crash
+  heredoc 0 "#!/bin/execlineb -P\nfalse\n"
+  cat
+}
 if
 {
   redirfd -w 1 /run/service/.s6-svscan/finish
   heredoc 0 "#!/bin/execlineb -P\ns6-svc -X -- \"/run/service/s6-svscan-log\"\n"
   cat
 }
-if { chmod 0755 /run/service/.s6-svscan/finish }
+if { cd /run/service/.s6-svscan chmod 0755 crash finish }
 
 
 # Directory for the catch-all logger to store its logs
