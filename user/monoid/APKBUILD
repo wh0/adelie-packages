@@ -1,0 +1,22 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=monoid
+pkgver=0.61
+pkgrel=0
+pkgdesc="Monospace typeface optimised for code"
+url="https://larsenwork.com/monoid/"
+arch="noarch"
+options="!check"  # No test suite.
+license="OFL-1.1 OR MIT"
+depends="fontconfig"
+makedepends=""
+subpackages=""
+source="https://raw.githubusercontent.com/larsenwork/monoid/2db2d289f4e61010dd3f44e09918d9bb32fb96fd/Monoid-Small.zip"
+builddir="$srcdir/"
+
+package() {
+	cd "$builddir"
+	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF/ *.ttf
+}
+
+sha512sums="2776bbc7febf17c10f87bbdd3e6e4fd7c24b93286009d1dcb0ca8058e1e1437c3179068ab608c3f69ae07c08950ececb4d0ad88e82ccba4a6bd2d8b63f71a9c8  Monoid-Small.zip"
