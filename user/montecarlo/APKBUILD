@@ -1,0 +1,26 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=montecarlo
+pkgver=0
+pkgrel=0
+pkgdesc="Monospace typeface designed for programmers"
+url="http://www.bok.net/MonteCarlo/"
+arch="noarch"
+options="!check"  # No test suite.
+license="Public-Domain"
+depends="mkfontdir mkfontscale"
+makedepends=""
+subpackages=""
+source="http://www.bok.net/MonteCarlo/downloads/MonteCarlo-PCF.tgz"
+builddir="$srcdir/MonteCarlo-PCF"
+
+package() {
+	cd "$builddir"
+	local _font
+	for _font in *.pcf; do
+		gzip -9 $_font
+		install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/misc/ $_font.gz
+	done
+}
+
+sha512sums="c4a69d66b6c19c63b2430fbd82fff5067e7ebe49ad0e4d19c93f566bf5644e8a6555742338a8517e964ed7c0dc05e5ceee28db443d23301ad016b7b42403f03e  MonteCarlo-PCF.tgz"
