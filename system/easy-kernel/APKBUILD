@@ -43,6 +43,10 @@ prepare() {
 build() {
 	cd "$builddir"
 	make LDFLAGS=""
+
+	cd "$srcdir/linux-src"
+	make LDFLAGS="" modules_prepare
+	cp "$builddir/Module.symvers" .
 }
 
 package() {
