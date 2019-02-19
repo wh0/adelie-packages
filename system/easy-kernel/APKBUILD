@@ -32,10 +32,10 @@ source="https://cdn.kernel.org/pub/linux/kernel/v${_pkgmajver}.x/linux-${_pkgmin
 builddir="$srcdir/linux-${_pkgminver}"
 
 prepare() {
-	default_prepare
 	cd "$srcdir"
 	cat linux-${_pkgminver}-mc$pkgrel.patch.xz | unxz -> linux-${_pkgminver}-mc$pkgrel.patch
 	patch -Np1 -d "$builddir" <linux-${_pkgminver}-mc$pkgrel.patch
+	default_prepare
 	cp config-$CARCH linux-${_pkgminver}/.config
 	cp -pr linux-${_pkgminver} linux-src
 }
