@@ -47,8 +47,13 @@ build() {
 	make LDFLAGS=""
 
 	cd "$srcdir/linux-src"
-	make LDFLAGS="" modules_prepare
+	make LDFLAGS="" modules_prepare clean
 	cp "$builddir/Module.symvers" .
+
+	# Kernel bug: crtsavres.o is required to build modules, but modules_prepare doesn't create it.
+	if [ $CARCH = ppc ]; then
+		cp "$builddir/arch/powerpc/lib/crtsavres.o" arch/powerpc/lib/
+	fi
 }
 
 package() {
