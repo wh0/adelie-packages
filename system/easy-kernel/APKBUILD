@@ -15,8 +15,10 @@ install=""
 provides="easy-kernel=$pkgver-r$pkgrel"
 subpackages="$_pkgname-modules-$pkgver-mc$pkgrel:modules
 	$_pkgname-src-$pkgver-mc$pkgrel:src linux-headers:headers"
-source="https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.14.tar.xz
-	https://distfiles.adelielinux.org/source/linux-4.14-mc$pkgrel.patch.xz
+_pkgmajver=${pkgver%%.*}
+_pkgminver=${pkgver%.*}
+source="https://cdn.kernel.org/pub/linux/kernel/v${_pkgmajver}.x/linux-${_pkgminver}.tar.xz
+	https://distfiles.adelielinux.org/source/linux-${_pkgminver}-mc$pkgrel.patch.xz
 	ast-endianness.patch
 	config-ppc64
 	config-ppc
@@ -27,22 +29,24 @@ source="https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.14.tar.xz
 	kernel.h
 	uapi-ether.patch
 	"
-builddir="$srcdir/linux-4.14"
+builddir="$srcdir/linux-${_pkgminver}"
 
 prepare() {
 	default_prepare
 	cd "$srcdir"
-	cat linux-4.14-mc$pkgrel.patch.xz | unxz -> linux-4.14-mc$pkgrel.patch
-	cd "$builddir"
-	patch -Np1 <../linux-4.14-mc$pkgrel.patch
-	cd "$srcdir"
-	cp config-$CARCH linux-4.14/.config
-	cp -pr linux-4.14 linux-src
+	cat linux-${_pkgminver}-mc$pkgrel.patch.xz | unxz -> linux-${_pkgminver}-mc$pkgrel.patch
+	patch -Np1 -d "$builddir" <linux-${_pkgminver}-mc$pkgrel.patch
+	cp config-$CARCH linux-${_pkgminver}/.config
+	cp -pr linux-${_pkgminver} linux-src
 }
 
 build() {
 	cd "$builddir"
 	make LDFLAGS=""
+
+	cd "$srcdir/linux-src"
+	make LDFLAGS="" modules_prepare
+	cp "$builddir/Module.symvers" .
 }
 
 package() {
@@ -106,6 +110,7 @@ src() {
 	mkdir -p "$subpkgdir"/usr/src
 	mv "$srcdir"/linux-src "$subpkgdir"/usr/src/linux-$pkgver-mc$pkgrel
 }
+
 sha512sums="77e43a02d766c3d73b7e25c4aafb2e931d6b16e870510c22cef0cdb05c3acb7952b8908ebad12b10ef982c6efbe286364b1544586e715cf38390e483927904d8  linux-4.14.tar.xz
 bfe606f208894cc572fb98f323e26956c69b4f75febd4a9b500514cbb2aa70bddb2aba05b3f16a5fe52535236b215335f73974324065f80643265f17f281faa6  linux-4.14-mc13.patch.xz
 e41d9111219342ad13367902242444ecdd847a93575c3f9709d6c6a075bc650f4a15be9db1a8798435fc0a0b56d41705829bfe0d2c2d88f8d1c28931e27ef5be  ast-endianness.patch
