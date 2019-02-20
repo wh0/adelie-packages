@@ -2,11 +2,12 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=wpa_supplicant
 pkgver=2.6
-pkgrel=10
+pkgrel=11
 pkgdesc="Utility providing key negotiation for WPA wireless networks"
 url="https://w1.fi/wpa_supplicant/"
 arch="all"
 license="BSD-3-Clause AND Public-Domain AND (GPL-2.0+ OR BSD-3-Clause)"
+options="!check" # No test suite
 subpackages="$pkgname-doc $pkgname-openrc wpa_gui"
 depends="dbus"
 makedepends="linux-headers openssl-dev dbus-dev libnl3-dev pcsc-lite-dev
@@ -50,16 +51,11 @@ prepare() {
 
 build() {
 	cd "$builddir"/wpa_supplicant
-	make LIBDIR=/lib BINDIR=/sbin
+	make LIBDIR=/lib BINDIR=/sbin all eapol_test
 
 	# wpa_gui
 	qmake -o wpa_gui-qt4/Makefile wpa_gui-qt4/wpa_gui.pro
 	make -C wpa_gui-qt4
-}
-
-check() {
-	cd "$builddir"/wpa_supplicant
-	make eapol_test
 }
 
 package() {
