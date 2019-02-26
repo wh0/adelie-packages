@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gpgme
 pkgver=1.12.0
-pkgrel=0
+pkgrel=1
 pkgdesc="GnuPG Made Easy"
 url="https://www.gnupg.org/related_software/gpgme/"
 arch="all"
@@ -12,7 +12,8 @@ depends="gnupg"
 depends_dev="libgpg-error-dev libassuan-dev qt5-qtbase-dev"
 makedepends="$depends_dev doxygen"
 subpackages="$pkgname-dev $pkgname-doc gpgmepp qgpgme"
-source="ftp://ftp.gnupg.org/gcrypt/$pkgname/$pkgname-$pkgver.tar.bz2"
+source="https://gnupg.org/ftp/gcrypt/$pkgname/$pkgname-$pkgver.tar.bz2
+	1.12.0-fix-t-tofuinfo.patch"
 
 build() {
 	cd "$builddir"
@@ -43,11 +44,6 @@ qgpgme() {
 	mv "$pkgdir"/usr/lib/libqgpgme.so* "$subpkgdir"/usr/lib/
 }
 
-check() {
-	cd "$builddir"
-	make check
-}
-
 gpgmepp() {
 	pkgdesc="C++ bindings for GPGME"
 	mkdir -p "$subpkgdir"/usr/lib
@@ -55,4 +51,5 @@ gpgmepp() {
 }
 
 
-sha512sums="c228b3df28377df882be536ada56dc9c73150048a58e591aa4495f89c854af95820152cd60139840f994c249e9c7df50d8b89eb9d6dc4ce02aa80bbfebcdd014  gpgme-1.12.0.tar.bz2"
+sha512sums="c228b3df28377df882be536ada56dc9c73150048a58e591aa4495f89c854af95820152cd60139840f994c249e9c7df50d8b89eb9d6dc4ce02aa80bbfebcdd014  gpgme-1.12.0.tar.bz2
+c8748651021a6ea670329cffb9565b905272b092315e77dc6fa9fa23890f8a55c2159edbfa026e8af961f2ff0c0d524dc8332a2e9a24fce2b37ac7cc4bb88cb3  1.12.0-fix-t-tofuinfo.patch"
