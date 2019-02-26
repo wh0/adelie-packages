@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=xorgproto
 pkgver=2018.4
-pkgrel=0
+pkgrel=1
 pkgdesc="X11 protocol headers (combination)"
 url="https://www.X.Org/"
 arch="noarch"
@@ -49,7 +49,9 @@ replaces="bigreqsproto compositeproto damageproto dri2proto dri3proto
 	randrproto recordproto renderproto resourceproto scrnsaverproto
 	videoproto xcmiscproto xextproto xf86bigfontproto xf86dgaproto
 	xf86driproto xf86miscproto xf86vidmodeproto xineramaproto xproto"
-source="https://xorg.freedesktop.org/archive/individual/proto/xorgproto-$pkgver.tar.bz2"
+source="https://xorg.freedesktop.org/archive/individual/proto/xorgproto-$pkgver.tar.bz2
+	xprint.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -60,7 +62,8 @@ build() {
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
-		--datadir=/usr/lib
+		--datadir=/usr/lib \
+		--enable-legacy
 	make
 }
 
@@ -74,4 +77,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="2db682d10280ca58cdc04d8eb9fef30c111d4cd379de9fec86cff317865b859a576de5426447be9231d24be9762cc1d684c57383a99ad499398e8b7d62b1c03c  xorgproto-2018.4.tar.bz2"
+sha512sums="2db682d10280ca58cdc04d8eb9fef30c111d4cd379de9fec86cff317865b859a576de5426447be9231d24be9762cc1d684c57383a99ad499398e8b7d62b1c03c  xorgproto-2018.4.tar.bz2
+18fc5228bb53eb15cfa0018f718e06faba0384a41e3aa0006fbf63e2a98779fdab527ea9eb8e22bb6a6f1ca02340ad8dad1260ee16e75f0416461ccefaa6df73  xprint.patch"
