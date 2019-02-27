@@ -10,11 +10,11 @@ pkgrel=0
 pkgdesc="OpenJDK 7 via IcedTea"
 url="https://icedtea.classpath.org/"
 arch="all"
-license="GPL-2.0 with Classpath"
+license="GPL-2.0-only WITH Classpath-exception-2.0"
 depends="$pkgname-jre java-cacerts"
 options="sover-namecheck"
-makedepends="bash findutils zip file paxmark mawk util-linux libxslt
-	autoconf automake linux-headers coreutils
+makedepends="bash findutils zip file mawk util-linux libxslt
+	autoconf automake linux-headers coreutils cmd:which
 	ca-certificates
 	nss-dev cups-dev libjpeg-turbo-dev giflib-dev libpng-dev libxt-dev
 	lcms2-dev libxp-dev libxtst-dev libxinerama-dev zlib-dev
@@ -37,6 +37,8 @@ arm*)		_jarch=arm
 		options="$options textrels";;
 s390x)		_jarch=s390x;;
 ppc64le)	_jarch=ppc64le;;
+ppc64)		_jarch=ppc64
+		export CFLAGS="$CFLAGS -DABI_ELFv2";;
 esac
 
 INSTALL_BASE=/usr/lib/jvm/java-1.7-openjdk
@@ -82,6 +84,11 @@ source="https://icedtea.classpath.org/download/source/icedtea-$_icedteaver.tar.g
 	icedtea-jdk-musl.patch
 	icedtea-jdk-no-soname.patch
 	icedtea-cpio.patch
+	icedtea-tar.patch
+	icedtea-remove-gawk.patch
+	icedtea-xattr.patch
+	remove-gawk.patch
+	xattr.patch
 	"
 
 # secfixes:
@@ -178,9 +185,8 @@ build() {
 		--with-jaxws-src-zip=$srcdir/jaxws-$_dropsver.tar.bz2 \
 		--with-jdk-src-zip=$srcdir/jdk-$_dropsver.tar.bz2 \
 		--with-langtools-src-zip=$srcdir/langtools-$_dropsver.tar.bz2 \
-		--with-pax=paxmark \
 		--with-jdk-home=$BOOTSTRAP_JAVA_HOME \
-		--with-pkgversion="Alpine ${pkgver}-r${pkgrel}"
+		--with-pkgversion="Adelie ${pkgver}-r${pkgrel}"
 
 	msg "Icedtea boot"
 	make -j1 icedtea-boot SHELL=/bin/bash
@@ -192,9 +198,6 @@ package() {
 	mkdir -p "$pkgdir"/$INSTALL_BASE
 	cp -a "$builddir"/openjdk.build/j2sdk-image/* "$pkgdir"/$INSTALL_BASE
 	rm "$pkgdir"/$INSTALL_BASE/src.zip
-
-	# pax mark again (due to fakeroot xattr handling bug)
-	"$builddir"/pax-mark-vm "$pkgdir"/$INSTALL_BASE
 
 	# symlink to shared java cacerts store
 	rm -f "$pkgdir"/$INSTALL_BASE/jre/lib/security/cacerts
@@ -229,9 +232,6 @@ jrebase() {
 
 	# rest of the jre subdir (which were not taken by -jre subpkg)
 	mv "$pkgdir"/$INSTALL_BASE/jre "$subpkgdir"/$INSTALL_BASE
-
-	# pax mark again (due to fakeroot xattr handling bug)
-	"$builddir"/pax-mark-vm "$subpkgdir"/$INSTALL_BASE
 }
 
 jre() {
@@ -250,9 +250,6 @@ jre() {
 		mkdir -p "$subpkgdir"/$INSTALL_BASE/$dirname
 		mv "$pkgdir"/$INSTALL_BASE/$A "$subpkgdir"/$INSTALL_BASE/$dirname
 	done
-
-	# pax mark again (due to fakeroot xattr handling bug)
-	"$builddir"/pax-mark-vm "$subpkgdir"/$INSTALL_BASE
 }
 
 doc() {
@@ -280,4 +277,9 @@ e7a2c1771bb582d427041f8d22e48c0daf8f20d7c0926cbce3549d49c4e949359ee25a35682b486e
 48533f87fc2cf29d26b259be0df51087d2fe5b252e72d00c6ea2f4add7b0fb113141718c116279c5905e03f64a1118082e719393786811367cf4d472b5d36774  icedtea-jdk-fix-ipv6-init.patch
 44a35941c80f408d0607e32763b3b6ccee21e1d39886309327d3d74d2900117e4346ef59e77c663fd022fec10ee8f365eeb46c1260014d5765d226ce175ce3c5  icedtea-jdk-musl.patch
 bf4b184e170f7b0ff64ab30d2162784fe2bd5460d1fa31973259f7065fd4c511c46f97724fe2bd72bb94e9006cb568d0e0c87d1a9c90819e65880f8f44830bb1  icedtea-jdk-no-soname.patch
-a54c79c82afa1bc95265397b274260584c8b8c6be1651ddfb907d9523a809ea4581409e0d3fb0bbb63ef5a204e8ce29b7940e78cd640af1f490ae938c59129b6  icedtea-cpio.patch"
+a54c79c82afa1bc95265397b274260584c8b8c6be1651ddfb907d9523a809ea4581409e0d3fb0bbb63ef5a204e8ce29b7940e78cd640af1f490ae938c59129b6  icedtea-cpio.patch
+dc5f59068395e9501b17308c91ec80670c195117e22cb7bef78d551d118f180a11d7f0b5d47f4c7106909d9a9a8c060ddd60b78f251fd35afa6c72a1515af53e  icedtea-tar.patch
+049061b97d6e744b7ad9bad4a3dbfa1d236400003175e49740830dcb78a1f164b5c67b066e76c970eb27e09707f948cac0f5b7073abe0f49bcecfdd747f0107d  icedtea-remove-gawk.patch
+b9950ddf9c5ebb53d1e029a1fe8ef843860128ceb05872313b33fd2696a4acadbc8291110ca6513ce7531e0f943e42b167068e603f7ecd0e36f5b16d6bb827ab  icedtea-xattr.patch
+fda1ba46276475cced16c4f380dbc0a0ac07ae2d66a8da10e88455a299bd40ff04a63dae1c5f3d3de6adbb3c6c240db5d37df0be2fc3391764cb21c9ad83eb8b  remove-gawk.patch
+3dd758e04e3b852398d81356c02a89afce0c664938d3f0179ee32e358d7057f5f969379329dd1ebcbf4bc3d37bd5e0d94102cd3f023326db5175968cfbbc9c35  xattr.patch"
