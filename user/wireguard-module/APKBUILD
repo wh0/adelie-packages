@@ -3,7 +3,7 @@
 # KEEP THIS IN SYNC with the other wireguard-module packages.
 _kflavour=""
 _kver="4.14.88-mc13"
-pkgver=0.0.20190123
+pkgver=0.0.20190227
 pkgrel=0
 _pkgname="wireguard-module$_kflavour"
 pkgname="$_pkgname-$_kver"
@@ -19,14 +19,9 @@ makedepends="easy-kernel$_kflavour-src-$_kver"
 source="https://git.zx2c4.com/WireGuard/snapshot/$_pkgreal-$pkgver.tar.xz"
 builddir="$srcdir/$_pkgreal-$pkgver"
 
-prepare() {
-	cd "$builddir"
-	sed -i -e '/depmod/d' src/Makefile # temporary hack
-}
-
 build() {
 	cd "$builddir"
-	make -C src LDFLAGS="" KERNELDIR="/usr/src/linux-$_kver$_kflavour" module
+	make -C src LDFLAGS="" DEPMOD=true KERNELDIR="/usr/src/linux-$_kver$_kflavour" module
 }
 
 package() {
@@ -34,4 +29,4 @@ package() {
 	make -C src KERNELDIR="/usr/src/linux-$_kver$_kflavour" INSTALL_MOD_PATH="$pkgdir" module-install
 }
 
-sha512sums="8be40cebabca2a40f98ee10d6fa93708b12b17c6b0eab9aa8b7fab353d78fbd5b280b7b90cb2973cf74a1b9d47c3d250bf3ede6d1318129a45d57e21329b7f59  WireGuard-0.0.20190123.tar.xz"
+sha512sums="0c27353f27d7ae758cab84a02f63863681baa5eab2b64aa494be30c411b4dccc3af030b410dbfb72342fb5ea34be04f2d3b36ad0bb6a418d9f389ac34384eca3  WireGuard-0.0.20190227.tar.xz"
