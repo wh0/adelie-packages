@@ -1,6 +1,6 @@
 --- ./Makefile.orig
 +++ ./Makefile
-@@ -1,7 +1,33 @@
+@@ -1,7 +1,34 @@
 +MAJOR_VERSION = 0
 +EXTRA_VERSION = .0.0
 +SONAME = liblinenoise.so.$(MAJOR_VERSION)
@@ -34,4 +34,5 @@
 +	install -m 0755 -d $(DESTDIR)$(LIBDIR)
 +	install -m 0755 $(LIB) $(DESTDIR)$(LIBDIR)
 +	ldconfig -n $(DESTDIR)$(LIBDIR)
-+	ln -s $(LIB) $(DESTDIR)$(LIBDIR)/liblinenoise.so
++	ln -s $(LIB) $(DESTDIR)$(LIBDIR)/$(SONAME)
++	ln -s $(SONAME) $(DESTDIR)$(LIBDIR)/liblinenoise.so
