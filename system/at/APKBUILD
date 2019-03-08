@@ -2,14 +2,14 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=at
 pkgver=3.1.23
-pkgrel=0
+pkgrel=1
 pkgdesc="Delayed job execution and batch processing daemon"
 url="https://packages.qa.debian.org/a/at.html"
 arch="all"
 options="!check suid"  # No test suite.
 license="GPL-2.0+"
-makedepends="cmd:sendmail flex-dev byacc"
-depends_dev=""
+depends="cmd:sendmail"
+makedepends="byacc flex-dev ssmtp"
 install="${pkgname}.pre-install"
 pkgusers="at"
 pkggroups="at"
@@ -31,7 +31,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	LEXLIB=-lfl \
 	./configure \
 		--build=$CBUILD \
@@ -47,7 +46,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	install -D -o root -g at -m 640 "$srcdir"/at.allow \
 		"$pkgdir"/etc/at.allow
 	make IROOT="$pkgdir" install
