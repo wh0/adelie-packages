@@ -8,7 +8,6 @@ pkgdesc="Basic file, shell, and text manipulation utilities"
 url="http://www.gnu.org/software/coreutils/"
 arch="all"
 license="GPL-3.0+"
-options="!checkroot"
 makedepends="bash acl-dev attr-dev"
 [ ${CBUILD} == ${CHOST} ] && makedepends="$makedepends perl gettext-tiny
 						gettext-tiny-dev utmps-dev"
@@ -25,7 +24,6 @@ source="http://ftp.gnu.org/gnu/coreutils/$pkgname-$pkgver.tar.xz
 	"
 
 build() {
-	cd "$builddir"
 	LIBS="-lutmps -lskarnet" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -48,12 +46,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 
 	rm -rf "$pkgdir"/usr/lib/charset.alias

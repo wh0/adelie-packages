@@ -6,7 +6,6 @@ pkgrel=0
 pkgdesc="GNU stream editor"
 url="http://www.gnu.org/software/sed"
 arch="all"
-options="!checkroot"
 license="GPL-3.0+"
 makedepends="perl"
 subpackages="$pkgname-doc $pkgname-lang"
@@ -16,10 +15,7 @@ source="http://ftp.gnu.org/pub/gnu/$pkgname/$pkgname-$pkgver.tar.xz
 	gnulib-tests-dont-require-gpg-passphrase.patch
 	"
 
-builddir="$srcdir/$pkgname-$pkgver"
-
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -32,12 +28,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 
 	rm -rf "$pkgdir"/usr/lib/charset.alias || true
