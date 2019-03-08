@@ -127,16 +127,17 @@
  #endif
 --- e2fsprogs-1.44.4/debugfs/set_fields.c.old	2018-08-19 02:26:58.000000000 +0000
 +++ e2fsprogs-1.44.4/debugfs/set_fields.c	2018-10-22 22:22:34.510000000 +0000
-@@ -75,7 +75,7 @@
+@@ -75,7 +75,8 @@
  static errcode_t parse_mmp_clear(struct field_set_info *info, char *field,
  				 char *arg);
  
--#if __GNUC_PREREQ (4, 6)
-+#if defined(__GNUC__) && ((__GNUC__ == 4 && __GNUC_MINOR__ >= 6) || __GNUC__ > 4)
+-#if __GNUC_PREREQ (4, 6) || defined(__clang__)
++#if defined(__GNUC__) && ((__GNUC__ == 4 && __GNUC_MINOR__ >= 6) || __GNUC__ > 4) \
++    || defined(__clang__)
  #pragma GCC diagnostic push
  #pragma GCC diagnostic ignored "-Wmissing-field-initializers"
  #endif
-@@ -291,7 +291,7 @@
+@@ -291,7 +292,7 @@
  	{ "checksum", &set_mmp.mmp_checksum, NULL, 4, parse_uint },
  	{ 0, 0, 0, 0 }
  };
