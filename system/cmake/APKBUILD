@@ -1,12 +1,11 @@
 # Contributor: Valery Kartel <valery.kartel@gmail.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=cmake
-pkgver=3.12.3
+pkgver=3.13.4
 pkgrel=0
 pkgdesc="Cross-platform build system"
 url="https://cmake.org"
 arch="all"
-options="!checkroot"
 license="CMake"
 makedepends="ncurses-dev curl-dev expat-dev zlib-dev bzip2-dev libarchive-dev
 	libuv-dev xz-dev rhash-dev"
@@ -31,7 +30,6 @@ _parallel_opt() {
 }
 
 build() {
-	cd "$builddir"
 	# jsoncpp needs cmake to build so to avoid recursive build
 	# dependency, we use the bundled version of jsoncpp
 	./bootstrap \
@@ -46,13 +44,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE bin/ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="2b5b006bd0fa09431eb525a7f419c64b811afbe1cc81d34e6167e04112966d9f48f28652b21b5a04c889de6227315db57dd2099a17ea6329e27f3e97eac9051c  cmake-3.12.3.tar.gz"
+sha512sums="5a2cc092109652ced5a3a6ae00fe0c7d134efa7d90d59f376368408bb684343db9e144ee53b184f3437f8a86cf9976a130a1e1676c993d56b278a6640a418c93  cmake-3.13.4.tar.gz"
