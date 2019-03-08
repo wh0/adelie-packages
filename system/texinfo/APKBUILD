@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=texinfo
-pkgver=6.5
-pkgrel=2
+pkgver=6.6
+pkgrel=0
 pkgdesc="Utilities to manage on-line documentation"
 url="https://www.gnu.org/software/texinfo/"
 arch="all"
@@ -12,7 +12,6 @@ subpackages="$pkgname-doc $pkgname-lang"
 source="https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -21,16 +20,14 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir"/ install
 
 	rm -f "$pkgdir"/usr/share/info/dir
 	gzip "$pkgdir"/usr/share/info/*
 }
 
-sha512sums="06831b4c74a1ba7a9cff937069e40ab26db1204aa8761d63254651ffacf6b0cb95d7078ba1cc59d95427239ab7e4f4aedf582967854281bfea3850b1ed5b1fdc  texinfo-6.5.tar.xz"
+sha512sums="96e0764d0808152d3662e65c3287fb0f86ed918912cdc036380637dbadaacd6a489b516543c07b08105686575e8d495a945f73e23ff0909d5a0f12026e4131e0  texinfo-6.6.tar.xz"
