@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=console-setup
-pkgver=1.187
+pkgver=1.190
 pkgrel=0
 pkgdesc="Set up console font and keyboard layout"
 url="https://salsa.debian.org/installer-team/console-setup"
@@ -18,12 +18,10 @@ source="http://ftp.de.debian.org/debian/pool/main/c/$pkgname/${pkgname}_$pkgver.
 	"
 
 build() {
-	cd "$builddir"
 	make build-linux
 }
 
 package() {
-	cd "$builddir"
 	make prefix="$pkgdir/usr" etcdir="$pkgdir/etc" xkbdir= install-linux
 	install -D -m755 "$srcdir"/console-setup.initd "$pkgdir"/etc/init.d/console-setup
 }
@@ -47,5 +45,5 @@ ckbcomp() {
 	mv "$pkgdir"/usr/bin/ckbcomp "$subpkgdir"/usr/bin/
 }
 
-sha512sums="7bdf9ccfea9d78540ecd37510fea559f0570bc4867db4636e74203b7c5a584fbe33a7847a6b87baf243e420d67d8b051266782c6a87c9ffd1062a2b03b1d131c  console-setup_1.187.tar.xz
+sha512sums="c5777485cff2bfefe451d3060b1a87fef186ede7f39a4351ba8dea291b39ad169fde8c987837413b24bd0eb6368a52c050ad3d30fdb34aa5a4790e88acce5598  console-setup_1.190.tar.xz
 3b8e2c9d8551f9a51bcd33e58771a4f55ff2840f8fe392e0070bd2b6a3911cd9ed9377873538f6904fd99836ac4e0280c712be69d275aae9183dd12ff7efddae  console-setup.initd"
