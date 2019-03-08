@@ -1,7 +1,7 @@
 # Contributor: Christian Kampka <christian@kampka.net>
 # Maintainer: 
 pkgname=po4a
-pkgver=0.54
+pkgver=0.55
 pkgrel=0
 pkgdesc="Tools for helping translation of documentation"
 url="https://po4a.org"
@@ -14,21 +14,18 @@ subpackages="$pkgname-doc $pkgname-lang"
 source="https://github.com/mquinson/po4a/releases/download/v$pkgver/po4a-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	perl Build.PL installdirs=vendor create_packlist=0
 	perl Build
 }
 
 check() {
-	cd "$builddir"
 	perl Build test
 }
 
 package() {
-	cd "$builddir"
 	perl Build destdir=${pkgdir} install
 	# remove perllocal.pod and .packlist
 	find ${pkgdir} -name .packlist -o -name perllocal.pod -delete
 }
 
-sha512sums="5d97a169c73bcb872247599af477ecca9112b9ff576dfb93a2aa06b9891464a1837d799304f1a3ea8344ad46a4529ec19568584b7914761deccc09a9099e3130  po4a-0.54.tar.gz"
+sha512sums="95f7408caf2c603f2ea86d8439e99c39be72dca019361106190bd6e1f95679c6627280bcd02a2d9c843071a6ce96747bf5b4d85c9051344b08f32deade2cb599  po4a-0.55.tar.gz"
