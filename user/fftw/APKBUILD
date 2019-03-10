@@ -1,9 +1,9 @@
 # Contributor: William Pitcock <nenolod@dereferenced.org>
-# Maintainer: William Pitcock <nenolod@dereferenced.org>
+# Maintainer: 
 pkgname=fftw
-pkgver=3.3.6p2
-pkgrel=2
-pkgdesc="fastest fourier transform in the west"
+pkgver=3.3.8
+pkgrel=0
+pkgdesc="Fastest fourier transform in the west"
 url="http://www.fftw.org/"
 # s390x: hangs on container and KVM
 arch="all !s390x"
@@ -13,8 +13,7 @@ makedepends="texinfo"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-single-libs:single
 	$pkgname-long-double-libs:long_double $pkgname-double-libs:double"
 srcpkgver=${pkgver//p/-pl}
-source="http://www.fftw.org/$pkgname-$srcpkgver.tar.gz
-	cycle.h.patch"
+source="http://www.fftw.org/$pkgname-$srcpkgver.tar.gz"
 builddir="$srcdir/$pkgname-$srcpkgver"
 
 _precision="single double long-double"
@@ -22,7 +21,6 @@ _precision="single double long-double"
 prepare() {
 	default_prepare
 
-	cd "$builddir"
 	local i; for i in $_precision; do
 		cp -r "$builddir" $srcdir/$i
 	done
@@ -94,5 +92,4 @@ long_double() {
 		"$subpkgdir"/usr/lib/
 }
 
-sha512sums="e130309856752a1555b6d151c4d0ce9eb4b2c208fff7e3e89282ca8ef6104718f865cbb5e9c4af4367b3615b69b0d50fd001a26d74fd5324ff2faabe14fe3472  fftw-3.3.6-pl2.tar.gz
-d71ffb0aa658f7b22239491698426f4a97e657abc953020745f7581d2937a062a279eaa5980cd7f7fe2e8425a032eafc3d4c0cffdc79a83a3aef382c988d739a  cycle.h.patch"
+sha512sums="ab918b742a7c7dcb56390a0a0014f517a6dff9a2e4b4591060deeb2c652bf3c6868aa74559a422a276b853289b4b701bdcbd3d4d8c08943acf29167a7be81a38  fftw-3.3.8.tar.gz"
