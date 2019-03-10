@@ -1,15 +1,15 @@
 # Contributor: Leonardo Arena <rnalrd@alpinelinux.org>
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=alsa-utils
-pkgver=1.1.7
+pkgver=1.1.8
 pkgrel=0
 pkgdesc="Advanced Linux Sound Architecture (ALSA) utilities"
-url="https://www.alsa-project.org/main/index.php/Main_Page"
+url="https://www.alsa-project.org/wiki/Main_Page"
 arch="all"
 options="!check"  # No test suite.
 license="GPL-2.0+ AND LGPL-2.0+ AND ISC AND GPL-2.0-only"
-makedepends="alsa-lib-dev fftw-dev ncurses-dev pciutils-dev"
 depends="bash dialog"
+makedepends="alsa-lib-dev fftw-dev ncurses-dev pciutils-dev"
 subpackages="$pkgname-doc $pkgname-dbg $pkgname-lang $pkgname-openrc"
 replaces="alsaconf"
 source="ftp://ftp.alsa-project.org/pub/utils/$pkgname-$pkgver.tar.bz2
@@ -24,7 +24,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -37,13 +36,12 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	install -Dm755 ../alsa.initd "$pkgdir"/etc/init.d/alsa
 	install -Dm644 ../alsa.confd "$pkgdir"/etc/conf.d/alsa
 }
 
-sha512sums="5da9b03e219d67634307bd5bb06b76734db5286221bec11658ce9c4dfca8ed639a4155ed90450f1d6c8db322960bb023ced0873e276500ce24f14fab17ceeb65  alsa-utils-1.1.7.tar.bz2
+sha512sums="f877b491840126420dd9847347d0af865b6d03eccac2e2c3853cdbc76e91899f5a5139753cc41a4db942e7999c8d53cf9bd57d2fd5e1d32c872871b2d25146d9  alsa-utils-1.1.8.tar.bz2
 817215be6e9f103a8a187df5b1142c4d2e952f547a64579a9b8cfa58bd762d6a55bde75c0f66f018c0597744d07ccdb08216f7b368db464e36667cecedcc00f3  alsaconf.patch
 8a52e6363d5dcfb16e1e607e1af3e46a2148989689e5ab04caf05f84dc68b34cc003b1cf0945ce2c3670cc7f3ef0e40824f689f1efa2d09177c82b13571a7168  alsa.initd
 6e716e6230fd3d2c33e3cb2dbf572d632c9ac6452c1768388bea7d3ca22f7c72cf6bcd702580f45cb9089983582011c8b04cbdb4420d14fb988167b1391ea547  alsa.confd"
