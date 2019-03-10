@@ -1,7 +1,7 @@
 # Contributor: Michael Mason <ms13sp@gmail.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=dialog
-_realver=1.3-20181107
+_realver=1.3-20190211
 pkgver=${_realver/-/.}
 pkgrel=0
 pkgdesc="Script interpreter providing curses widgets"
@@ -16,7 +16,6 @@ source="ftp://ftp.invisible-island.net/$pkgname/$pkgname-$_realver.tgz"
 builddir="$srcdir"/$pkgname-$_realver
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -29,8 +28,7 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="69cb367bc9a1d6dcd69b74f7eae9b4318f0bfd9c0eae48144da119df10f7f81ed4c215a8882d72dfbbd9ff41c5e591c80b168b9552e014454cc80c9aa37dca55  dialog-1.3-20181107.tgz"
+sha512sums="247639190c97c1baa6aa2cc75bc17593a0e33fcfcfd6dbc4a1903b55709f8f102c965de03f0620c48463f018525eb77f9b62b39db8331b811a227bbf39b254c4  dialog-1.3-20190211.tgz"
