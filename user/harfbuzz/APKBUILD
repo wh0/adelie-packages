@@ -1,8 +1,8 @@
 # Contributor: Sören Tempel <soeren+alpinelinux@soeren-tempel.net>
 # Maintainer: 
 pkgname=harfbuzz
-pkgver=1.8.8
-pkgrel=1
+pkgver=2.3.1
+pkgrel=0
 pkgdesc="Text shaping library"
 url="https://www.freedesktop.org/wiki/Software/HarfBuzz"
 arch="all"
@@ -13,10 +13,9 @@ makedepends="cairo-dev freetype-dev glib-dev gobject-introspection-dev icu-dev
 	graphite2-dev"
 checkdepends="python3"
 subpackages="$pkgname-dev $pkgname-icu"
-source="http://www.freedesktop.org/software/$pkgname/release/$pkgname-$pkgver.tar.bz2"
+source="https://www.freedesktop.org/software/$pkgname/release/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -35,12 +34,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
@@ -56,4 +53,4 @@ icu() {
 	mv "$pkgdir"/usr/lib/lib*icu.so.* "$subpkgdir"/usr/lib/
 }
 
-sha512sums="eb96cd710571a96473b20bc9a01dadf2a3c11224497e52c63368e8edec64a8eb7085dd847c78111b798a1e8a6a950f0a04c930209822aabf13cf86d7a53b1f79  harfbuzz-1.8.8.tar.bz2"
+sha512sums="78a8f05bfcc95cfe3fc0f1a595bdc7298c9c1456db6c7ef70914051fda43f37aaff15eac75aa6922eca82d2291baeb8385e02e6aacb44ca05b4873c311a662ac  harfbuzz-2.3.1.tar.bz2"
