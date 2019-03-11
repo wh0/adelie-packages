@@ -20,7 +20,6 @@ source="http://downloads.xiph.org/releases/theora/$pkgname-$pkgver.tar.bz2
 
 prepare() {
 	default_prepare
-	cd "$builddir"
 
 	sed -i 's/png_\(sizeof\)/\1/g' examples/png2theora.c
 
@@ -31,26 +30,23 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
-
 	CFLAGS="${CFLAGS/-Os/-O3}" CPPFLAGS="${CPPFLAGS/-Os/-O3}" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
 		--enable-shared \
 		--enable-static
+	# workaround parallel build issue
+	make -C lib libtheoradec.la
 	make -C lib
 	make
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
-
 	make -j1 DESTDIR="$pkgdir" install
 
 	install -m755 -d "$pkgdir"/usr/share/licenses/$pkgname
