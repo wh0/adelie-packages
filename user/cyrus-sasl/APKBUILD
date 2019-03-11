@@ -12,7 +12,7 @@ subpackages="$pkgname-dev $pkgname-doc $pkgname-gssapi $pkgname-gs2
 	$pkgname-scram $pkgname-ntlm $pkgname-crammd5 $pkgname-digestmd5
 	libsasl $pkgname-openrc"
 depends=""
-makedepends="db-dev openssl-dev heimdal-dev
+makedepends="db-dev openssl-dev krb5-dev
 	autoconf automake libtool"
 source="ftp://ftp.cyrusimap.org/$pkgname/$pkgname-$pkgver.tar.gz
 	saslauthd.initd
@@ -37,7 +37,7 @@ build() {
 		--enable-ntlm \
 		--disable-otp \
 		--enable-plain \
-		--with-gss_impl=heimdal \
+		--with-gss_impl=mit \
 		--with-devrandom=/dev/urandom \
 		--without-ldap \
 		--with-saslauthd=/var/run/saslauthd \
