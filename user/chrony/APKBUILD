@@ -4,7 +4,7 @@
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=chrony
 pkgver=3.4
-pkgrel=0
+pkgrel=1
 _ver=${pkgver/_/-}
 pkgdesc="NTP client and server programs"
 url="https://chrony.tuxfamily.org"
@@ -14,7 +14,7 @@ arch="all"
 license="GPL-2.0-only"
 install="$pkgname.pre-install $pkgname.pre-upgrade"
 depends=""
-makedepends="asciidoctor libcap-dev texinfo"
+makedepends="asciidoctor libcap-dev libedit-dev texinfo"
 checkdepends="bash"
 subpackages="$pkgname-doc $pkgname-openrc"
 source="https://download.tuxfamily.org/$pkgname/$pkgname-$_ver.tar.gz
@@ -50,7 +50,7 @@ build() {
 		--infodir=/usr/share/info \
 		--mandir=/usr/share/man \
 		--sysconfdir=/etc/$pkgname \
-		--disable-readline \
+		--without-readline \
 		--with-user=$pkgname \
 		--with-sendmail=/usr/sbin/sendmail \
 		--enable-ntp-signd
