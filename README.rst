@@ -5,12 +5,12 @@
   * **A. Wilcox**, Distro Lead
   * **Elizabeth Myers**, Platform Group
   * **Horst Burkhardt**, Platform Group
-  * **William Pitcock**, Platform Group
+  * **Kiyoshi Aman**, Platform Group
   * **Adélie Linux Developers and Users**, contributions
 :Status:
   Production
 :Copyright:
-  © 2017-2018 Adélie Linux Team.  NCSA open source licence.
+  © 2017-2019 Adélie Linux Team.  NCSA open source licence.
 
 
 
@@ -53,7 +53,8 @@ find what you need.
 ``system``: System-level packages
 `````````````````````````````````
 The ``system`` directory contains packages used by Adélie for core system
-functionality.  Special care should be taken before bumping these packages.
+functionality, or for building of the system itself.  Special care should be
+taken before bumping these packages.
 
 
 ``user``: User packages
