@@ -23,6 +23,7 @@ source="https://sourceforge.net/projects/torcs/files/all-in-one/$pkgver/torcs-$p
 
 build() {
 	cd "$builddir"
+	export CXXFLAGS="$CXXFLAGS -fpermissive"  # GCC 8
 	autoreconf
 	./configure \
 		--build=$CBUILD \
