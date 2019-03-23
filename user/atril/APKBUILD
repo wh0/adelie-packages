@@ -1,0 +1,44 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+pkgname=atril
+pkgver=1.22.0
+pkgrel=0
+pkgdesc="Document viewer for the MATE desktop environment"
+url="https://mate-desktop.org"
+arch="all"
+options="!check" # testsuite requires X and py3-dogtail
+license="GPL-2.0+ AND Afmparse AND Info-ZIP AND libtiff AND LGPL-2.0+ AND MIT AND LGPL-2.1+"
+depends=""
+makedepends="caja-dev djvulibre-dev gobject-introspection-dev gtk+3.0-dev
+	intltool itstool libgxps-dev libsecret-dev libsm-dev libspectre-dev
+	libxml2-dev libxml2-utils poppler-dev python3 tiff-dev"
+subpackages="$pkgname-dev $pkgname-doc"
+source="https://pub.mate-desktop.org/releases/1.22/atril-$pkgver.tar.xz"
+
+build() {
+	cd "$builddir"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var \
+		--enable-introspection \
+		--enable-pixbuf \
+		--enable-comics \
+		--enable-xps
+	make
+}
+
+check() {
+	cd "$builddir"
+	make check
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="bf940178647c348fd78e828bcb3a55c4ff6195d4020bf198ae5ba4a96e2fe582f7e30fb9d4cde4143e82ae783358373d3a9fd68413295586da9fe1b374e2f034  atril-1.22.0.tar.xz"
