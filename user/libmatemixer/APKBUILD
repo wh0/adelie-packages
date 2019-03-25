@@ -35,15 +35,15 @@ package() {
 }
 
 alsa() {
-	pkgdesc="$pkgdesc (alsa backend)"
-	install_if="alsa-lib"
+	pkgdesc="$pkgdesc (ALSA backend)"
+	install_if="$pkgname=$pkgver-r$pkgrel alsa-lib"
 	mkdir -p "$subpkgdir"/usr/lib/$pkgname
 	mv "$pkgdir"/usr/lib/$pkgname/$pkgname-alsa.so "$subpkgdir"/usr/lib/$pkgname
 }
 
 pulse() {
-	pkgdesc="$pkgdesc (pulseaudio backend)"
-	install_if="pulseaudio"
+	pkgdesc="$pkgdesc (PulseAudio backend)"
+	install_if="$pkgname=$pkgver-r$pkgrel pulseaudio"
 	mkdir -p "$subpkgdir"/usr/lib/$pkgname
 	mv "$pkgdir"/usr/lib/$pkgname/$pkgname-pulse.so "$subpkgdir"/usr/lib/$pkgname
 }
