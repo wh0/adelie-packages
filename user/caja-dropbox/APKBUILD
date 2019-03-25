@@ -8,9 +8,8 @@ url="https://mate-desktop.org"
 arch="all"
 license="GPL-3.0+"
 depends=""
-depends_dev=""
 makedepends="caja-dev py3-docutils py3-pygobject"
-subpackages="$pkgname-dev $pkgname-doc"
+subpackages="$pkgname-doc"
 source="https://pub.mate-desktop.org/releases/${pkgver%.*}/caja-dropbox-$pkgver.tar.xz"
 
 build() {
@@ -33,6 +32,7 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
+	rm "$pkgdir"/usr/lib/caja/extensions-2.0/libcaja-dropbox.a
 }
 
 sha512sums="d21f44c0e0f7f28a963fb8611e6992b3ea58ba2ad5910e440d286ab447f2f91e4776496569eb271ed25cb2628e35d2bd80d12bf832bc76011241f6b09903a8b2  caja-dropbox-1.22.0.tar.xz"
