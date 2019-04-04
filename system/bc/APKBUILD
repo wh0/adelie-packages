@@ -1,12 +1,12 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=bc
-pkgver=1.1.4
+pkgver=1.2.3
 pkgrel=0
 pkgdesc="An arbitrary precision numeric processing language (calculator)"
 url="https://github.com/gavinhoward/bc"
 arch="all"
-license="BSD-0-Clause"
+license="BSD-2-Clause"
 depends=""
 makedepends=""
 subpackages="$pkgname-doc"
@@ -14,7 +14,7 @@ source="https://github.com/gavinhoward/bc/releases/download/${pkgver/_/-}/bc-${p
 builddir="$srcdir"/$pkgname-${pkgver/_/-}
 
 build() {
-	PREFIX="/usr" ./configure.sh -g -G -O3
+	PREFIX="/usr" DESTDIR="$pkgdir" ./configure.sh -g -G -O3
 	make
 }
 
@@ -23,7 +23,7 @@ check() {
 }
 
 package() {
-	make PREFIX="/usr" DESTDIR="$pkgdir" install
+	make install
 }
 
-sha512sums="fa67325cc3cb5df7513e6d0ae74d3476d7d9e87722db2f24d0cf0781622f02ec99e6ab27d3e2d57866830dd18dc43eb3c52d460be6c6ec0260ce2bad7765d7aa  bc-1.1.4.tar.xz"
+sha512sums="5277177a0627b00d8022f37060f6496312ae0f25e41521b5d7276c0e177f1ee7605f148b0bdee1f526fbc5d00e36a2c1ecbf4f808978e6f55e2745f327bd3bdd  bc-1.2.3.tar.xz"
