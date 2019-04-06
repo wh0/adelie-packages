@@ -8,8 +8,8 @@ url="https://w1.fi/wpa_supplicant/"
 arch="all"
 license="BSD-3-Clause AND Public-Domain AND (GPL-2.0+ OR BSD-3-Clause)"
 options="!check" # No test suite
-subpackages="$pkgname-doc $pkgname-openrc wpa_gui"
-depends="dbus"
+subpackages="$pkgname-dbus::noarch $pkgname-doc $pkgname-openrc wpa_gui"
+depends=""
 makedepends="linux-headers openssl-dev dbus-dev libnl3-dev qt5-qtbase-dev"
 source="http://w1.fi/releases/$pkgname-$pkgver.tar.gz
 	rebased-v2.6-0001-hostapd-Avoid-key-reinstallation-in-FT-handshake.patch
@@ -72,15 +72,6 @@ package() {
 	done
 	install -Dm755 eapol_test "$pkgdir"/sbin/eapol_test
 
-	# dbus
-	cd dbus
-	install -d "$pkgdir"/etc/dbus-1/system.d
-	install -m644 dbus-wpa_supplicant.conf \
-		"$pkgdir"/etc/dbus-1/system.d/wpa_supplicant.conf
-	install -d "$pkgdir"/usr/share/dbus-1/system-services
-	install fi.epitest.hostap.WPASupplicant.service \
-		"$pkgdir"/usr/share/dbus-1/system-services
-	install -d "$pkgdir"/var/run/wpa_supplicant
 	install -Dm755 "$srcdir"/wpa_supplicant.initd \
 		"$pkgdir"/etc/init.d/wpa_supplicant
 	install -Dm644 "$srcdir"/wpa_supplicant.confd \
@@ -89,6 +80,20 @@ package() {
 	# work around netifrc braindamage
 	mkdir -p "$pkgdir"/bin
 	ln -s ../sbin/wpa_cli "$pkgdir"/bin/wpa_cli
+}
+
+dbus() {
+	pkgdesc="$pkgdesc (dbus services)"
+	depends="$pkgname dbus"
+	install_if="$pkgname=$pkgver-r$pkgrel dbus"
+
+	cd "$builddir/wpa_supplicant/dbus"
+	install -d "$subpkgdir"/etc/dbus-1/system.d
+	install -m644 dbus-wpa_supplicant.conf \
+		"$subpkgdir"/etc/dbus-1/system.d/wpa_supplicant.conf
+	install -d "$subpkgdir"/usr/share/dbus-1/system-services
+	install fi.epitest.hostap.WPASupplicant.service \
+		"$subpkgdir"/usr/share/dbus-1/system-services
 }
 
 wpa_gui() {
