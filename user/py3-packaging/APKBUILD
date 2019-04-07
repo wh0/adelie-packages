@@ -1,0 +1,33 @@
+# Contributor: Brandon Bergren <git@bdragon.rtk0.net>
+# Maintainer: Brandon Bergren <git@bdragon.rtk0.net>
+pkgname=py3-packaging
+_pkgname=packaging
+pkgver=19.0
+pkgrel=0
+pkgdesc="Core utilities for Python packages"
+url="https://pypi.python.org/pypi/packaging"
+arch="noarch"
+license="Apache-2.0 AND BSD-2-Clause"
+depends="python3"
+makedepends="python3-dev"
+checkdepends="py3-pytest py3-pretend py3-pyparsing"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+
+build() {
+	cd "$builddir"
+	python3 setup.py build
+}
+
+check() {
+	cd "$builddir/tests"
+	python3 -m pytest
+}
+
+package() {
+	cd "$builddir"
+	python3 setup.py install --prefix=/usr --root="$pkgdir"
+
+}
+
+sha512sums="aa55b6fbca764e7de2992e294b7be9dc90b25f88b64ba0cd2d1d93042402d4360b4c2cdc134a94b083da0c0bc83de8fa7185c0856bcc96fa25828c10a793fba7  py3-packaging-19.0.tar.gz"
