@@ -1,0 +1,33 @@
+# Contributor: Brandon Bergren <git@bdragon.rtk0.net>
+# Maintainer: Brandon Bergren <git@bdragon.rtk0.net>
+pkgname=py3-html5lib
+_pkgname=html5lib
+pkgver=1.0.1
+pkgrel=0
+pkgdesc="HTML parser based on the WHATWG HTML specification"
+url="https://pypi.python.org/pypi/html5lib"
+arch="noarch"
+license="MIT"
+depends="python3 py3-six py3-webencodings"
+makedepends="python3-dev"
+checkdepends="py3-pytest py3-mock py3-pytest-expect"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+
+build() {
+	cd "$builddir"
+	python3 setup.py build
+}
+
+check() {
+	cd "$builddir"
+	pytest
+}
+
+package() {
+	cd "$builddir"
+	python3 setup.py install --prefix=/usr --root="$pkgdir"
+
+}
+
+sha512sums="35939b4450893864da04e735ee5e0addacf1dd34bae6a6909c76572abf6bfded446a78a713dfde91c1485ba45867d7abeb6a45cf0545c16ea968707be7de5dd2  py3-html5lib-1.0.1.tar.gz"
