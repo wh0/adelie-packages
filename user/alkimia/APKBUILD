@@ -1,16 +1,19 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=alkimia
-pkgver=7.0.2
+pkgver=8.0.1
 pkgrel=0
 pkgdesc="Library for common financial functionality"
 url="https://community.kde.org/Alkimia/libalkimia"
 arch="all"
+options="!check"  # WebKit complains about the DOM
 license="LGPL-2.1+"
 depends=""
 depends_dev="gmp-dev qt5-qtbase-dev"
-makedepends="$depends_dev cmake extra-cmake-modules"
-subpackages="$pkgname-dev"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qtwebkit-dev
+	kconfig-dev kcoreaddons-dev kdelibs4support-dev knewstuff-dev
+	kpackage-dev plasma-framework-dev"
+subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.kde.org/stable/alkimia/$pkgver/alkimia-$pkgver.tar.xz"
 
 build() {
@@ -39,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="275ea48cd33caed9393a170efcc6053a581c1cc000862dd73a63bdb6de3e3c3ad2e492901a859e517033e1239e297a43088580553efe32f1d99a85051f5af3e4  alkimia-7.0.2.tar.xz"
+sha512sums="be943e854c6c2d3f85332b456be9fb3c3528fac403228a7d4ab9362856d53ea622ba9e96b70f7be47058aa0016eec78381dc7649db3b06938d4547ba1e181517  alkimia-8.0.1.tar.xz"
