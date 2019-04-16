@@ -1,8 +1,8 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: 
 pkgname=glib-networking
-pkgver=2.60.0.1
-_ver=2.60
+pkgver=2.60.1
+_ver=${pkgver%.*}
 pkgrel=0
 pkgdesc="Networking support for GLib"
 url="https://www.gnome.org/"
@@ -12,7 +12,8 @@ depends="ca-certificates"
 makedepends="bash glib-dev gnutls-dev gsettings-desktop-schemas-dev intltool
 	libgcrypt-dev libproxy-dev meson ninja p11-kit-dev"
 subpackages="$pkgname-lang"
-source="https://download.gnome.org/sources/glib-networking/$_ver/glib-networking-$pkgver.tar.xz"
+source="https://download.gnome.org/sources/glib-networking/$_ver/glib-networking-$pkgver.tar.xz
+	glib-networking-2.60-new-gnutls-cert-error-fix.patch"
 
 prepare() {
 	cd "$builddir"
@@ -37,4 +38,5 @@ package() {
 	rm -f "$pkgdir"/usr/lib/gio/modules/*.a
 }
 
-sha512sums="98a34a14cdbbcb4a9496bce807e7720dd9e103adbacd5dc44439d5fcaf02eef12c0385df95767d7603587331b84c7ad4a677f47b00583a46f15a022572a3690f  glib-networking-2.60.0.1.tar.xz"
+sha512sums="a40a7e9678076db1a469f0d8ffdcb0c6658ef96ff1d9637299fbb07985f4c42bae3f1415f8df15242718420d20eb90de93253a00d1f6a347110b3f8a74bcc717  glib-networking-2.60.1.tar.xz
+b9d3d744aec5337553e228ff1ee0616b1d79d1766ef9d87e644706a154f8e6151b15651b73a7073482e5cbe20b54ac78bd34f7ad77ebf0d34c42d969b4315241  glib-networking-2.60-new-gnutls-cert-error-fix.patch"
