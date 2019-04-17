@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=phonon
-pkgver=4.10.1
+pkgver=4.10.2
 pkgrel=0
 pkgdesc="Qt library for playing multimedia files"
 url="https://phonon.kde.org/"
@@ -14,7 +14,6 @@ subpackages="$pkgname-dev $pkgname-designer"
 source="https://download.kde.org/stable/phonon/$pkgver/phonon-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -34,12 +33,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
@@ -52,4 +49,4 @@ designer() {
 	rmdir "$pkgdir"/usr/lib/qt5/plugins || true # Never mind
 }
 
-sha512sums="a1cc0960c587d09a2fb0f43ae82147df133c34cba7bf01f5720b4b27aca4dda1d83444e89e40fb2f25828d152f89ccfff56d2d4649007c57b7df9eca8c64c007  phonon-4.10.1.tar.xz"
+sha512sums="205c2f41691ed37a2b24aa5e900f7720ba024d2046ea4bf0a9b9c46235ffd72dfb4010287ccf753b13e395f84c2a202cbb76454806de3519faf52c3ac7001c4e  phonon-4.10.2.tar.xz"
