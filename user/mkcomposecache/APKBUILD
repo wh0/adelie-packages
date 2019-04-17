@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=mkcomposecache
-pkgver=1.2
+pkgver=1.2.1
 pkgrel=0
 pkgdesc="Utility to manipulate X11 Compose key cache files"
 url="https://www.X.Org/"
@@ -10,10 +10,14 @@ license="MIT"
 depends=""
 makedepends="libx11-dev"
 subpackages="$pkgname-doc"
-source="https://www.x.org/releases/individual/app/mkcomposecache-$pkgver.tar.bz2"
+source="https://www.X.Org/releases/individual/app/mkcomposecache-$pkgver.tar.bz2"
+
+prepare() {
+	update_config_sub
+	default_prepare
+}
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -25,13 +29,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="e81101dbf3324341a2aa6b12a6f1a67bf18484f69edc86e38f78f30b2e62d4d3a98d65dbd05540dfe437d739b5cdd330d1e381da87ec3fe4fe7c42fcef58aad7  mkcomposecache-1.2.tar.bz2"
+sha512sums="97ce9e5e2f2534291fc0b3a121899e2936de3e71ec6a9929cfc6e1e0f41e6d57cccd08147a2b5d3c7d70d1769f14ed6c4745c398602d5b81a2ddb8c7490fcb5b  mkcomposecache-1.2.1.tar.bz2"
