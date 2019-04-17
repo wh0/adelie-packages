@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=py3-mako
 _pkgname=Mako
-pkgver=1.0.7
+pkgver=1.0.8
 pkgrel=0
 pkgdesc="Fast templating language for Python"
 url="http://www.makotemplates.org/"
@@ -10,23 +10,21 @@ arch="noarch"
 license="MIT"
 depends="python3"
 makedepends="python3-dev"
-checkdepends="py3-pluggy py3-py py3-pytest py3-six"
+checkdepends="py3-markupsafe py3-mock py3-pbr py3-pluggy py3-py py3-pytest
+	py3-six"
 source="https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir"/$_pkgname-$pkgver
 
 build() {
-	cd "$builddir"
 	python3 setup.py build
 }
 
 check() {
-	cd "$builddir"
 	python3 setup.py test
 }
 
 package() {
-	cd "$builddir"
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 }
 
-sha512sums="d67af6788bf8603010361ce8b6d0355b0191657c07f3b5845f9d5e91653c3e349a7b35d5b36aa9c7f291973c83911ce94075e1cad78e6935d0ed4ee9c6e2a571  Mako-1.0.7.tar.gz"
+sha512sums="84da36cf798421528156a93c1b722fe604df5811a9db66244a9085af9ae17ce13d1e8057b3e53aa1af61acf457ce9d13ae240ebade3a7e60ea3cde1f1d9bf264  Mako-1.0.8.tar.gz"
