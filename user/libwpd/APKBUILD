@@ -1,18 +1,17 @@
 # Contributor: Timo Teräs <timo.teras@iki.fi>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libwpd
-pkgver=0.10.2
-pkgrel=1
+pkgver=0.10.3
+pkgrel=0
 pkgdesc="Import filter and tools for WordPerfect documents"
 url="https://sourceforge.net/p/libwpd/"
 arch="all"
 options="!check"  # No test suite.
 license="MPL-2.0 OR LGPL-2.1+"
 depends=""
-depends_dev="librevenge-dev"
-makedepends="$depends_dev doxygen"
+makedepends="doxygen librevenge-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-tools"
-source="http://downloads.sourceforge.net/project/libwpd/$pkgname/$pkgname-$pkgver/$pkgname-$pkgver.tar.bz2"
+source="https://downloads.sourceforge.net/libwpd/$pkgname-$pkgver.tar.bz2"
 
 prepare() {
 	update_config_sub
@@ -20,7 +19,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -33,7 +31,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
@@ -42,4 +39,4 @@ tools() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr
 }
 
-sha512sums="879f96b6290d9db7ed4a431e84d18a1f7e81826394a8c63e03c3b6b49c578bfb417056956209d1934e34080471df28a40d93f45ac4f8a976631610d3103d6b7c  libwpd-0.10.2.tar.bz2"
+sha512sums="cf3db714d424c32ecf5740b17d9f1721f228d3a7edbd1cc7a0f4b30f7ac9b1024cf45c0727b9f916b7672321e05f0d791c7f7f5ad5d47fedcea9ad9e886eb459  libwpd-0.10.3.tar.bz2"
