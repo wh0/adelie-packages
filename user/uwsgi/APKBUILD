@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=uwsgi
-pkgver=2.0.17.1
+pkgver=2.0.18
 pkgrel=0
 pkgdesc="Web application server"
 url="https://projects.unbit.it/uwsgi"
@@ -20,8 +20,6 @@ done
 source="https://projects.unbit.it/downloads/uwsgi-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
-
 	echo 'plugin_dir = /usr/lib/uwsgi/plugins' >> buildconf/core.ini
 	echo 'plugin_build_dir = .' >> buildconf/core.ini
 
@@ -34,12 +32,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	python3 uwsgiconfig.py --check
 }
 
 package() {
-	cd "$builddir"
 	install -D -m755 "$builddir"/uwsgi "$pkgdir"/usr/bin/uwsgi
 }
 
@@ -87,4 +83,4 @@ rack() {
 	_plugpack rack "Ruby Rack"
 }
 
-sha512sums="10d357961fde3a3f5f8e77986cc647313f95a33243e24c2afc482fce21df68a8ae48f90e7b5b76d7edc3cf8fd474d99823d6d60ef7477349abc65a319222f11b  uwsgi-2.0.17.1.tar.gz"
+sha512sums="6561703279bcc4a81311d033810ac066d0f113bab13b0942f3eef86cac29c584a6641b52476840d6895151aee5ed064ae2d03b18932cf7f47e62f4eeed76da61  uwsgi-2.0.18.tar.gz"
