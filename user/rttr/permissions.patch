@@ -1,0 +1,36 @@
+--- rttr-0.9.6/CMake/config.cmake.old	2018-03-26 21:30:35.000000000 +0000
++++ rttr-0.9.6/CMake/config.cmake	2019-04-19 02:03:32.738933898 +0000
+@@ -172,5 +172,5 @@
+ 
+     install(FILES "${LICENSE_FILE}" "${README_FILE}"
+             DESTINATION ${RTTR_ADDITIONAL_FILES_INSTALL_DIR}
+-            PERMISSIONS OWNER_READ)
++            PERMISSIONS WORLD_READ)
+ endif()
+--- rttr-0.9.6/CMake/utility.cmake.old	2018-03-26 21:30:35.000000000 +0000
++++ rttr-0.9.6/CMake/utility.cmake	2019-04-19 02:03:40.268125422 +0000
+@@ -165,7 +165,7 @@
+     getNameOfDir(CMAKE_CURRENT_SOURCE_DIR DIRNAME)
+     if (${shouldInstall})
+       if (NOT ${FULL_HEADER_PATH} MATCHES ".*_p.h$") # we don't want to install header files which are marked as private
+-        install(FILES ${FULL_HEADER_PATH} DESTINATION "include/${DIRNAME}/${REL_PATH}" PERMISSIONS OWNER_READ)
++        install(FILES ${FULL_HEADER_PATH} DESTINATION "include/${DIRNAME}/${REL_PATH}" PERMISSIONS WORLD_READ)
+       endif()
+     endif()
+   endforeach()
+--- rttr-0.9.6/doc/CMakeLists.txt.old	2018-03-26 21:30:36.000000000 +0000
++++ rttr-0.9.6/doc/CMakeLists.txt	2019-04-19 02:04:09.075032169 +0000
+@@ -133,11 +133,11 @@
+ install(DIRECTORY "${DOXYGEN_OUTPUT_DIRECTORY}/${DOXYGEN_CUSTOM_HTML_DIR}"
+         DESTINATION "${DOXYGEN_DOC_INSTALL_DIR}"
+         PATTERN "*.*"
+-        PERMISSIONS OWNER_READ)
++        PERMISSIONS WORLD_READ)
+ 
+ install(FILES "${DOXYGEN_OUTPUT_DIRECTORY}/${DOXYGEN_INDEX_FILE}"
+         DESTINATION "${DOXYGEN_DOC_INSTALL_DIR}"
+-        PERMISSIONS OWNER_READ)
++        PERMISSIONS WORLD_READ)
+ 
+ #########################################################################################
+ 
