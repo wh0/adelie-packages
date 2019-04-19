@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=ktuberling
-pkgver=18.12.3
+pkgver=19.04.0
 pkgrel=0
 pkgdesc="Simple constructor game"
 url="https://games.kde.org/game.php?game=ktuberling"
@@ -13,7 +13,9 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtsvg-dev kconfig-dev
 	kdbusaddons-dev kdelibs4support-dev kwidgetsaddons-dev kxmlgui-dev
 	libkdegames-dev qt5-qtmultimedia-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/ktuberling-$pkgver.tar.xz"
+source="https://download.kde.org/stable/applications/$pkgver/src/ktuberling-$pkgver.tar.xz
+	frameworks.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -41,4 +43,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="3f496c2d48c726274fa01c8116eeb50d06b9ef39ce7004b10b40316382ee082d26dbe3da8e43c9c7c77a719e6a10bff0f130d3c99fb9f9156d95216c428189fb  ktuberling-18.12.3.tar.xz"
+sha512sums="69665dcda82f6ace6d46679529669db57fbafb41ef22a96c746813925622603f4cba2930cb951e80f99f731e966b29e274602c119df468c96f5590722a862947  ktuberling-19.04.0.tar.xz
+a8c723302d141ff74a10cc38245524d59a51d476159c2ac46a1694747ddcb078abc42cea80cf5a5d3910c96c0c90fb7dbf82786496f03b4438a23a736a784e76  frameworks.patch"

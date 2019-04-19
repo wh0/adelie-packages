@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libksane
-pkgver=18.12.3
+pkgver=19.04.0
 pkgrel=0
 pkgdesc="KDE scanning library"
 url="https://www.kde.org"
@@ -12,7 +12,9 @@ depends_dev="sane-dev"
 makedepends="$depends_dev cmake extra-cmake-modules qt5-qtbase-dev ki18n-dev
 	ktextwidgets-dev kwallet-dev kwidgetsaddons-dev"
 subpackages="$pkgname-dev $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/libksane-$pkgver.tar.xz"
+source="https://download.kde.org/stable/applications/$pkgver/src/libksane-$pkgver.tar.xz
+	frameworks.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -40,4 +42,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="af14a341275d70a0b3af3c93270bbadecfcd2cce4df0ab077aaa967f8bec8fce292b7fcb190f8b3b43d05bf5fea70f4cae7716df1d62b5950cbbe7d9e3ce3e49  libksane-18.12.3.tar.xz"
+sha512sums="29be4c8bd7568e116ae84b3eb9911740c9cbf7508e3c0e150f552a5f5f4cc07791c6f9a0373f00cfbe5e0421cc45936445adf9cd277c6ad1b22cf067e6058a2e  libksane-19.04.0.tar.xz
+60e0e8b073499e932d626a65c5cc23f58d2701921da547733d2736b58c6d412c8d6e782884916390ff16e02183a53ad283712f0bcf2cdcf5a0eb0d7029bb1ba8  frameworks.patch"
