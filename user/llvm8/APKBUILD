@@ -101,7 +101,7 @@ build() {
 		-DLLVM_HOST_TRIPLE="$CHOST" \
 		-DLLVM_INCLUDE_EXAMPLES=OFF \
 		-DLLVM_LINK_LLVM_DYLIB=ON \
-		-DLLVM_TARGETS_TO_BUILD='X86;ARM;AArch64;PowerPC;SystemZ;AMDGPU;NVPTX;Mips;BPF' \
+		-DLLVM_TARGETS_TO_BUILD='X86;ARM;AArch64;PowerPC;SystemZ;AMDGPU;NVPTX;Mips;BPF;Sparc;WebAssembly' \
 		"$builddir"
 
 	make llvm-tblgen
@@ -168,6 +168,7 @@ package() {
 	_mv lib/cmake/llvm/* "$pkgdir"/usr/lib/cmake/$pkgname/
 	rmdir lib/cmake/llvm
 	ln -s ../../../cmake/$pkgname lib/cmake/llvm
+	ln -s ../$pkgname "$pkgdir"/usr/lib/cmake/llvm
 }
 
 static() {
