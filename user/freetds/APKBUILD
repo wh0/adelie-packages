@@ -1,21 +1,19 @@
 # Contributor: Michael Mason <ms13sp@gmail.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=freetds
-pkgver=1.00.109
+pkgver=1.00.111
 pkgrel=0
 pkgdesc="Tabular Datastream Library"
 url="http://www.freetds.org/"
 arch="all"
 license="LGPL-2.0+"
-depends=
+depends=""
 makedepends="linux-headers openssl-dev unixodbc-dev"
-install=
 subpackages="$pkgname-doc $pkgname-dev"
 source="ftp://ftp.freetds.org/pub/freetds/stable/$pkgname-$pkgver.tar.gz
 	fix-includes.patch"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -31,14 +29,12 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make -C "src/replacements" check
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
 }
 
-sha512sums="0c0742414aea533635a9d9b550d0cde10c14226a48d5ec9d353dfa07199d6788ae505e8e671945003a824a4049f11ddac1e4229eed51ac795c91dbf16ed6a4ef  freetds-1.00.109.tar.gz
+sha512sums="c7f0886aaa83ee626c9738486ebc256f6fbae297a1e152848c2fba8954661d3ee74278f40c781f2c25eb11f2df38e833031126017555b827115f6cd9163cf771  freetds-1.00.111.tar.gz
 d75d1aab6687586697f3e430db1e82f21208f10076b45996542eea682e36cbbbb344f479a9336fcfd294b5b87d7acb2ec5fb8ddd1914e990e23dd5e7ae93a0b6  fix-includes.patch"
