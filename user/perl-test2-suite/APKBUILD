@@ -1,0 +1,37 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
+pkgname=perl-test2-suite
+pkgver=0.000120
+pkgrel=0
+pkgdesc="Collection of Perl modules in the Test2 namespace"
+url="https://metacpan.org/pod/Test2::Suite"
+arch="noarch"
+license="Artistic-1.0-Perl"
+depends="perl perl-importer perl-module-pluggable perl-scope-guard
+	perl-sub-info perl-term-table perl-test-simple
+
+	perl-sub-name perl-term-readkey perl-term-size-any
+	perl-unicode-linebreak"
+makedepends=""
+subpackages="$pkgname-doc"
+source="https://cpan.metacpan.org/authors/id/E/EX/EXODIST/Test2-Suite-$pkgver.tar.gz"
+builddir="$srcdir/Test2-Suite-$pkgver"
+
+build() {
+	cd "$builddir"
+	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+	make
+}
+
+check() {
+	cd "$builddir"
+	make test
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
+}
+
+sha512sums="bdaa2ee8eb6e4444b40598f42a87b29b7b049b8f8cd1629d3bd0c4a56de0579b610898312e0a6cb039f4107d4e8ca00510b31485e96a1e01db87a28102ea2c92  Test2-Suite-0.000120.tar.gz"

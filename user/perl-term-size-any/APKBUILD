@@ -1,0 +1,33 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
+pkgname=perl-term-size-any
+pkgver=0.002
+pkgrel=0
+pkgdesc="Perl module for retrieving terminal sizing"
+url="https://metacpan.org/pod/Term::Size::Any"
+arch="noarch"
+license="Artistic-1.0-Perl"
+depends="perl perl-devel-hide perl-term-size-perl"
+makedepends=""
+subpackages="$pkgname-doc"
+source="https://cpan.metacpan.org/authors/id/F/FE/FERREIRA/Term-Size-Any-$pkgver.tar.gz"
+builddir="$srcdir/Term-Size-Any-$pkgver"
+
+build() {
+	cd "$builddir"
+	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+	make
+}
+
+check() {
+	cd "$builddir"
+	make test
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
+}
+
+sha512sums="e34d7e8d03e71e9f1758551e702711550804560a3165e0e9cea6756a7d87043e0408123b8c7997c79d6d77e7d48f167ed5aa12e4d572b1d787ef638ff71a3a1d  Term-Size-Any-0.002.tar.gz"

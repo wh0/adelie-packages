@@ -1,0 +1,39 @@
+# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
+pkgname=perl-app-licensecheck
+_pkgname=App-Licensecheck
+pkgver=3.0.36
+pkgrel=0
+pkgdesc="Perl library and utility for checking source-file licensing"
+url="https://metacpan.org/pod/distribution/App-Licensecheck"
+arch="noarch"
+license="GPL-3.0+"
+depends="perl perl-getopt-long-descriptive perl-moo perl-namespace-clean
+	perl-path-iterator-rule perl-path-tiny perl-pod-constants
+	perl-regexp-pattern perl-regexp-pattern-license perl-software-license
+	perl-sort-key perl-strictures perl-string-copyright perl-string-escape
+	perl-test-requires perl-test-script perl-try-tiny
+	perl-universal-require"
+makedepends=""
+subpackages="$pkgname-doc"
+source="https://cpan.metacpan.org/authors/id/J/JO/JONASS/$_pkgname-v$pkgver.tar.gz"
+builddir="$srcdir"/$_pkgname-v$pkgver
+
+build() {
+	cd "$builddir"
+	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
+	make
+}
+
+check() {
+	cd "$builddir"
+	make test
+}
+
+package() {
+	cd "$builddir"
+	make DESTDIR="$pkgdir" install
+	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
+}
+
+sha512sums="1afa30822028205742edadfdd9c393189a46d781a3b2988b4ff8c39e269762258b75e10b3002df4859607b6336f82aa13c740125f715e98bb0ce89318e78d5ca  App-Licensecheck-v3.0.36.tar.gz"
