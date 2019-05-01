@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gutenprint
-pkgver=5.2.14
+pkgver=5.3.1
 pkgrel=0
 pkgdesc="Open source printer drivers"
 url="http://gimp-print.sourceforge.net/"
@@ -12,7 +12,9 @@ depends=""
 makedepends="cups-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang $pkgname-libs"
 install="$pkgname.post-install $pkgname.post-upgrade"
-source="https://downloads.sourceforge.net/gimp-print/gutenprint-$pkgver.tar.bz2"
+source="https://downloads.sourceforge.net/gimp-print/gutenprint-$pkgver.tar.xz
+	freopen.patch
+	"
 
 build() {
 	cd "$builddir"
@@ -37,4 +39,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="aeb06b4be45fcb67320b419b988ca59dbda51bb2c3ff4edd0f0757ac977565a6829f506ebea6872211c689a15925ad2119836424c3c9a97345a8cd506e9df9fd  gutenprint-5.2.14.tar.bz2"
+sha512sums="214d07e6f78130e95c8c9d98f0862921d26f74a7c302afabdb138b35ef5f02f52fa143411983867fd7015477c16ca18cf8001e6552c27cd4a12c08ff77e92986  gutenprint-5.3.1.tar.xz
+a4a74b7eeffdb12cc106c7da33bef24a7e80fca94091a8301b61df60e642e54fb57f5f00027530d86a83c3aff086ff43439b46bcfdcafa29073c60445d49781e  freopen.patch"
