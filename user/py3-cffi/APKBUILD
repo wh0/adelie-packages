@@ -1,7 +1,8 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=py3-cffi
-pkgver=1.12.2
+_pkgname=cffi
+pkgver=1.12.3
 pkgrel=0
 pkgdesc="Interface for Python to call in to C code"
 url="https://cffi.readthedocs.io/"
@@ -11,8 +12,8 @@ depends="python3 py3-cparser"
 makedepends="libffi-dev python3-dev"
 checkdepends="py3-pytest"
 subpackages=""
-source="https://files.pythonhosted.org/packages/64/7c/27367b38e6cc3e1f49f193deb761fe75cda9f95da37b67b422e62281fcac/cffi-1.12.2.tar.gz"
-builddir="$srcdir/cffi-$pkgver"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {
 	python3 setup.py build
@@ -26,4 +27,4 @@ package() {
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 }
 
-sha512sums="af4fe47cf5d6f1126222898365cfa21e9f11d0e71b87d869014dbb37af30dca9ddf50c989030d0f610f50e8099e8dfd08a688d8c3629abbcc4f0294f5f91b817  cffi-1.12.2.tar.gz"
+sha512sums="9070f5cfe543c9261a79f995548899c3e7539ee20f562ba91a4a909887745bd28448b0e38241031d6b2ab87286fd0ec91768b8bf6577716427612d41b0ed3b93  py3-cffi-1.12.3.tar.gz"
