@@ -1,7 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@gmail.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libva
-pkgver=2.4.0
+pkgver=2.4.1
 pkgrel=0
 pkgdesc="Video Acceleration (VA) API for Linux"
 url="https://github.com/intel/libva"
@@ -10,16 +10,13 @@ options="!check"  # No test suite.
 license="MIT"
 depends=""
 depends_dev="mesa-dev"
-makedepends="$depends_dev autoconf automake libtool"
+makedepends="$depends_dev autoconf automake libtool cmd:which"
 subpackages="$pkgname-dev"
-source="https://github.com/intel/${pkgname}/releases/download/${pkgver}/${pkgname}-${pkgver}.tar.bz2"
+source="$pkgname-$pkgver.tar.gz::https://github.com/intel/$pkgname/archive/$pkgver.tar.gz"
 
 prepare() {
 	default_prepare
-	# we need to regen the configure script which will unconditionally
-	# depend on wayland scanner otherwise
-	libtoolize --force && aclocal -I m4 && autoconf \
-		&& automake --add-missing
+	./autogen.sh
 }
 
 build() {
@@ -42,4 +39,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="67373e20932bca0d52cd8f48ed10c1f01752be73642ad4d2c85dcee813dccf205c8ca62fdc69fb3f4f83a685e2a8ef2c6646174e3453a8f5763cac16a58321c3  libva-2.4.0.tar.bz2"
+sha512sums="6ad2255aebcc62b3a7f67f03585f8046742a8a9b33c0feaee7dc0a713ab2117b13f154c3574f98aa2fb07fd2336635df3ea2675ec4d1c25ae3b2834aeab8692e  libva-2.4.1.tar.gz"
