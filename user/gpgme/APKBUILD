@@ -1,21 +1,19 @@
 # Contributor: William Pitcock <nenolod@dereferenced.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gpgme
-pkgver=1.12.0
-pkgrel=2
+pkgver=1.13.0
+pkgrel=0
 pkgdesc="GnuPG Made Easy"
 url="https://www.gnupg.org/related_software/gpgme/"
 arch="all"
 # gpgme-tool: GPL3; lib is mixture of the rest
 license="(LGPL-3.0+ OR GPL-2.0+) AND LGPL-2.1+ AND MIT AND GPL-3.0+"
 depends="gnupg"
-depends_dev="libgpg-error-dev libassuan-dev qt5-qtbase-dev"
-makedepends="$depends_dev doxygen python3-dev swig cmd:which"
+depends_dev="qt5-qtbase-dev"
+makedepends="$depends_dev doxygen libassuan-dev libgpg-error-dev python3-dev
+	swig cmd:which"
 subpackages="$pkgname-dev $pkgname-doc gpgmepp qgpgme py3-gpg:_py"
-source="https://gnupg.org/ftp/gcrypt/$pkgname/$pkgname-$pkgver.tar.bz2
-	1.12.0-fix-t-tofuinfo.patch
-	test32bit.patch
-	"
+source="https://gnupg.org/ftp/gcrypt/$pkgname/$pkgname-$pkgver.tar.bz2"
 
 build() {
 	cd "$builddir"
@@ -27,7 +25,7 @@ build() {
 		--mandir=/usr/share/man \
 		--infodir=/usr/share/info \
 		--localstatedir=/var \
-		--enable-languages=cl,cpp,python3,qt
+		--enable-languages=cl,cpp,python,qt
 	make
 }
 
@@ -61,6 +59,4 @@ _py() {
 	mv "$pkgdir/usr/lib/python"* "$subpkgdir/usr/lib/"
 }
 
-sha512sums="c228b3df28377df882be536ada56dc9c73150048a58e591aa4495f89c854af95820152cd60139840f994c249e9c7df50d8b89eb9d6dc4ce02aa80bbfebcdd014  gpgme-1.12.0.tar.bz2
-c8748651021a6ea670329cffb9565b905272b092315e77dc6fa9fa23890f8a55c2159edbfa026e8af961f2ff0c0d524dc8332a2e9a24fce2b37ac7cc4bb88cb3  1.12.0-fix-t-tofuinfo.patch
-26bb302f462d7164842acea38080b3937b0b7b11d12fcfe1a61d656a41c993474dc7d9ca2298f936b030874a2f59f85b2189b11087f8b39d4c685a9a4e5d9450  test32bit.patch"
+sha512sums="47a7a67dcc6d111cddd805d288d42e870948114a6dc09ce0675ad8b3d1580bbc2a683e1e70cb2f416919cf2129c72a9ff30e2e3b9527809d04e863cc1f87267b  gpgme-1.13.0.tar.bz2"
