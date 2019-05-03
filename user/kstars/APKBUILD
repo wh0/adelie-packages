@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kstars
-pkgver=3.0.0
+pkgver=3.2.1
 pkgrel=0
 pkgdesc="Desktop planetarium"
 url="https://www.kde.org/applications/education/kstars/"
@@ -14,14 +14,9 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtdeclarative-dev
 	kxmlgui-dev kplotting-dev knotifications-dev eigen-dev mesa-dev
 	qt5-qtwebsockets-dev libraw-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/kstars/kstars-$pkgver.tar.xz
-	0001-htmesh-Fix-compile-error-on-modern-Linux-systems.patch
-	"
+source="https://download.kde.org/stable/kstars/kstars-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
-	mkdir build
-	cd build
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -34,19 +29,16 @@ build() {
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DEIGEN3_INCLUDE_DIR=/usr/include/eigen3 \
 		${CMAKE_CROSSOPTS} \
-		..
-	make
+		-Bbuild
+	make -C build
 }
 
 check() {
-	cd "$builddir"/build
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+	make -C build test
 }
 
 package() {
-	cd "$builddir"/build
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="e574c2529898d66bc79e1cf88ce778dddeedfdfed4ea23921219226121b60be042a94e6865e9076efff038a0a529587901f9a4ab2cd5b658440a8bf39c0c4d08  kstars-3.0.0.tar.xz
-8c81a6db810a99b7d8bf7adca15767fdbfb79269ab2de1e4136de3c75266dde2fd572b961f63dc9b4f619abf7292e02eed5d29ca9ba53586f30871aba6015fdb  0001-htmesh-Fix-compile-error-on-modern-Linux-systems.patch"
+sha512sums="d62d2211db66941c402e19dee28ace235933fe33e077f7de3350c1a80eb02c18b23549c9cc8403fe9d34bc06332501b5ed931f992eb92c605fe7661572c3ed46  kstars-3.2.1.tar.xz"
