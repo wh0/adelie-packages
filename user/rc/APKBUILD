@@ -4,7 +4,7 @@ pkgname=rc
 pkgver=1.7.4
 pkgrel=0
 pkgdesc="Reimplementation of the Plan 9 shell"
-url="http://tobold.org/article/rc"
+url="http://static.tobold.org/rc"
 arch="all"
 license="Zlib"
 depends=""
@@ -13,7 +13,6 @@ subpackages="$pkgname-doc"
 source="http://static.tobold.org/$pkgname/$pkgname-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	mkdir ${pkgdir}/usr/share/man
 	mv ${pkgdir}/usr/share/man1 ${pkgdir}/usr/share/man
