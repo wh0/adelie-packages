@@ -23,8 +23,7 @@ Licenses
 `````````
 As the Adélie Linux project is an open-source Linux distribution, packages
 contained in this repository must also be provided under a license recognised
-by the OSI_.  A separate repository may be provided in the future for certain
-non-free components, such as device driver firmware.
+by the OSI_.
 
 .. _OSI: http://opensource.org/licenses/category
 
@@ -50,8 +49,9 @@ Source URIs
 ```````````
 
 It is recommended that any package present in this repository use an official
-Adélie Linux mirror for any files downloaded (``mirror://adelie/``), unless
-the file resides on the package's official package mirror.
+Adélie Linux mirror for any files downloaded
+(``https://distfiles.adelielinux.org/source/*``), unless the file resides on
+the package's official package mirror.
 
 Exceptions will be granted on a case-by-case basis for issues such as file
 size or rapid version change.
