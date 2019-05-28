@@ -1,8 +1,13 @@
 #!/bin/sh -e
 
+newv="$1"
+oldv="$2"
+
 rm -f /etc/runlevels/default/s6
 
-cat <<EOF
+if test `apk version -t "$oldv" 2.8` = "<" ; then
+
+  cat <<EOF
 
 *
 * The s6 package has been upgraded. To complete the upgrade, you need to
@@ -16,3 +21,4 @@ cat <<EOF
 *
 
 EOF
+fi

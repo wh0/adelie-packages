@@ -14,25 +14,47 @@ makeservice() {
   if test -z "$baud" ; then
     baud=38400
   fi
-  mkdir -p -m 0755 "/run/early-services/getty-$tty"
+  mkdir -p -m 0755 "/var/lib/s6/services/getty-$tty"
   {
     echo '#!/bin/execlineb -P'
     echo
     echo "/sbin/agetty $options -- $baud $tty linux"
-  } > "/run/early-services/getty-$tty/run"
-  chmod 0755 "/run/early-services/getty-$tty/run"
+  } > "/var/lib/s6/services/getty-$tty/run"
+  chmod 0755 "/var/lib/s6/services/getty-$tty/run"
 }
 
-start()
-{
-  set -e
-  mkdir -m 0755 -p /run/early-services
-  . /etc/conf.d/gettys
-  for i in $GETTYS ; do
-    if test -c /dev/"$i" ; then
-      ebegin "Creating getty service for $i"
-        makeservice "$i"
-      eend $?
+nomatchname() {
+  for j in $GETTYS ; do
+    if test "$j" = "$1" ; then
+      return 1
     fi
   done
+  return 0
+}
+
+start() {
+  set -e
+  ebegin "Applying getty configuration"
+  . /etc/conf.d/gettys
+
+  todel=""
+  for i in `ls -1 /var/lib/s6/services | grep ^getty-` ; do
+    if nomatchname "${i##getty-}" ; then
+      rm -f "/run/service/$i"
+      todel="$todel $i"
+    fi
+  done
+
+  for i in $GETTYS ; do
+    if test -c /dev/"$i" ; then
+      makeservice "$i"
+      ln -nsf "/var/lib/s6/services/getty-$i" "/run/service/getty-$i"
+    fi
+  done
+
+  s6-svscanctl -an /run/service
+  if test -n "$todel" ; then
+    ( sleep 1 && rm -rf $todel ) &
+  fi
+  eend $?
 }
