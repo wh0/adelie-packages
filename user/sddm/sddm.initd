@@ -1,0 +1,17 @@
+#!/sbin/openrc-run
+
+depends() {
+	needs localmount
+	after bootmisc consolefont modules netmount keymaps
+
+	use consolekit dbus
+}
+
+description="Simple Desktop Display Manager"
+command="/usr/bin/sddm"
+command_args="${sddm_opts}"
+start_stop_daemon_args="-m --background"
+pidfile="/var/run/sddm.pid"
+
+# uses the openrc templates for start()/stop()
+
