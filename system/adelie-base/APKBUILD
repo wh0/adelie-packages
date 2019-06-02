@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-base
 pkgver=0.9.2
-pkgrel=1
+pkgrel=2
 pkgdesc="The Adélie Linux Base System"
 url="https://www.adelielinux.org/"
 arch="noarch"
@@ -42,6 +42,7 @@ package() {
 	install -m644 "$srcdir"/group "$pkgdir"/etc/group
 	install -m644 "$srcdir"/passwd "$pkgdir"/etc/passwd
 	install -m640 -g shadow "$builddir"/tree/etc/shadow "$pkgdir"/etc/shadow
+	chmod 1755 "$pkgdir"/var/tmp
 	echo '' > "$pkgdir"/etc/shells
 
 	# stupid inflatable stupid busybox
