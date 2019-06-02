@@ -1,6 +1,6 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=java-common
-pkgver=6
+pkgver=7
 pkgrel=0
 pkgdesc="Default Java runtime binary symlinks"
 url=" "
@@ -10,7 +10,7 @@ license="Public-Domain"
 depends=""
 makedepends=""
 subpackages=""
-source=""
+source="java.profd"
 triggers="java-common.trigger=/usr/lib/jvm"
 
 package() {
@@ -19,4 +19,7 @@ package() {
 	ln -sf ../lib/jvm/default-jvm/jre/bin/rmiregistry "$pkgdir"/usr/bin
 	ln -sf ../lib/jvm/default-jvm/jre/bin/keytool "$pkgdir"/usr/bin
 	ln -sf ../lib/jvm/default-jvm/bin/appletviewer "$pkgdir"/usr/bin
+
+	install -D -m755 "$srcdir"/java.profd "$pkgdir"/etc/profile.d/java.sh
 }
+sha512sums="4c535555a89609988fbd379d4ef7c72d04eb8b88aed3c999a65e957196196c14733377b24f98b1ee0ae83f0cd43f55ab626ab073c1b30f478fb514bfc71cf641  java.profd"
