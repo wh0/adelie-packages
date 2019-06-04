@@ -4,7 +4,7 @@
 pkgname=sane
 _pkgname=sane-backends
 pkgver=1.0.27
-pkgrel=4
+pkgrel=5
 pkgdesc="Scanner access library"
 url="http://www.sane-project.org/"
 arch="all"
@@ -35,7 +35,8 @@ for _backend in $_backends; do
 	subpackages="$subpackages $pkgname-backend-$_backend:_backend"
 done
 subpackages="$pkgname-doc $pkgname-dev $subpackages $pkgname-utils saned
-	$pkgname-udev::noarch $_pkgname::noarch"
+	saned-openrc:openrc:noarch $pkgname-udev::noarch $_pkgname::noarch
+	$pkgname-lang"
 source="http://distfiles.gentoo.org/distfiles/$_pkgname-$pkgver.tar.gz
 	saned.initd
 	include.patch
@@ -81,6 +82,12 @@ saned() {
 	mkdir -p "$subpkgdir"/etc/sane.d "$subpkgdir"/usr
 	mv "$pkgdir"/etc/sane.d/saned.conf "$subpkgdir"/etc/sane.d
 	mv "$pkgdir"/usr/sbin "$subpkgdir"/usr/
+}
+
+openrc() {
+	pkgdesc="Network scanner server (OpenRC runscripts)"
+	depends="saned"
+	install_if="saned=$pkgver-r$pkgrel openrc"
 	install -Dm755 "$srcdir"/saned.initd "$subpkgdir"/etc/init.d/saned
 }
 
@@ -101,7 +108,7 @@ udev() {
 backends() {
 	local _backend;
 	pkgdesc="$pkgdesc (metapackage)"
-	depends="$pkgname-utils $pkgname-saned"
+	depends="$pkgname-utils saned"
 	for _backend in $_backends; do
 		[ "$_backend" = "test" ] && continue
 		depends="$depends $pkgname-backend-$_backend"
