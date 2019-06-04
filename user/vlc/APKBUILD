@@ -3,7 +3,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=vlc
 pkgver=3.0.6
-pkgrel=1
+pkgrel=2
 pkgdesc="Multi-platform MPEG, VCD/DVD, and DivX player"
 triggers="vlc-libs.trigger=/usr/lib/vlc/plugins"
 pkgusers="vlc"
@@ -12,34 +12,9 @@ url="https://www.videolan.org/vlc/"
 arch="all"
 license="GPL-2.0+"
 options="!checkroot textrel"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-qt $pkgname-xorg
-	$pkgname-daemon::noarch $pkgname-libs $pkgname-plugins
-	$pkgname-lang
-
-	$pkgname-plugins-access:plugins_access
-	$pkgname-plugins-access_output:plugins_access_output
-	$pkgname-plugins-audio_filter:plugins_audio_filter
-	$pkgname-plugins-audio_mixer:plugins_audio_mixer
-	$pkgname-plugins-audio_output:plugins_audio_output
-	$pkgname-plugins-codec:plugins_codec
-	$pkgname-plugins-control:plugins_control
-	$pkgname-plugins-demux:plugins_demux
-	$pkgname-plugins-gui:plugins_gui
-	$pkgname-plugins-lua:plugins_lua
-	$pkgname-plugins-meta_engine:plugins_meta_engine
-	$pkgname-plugins-misc:plugins_misc
-	$pkgname-plugins-mux:plugins_mux
-	$pkgname-plugins-notify:plugins_notify
-	$pkgname-plugins-packetizer:plugins_packetizer
-	$pkgname-plugins-services_discovery:plugins_services_discovery
-	$pkgname-plugins-stream_filter:plugins_stream_filter
-	$pkgname-plugins-stream_out:plugins_stream_out
-	$pkgname-plugins-text_renderer:plugins_text_renderer
-	$pkgname-plugins-video_chroma:plugins_video_chroma
-	$pkgname-plugins-video_filter:plugins_video_filter
-	$pkgname-plugins-video_output:plugins_video_output
-	$pkgname-plugins-visualization:plugins_visualization"
-depends="ttf-dejavu $pkgname-plugins"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-qt $pkgname-pulse
+	$pkgname-daemon::noarch $pkgname-libs $pkgname-lang"
+depends="ttf-dejavu xdg-utils"
 # Generic dependencies, then X11, then multimedia libraries
 makedepends="autoconf automake bison eudev-dev flex libarchive-dev
 	libgcrypt-dev libtool libxml2-dev lua5.3-dev ncurses-dev sysfsutils-dev
@@ -58,6 +33,7 @@ makedepends="autoconf automake bison eudev-dev flex libarchive-dev
 	libraw1394-dev>=2.0.1 librsvg-dev libshout-dev libtheora-dev libva-dev
 	libvdpau-dev libvorbis-dev live-media-dev opus-dev pulseaudio-dev
 	speex-dev speexdsp-dev taglib-dev v4l-utils-dev x264-dev x265-dev"
+replaces="vlc-plugins vlc-xorg"
 source="https://get.videolan.org/vlc/$pkgver/vlc-$pkgver.tar.xz
 	check-headless.patch
 	disable-sub-autodetect-fuzzy-1-test.patch
@@ -165,43 +141,23 @@ check() {
 	make check
 }
 
-plugins() {
-	pkgdesc="$pkgname all plugins meta package"
-	depends="$pkgname-plugins-access
-		$pkgname-plugins-access_output
-		$pkgname-plugins-audio_filter
-		$pkgname-plugins-audio_mixer
-		$pkgname-plugins-audio_output
-		$pkgname-plugins-codec
-		$pkgname-plugins-control
-		$pkgname-plugins-demux
-		$pkgname-plugins-gui
-		$pkgname-plugins-lua
-		$pkgname-plugins-meta_engine
-		$pkgname-plugins-misc
-		$pkgname-plugins-mux
-		$pkgname-plugins-notify
-		$pkgname-plugins-packetizer
-		$pkgname-plugins-services_discovery
-		$pkgname-plugins-stream_filter
-		$pkgname-plugins-stream_out
-		$pkgname-plugins-text_renderer
-		$pkgname-plugins-video_chroma
-		$pkgname-plugins-video_filter
-		$pkgname-plugins-video_output
-		$pkgname-plugins-visualization"
-	mkdir -p "$subpkgdir"
-}
-
 _mv() {
 	local dir=${1%/*}
 	mkdir -p "$subpkgdir"/$dir
 	mv "$1" "$subpkgdir"/$dir/
 }
 
+pulse() {
+	pkgdesc="PulseAudio support for VLC"
+	depends=""
+	install_if="vlc pulseaudio"
+	mkdir -p "$subpkgdir"/usr/lib/vlc
+	mv "$pkgdir"/usr/lib/vlc/libvlc_pulse* "$subpkgdir"/usr/lib/vlc/
+}
+
 qt() {
 	pkgdesc="Qt frontend for VLC"
-	depends="vlc-xorg=$pkgver-r$pkgrel"
+	depends="vlc=$pkgver-r$pkgrel"
 	cd "$pkgdir"
 	# scan for elf files that directly or indirectly depends on
 	# libQt* libraries
@@ -214,32 +170,6 @@ qt() {
 	mkdir -p "$subpkgdir"/usr/bin
 	mv "$pkgdir"/usr/bin/qvlc \
 		"$subpkgdir"/usr/bin/
-}
-
-xorg() {
-	pkgdesc="Video LAN X.org support"
-	depends="xdg-utils vlc=$pkgver-r$pkgrel"
-
-	# scan for elf files that directly or indirectly depends on
-	# libX* libraries
-	cd "$pkgdir"
-	for i in $(find . -type f ); do
-		if ldd $i 2>/dev/null | grep -E -q "libX|x11|libxcb|libGL"; then
-			echo $i | grep libavcodec_plugin.so || _mv "$i" || return 1
-		fi
-	done
-
-	mkdir -p "$subpkgdir"/usr/bin
-	mv "$pkgdir"/usr/bin/svlc \
-		"$subpkgdir"/usr/bin
-
-	mkdir -p "$subpkgdir"/usr/share/vlc
-	mv "$pkgdir"/usr/share/applications \
-		"$pkgdir"/usr/share/icons \
-		"$subpkgdir"/usr/share/
-
-	mv "$pkgdir"/usr/share/vlc/skins2 \
-		"$subpkgdir"/usr/share/vlc
 }
 
 daemon() {
@@ -261,39 +191,6 @@ libs() {
 		"$subpkgdir"/usr/lib/vlc/
 	default_libs
 }
-
-_mv_plugins() {
-	local plugin=$1
-	pkgdesc="$pkgname $plugin plugin"
-	depends=
-	mkdir -p "$subpkgdir"/usr/lib/vlc/plugins
-	mv "$pkgdir"/usr/lib/vlc/plugins/"$plugin" \
-		"$subpkgdir"/usr/lib/vlc/plugins
-}
-
-plugins_access()		{ _mv_plugins access; }
-plugins_access_output()		{ _mv_plugins access_output; }
-plugins_audio_filter()		{ _mv_plugins audio_filter; }
-plugins_audio_mixer()		{ _mv_plugins audio_mixer; }
-plugins_audio_output()		{ _mv_plugins audio_output; }
-plugins_codec()			{ _mv_plugins codec; }
-plugins_control()		{ _mv_plugins control; }
-plugins_demux()			{ _mv_plugins demux; }
-plugins_gui()			{ _mv_plugins gui; }
-plugins_lua()			{ _mv_plugins lua; }
-plugins_meta_engine()		{ _mv_plugins meta_engine; }
-plugins_misc()			{ _mv_plugins misc; }
-plugins_mux()			{ _mv_plugins mux; }
-plugins_notify()		{ _mv_plugins notify; }
-plugins_packetizer()		{ _mv_plugins packetizer; }
-plugins_services_discovery()	{ _mv_plugins services_discovery; }
-plugins_stream_filter()		{ _mv_plugins stream_filter; }
-plugins_stream_out()		{ _mv_plugins stream_out; }
-plugins_text_renderer()		{ _mv_plugins text_renderer; }
-plugins_video_chroma()		{ _mv_plugins video_chroma; }
-plugins_video_filter()		{ _mv_plugins video_filter; }
-plugins_video_output()		{ _mv_plugins video_output; }
-plugins_visualization()		{ _mv_plugins visualization; }
 
 sha512sums="7c72e98f30ce5c5a94d74e097fa9960442f89240079b042a729f8a33dd7fedee2538c86c99738ccef2eb27f29055f0221d4c70316e3312c5ebba9565eaa15c52  vlc-3.0.6.tar.xz
 22d80df599b8b65a5439cefbb7140af8e9530f326d54945da3769af65f37518b99ec2cc8647aafd2763324a0698280915afe043cc87e5720c4694881ed35bffa  check-headless.patch
