@@ -9,7 +9,7 @@ case $pkgver in
 	*.*) _v=$pkgver;;
 esac
 
-pkgrel=0
+pkgrel=1
 pkgdesc="Official Linux system management utilities"
 url="https://git.kernel.org/pub/scm/utils/util-linux/util-linux.git"
 arch="all"
@@ -19,13 +19,15 @@ depends=""
 makedepends_build="autoconf automake libtool"
 makedepends_host="zlib-dev ncurses-dev linux-headers libcap-ng-dev utmps-dev"
 subpackages="$pkgname-doc $pkgname-dev $pkgname-bash-completion:bashcomp:noarch
-	libuuid libfdisk $pkgname-lang"
+	libuuid $pkgname-lang"
 makedepends="$makedepends_build $makedepends_host"
 replaces="e2fsprogs util-linux-ng sfdisk cfdisk findmnt mcookie blkid setpriv
-	libblkid libsmartcols libmount"
-provides="sfdisk=$pkgver-$pkgrel cfdisk=$pkgver-$pkgrel findmnt=$pkgver-$pkgrel
-	mcookie=$pkgver-$pkgrel blkid=$pkgver-$pkgrel libblkid=$pkgver-$pkgrel
-	libmount=$pkgver-$pkgrel libsmartcols=$pkgver-$pkgrel"
+	libblkid libsmartcols libmount libfdisk"
+provides="sfdisk=$pkgver-r$pkgrel cfdisk=$pkgver-r$pkgrel
+	findmnt=$pkgver-r$pkgrel mcookie=$pkgver-r$pkgrel
+	blkid=$pkgver-r$pkgrel libblkid=$pkgver-r$pkgrel
+	libmount=$pkgver-r$pkgrel libsmartcols=$pkgver-r$pkgrel
+	libfdisk=$pkgver-r$pkgrel"
 source="https://www.kernel.org/pub/linux/utils/$pkgname/v${_v}/$pkgname-$pkgver.tar.xz
 	ttydefaults.h
 	"
@@ -90,14 +92,6 @@ libmount() {
 	depends=""
 	mkdir -p "$subpkgdir"/lib
 	mv "$pkgdir"/lib/libmount.so.* "$subpkgdir"/lib/
-}
-
-libfdisk() {
-	pkgdesc="Partitioning library for fdisk-like programs"
-	license="LGPL.2.1+"
-	depends=""
-	mkdir -p "$subpkgdir"/lib
-	mv "$pkgdir"/lib/libfdisk.so.* "$subpkgdir"/lib/
 }
 
 sha512sums="ac88790a0272366b384b54df19cb28318014d98819d5d96aa05528ff17ab57a8c66d012a2f1b59caca4c5d4ea669e8c041e1123517c1f1c2d9960ef701aaf749  util-linux-2.33.2.tar.xz
