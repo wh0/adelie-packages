@@ -1,19 +1,20 @@
 # Contributor: Valery Kartel <valery.kartel@gmail.com>
 # Maintainer: 
 pkgname=rrdtool
-pkgver=1.7.1
+pkgver=1.7.2
 pkgrel=0
 pkgdesc="Data logging and graphing application"
 url="https://oss.oetiker.ch/rrdtool/"
 arch="all"
-options="!check"  # Tests fail because of CET time zone begin date changing.
 license="GPL-2.0+"
 depends="font-sony-misc"
+checkdepends="bc"
 makedepends="cairo-dev freetype-dev groff libart-lgpl-dev libpng-dev
 	libxml2-dev pango-dev perl-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang perl-rrd:perl_rrd
 	$pkgname-cached $pkgname-cgi $pkgname-utils librrd:libs"
 source="https://oss.oetiker.ch/$pkgname/pub/$pkgname-$pkgver.tar.gz
+	disable-rpn2.patch
 	rrdcached.initd
 	"
 
@@ -33,7 +34,7 @@ build() {
 
 check() {
 	cd "$builddir"
-	make check
+	LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC make check
 }
 
 package() {
@@ -86,5 +87,6 @@ utils() {
 		"$subpkgdir"/usr/bin
 }
 
-sha512sums="ee5c9ff234493442ccd9bfc7031700483011de3e05c01e026509b699cb0d7d3e286e2046357c5fff5807f3e709043c8f218b48b43f8b126a23e228a3927d7b14  rrdtool-1.7.1.tar.gz
+sha512sums="453230efc68aeb4a12842d20a9d246ba478a79c2f6bfd9693a91837c1c1136abe8af177be64fe29aa40bf84ccfce7f2f15296aefe095e89b8b62aef5a7623e29  rrdtool-1.7.2.tar.gz
+47fbfa1ee974d607c15d7a49b1007ccfb6dcd2764f82236f8741b96fe1c3cdec8535f570116a2b24767e09c018177bd5ace4f2ceb39342b2baf3baec01a35dc1  disable-rpn2.patch
 c0c27b2c2dfa8e7ec1cb1160d2bda8d7996bbea67f4ce7779da029f583c35e5e415cf46e2a1e5cb8ed2e63d2c58a68fd7471ee6bd820db4c0f4eeeb5c252f8a3  rrdcached.initd"
