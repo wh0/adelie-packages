@@ -2,7 +2,7 @@
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=s6-linux-init
 pkgver=1.0.2.0
-pkgrel=0
+pkgrel=1
 pkgdesc="A s6-based init system"
 url="https://skarnet.org/software/$pkgname/"
 arch="all"
@@ -11,11 +11,11 @@ license="ISC"
 _skalibs_version=2.8.1.0
 depends="execline s6 s6-linux-init-common"
 makedepends="skalibs-dev>=$_skalibs_version execline-dev s6-dev utmps-dev"
-subpackages="$pkgname-common:common:noarch $pkgname-libs $pkgname-dev $pkgname-libs-dev:libsdev $pkgname-doc"
+subpackages="$pkgname-common:common:noarch $pkgname-early-getty:earlygetty:noarch $pkgname-libs $pkgname-dev $pkgname-libs-dev:libsdev $pkgname-doc"
 source="https://skarnet.org/software/$pkgname/$pkgname-$pkgver.tar.gz rc.init runlevel rc.shutdown reboot.sh"
 install="$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall"
 provides="/sbin/init=0"
-
+_earlytty=tty2
 
 build() {
 	cd "$builddir"
@@ -46,6 +46,7 @@ package() {
 
 	./s6-linux-init-maker \
 	  -u catchlog \
+	  -G "/sbin/agetty -- 38400 $_earlytty linux" \
 	  -1 \
 	  -L \
 	  -p "/usr/bin:/usr/sbin:/bin:/sbin" \
@@ -74,6 +75,16 @@ common() {
 	mkdir -m 0755 "$runimg/service/s6-svscan-log"
 	mv "$subrunimg/service/s6-svscan-log/run" "$runimg/service/s6-svscan-log/"
 	cp -f "$srcdir/reboot.sh" "$subpkgdir/usr/share/s6-linux-init-common/"
+}
+
+
+earlygetty() {
+	pkgdesc="Files for an early getty on $_earlytty"
+        depends="s6-linux-init-common"
+        svcimg="$pkgdir/etc/s6-linux-init/current/run-image/service"
+        subsvcimg="$subpkgdir/etc/s6-linux-init/current/run-image/service"
+	mkdir -p -m 0755 "$subsvcimg"
+	mv "$svcimg/s6-linux-init-early-getty" "$subsvcimg/getty-$_earlytty"
 }
 
 

@@ -47,8 +47,12 @@ start() {
 
   for i in $GETTYS ; do
     if test -c /dev/"$i" ; then
-      makeservice "$i"
-      ln -nsf "/var/lib/s6/services/getty-$i" "/run/service/getty-$i"
+      if test -d "/etc/s6-linux-init/current/run-image/service/getty-$i" ; then
+        :
+      else
+        makeservice "$i"
+        ln -nsf "/var/lib/s6/services/getty-$i" "/run/service/getty-$i"
+      fi
     fi
   done
 
