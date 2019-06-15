@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=build-tools
 pkgver=1.0
-pkgrel=8
+pkgrel=9
 pkgdesc="Meta-package for user development utilities"
 url="https://adelielinux.org/"
 arch="noarch"
@@ -25,13 +25,11 @@ makedepends_host="$depends"
 options="!check"
 provides="build-base"
 provider_priority=10
-source=""
-
-build() {
-	return 0
-}
+source="c99"
 
 package() {
 	mkdir -p "$pkgdir"
+	install -D -m755 "$srcdir"/c99 "$pkgdir"/usr/bin/c99
 }
 
+sha512sums="a1ad25f21399e94cb26afaeea1f396d2cb45aef51f83d94450f184e8791c1381242a94023734c52fed7cd9bf81298545dcc6d82d980667fb47dad48c9adb8998  c99"
