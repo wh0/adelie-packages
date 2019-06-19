@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libnice
-pkgver=0.1.15
+pkgver=0.1.16
 pkgrel=0
 pkgdesc="GLib-based Interactive Connectivity Establishment (ICE) library"
 url="https://nice.freedesktop.org/wiki/"
@@ -16,7 +16,6 @@ source="https://nice.freedesktop.org/releases/libnice-$pkgver.tar.gz
 	"
 
 build() {
-	cd "$builddir"
 	LDFLAGS="-Wl,-z,stack-size=1048576" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -29,15 +28,13 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	# multi-make causes test-drop-invalid test to fail
 	make -j1 check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="60a8bcca06c0ab300dfabbf13e45aeac2085d553c420c5cc4d2fdeb46b449b2b9c9aee8015b0662c16bd1cecf5a49824b7e24951a8a0b66a87074cb00a619c0c  libnice-0.1.15.tar.gz
+sha512sums="8fdf0f9fcf43c0fdffbdcb61988a7f9e14bd13bb1bc561d2b9faf493deb18151da14d484740571a302fa203ec7109d45c361ea791e81a2b29932a26220ce902c  libnice-0.1.16.tar.gz
 c81aff0f8a674315997f2ecc1f0cbc501b54d49c142949aee68af42aaccf2a2f61d5eb46ce8c123b05fb98c2cd5ef5751b9228783e5e221b12be06b805da0ad3  dont-error-on-socket-close.patch"
