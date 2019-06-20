@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=papirus-icons
-pkgver=20180214
+pkgver=20190615
 pkgrel=0
 pkgdesc="Material, flat style icon theme"
 url="https://store.kde.org/p/1166289/"
@@ -10,8 +10,7 @@ license="LGPL-3.0"
 options="!check"  # Icon set.
 depends=""
 makedepends=""
-install=""
-subpackages="$pkgname-light $pkgname-dark $pkgname-adapta"
+subpackages="$pkgname-light $pkgname-dark e$pkgname:epapirus"
 source="$pkgname-$pkgver.tar.gz::https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/archive/$pkgver.tar.gz"
 builddir="$srcdir/papirus-icon-theme-$pkgver"
 
@@ -34,12 +33,11 @@ dark() {
 	mv "$pkgdir"/usr/share/icons/Papirus-Dark "$subpkgdir"/usr/share/icons/
 }
 
-adapta() {
-	pkgdesc="$pkgdesc (for Adapta theme)"
+epapirus() {
+	pkgdesc="$pkgdesc"
 	mkdir -p "$subpkgdir"/usr/share/icons
 
-	mv "$pkgdir"/usr/share/icons/Papirus-Adapta-* \
-		"$subpkgdir"/usr/share/icons/
+	mv "$pkgdir"/usr/share/icons/ePapirus "$subpkgdir"/usr/share/icons/
 }
 
-sha512sums="e3cff11cb4e0ad71ff5c44da9ef5135ce7fc2f4bea5e95f4c42963868ef7fce19daf45bc7f5649186bbedeb683d8a56a48f859cda17acacad7c3fbf35fdcd291  papirus-icons-20180214.tar.gz"
+sha512sums="083f1afcc7e46a9688f96f584193cf07bcbe45f445feaee976b208a90e7758138fa0d77d355da73b241698ac2e0d1594613b57092d53294bd7e9cfa7b5ee1145  papirus-icons-20190615.tar.gz"
