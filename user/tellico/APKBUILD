@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=tellico
-pkgver=3.1.4
+pkgver=3.2
 pkgrel=0
 pkgdesc="Collection manager"
 url="http://tellico-project.org/"
@@ -37,16 +37,16 @@ build() {
 }
 
 check() {
-	# imagejob: needs running X11
+	# imagejob, cite, csv: needs running X11
 	# htmlexporter: needs plasma desktop
 	# filelisting: needs dbus
 	# tellicoread: needs network
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E '(filelisting|imagejob|htmlexporter|tellicoread)test'
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E '(cite|csv|filelisting|imagejob|htmlexporter|tellicoread)test'
 }
 
 package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="d09183bee13ae9f7c6c5114b76eeeb959a184def559ae239bb880ef9be964e33878530e9c4c0d3baa6f872bf8db155dffb94592e3a857623ab131d2f28f1f139  tellico-3.1.4.tar.xz
+sha512sums="a24985200a70958f727bda3056de357d6cb74fc407197e9d9056573bc606cd6ffbd5bd971ef56acce3cb58f0b98865f5e89b431fe38c1d27b4dceafe49e78fdd  tellico-3.2.tar.xz
 4627e717d67340de6d88f7a21604a66ba236c651a0ae38d9d3569b76ad58c79f046cfd5686dd688de86d6acafc17ba3959902babdc7f00ab8e9d65717c4fab4a  btparse-strcasecmp.patch"
