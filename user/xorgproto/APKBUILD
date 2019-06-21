@@ -1,8 +1,8 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=xorgproto
-pkgver=2018.4
-pkgrel=1
+pkgver=2019.1
+pkgrel=0
 pkgdesc="X11 protocol headers (combination)"
 url="https://www.X.Org/"
 arch="noarch"
@@ -10,7 +10,6 @@ license="X11 AND MIT AND BSD-2-Clause"
 depends=""
 depends_dev="util-macros"
 makedepends="$depends_dev"
-install=""
 subpackages="$pkgname-dev $pkgname-doc"
 # Taken from the .pc.in files.  Check these at every bump!
 provides="bigreqsproto=1.1.2
@@ -30,7 +29,7 @@ provides="bigreqsproto=1.1.2
 	recordproto=1.14.2
 	renderproto=0.11.1
 	resourceproto=1.2.0
-	scrnsaverproto=1.2.2
+	scrnsaverproto=1.2.3
 	trapproto=3.4.3
 	videoproto=2.3.3
 	xcmiscproto=1.2.2
@@ -54,7 +53,6 @@ source="https://xorg.freedesktop.org/archive/individual/proto/xorgproto-$pkgver.
 	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -68,14 +66,12 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="2db682d10280ca58cdc04d8eb9fef30c111d4cd379de9fec86cff317865b859a576de5426447be9231d24be9762cc1d684c57383a99ad499398e8b7d62b1c03c  xorgproto-2018.4.tar.bz2
+sha512sums="f26c17f4a027acdc799b532fa65c3ea1b0e8c30794c7b7293060ee9d9dec84b4878966cd2dcda43584849232e73a208abd4213374f89b05c10e5aae92bdc00be  xorgproto-2019.1.tar.bz2
 18fc5228bb53eb15cfa0018f718e06faba0384a41e3aa0006fbf63e2a98779fdab527ea9eb8e22bb6a6f1ca02340ad8dad1260ee16e75f0416461ccefaa6df73  xprint.patch"
