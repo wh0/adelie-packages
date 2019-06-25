@@ -45,6 +45,9 @@ _build_flavor() {
 	local flavor="$1"
 	shift
 	local _configure="$@"
+	case $CTARGET_ARCH in
+		ppc64) export CFLAGS="-O2 -ggdb -mcpu=970";;  # Workaround for http://savannah.gnu.org/bugs/?52629
+	esac
 
 	msg "Building grub for platform $flavor"
 	mkdir -p "$srcdir"/build-$flavor
