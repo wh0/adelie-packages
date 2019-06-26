@@ -1,7 +1,7 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: 
 pkgname=pcre2
-pkgver=10.32
+pkgver=10.33
 pkgrel=0
 pkgdesc="Perl-compatible regular expression library"
 url="http://pcre.sourceforge.net/"
@@ -17,14 +17,11 @@ builddir="$srcdir/$pkgname-$pkgver"
 
 case "$CARCH" in
 	s390x) _enable_jit="";;
-	ppc64) _enable_jit="";;
 	pmmx) _enable_jit="";;  # maybe someday fix sse2 detection
 	*) _enable_jit="--enable-jit";;
 esac
 
 build() {
-	cd "$builddir"
-
 	# Note: Forced -O3 is recommended (needed?) for Julia.
 	./configure \
 		CFLAGS="$CFLAGS -O3" \
@@ -43,15 +40,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
-
 	./RunTest
 	[ ! -n "$_enable_jit" ] || ./pcre2_jit_test
 }
 
 package() {
-	cd "$builddir"
-
 	make DESTDIR="$pkgdir" install
 }
 
@@ -70,4 +63,4 @@ tools() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr/
 }
 
-sha512sums="b0a247dc6411546f231f7588b979bc89f4c6d498a27232fb1e883d5222b9275d7b87c6afc0c67f11a453b35238dca472d14246e8bcb38df70f3701f9f3e8030f  pcre2-10.32.tar.gz"
+sha512sums="649983c7725e2fd2451ba89243b4c08c408fc279b7be3b2d225045cced3b0667ff6da4c9dd37510eb9e5aed6478aff54c2dbd1d92f4d0f1174579df9ec2c1882  pcre2-10.33.tar.gz"
