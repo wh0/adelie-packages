@@ -1,7 +1,7 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: 
 pkgname=glib-networking
-pkgver=2.60.2
+pkgver=2.60.3
 _ver=${pkgver%.*}
 pkgrel=0
 pkgdesc="Networking support for GLib"
@@ -15,26 +15,21 @@ subpackages="$pkgname-lang"
 source="https://download.gnome.org/sources/glib-networking/$_ver/glib-networking-$pkgver.tar.xz"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
-	mkdir -p _build
 }
 
 build() {
-	cd "$builddir"/_build
-	meson -Dprefix=/usr
-	ninja
+	meson -Dprefix=/usr _build
+	ninja -C _build
 }
 
 check() {
-	cd "$builddir"/_build
-	ninja test
+	ninja -C _build test
 }
 
 package() {
-	cd "$builddir"/_build
-	DESTDIR="$pkgdir" ninja install
+	DESTDIR="$pkgdir" ninja -C _build install
 	rm -f "$pkgdir"/usr/lib/gio/modules/*.a
 }
 
-sha512sums="bfb8c716e78dfce997baaeb8aaafc1f187aa18fabee0197211f741d6175c21760e8eb5f514711e12f19ed7d7a0e4931dc7469b0ba778dc0e354c9123cf5a67f1  glib-networking-2.60.2.tar.xz"
+sha512sums="06a50aee1a563f5e992549e963d3980b02c9068976a244ce4a84eb0aca064b2ab7e8d50e3ef26dbd0d8d5edbddc82c5ce83d4a93bfaa0822b79465f0d3b8609f  glib-networking-2.60.3.tar.xz"
