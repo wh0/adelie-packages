@@ -26,15 +26,13 @@ cargo_deps="$pkgname-$pkgver ansi_term-0.11.0 atty-0.2.11 autocfg-0.1.4
 	vec_map-0.8.1 winapi-0.3.7 winapi-i686-pc-windows-gnu-0.4.0
 	winapi-x86_64-pc-windows-gnu-0.4.0"
 
-for _dep in $cargo_deps; do
-	_dep_name=${_dep%-*}
-	_dep_ver=${_dep##*-}
-	source="$source $_dep.tar.gz::https://crates.io/api/v1/crates/$_dep_name/$_dep_ver/download"
-done
+source="$source $(echo $cargo_deps | sed -E 's#([[:graph:]]+)-([0-9.]+(-(alpha|beta|rc)[0-9.]+)?)#&.tar.gz::https://crates.io/api/v1/crates/\1/\2/download#g')"
 
 prepare() {
 	export CARGO_HOME="$srcdir/cargo-home"
 	export CARGO_VENDOR="$CARGO_HOME/adelie"
+
+	(builddir=$srcdir; default_prepare)
 
 	mkdir -p "$CARGO_VENDOR"
 	cat <<- EOF > "$CARGO_HOME/config"
@@ -59,13 +57,11 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	export CARGO_HOME="$srcdir/cargo-home"
 	cargo build -j $JOBS --release
 }
 
 check() {
-	cd "$builddir"
 	export CARGO_HOME="$srcdir/cargo-home"
 
 	# Failing tests
@@ -74,7 +70,6 @@ check() {
 }
 
 package() {
-	cd "$builddir"
 	export CARGO_HOME="$srcdir/cargo-home"
 	cargo install --path . --root="$pkgdir"/usr
 	rm "$pkgdir"/usr/.crates.toml
