@@ -5,7 +5,7 @@ _pkgname=luafilesystem
 pkgver=1.7.0.2
 _pkgver=${pkgver//./_}
 _rockver=${pkgver%.*}-${pkgver##*.}
-pkgrel=0
+pkgrel=1
 pkgdesc="Filesystem functions for Lua"
 url="http://keplerproject.github.io/luafilesystem/"
 arch="all"
@@ -26,9 +26,9 @@ check() {
 }
 
 package() {
-	local rockdir="$pkgdir"/usr/lib/luarocks/rocks-5.3/$_rockname/$_rockver
+	local rockdir="$pkgdir"/usr/lib/luarocks/rocks-5.3/$_pkgname/$_rockver
 	cd "$builddir"
-	make LUA_LIBDIR="$pkgdir"/$(pkg-config --variable=INSTALL_CMOD lua5.3) install
+	make LUA_LIBDIR="$pkgdir"/$(pkg-config --variable=INSTALL_CMOD lua) install
 	mkdir -p "$rockdir"
 	echo 'rock_manifest = {}' > "$rockdir"/rock_manifest
 }
