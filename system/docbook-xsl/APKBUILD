@@ -2,8 +2,8 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=docbook-xsl
 pkgver=1.79.1
-pkgrel=3
-pkgdesc="XML stylesheets for Docbook-xml transformations."
+pkgrel=4
+pkgdesc="XML stylesheets for DocBook transformations"
 url="http://docbook.sourceforge.net/"
 arch="noarch"
 options="!check"  # Just XML files
@@ -11,7 +11,9 @@ license="MIT"
 depends="libxml2-utils libxslt docbook-xml"
 subpackages="$pkgname-ns"
 makedepends=""
-install="$pkgname.post-install $pkgname.post-upgrade $pkgname.post-deinstall"
+install="$pkgname.post-install $pkgname.post-upgrade $pkgname.post-deinstall
+	$pkgname-ns.post-install $pkgname-ns.post-upgrade
+	$pkgname-ns.post-deinstall"
 source="http://downloads.sourceforge.net/sourceforge/docbook/$pkgname-$pkgver.tar.bz2
 	https://downloads.sourceforge.net/project/docbook/docbook-xsl-ns/$pkgver/$pkgname-ns-$pkgver.tar.bz2
 	765567_non-recursive_string_subst.patch
