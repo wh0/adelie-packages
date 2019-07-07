@@ -104,6 +104,12 @@ build() {
 		-DCONNECT_WITH_JDBC=NO \
 		-DCONNECT_WITH_LIBXML2=system "
 
+	# non-portable things, things that don't work on musl, BE, 32-bit etc
+	local _evil="\
+		-DPLUGIN_MROONGA=NO \
+		-DPLUGIN_ROCKSDB=NO \
+		-DPLUGIN_TOKUDB=NO "
+
 	local _system_libs="\
 		-DWITH_LIBARCHIVE=system \
 		-DWITH_PCRE=system \
@@ -111,12 +117,6 @@ build() {
 		-DWITH_ZLIB=system \
 		-DWITH_EXTERNAL_ZLIB=YES \
 		-DCONC_WITH_EXTERNAL_ZLIB=YES "
-
-	# non-portable things, things that don't work on musl, BE, 32-bit etc
-	local _evil="\
-		-DPLUGIN_MROONGA=NO \
-		-DPLUGIN_ROCKSDB=NO \
-		-DPLUGIN_TOKUDB=NO "
 
 	local _system_paths="\
 		-DCMAKE_INSTALL_PREFIX=/usr \
@@ -144,6 +144,7 @@ build() {
 		${_plugins}\
 		${_innodb}\
 		${_connect}\
+		${_evil}\
 		${_system_libs}\
 		${_system_paths}\
 		${CMAKE_CROSSOPTS}" | tr -d '\t')
