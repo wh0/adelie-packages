@@ -2,7 +2,7 @@
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=xfce4-session
 pkgver=4.13.2
-pkgrel=0
+pkgrel=1
 pkgdesc="Session management for the XFCE desktop environment"
 url="https://xfce.org"
 arch="all"
@@ -11,12 +11,10 @@ depends="iceauth cmd:which xdg-user-dirs"
 makedepends="intltool gtk+3.0-dev libice-dev libsm-dev libxfce4util-dev
 	libxfce4ui-dev libwnck-dev iceauth dbus-glib-dev polkit-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-langdir="/usr/lib/locale"
 source="https://archive.xfce.org/src/xfce/xfce4-session/4.13/xfce4-session-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
-	./configure \
+	LIBS="-lintl" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -27,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

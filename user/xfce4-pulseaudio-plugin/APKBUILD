@@ -2,7 +2,7 @@
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=xfce4-pulseaudio-plugin
 pkgver=0.4.1
-pkgrel=0
+pkgrel=1
 pkgdesc="Pulseaudio plugin for the XFCE panel"
 url="https://xfce.org"
 arch="all"
@@ -10,12 +10,10 @@ license="GPL-2.0+"
 makedepends="intltool libxfce4ui-dev xfce4-panel-dev pulseaudio-dev
 	keybinder-3.0-dev libnotify-dev dbus-glib-dev"
 subpackages="$pkgname-lang"
-langdir="/usr/lib/locale"
-source="http://archive.xfce.org/src/panel-plugins/xfce4-pulseaudio-plugin/0.4/xfce4-pulseaudio-plugin-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/panel-plugins/$pkgname/0.4/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
-	./configure \
+	LIBS="-lintl" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -26,12 +24,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

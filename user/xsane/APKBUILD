@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=xsane
 pkgver=0.999
-pkgrel=1
+pkgrel=2
 pkgdesc="Graphical scanning software"
 url=" "
 arch="all"
@@ -12,15 +12,13 @@ depends=""
 makedepends="gtk+2.0-dev lcms2-dev libjpeg-turbo-dev libpng-dev sane-dev
 	tiff-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-langdir="/usr/lib/locale"
 source="http://distfiles.gentoo.org/distfiles/xsane-$pkgver.tar.gz
 	xsane-0.999-lcms2.patch
 	xsane-0.999-libpng16.patch
 	"
 
 build() {
-	cd "$builddir"
-	./configure \
+	LIBS="-lintl" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -31,7 +29,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

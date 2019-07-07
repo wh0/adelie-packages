@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gxmessage
 pkgver=3.4.3
-pkgrel=0
+pkgrel=1
 pkgdesc="Display simple messages using GTK+"
 url=" "
 arch="all"
@@ -10,12 +10,10 @@ license="GPL-3.0+"
 depends=""
 makedepends="gtk+3.0-dev intltool"
 subpackages="$pkgname-doc $pkgname-lang"
-langdir="/usr/lib/locale"
 source="https://downloads.sourceforge.net/gxmessage/gxmessage-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
-	./configure \
+	LIBS="-lintl" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -26,12 +24,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
