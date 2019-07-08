@@ -3,7 +3,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=coreutils
 pkgver=8.31
-pkgrel=2
+pkgrel=3
 pkgdesc="Basic file, shell, and text manipulation utilities"
 url="https://www.gnu.org/software/coreutils/"
 arch="all"
@@ -58,8 +58,9 @@ package() {
 	make DESTDIR="$pkgdir" install
 
 	# stdbuf(1) requires a /usr/libexec/ .so
+	# env(1) needs to be in /usr/bin/ for compatibility with the rest of the world
 	mkdir -p "$pkgdir"/usr/bin
-	mv "$pkgdir"/bin/stdbuf "$pkgdir"/usr/bin/
+	mv "$pkgdir"/bin/stdbuf "$pkgdir"/bin/env "$pkgdir"/usr/bin/
 }
 
 sha512sums="ef8941dae845bbf5ae5838bc49e44554a766302930601aada6fa594e8088f0fbad74e481ee392ff89633e68b99e4da3f761fcb5d31ee3b233d540fe2a2d4e1af  coreutils-8.31.tar.xz
