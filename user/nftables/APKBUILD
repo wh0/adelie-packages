@@ -1,7 +1,7 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Contributor: Francesco Colista <fcolista@alpinelinux.org>
-# Maintainer:
+# Maintainer: Luis Ressel <aranea@aixah.de>
 pkgname=nftables
 pkgver=0.9.0
 pkgrel=0
@@ -17,8 +17,6 @@ source="https://netfilter.org/projects/nftables/files/$pkgname-$pkgver.tar.bz2
 	nftables.initd"
 
 build() {
-	cd "$builddir"
-
 	DB2MAN=docbook2x-man ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -32,8 +30,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
-
 	make DESTDIR="$pkgdir" install
 
 	install -Dm755 "$srcdir"/$pkgname.initd "$pkgdir"/etc/init.d/$pkgname
