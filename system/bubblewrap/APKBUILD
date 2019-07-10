@@ -10,7 +10,8 @@ options="!check suid"  # requires suid to already be set in order to check
 license="LGPL-2.0+"
 makedepends="autoconf automake libcap-dev docbook-xsl"
 checkdepends="sudo"
-subpackages="$pkgname-doc $pkgname-bash-completion:bashcomp:noarch"
+subpackages="$pkgname-nosuid $pkgname-doc
+	$pkgname-bash-completion:bashcomp:noarch"
 source="bubblewrap-$pkgver.tar.gz::https://github.com/projectatomic/bubblewrap/archive/v$pkgver.tar.gz
 	realpath-workaround.patch
 	musl-fixes.patch
@@ -52,6 +53,15 @@ check() {
 
 package() {
 	make install DESTDIR="$pkgdir"
+}
+
+nosuid() {
+	pkgdesc="$pkgdesc (non-setuid binary)"
+
+	mkdir -p "$subpkgdir"/usr/bin
+	cp "$pkgdir"/usr/bin/bwrap \
+		"$subpkgdir"/usr/bin/bwrap.nosuid
+	chmod -s "$subpkgdir"/usr/bin/bwrap.nosuid
 }
 
 bashcomp() {
