@@ -1,7 +1,7 @@
 # Contributor: Francesco Colista <fcolista@alpinelinux.org>
 # Maintainer: 
 pkgname=sdl2_image
-pkgver=2.0.4
+pkgver=2.0.5
 pkgrel=0
 _pkgname=SDL2_image
 pkgdesc="Library to load images of various formats as SDL surfaces"
@@ -13,6 +13,15 @@ makedepends="sdl2-dev libjpeg-turbo-dev libpng-dev libwebp-dev tiff-dev
 subpackages="$pkgname-dev"
 source="https://www.libsdl.org/projects/SDL_image/release/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
+
+# secfixes:
+#   2.0.5:
+#       - CVE-2019-12216
+#       - CVE-2019-12217
+#       - CVE-2019-12218
+#       - CVE-2019-12219
+#       - CVE-2019-12220
+#       - CVE-2019-12221
 
 build() {
 	cd "$builddir"
@@ -39,4 +48,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="7320a5c9111908d402fbb0c12a49eb359a6db645c0c86839793ebb1a5b75eaca7c85eb96851f3a0b4a68a2f06363c8189555afd4f1048a4a41447370eddd7e6a  SDL2_image-2.0.4.tar.gz"
+sha512sums="77e743d3f32707e015b290c1379ae3c7d7a3fe265995713267f0d0ec6517de4808f0de9890b5ab28445941af5bc9fbff346620629e0d7d7e9f365262cab05ee7  SDL2_image-2.0.5.tar.gz"
