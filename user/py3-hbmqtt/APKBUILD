@@ -1,0 +1,31 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=py3-hbmqtt
+_pkgname=${pkgname#py3-}
+pkgver=0.9.5	
+pkgrel=0
+pkgdesc="MQTT client/broker using Python and asyncio"
+url="https://pypi.org/project/hbmqtt/"
+arch="noarch"
+license="MIT"
+depends="python3"
+checkdepends="py3-docopt py3-passlib py3-pyyaml py3-six py3-transitions py3-websockets"
+makedepends="python3-dev"
+subpackages=""
+source="https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+
+build() {
+	python3 setup.py build
+}
+
+check() {
+	python3 setup.py test
+}
+
+package() {
+	mkdir -p "$pkgdir"
+	python3 setup.py install --prefix=/usr --root="$pkgdir"
+}
+
+sha512sums="f5b1a301268c7af300a407a1a9734ba74ced825883e6740cc9d4e2eed4db48c55f6d76e4911a69743e1db514b1f2b4a05abb2320f40c349f2ac7a1d6c38d1642  hbmqtt-0.9.5.tar.gz"
