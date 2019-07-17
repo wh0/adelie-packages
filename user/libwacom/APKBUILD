@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libwacom
 pkgver=0.33
-pkgrel=1
+pkgrel=2
 pkgdesc="Tablet description library"
 url="http://linuxwacom.sourceforge.net/"
 arch="all"
@@ -31,9 +31,9 @@ check() {
 package() {
 	make DESTDIR="$pkgdir" install
 	install -dm755 "$pkgdir"/usr/lib/udev/rules.d/
-	tools/generate-udev-rules
+	tools/generate-udev-rules \
 		> "$pkgdir"/usr/lib/udev/rules.d/65-libwacom.rules
 }
 
 sha512sums="de4d9cf3b5f4d87a159ba8ee617bafce9d13b67dc23d9dc67efd57317b0df2079dd0de328bc800de47f14ee49ea82bb842e34297cef23ba336c1ddca3afa826d  libwacom-0.33.tar.bz2
-d1ac1176aa4a95991330e23fb84868d65a1b2e81d68173c990f885af1ce591de7aca16e21db8128e4f1975bca22b8014a6fa2ca8c0458dce464568239d75263c  fix-database.patch"
+db07a7c44bd7ed010eec167d5e7cd807da203f8d42630855189b7c7e91ef6776b7df571ee0b0a0985912f836640fcf458ee4a394a47e9e8365892a6a137a3f00  fix-database.patch"
