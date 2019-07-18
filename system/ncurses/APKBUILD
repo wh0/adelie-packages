@@ -1,18 +1,18 @@
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=ncurses
-pkgver=6.1.20190413
-_ver=${pkgver%.*}-${pkgver#*.*.}
+pkgver=6.1
+_ver=${pkgver}-20190713
 pkgrel=0
 pkgdesc="Console display library"
 url="https://invisible-island.net/ncurses/ncurses.html"
 arch="all"
 options="!check"  # "tests" are actual demo programs, not a test suite.
 license="MIT"
-depends=
+depends=""
 makedepends_build="ncurses"
-source="https://invisible-mirror.net/archives/ncurses/current/ncurses-$_ver.tgz"
 subpackages="$pkgname-static $pkgname-dev $pkgname-doc $pkgname-libs
 	$pkgname-terminfo-base:base:noarch $pkgname-terminfo:terminfo:noarch"
+source="https://invisible-mirror.net/archives/ncurses/current/ncurses-$_ver.tgz"
 
 builddir="$srcdir"/ncurses-$_ver
 
@@ -23,8 +23,6 @@ builddir="$srcdir"/ncurses-$_ver
 #     - CVE-2017-10684
 
 build() {
-	cd "$builddir"
-
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -46,7 +44,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
 
 	# Install basic terms in /etc/terminfo
@@ -106,4 +103,4 @@ static() {
 	mv "$pkgdir"/lib/*.a "$subpkgdir"/lib/
 }
 
-sha512sums="04efbfccda38bf1dbe01b7343c58ae702c626f53ef672d2fe6eb5a71cd29eee56b0981841610ea83f26ac283e0a8829ebd09304a6ed439041ab590e517874e9c  ncurses-6.1-20190413.tgz"
+sha512sums="b13ab1c44f9c5d83dcf9a5d57770450557c4223d22ea05406d640004b1ab1fa97c71d16137b04c85e964d893caae5eaba7567f024b5de95eed56ecbb939218fe  ncurses-6.1-20190713.tgz"
