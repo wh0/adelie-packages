@@ -25,15 +25,14 @@ source="http://mplayerhq.hu/MPlayer/releases/MPlayer-$pkgver.tar.xz"
 builddir="$srcdir/MPlayer-$pkgver"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--prefix=/usr \
-		--mandir=/usr/share/man
+		--mandir=/usr/share/man \
+		--disable-ffmpeg_a
 	make
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
