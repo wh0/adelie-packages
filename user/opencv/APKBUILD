@@ -1,7 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@gmail.com>
 # Maintainer:
 pkgname=opencv
-pkgver=4.0.1
+pkgver=4.1.0
 pkgrel=0
 pkgdesc="Computer vision and machine learning software library"
 url="https://opencv.org"
@@ -13,7 +13,9 @@ makedepends="cmake doxygen ffmpeg-dev gst-plugins-base-dev gtk+2.0-dev
 	gtk+3.0-dev jasper-dev libdc1394-dev libgomp libgphoto2-dev
 	libjpeg-turbo-dev libpng-dev libwebp-dev tiff-dev v4l-utils-dev"
 subpackages="$pkgname-dev $pkgname-libs"
-source="opencv-$pkgver.tar.gz::https://github.com/opencv/opencv/archive/$pkgver.tar.gz"
+source="opencv-$pkgver.tar.gz::https://github.com/opencv/opencv/archive/$pkgver.tar.gz
+	cmake-license.patch
+	"
 
 prepare() {
 	default_prepare
@@ -31,7 +33,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"/build
 	if [ "$CARCH" != "x86_64" ]; then
 		local _sse="-DENABLE_SSE=OFF -DENABLE_SSE2=OFF"
 	fi
@@ -48,18 +49,13 @@ build() {
 		-DWITH_OPENEXR=OFF \
 		-DWITH_IPP=OFF \
 		$_sse \
-		..
-	make
-}
-
-check() {
-	cd "$builddir"/build
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+		-Bbuild
+	make -C build
 }
 
 package() {
-	cd "$builddir"/build
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="d74dd325029a67676dd2c7fdbecb2b14cb531441b2a1b74fc1ebe6db096ea87c12801c8b997ebbe280fbd401311c0220133a0c29911b0dae82cb93453be0b2b0  opencv-4.0.1.tar.gz"
+sha512sums="492168c1260cd30449393c4b266d75202e751493a8f1e184af6c085d8f4a38800ee954d84fe8c36fcceb690b1ebb5e511b68c05901f64be79a0915f3f8a46dc0  opencv-4.1.0.tar.gz
+ffa6930086051c545a44d28b8e428de7faaeecf961cdee6eef007b2b01db7e5897c6f184b1059df9763c1bcd90f88b9ead710dc13b51a608f21d683f55f39bd6  cmake-license.patch"
