@@ -1,7 +1,7 @@
 # Contributor: Olivier Mauras <olivier@mauras.ch>
 # Maintainer:
 pkgname=lmdb
-pkgver=0.9.23
+pkgver=0.9.24
 pkgrel=0
 pkgdesc="Lightning Memory-Mapped Database"
 url="http://symas.com/mdb/"
@@ -13,17 +13,14 @@ source="https://github.com/LMDB/lmdb/archive/LMDB_$pkgver.tar.gz
 builddir="$srcdir/$pkgname-LMDB_$pkgver/libraries/liblmdb"
 
 build() {
-	cd "$builddir"
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
@@ -32,5 +29,5 @@ tools() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr
 }
 
-sha512sums="47466a96ce288d18d489acf1abf811aa973649848a4cac31f71e1f25ea781a055ebd6616d2d630214b2df2f146f12609c82d65be0196f49d6b46a6c96464e120  LMDB_0.9.23.tar.gz
+sha512sums="c3a96c27f13c072ef5861bcea045d82f0a220dbd938579411ea6c38ac0696b3620c71f1e2cc56d31db5105f3533da95aba1ac34653d8bdcfa4f2f1fb831cccb1  LMDB_0.9.24.tar.gz
 151022cad94d2138146e3cd36622171f07fb03cc66d116ac9ce766c61a8b1aa65b521bfda88b27456204f53ecd430bdeddb4d7786956a12ed0cd53f8323ffd03  lmdb_make.patch"
