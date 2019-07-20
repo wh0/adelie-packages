@@ -1,18 +1,17 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman@gmail.com>
 # Maintainer: 
 pkgname=libwebp
-pkgver=1.0.2
+pkgver=1.0.3
 pkgrel=0
 pkgdesc="Libraries for working with WebP images"
 url="https://developers.google.com/speed/webp/"
 arch="all"
-license="BSD"
+license="BSD-3-Clause"
 makedepends="libpng-dev libjpeg-turbo-dev tiff-dev giflib-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-tools"
-source="https://downloads.webmproject.org/releases/webp/libwebp-$pkgver.tar.gz"
+source="https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -25,12 +24,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	mkdir -p "$pkgdir"/usr/share/doc/$pkgname
 	install -Dm644 PATENTS README "$pkgdir"/usr/share/doc/$pkgname
@@ -42,4 +39,4 @@ tools() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr/
 }
 
-sha512sums="e095b8fdf0096395daf12892b3b74c472868e727f23640ba7aa5922a5a028b778a6a60d8a94f696f6c0ca49577dfc9a0b599ecb74ad831ade48c6db812b71d2e  libwebp-1.0.2.tar.gz"
+sha512sums="3ccdc62e5906f8de791053560e932b39df3cfdd7793617bd4562b7d95e2f6feac1535bc035e1b02591cab14b117ab15e51af6f9e4e3af1df0869c63945ec86b9  libwebp-1.0.3.tar.gz"
