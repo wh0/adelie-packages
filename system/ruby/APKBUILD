@@ -73,7 +73,7 @@ replaces="ruby-etc ruby-gems"
 
 _gemdir="/usr/lib/ruby/gems/$_abiver"
 _rubydir="/usr/lib/ruby/$_abiver"
-_chost="${CHOST/-foxkit-/-}"
+_chost="$(printf '%s' "$CHOST" | sed 's/-foxkit-/-/')"
 
 case "$CARCH" in
 	x86 | pmmx) _arch="i386";;
@@ -136,7 +136,7 @@ package() {
 	rm -R "$pkgdir"$_gemdir/cache/*
 
 	if [ -d "$pkgdir"/usr/local ]; then
-		local f=$(cd "$pkgdir" ; find usr/local -type f)
+		local f="$(cd "$pkgdir" ; find usr/local -type f)"
 		if [ -n "$f" ]; then
 			error "Found files in /usr/local:"
 			echo "$f"
