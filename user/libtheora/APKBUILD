@@ -30,7 +30,9 @@ prepare() {
 }
 
 build() {
-	CFLAGS="${CFLAGS/-Os/-O3}" CPPFLAGS="${CPPFLAGS/-Os/-O3}" ./configure \
+	CFLAGS="$(printf '%s' "$CFLAGS" | sed 's/-Os/-O3/')" \
+	CPPFLAGS="$(printf '%s' "$CPPFLAGS" | sed 's/-Os/-O3/')" \
+	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \

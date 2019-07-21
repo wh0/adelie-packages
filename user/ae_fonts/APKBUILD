@@ -18,9 +18,9 @@ package() {
 	cd "$builddir"
 	local _fontdir
 	for _fontdir in AAHS AGA FS Kasr MCS Shmookh; do
-		pushd $_fontdir
+		cd $_fontdir
 		install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF/ *.ttf
-		popd
+		cd "$OLDPWD"
 	done
 }
 

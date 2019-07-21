@@ -2,6 +2,8 @@
 # Maintainer: Brandon Bergren <git@bdragon.rtk0.net>
 pkgname=py3-packaging
 _pkgname=packaging
+_p="${_pkgname#?}"
+_p="${_pkgname%"$_p"}"
 pkgver=19.0
 pkgrel=0
 pkgdesc="Core utilities for Python packages"
@@ -11,7 +13,7 @@ license="Apache-2.0 AND BSD-2-Clause"
 depends="python3"
 makedepends="python3-dev"
 checkdepends="py3-pytest py3-pretend py3-pyparsing"
-source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/$_p/$_pkgname/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {

@@ -2,6 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=ipaexfont
 pkgver=004.01
+_pkgver="${pkgver%.*}${pkgver#*.}"
 pkgrel=0
 pkgdesc="Standard Japanese typefaces"
 url="https://ipafont.ipa.go.jp/"
@@ -11,8 +12,8 @@ license="IPA"
 depends="fontconfig"
 makedepends=""
 subpackages=""
-source="https://oscdl.ipa.go.jp/IPAexfont/IPAexfont${pkgver/./}.zip"
-builddir="$srcdir/IPAexfont${pkgver/./}"
+source="https://oscdl.ipa.go.jp/IPAexfont/IPAexfont$_pkgver.zip"
+builddir="$srcdir/IPAexfont$_pkgver"
 
 package() {
 	cd "$builddir"

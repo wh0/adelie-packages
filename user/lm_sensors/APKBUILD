@@ -1,6 +1,8 @@
 # Maintainer: 
 pkgname=lm_sensors
+_pkgname=lm-sensors
 pkgver=3.5.0
+_pkgver=$(printf '%s' "$pkgver" | tr . -)
 pkgrel=0
 pkgdesc="Collection of user space tools for general SMBus access and hardware monitoring."
 url="https://hwmon.wiki.kernel.org/lm_sensors"
@@ -17,7 +19,7 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/lm-sensors/lm-sensors/archiv
 	sensord.confd
 	sensord.initd
 	"
-builddir="$srcdir/${pkgname/_/-}-${pkgver//./-}"
+builddir="$srcdir/$_pkgname-$_pkgver"
 
 prepare() {
 	cd "$builddir"

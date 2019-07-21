@@ -69,8 +69,8 @@ prepare() {
 
 build() {
 	export PYTHON=/usr/bin/python3
-	export CFLAGS="${CFLAGS/-Os/-O2}"
-	export CPPFLAGS="${CPPFLAGS/-Os/-O2}"
+	export CFLAGS="$(printf '%s' "$CFLAGS" | sed 's/-Os/-O2/')"
+	export CFLAGS="$(printf '%s' "$CPPFLAGS" | sed 's/-Os/-O2/')"
 
 	./configure \
 		--build=$CBUILD \

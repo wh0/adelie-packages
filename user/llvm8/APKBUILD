@@ -211,8 +211,8 @@ _test_utils() {
 	_common_subpkg
 	replaces=""
 
-	local litver=$(python3 "$builddir"/utils/lit/setup.py --version 2>/dev/null \
-		| sed 's/\.dev.*$//')
+	local litver="$(python3 "$builddir"/utils/lit/setup.py --version 2>/dev/null \
+		| sed 's/\.dev.*$//')"
 	test -n "$litver" || return 1
 	provides="$provides lit=$litver-r$pkgrel"
 

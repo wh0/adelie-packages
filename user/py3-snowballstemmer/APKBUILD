@@ -2,6 +2,8 @@
 # Maintainer: Brandon Bergren <git@bdragon.rtk0.net>
 pkgname=py3-snowballstemmer
 _pkgname=snowballstemmer
+_p="${_pkgname#?}"
+_p="${_pkgname%"$_p"}"
 pkgver=1.2.1
 pkgrel=0
 pkgdesc="This package provides 16 stemmer algorithms (15 + Poerter English stemmer) generated from Snowball algorithms."
@@ -11,7 +13,7 @@ options="!check" # Test script nowhere to be found
 license="BSD-2-Clause"
 depends="python3"
 makedepends="python3-dev"
-source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/$_p/$_pkgname/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {
