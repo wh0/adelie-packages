@@ -314,8 +314,8 @@ package() {
 }
 
 _subsys() {
-	local name=${1:-"${subpkgname#$pkgname-}"}
-	pkgdesc="Qemu ${name/-/ } emulator"
+	local name="${1:-"${subpkgname#$pkgname-}"}"
+	pkgdesc="Qemu $(printf '%s' "$name" | tr - ' ') emulator"
 	options=""
 	depends=""
 	case "$name" in
