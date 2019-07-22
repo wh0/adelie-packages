@@ -3,7 +3,7 @@
 pkgname=qt5-qtwebkit
 _realname=qtwebkit
 pkgver=5.212.0_alpha2
-_realver=${pkgver/_/-}
+_realver=$(printf '%s' "$pkgver" | sed 's/_/-/')
 pkgrel=0
 pkgdesc="Open source Web browser engine"
 url="https://github.com/annulen/webkit"
@@ -72,7 +72,7 @@ build() {
 		-DUSE_SYSTEM_MALLOC=ON \
 		${CMAKE_CROSSOPTS}
 	# too memory hungry
-	if [ -z "$JOBS" -o $JOBS -gt 32 ]; then
+	if [ -z "$JOBS" ] || [ $JOBS -gt 32 ]; then
 		make -j32
 	else
 		make
