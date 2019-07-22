@@ -4,7 +4,7 @@
 pkgname=sane
 _pkgname=sane-backends
 pkgver=1.0.27
-pkgrel=5
+pkgrel=6
 pkgdesc="Scanner access library"
 url="http://www.sane-project.org/"
 arch="all"
@@ -66,7 +66,7 @@ check() {
 package() {
 	cd "$builddir"
 	make DESTDIR="$pkgdir" install
-	echo -n "" > "$pkgdir"/etc/sane.d/dll.conf
+	printf "" > "$pkgdir"/etc/sane.d/dll.conf
 	install -Dm644 backend/dll.aliases "$pkgdir"/etc/sane.d/dll.aliases
 }
 
@@ -117,7 +117,7 @@ backends() {
 }
 
 _backend() {
-	local name=${subpkgname#$pkgname-backend-}
+	local name="${subpkgname#$pkgname-backend-}"
 	depends="$pkgname"
 	pkgdesc=$(eval echo \$_pkgdesc_$name)
 	if [ ! "$pkgdesc" ]; then

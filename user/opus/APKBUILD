@@ -14,7 +14,8 @@ builddir="$srcdir/$pkgname-$pkgver"
 build() {
 	cd "$builddir"
 
-	CFLAGS="${CFLAGS/-Os/-O2}" ./configure \
+	CFLAGS="$(printf '%s' "$CFLAGS" | sed 's/-Os/-O2/')" \
+	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \

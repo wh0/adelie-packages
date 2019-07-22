@@ -2,6 +2,8 @@
 # Maintainer: Brandon Bergren <git@bdragon.rtk0.net>
 pkgname=py3-freezegun
 _pkgname=freezegun
+_p="${_pkgname#?}"
+_p="${_pkgname%"$_p"}"
 pkgver=0.3.11
 pkgrel=0
 pkgdesc="Let your Python tests travel through time"
@@ -12,7 +14,7 @@ license="Apache-2.0"
 depends="python3 py3-six"
 makedepends="python3-dev"
 checkdepends="py3-python-dateutil py3-pytest py3-mock py3-pbr"
-source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/$_p/$_pkgname/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {

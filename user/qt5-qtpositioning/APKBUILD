@@ -21,7 +21,7 @@ build() {
 	cd "$builddir"
 	qmake
 	# too memory hungry
-	if [ -z "$JOBS" -o $JOBS -gt 16 ]; then
+	if [ -z "$JOBS" ] || [ $JOBS -gt 16 ]; then
 		make -j16
 	else
 		make

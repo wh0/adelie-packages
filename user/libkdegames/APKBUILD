@@ -49,7 +49,12 @@ package() {
 	# https://bugs.kde.org/show_bug.cgi?id=402220
 	# Qt doesn't care:
 	# https://bugreports.qt.io/browse/QTBUG-72779
-	rm -r "$pkgdir"/usr/share/carddecks/svg-{ancient-egyptians,future,jolly-royal,konqi-modern,standard,xskat-french}
+	cd "$pkgdir"/usr/share/carddecks
+	local i; for i in ancient-egyptians future jolly-royal \
+		konqi-modern standard xskat-french
+	do
+		rm -r "svg-$i"
+	done
 }
 
 carddecks() {

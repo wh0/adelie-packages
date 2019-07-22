@@ -157,7 +157,7 @@ build() {
 		--with-system-zlib \
 		$extra_flags
 	# too memory hungry
-	if [ -z "$JOBS" -o $JOBS -gt 16 ]; then
+	if [ -z "$JOBS" ] || [ $JOBS -gt 16 ]; then
 		make -j16
 	else
 		make
@@ -177,7 +177,7 @@ package() {
 
 	local png
 	for png in ../browser/branding/official/default*.png; do
-		local i=${_png%.png}
+		local i="${_png%.png}"
 		i=${i##*/default}
 		install -D -m644 "$png" \
 			"$pkgdir"/usr/share/icons/hicolor/${i}x${i}/apps/firefox.png

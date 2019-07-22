@@ -4,7 +4,7 @@ pkgname=icu
 pkgver=63.1
 
 # convert x.y.z to x_y_z
-_ver=${pkgver//./_}
+_ver=$(printf '%s' "$pkgver" | tr . _)
 
 pkgrel=1
 pkgdesc="International Components for Unicode library"
@@ -15,7 +15,7 @@ subpackages="$pkgname-static $pkgname-dev $pkgname-doc $pkgname-libs"
 depends=""
 checkdepends="diffutils"
 makedepends=""
-source="https://download.icu-project.org/files/icu4c/${pkgver}/${pkgname}4c-$_ver-src.tgz
+source="https://ssl.icu-project.org/files/icu4c/${pkgver}/${pkgname}4c-$_ver-src.tgz
 	icu-60.2-always-use-utf8.patch
 	checkimpl.patch
 	icu-63.1-test-failure.patch

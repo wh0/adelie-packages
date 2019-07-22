@@ -30,7 +30,7 @@ prepare() {
 	cd "$builddir"
 
 	# check that upstream git ver corresponds with ours
-	local _ver=$(awk -F'[ \t]*=[ \t]*' '/^GIT_VER/ { print $2 }' Makefile)
+	local _ver="$(awk -F'[ \t]*=[ \t]*' '/^GIT_VER/ { print $2 }' Makefile)"
 	if [ "$_ver" != "$_gitver" ]; then
 		error "Please set _gitver in APKBUILD to $_ver"
 		return 1

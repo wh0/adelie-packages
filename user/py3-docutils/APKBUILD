@@ -2,6 +2,8 @@
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=py3-docutils
 _pkgname=docutils
+_p="${_pkgname#?}"
+_p="${_pkgname%"$_p"}"
 pkgver=0.14
 pkgrel=0
 pkgdesc="Documentation utilities for Python"
@@ -12,7 +14,7 @@ license="Custom"
 depends="python3 py3-pillow py3-roman"
 makedepends="python3-dev"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/$_p/$_pkgname/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {

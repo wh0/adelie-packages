@@ -2,6 +2,8 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=py3-cffi
 _pkgname=cffi
+_p="${_pkgname#?}"
+_p="${_pkgname%"$_p"}"
 pkgver=1.12.3
 pkgrel=0
 pkgdesc="Interface for Python to call in to C code"
@@ -12,7 +14,7 @@ depends="python3 py3-cparser"
 makedepends="libffi-dev python3-dev"
 checkdepends="py3-pytest"
 subpackages=""
-source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/$_p/$_pkgname/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {

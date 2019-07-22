@@ -2,6 +2,8 @@
 # Maintainer: Brandon Bergren <git@bdragon.rtk0.net>
 pkgname=py3-u-msgpack-python
 _pkgname=u-msgpack-python
+_p="${_pkgname#?}"
+_p="${_pkgname%"$_p"}"
 pkgver=2.5.1
 pkgrel=0
 pkgdesc="A portable, lightweight MessagePack serializer and deserializer written in pure Python."
@@ -11,7 +13,7 @@ license="MIT"
 depends="python3"
 makedepends="python3-dev"
 checkdepends="py3-pytest"
-source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/$_p/$_pkgname/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {

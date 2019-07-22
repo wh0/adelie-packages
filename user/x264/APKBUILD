@@ -27,7 +27,8 @@ build() {
 	esac
 
 	# note: not autotools
-	CFLAGS="${CFLAGS/-Os/}" ./configure \
+	CFLAGS="$(printf '%s' "$CFLAGS" | sed 's/-Os//')" \
+	./configure \
 		--host=$CHOST \
 		--prefix=/usr \
 		--enable-shared \
