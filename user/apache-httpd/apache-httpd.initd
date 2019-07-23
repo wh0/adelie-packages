@@ -114,7 +114,7 @@ fullstatus() {
 
 	if ! service_started "${SVCNAME}"; then
 		eerror "${SVCNAME} not started"
-	elif ! type -p $(set -- ${LYNX}; echo $1) 2>&1 >/dev/null; then
+	elif ! command -v "$(set -- ${LYNX}; printf '%s' "$1")" 2>&1 >/dev/null; then
 		eerror "lynx not installed!"
 	else
 		${LYNX} ${STATUSURL}
@@ -134,7 +134,7 @@ configdump() {
 
 	if ! service_started "${SVCNAME}"; then
 		eerror "${SVCNAME} not started"
-	elif ! type -p $(set -- ${LYNX}; echo $1) 2>&1 >/dev/null; then
+	elif ! command -v "$(set -- ${LYNX}; printf '%s' "$1")" 2>&1 >/dev/null; then
 		eerror "lynx not installed!"
 	else
 		echo "${HTTPD} started with '${HTTPD_OPTS}'"

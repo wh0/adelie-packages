@@ -51,9 +51,10 @@ start_pre() {
 	# If unix socket is used (instead of TCP/IP), then ensure that the
 	# directory exists and has correct privileges.
 	local listen="$(conf_get listen)"
-	if [ "${listen:0:1}" = "/" ]; then
-		checkpath -d -o $user:$group "$(dirname "$listen")"
-	fi
+	case "$listen" in
+	/*)
+		checkpath -d -o $user:$group "$(dirname "$listen")";;
+	esac
 
 	checkpath -d "$(dirname "$pidfile")"
 }

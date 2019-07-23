@@ -63,8 +63,8 @@ start_pre() {
 		fi
 	fi
 
-	local socket_dirs=$(get_config "unix_socket_directories" "/run/postgresql")
-	local port=$(get_config "port" "$port")
+	local socket_dirs="$(get_config "unix_socket_directories" "/run/postgresql")"
+	local port="$(get_config "port" "$port")"
 
 	start_stop_daemon_args="$start_stop_daemon_args --env PGPORT=$port"
 
@@ -124,7 +124,7 @@ stop() {
 		&& retry="$retry/SIGQUIT/$force_timeout" \
 		|| force_timeout=0
 
-	local seconds=$(( $nice_timeout + $rude_timeout + $force_timeout ))
+	local seconds="$(( $nice_timeout + $rude_timeout + $force_timeout ))"
 
 	ebegin "Stopping PostgreSQL (this can take up to $seconds seconds)"
 

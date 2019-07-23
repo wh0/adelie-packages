@@ -12,14 +12,14 @@ setval() {
 	local value="$1" attrib="$2"
 	# Some fields need a terminating newline, others
 	# need the terminating newline to be absent :-(
-	echo -n "$value" > "$attrib" 2>/dev/null \
-		|| echo "$value" > "$attrib"
+	printf '%s' "$value" > "$attrib" 2>/dev/null \
+		|| printf '%s\n' "$value" > "$attrib"
 }
 
 load_conffile() {
 	local file="$1"
 	while read line; do
-		local line=${line%%#*}
+		local line="${line%%#*}"
 		local cmd= attrib= value=
 		set -- $line
 		if [ $# -eq 0 ]; then
