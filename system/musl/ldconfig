@@ -18,11 +18,11 @@ msg() {
 }
 
 musl_arch() {
-	$ROOT/usr/lib/libc.so |& sed -n 's/^musl libc (\(.*\))$/\1/p'
+	$ROOT/usr/lib/libc.so 2>&1 | sed -n 's/^musl libc (\(.*\))$/\1/p'
 }
 
 musl_version() {
-	$ROOT/usr/lib/libc.so |& sed -n 's/^Version //p'
+	$ROOT/usr/lib/libc.so 2>&1 | sed -n 's/^Version //p'
 }
 
 read_ldso_conf() {
