@@ -28,12 +28,14 @@ build() {
 	./configure \
 		--prefix=/usr \
 		--mandir=/usr/share/man \
+		--confdir=/etc/mplayer \
 		--disable-ffmpeg_a
 	make
 }
 
 package() {
 	make DESTDIR="$pkgdir" install
+	rm -r "$pkgdir/etc"
 }
 
 sha512sums="8ef71cad187d8c8f81c837279bd3a421b440c892d3347a667670b21c954007e35cf0d15828f0901f347b9c1b053e8da4bc7f0fb6de34382d1e463074923d7b34  MPlayer-1.4.tar.xz"
