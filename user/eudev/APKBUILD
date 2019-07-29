@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=eudev
 pkgver=3.2.8
-pkgrel=0
+pkgrel=1
 pkgdesc="OpenRC compatible fork of systemd-udev"
 url="https://wiki.gentoo.org/wiki/Project:Eudev"
 arch="all"
@@ -90,13 +90,13 @@ netifnames() {
 openrc() {
 	replaces="udev-init-scripts-openrc"
 	default_openrc
-	install -d "$subpkgdir"/usr/share/runlevels/openrc/sysinit
+	install -d "$subpkgdir"/usr/share/openrc/runlevels/sysinit
 	# https://bts.adelielinux.org/show_bug.cgi?id=51
 	# if eudev is installed, it should be running in the sysinit runlevel
 	ln -s /etc/init.d/udev \
-		"$subpkgdir"/usr/share/runlevels/openrc/sysinit/udev
+		"$subpkgdir"/usr/share/openrc/runlevels/sysinit/udev
 	ln -s /etc/init.d/udev-trigger \
-		"$subpkgdir"/usr/share/runlevels/openrc/sysinit/udev-trigger
+		"$subpkgdir"/usr/share/openrc/runlevels/sysinit/udev-trigger
 }
 
 sha512sums="13221e6f9696a8630d867eb7d73f3bf5dd1bc2dfd80d62af00342be4cbf39a862e644ea3776fa4d91463e594ca50c5deecbeb7e05d161097e889ea58a66ccc42  eudev-3.2.8.tar.gz
