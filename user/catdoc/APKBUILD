@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=catdoc
 pkgver=0.95
-pkgrel=1
+pkgrel=2
 pkgdesc="Read information and data from Microsoft Office documents"
 url="http://www.wagner.pp.ru/~vitus/software/catdoc/"
 arch="all"
@@ -11,7 +11,12 @@ license="GPL-2.0-only"
 depends=""
 makedepends=""
 subpackages="$pkgname-doc"
-source="http://ftp.wagner.pp.ru/pub/catdoc/catdoc-$pkgver.tar.gz"
+source="http://ftp.wagner.pp.ru/pub/catdoc/catdoc-$pkgver.tar.gz
+	CVE-2017-11110.patch"
+
+# secfixes:
+#   0.95-r2:
+#     - CVE-2017-11110
 
 build() {
 	cd "$builddir"
@@ -31,4 +36,5 @@ package() {
 	make -j1 install
 }
 
-sha512sums="dd6bded4b6b70749c007256b182b063ff266f86d53024d8582001678821e8096c5b980bc8f43015d9c82bbe022d71d4ba5fe68aff31b2ff6db3688595e651b2c  catdoc-0.95.tar.gz"
+sha512sums="dd6bded4b6b70749c007256b182b063ff266f86d53024d8582001678821e8096c5b980bc8f43015d9c82bbe022d71d4ba5fe68aff31b2ff6db3688595e651b2c  catdoc-0.95.tar.gz
+15d1da9fe095c6e4a990faa22ee67952d91494057a1fd6334f2eb671898156c95245b54f229549a5662d13dec6ecc4e607583e865fb9775fea8d163755cf04b0  CVE-2017-11110.patch"
