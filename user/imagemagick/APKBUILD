@@ -2,7 +2,7 @@
 # Contributor: Carlo Landmeter <clandmeter@gmail.com>
 # Maintainer: 
 pkgname=imagemagick
-pkgver=7.0.8.53
+pkgver=7.0.8.59
 _abiver=7
 _pkgver=${pkgver%.*}-${pkgver##*.}
 pkgrel=0
@@ -19,8 +19,11 @@ subpackages="$pkgname-doc $pkgname-dev $pkgname-c++:_cxx $pkgname-libs"
 source="https://github.com/ImageMagick/ImageMagick/archive/$_pkgver.tar.gz"
 builddir="$srcdir/ImageMagick-${_pkgver}"
 
+# secfixes:
+#   7.0.8.59-r0:
+#     - CVE-2019-13454
+
 build() {
-	cd "$builddir"
 	# fix doc dir, Gentoo bug 91911
 	sed -i -e \
 		's:DOCUMENTATION_PATH="${DATA_DIR}/doc/${DOCUMENTATION_RELATIVE_PATH}":DOCUMENTATION_PATH="/usr/share/doc/imagemagick":g' \
@@ -53,12 +56,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
 	if ! [ -e "$pkgdir"/usr/lib/libMagickCore-$_abiver.Q16HDRI.so ]; then
 		error "Has ABI verision changed? (current is $_abiver)"
@@ -81,4 +82,4 @@ _cxx() {
 	mv "$pkgdir"/usr/lib/libMagick++*.so.* "$subpkgdir"/usr/lib/
 }
 
-sha512sums="f96de743266cefdb48e14e8c18cd36d629641894b056637e2d17bbf8cd0626c81b3c762db0893c919a3caaa60c6b34ab777f40d19c8f75b7604eb2975fdd56be  7.0.8-53.tar.gz"
+sha512sums="518557ca23035fa78c34a475123c77381ab413de6bec2a85d71f299b41ff51a213fb4a2cb605409428a499bbb9154f72ad28c709214c72f3a3963110f33ac64e  7.0.8-59.tar.gz"
