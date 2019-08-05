@@ -285,7 +285,7 @@ prepare() {
 # * Doesn't work with system-provided onigurama, some tests fail (invalid code
 #   point); probably because bundled onigurama is version 5.x, but we have 6.x.
 _build() {
-	EXTENSION_DIR=$_extension_dir ./configure \
+	EXTENSION_DIR=$_extension_dir PCRE_INCDIR="/usr/include" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -306,7 +306,7 @@ _build() {
 		--without-readline \
 		--enable-libxml \
 			--with-libxml-dir=/usr \
-		--with-pcre-regex=/usr \
+		--with-pcre-regex=/ \
 		--with-zlib \
 			--with-zlib-dir=/usr \
 		$_configure_ext_opts \
