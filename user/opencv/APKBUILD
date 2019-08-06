@@ -36,6 +36,9 @@ build() {
 	if [ "$CARCH" != "x86_64" ]; then
 		local _sse="-DENABLE_SSE=OFF -DENABLE_SSE2=OFF"
 	fi
+	if [ "$CARCH" = "ppc" ]; then
+		LDFLAGS="-latomic"
+	fi
 	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
