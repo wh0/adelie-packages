@@ -1,9 +1,8 @@
 # Contributor: Carlo Landmeter
-# Maintainer: 
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=rtmpdump
-verbase=2.4
-pkgver=2.4_git20160909
-pkgrel=4
+pkgver=2.4
+pkgrel=0
 pkgdesc="A tool to download rtmp:// and rtmpe:// streams"
 url="http://rtmpdump.mplayerhq.hu/"
 arch="all"
@@ -13,18 +12,14 @@ depends=""
 depends_dev="zlib-dev"
 makedepends="$depends_dev linux-headers openssl-dev"
 subpackages="$pkgname-dev $pkgname-doc librtmp"
-giturl="git://git.ffmpeg.org/rtmpdump"
-disturl="dev.alpinelinux.org:/archive/rtmpdump"
-source="http://dev.alpinelinux.org/archive/rtmpdump/rtmpdump-${pkgver}.tar.gz
+source="https://distfiles.adelielinux.org/source/rtmpdump-$pkgver.tar.xz
 	fix-chunk-size.patch"
 
 build() {
-	cd "$builddir"
 	make
 }
 
 package() {
-	cd "$builddir"
 	make -j1 prefix=/usr MANDIR="$pkgdir/usr/share/man" DESTDIR="$pkgdir" install
 }
 
@@ -35,5 +30,5 @@ librtmp() {
 	mv "$pkgdir"/usr/lib "$subpkgdir"/usr/
 }
 
-sha512sums="e42eda75679addb6f919f42ddce2d27a6988f505602bb70ecb4d071324b59f21d573f8b73fda3b29960c095e20303b84f6eb6254cd327803430d8065cf5d172b  rtmpdump-2.4_git20160909.tar.gz
+sha512sums="5273452508b3187aa1a7431fb0b44b1a5883dc6b28f6eda92b4a2db6925c72dea68bdd666a2affd68476ef8db714db4022a9417323c8ef3c58bbf1f407fe99d4  rtmpdump-2.4.tar.xz
 f97b4780fb8cfffccf59785c5a89c8d4929e21ec587192f10602caaf9a0b008dfbfebaa09db1d9d955fc9911fc443d76bf19972cc59fedfab5a8889f7fe70b5d  fix-chunk-size.patch"
