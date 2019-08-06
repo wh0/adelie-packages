@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=dracut
 pkgver=048
-pkgrel=2
+pkgrel=3
 pkgdesc="Event-driven initramfs infrastructure"
 url="https://dracut.wiki.kernel.org/"
 arch="all"
@@ -17,8 +17,13 @@ source="https://www.kernel.org/pub/linux/utils/boot/$pkgname/$pkgname-$pkgver.ta
 	mount-run-without-noexec.patch
 	"
 
+prepare() {
+	default_prepare
+	# Breaks separate /usr with OpenRC
+	rm -r "$builddir"/modules.d/98usrmount
+}
+
 build() {
-	cd "$builddir"
 	./configure \
 		--prefix=/usr \
 		--sysconfdir=/etc \
@@ -29,12 +34,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	for sysdmod in 00systemd 98dracut-systemd \
 	    01systemd-initrd 02systemd-networkd; do
