@@ -1,6 +1,6 @@
 # Maintainer: 
 pkgname=doxygen
-pkgver=1.8.15
+pkgver=1.8.16
 _pkgver=${pkgver%.*.*}_${pkgver#*.}
 _pkgver=${_pkgver%.*}_${pkgver#*.*.}
 pkgrel=0
@@ -17,7 +17,6 @@ source="https://github.com/doxygen/doxygen/archive/Release_$_pkgver.tar.gz
 builddir="$srcdir/doxygen-Release_$_pkgver"
 
 build() {
-	cd "$builddir"
 	cmake .\
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -29,16 +28,14 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	# Remove test that use bibtex
 	rm -f ./testing/012_cite.dox
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="bc3ea295b894a73324bf41408d05332bc480638840b62fac6f12493be15de29eedd4e7f2d7ad61e0db36623887ca364eda5eb5e46d9b91a4241240cb380b07d5  Release_1_8_15.tar.gz
+sha512sums="546ceaae949cf5cc8162309bc804dad7a00b970c14a2dd66d27111e03f2fbebfec299ddc559f8c915ed00776217d2c439843806d2b6c15b58cf29f490979bd8f  Release_1_8_16.tar.gz
 725a29a6f21ffc8ec6ca8ed6d746a69cc78060e97704c7fe909abee603ba0a99f27dc3b80c414afd886d0ee81d9948b13f29c43f7db2e00aae8c0c3a32aa9ec1  doxygen-1.8.14-install.patch"
