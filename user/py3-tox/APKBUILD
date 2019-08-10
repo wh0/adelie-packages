@@ -4,7 +4,7 @@ pkgname=py3-tox
 _pkgname=tox
 _p="${_pkgname#?}"
 _p="${_pkgname%"$_p"}"
-pkgver=3.0.0
+pkgver=3.13.2
 pkgrel=0
 pkgdesc="virtualenv management and test command line tool"
 url="https://pypi.python.org/pypi/tox"
@@ -18,18 +18,15 @@ source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {
-	cd "$builddir"
 	python3 setup.py build
 }
 
 check() {
-	cd "$builddir"
 	tox -e py36
 }
 
 package() {
-	cd "$builddir"
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 }
 
-sha512sums="3bce42561a032b9d1bcc6086093ab79e2ba84ca55b4a6b646485ed3ec4a5b7349d8fc4e47758d2dd7998fc943824a99a251447e13b9ccc396b9d2d87f367f6cd  py3-tox-3.0.0.tar.gz"
+sha512sums="06c92c803bef7c2dd3796ecc869d78dc4d3044e62688bcf529b7c6b8330532aab30dcc44425fc226886a35d8227225db5e3f2435a469e90af7ad440231abbc35  py3-tox-3.13.2.tar.gz"
