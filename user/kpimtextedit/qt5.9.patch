@@ -33,7 +33,7 @@ cgit v1.1
  project(KPimTextEdit VERSION ${PIM_VERSION})
  
  # ECM setup
--set(KF5_MIN_VERSION "5.56.0")
+-set(KF5_MIN_VERSION "5.60.0")
 +set(KF5_MIN_VERSION "5.54.0")
  
  find_package(ECM ${KF5_MIN_VERSION} CONFIG REQUIRED)
@@ -42,8 +42,29 @@ cgit v1.1
      SOVERSION 5
  )
  
--set(QT_REQUIRED_VERSION "5.10.0")
+-set(QT_REQUIRED_VERSION "5.11.0")
 +set(QT_REQUIRED_VERSION "5.9.0")
  find_package(Qt5 ${QT_REQUIRED_VERSION} CONFIG REQUIRED COMPONENTS Widgets)
  find_package(Grantlee5 "5.1" CONFIG REQUIRED)
  set_package_properties(Grantlee5 PROPERTIES
+--- kpimtextedit-19.08.0/CMakeLists.txt.old	2019-08-15 14:58:32.623688389 +0000
++++ kpimtextedit-19.08.0/CMakeLists.txt	2019-08-15 14:59:20.798530990 +0000
+@@ -114,7 +114,7 @@
+     COMPONENT Devel
+     )
+ 
+-install(FILES kpimtextedit.categories  DESTINATION  ${KDE_INSTALL_LOGGINGCATEGORIESDIR})
++#install(FILES kpimtextedit.categories  DESTINATION  ${KDE_INSTALL_LOGGINGCATEGORIESDIR})
+ 
+ 
+ feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)
+--- kpimtextedit-19.08.0/CMakeLists.txt.old	2019-08-15 14:59:35.306977776 +0000
++++ kpimtextedit-19.08.0/CMakeLists.txt	2019-08-15 15:00:30.421077488 +0000
+@@ -68,7 +68,6 @@
+ add_definitions(-DTRANSLATION_DOMAIN=\"libkpimtextedit\")
+ 
+ add_definitions(-DQT_DISABLE_DEPRECATED_BEFORE=0x060000)
+-add_definitions(-DQT_NO_FOREACH)
+ 
+ find_package(Qt5 ${QT_REQUIRED_VERSION} CONFIG REQUIRED COMPONENTS TextToSpeech)
+ 

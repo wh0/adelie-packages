@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=bomber
-pkgver=19.04.3
+pkgver=19.08.0
 pkgrel=0
 pkgdesc="Arcade bombing game"
 url="https://www.kde.org/applications/games/bomber/"
@@ -12,10 +12,11 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev kconfig-dev kcrash-dev
 	kcoreaddons-dev kdbusaddons-dev kdoctools-dev ki18n-dev kxmlgui-dev
 	libkdegames-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/bomber-$pkgver.tar.xz"
+source="https://download.kde.org/stable/applications/$pkgver/src/bomber-$pkgver.tar.xz
+	ridiculous-qt.patch
+	"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -31,13 +32,12 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="6be4a23149d91f63b0d124bcf467be3d034e7d8ac5dcf3fce1b93fa17d389b2f902729d628f434bceea0fa09bb068677b051b0406415ce080bfd7764ae02402f  bomber-19.04.3.tar.xz"
+sha512sums="0bd3a6746e59875c6e14f7df1deb5f07a7db8f29a401a39e58b358ff78f1304243e28fcabc798cb9b7ed03fa5edef9d7f8c3c6257cef3d39f61a76b28345cdea  bomber-19.08.0.tar.xz
+160ae239dae8ad3504b622660bb92a3b08dd1abf37161ce2d1c23ada5558f763a64a8fd9cbc25fd4a8946e274bde97df91fcb39742ba9a551ea397e1f81c51d4  ridiculous-qt.patch"

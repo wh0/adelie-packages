@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=khelpcenter
-pkgver=19.04.3
+pkgver=19.08.0
 pkgrel=0
 pkgdesc="Graphical documentation viewer"
 url="https://www.kde.org/applications/system/khelpcenter/"
@@ -14,12 +14,9 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev karchive-dev kconfig-dev
 	xapian-core-dev libxml2-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 install_if="plasma-desktop docs"
-source="https://download.kde.org/stable/applications/$pkgver/src/khelpcenter-$pkgver.tar.xz
-	es-doc-fix.patch
-	"
+source="https://download.kde.org/stable/applications/$pkgver/src/khelpcenter-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -35,14 +32,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="33534097fa8c318a24fd34c173ae7ac9f739363fd4e0a148582984b8ae36e481dd5065d1306f570fead503c7b85ca03d4890d7bbcf102c50b6614d4536775c09  khelpcenter-19.04.3.tar.xz
-4d7e286b7130547d7f26e11a0e5a40d20530e08cf657ff24d31cbc7b110628f564e513e5922a5cffc82d0830731ab03b07820884542292b3c03c7519617a20a3  es-doc-fix.patch"
+sha512sums="e14b61a8a77bc300d0aed5ec6e4f14a7288cd7418beb6e3751326bff366bf0f68fdbd7083ce8c4f1d4f743139b05fce2625763b8703ba3373ca8cb553dd0ad1e  khelpcenter-19.08.0.tar.xz"
