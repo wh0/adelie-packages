@@ -1,7 +1,7 @@
 # Contributor: Horst Burkhardt <horst@adelielinux.org>
 # Maintainer: Horst Burkhardt <horst@adelielinux.org>
 pkgname=schismtracker
-pkgver=20180810
+pkgver=20190805
 pkgrel=0
 pkgdesc="A highly portable Impulse Tracker clone"
 url="http://schismtracker.org/"
@@ -15,17 +15,14 @@ subpackages="$pkgname-doc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/schismtracker/schismtracker/archive/$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	autoreconf -i
 	./configure \
-	--enable-fortify-source \
-	--prefix=/usr
+		--prefix=/usr
 	make
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="d131cec7e4749941f0e5806bff14e0782a01f14f8a68605270d09ff40af1d20fffd4c7caf2926c5a63d3e0c0bb1ed24ce4a5e4cccc280ac045a22cfb8544c498  schismtracker-20180810.tar.gz"
+sha512sums="6ef51d8938a31b2978cfa40bef2bf04eb6b02e8443d8b221454f6e47f3b49308c9999f1af61cf9786b5bc32b621c1548a702e53403df211176dacabc3252b83d  schismtracker-20190805.tar.gz"
