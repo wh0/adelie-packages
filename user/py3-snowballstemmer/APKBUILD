@@ -4,7 +4,7 @@ pkgname=py3-snowballstemmer
 _pkgname=snowballstemmer
 _p="${_pkgname#?}"
 _p="${_pkgname%"$_p"}"
-pkgver=1.2.1
+pkgver=1.9.0
 pkgrel=0
 pkgdesc="This package provides 16 stemmer algorithms (15 + Poerter English stemmer) generated from Snowball algorithms."
 url="https://pypi.python.org/pypi/snowballstemmer"
@@ -17,19 +17,16 @@ source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {
-	cd "$builddir"
 	python3 setup.py build
 }
 
 check() {
-	cd "$builddir"
 	python3 setup.py test
 }
 
 package() {
-	cd "$builddir"
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 
 }
 
-sha512sums="09f860f383d84d12a83c87ef6654fba4ac10bca07e8d2ce88dd428c72754110d56a4b698e125a18818699a289455bf61cf67ea68e349ee8a12d6dfff0a3fbed9  py3-snowballstemmer-1.2.1.tar.gz"
+sha512sums="7af4963ffb88477f64bd477bf4ea958cf9b7613393f01ea873f4a8e1891d1f331c288e59632b271dd5b53b604c8291780990600ccf22aed1d2151809cd8608df  py3-snowballstemmer-1.9.0.tar.gz"
