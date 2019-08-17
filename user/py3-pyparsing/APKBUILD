@@ -4,7 +4,7 @@ pkgname=py3-pyparsing
 _pkgname=pyparsing
 _p="${_pkgname#?}"
 _p="${_pkgname%"$_p"}"
-pkgver=2.3.1
+pkgver=2.4.2
 pkgrel=0
 pkgdesc="Python parsing module"
 url="https://pypi.python.org/pypi/pyparsing"
@@ -18,19 +18,16 @@ source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {
-	cd "$builddir"
 	python3 setup.py build
 }
 
 check() {
-	cd "$builddir"
 	python3 setup.py test
 }
 
 package() {
-	cd "$builddir"
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 
 }
 
-sha512sums="fc8342780c38fd08c07d0b885c4d6c77d59f38098aa13c3abd05a790ee6caf2065a0bdab33bc290a6e2da123f4ac7e38c049e389b740546499dc48eba7ae431f  py3-pyparsing-2.3.1.tar.gz"
+sha512sums="27e5959eb1cf0c4d899746d2d32f5f000c3753278bdbbb670d24a077053e5c08caf8429f684186c502f6d9bf358702e0a8b3fea40cd2b50807cf02ea38c750dd  py3-pyparsing-2.4.2.tar.gz"
