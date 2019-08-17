@@ -4,7 +4,7 @@ pkgname=py3-u-msgpack-python
 _pkgname=u-msgpack-python
 _p="${_pkgname#?}"
 _p="${_pkgname%"$_p"}"
-pkgver=2.5.1
+pkgver=2.5.2
 pkgrel=0
 pkgdesc="A portable, lightweight MessagePack serializer and deserializer written in pure Python."
 url="https://pypi.python.org/pypi/u-msgpack-python"
@@ -17,19 +17,16 @@ source="$pkgname-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/
 builddir="$srcdir/$_pkgname-$pkgver"
 
 build() {
-	cd "$builddir"
 	python3 setup.py build
 }
 
 check() {
-	cd "$builddir"
 	pytest
 }
 
 package() {
-	cd "$builddir"
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 
 }
 
-sha512sums="80c9c08dd3fc7451fc84c7ba7cebada608aa7db057bedaf7875dc9c1f6771f0cd1b15dba79b1e24510e2286f792c0878b4015ba03784a41ed520139e7f27d1a9  py3-u-msgpack-python-2.5.1.tar.gz"
+sha512sums="cefba7ed86d2b7c37b0d92e3a4fb4ec62c89dffee0be078c783010638413e6ce1af7ab959b43dfedb6fd8cf2943185c18fc2201a4a9764c423e8242bcedf21a9  py3-u-msgpack-python-2.5.2.tar.gz"
