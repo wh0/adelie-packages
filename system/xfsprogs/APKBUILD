@@ -2,14 +2,15 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=xfsprogs
 pkgver=5.2.0
-pkgrel=0
+pkgrel=1
 pkgdesc="XFS filesystem utilities"
 url="http://xfs.org/index.php/Main_Page"
 arch="all"
 options="!check"  # No test suite.
 license="GPL-1.0-only"
+depends="$pkgname-base"
 makedepends="attr-dev bash icu-dev libedit-dev linux-headers util-linux-dev"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang $pkgname-libs"
+subpackages="$pkgname-base $pkgname-dev $pkgname-doc $pkgname-lang $pkgname-libs"
 source="https://www.kernel.org/pub/linux/utils/fs/xfs/$pkgname/$pkgname-$pkgver.tar.gz
 	fix-mmap.patch
 	no-utmp-header.patch
@@ -36,6 +37,15 @@ package() {
 	make -j1 DIST_ROOT="$pkgdir" install install-dev
 	find "$pkgdir" -name *.la -delete
 	chown -R 0:0 "$pkgdir"
+}
+
+base() {
+	# Everything except xfs_scrub, which pulls in 50 MiB of icu libs.
+	pkgdesc="Base $pkgdesc"
+	mkdir "$subpkgdir"
+	mv "$pkgdir"/sbin "$subpkgdir"/
+	mkdir "$pkgdir"/sbin
+	mv "$subpkgdir"/sbin/xfs_scrub "$pkgdir"/sbin/
 }
 
 sha512sums="ddc01a3aca3d84a2bb848a3954b1704056d0fc3fb302981bf67208e0435cf3887f44eefcdb40460b576fbe6cfb26a48ad6f032092829b3a2bb1ca4fae9fcc5f4  xfsprogs-5.2.0.tar.gz
