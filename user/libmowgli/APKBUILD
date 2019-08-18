@@ -4,7 +4,7 @@ pkgname=libmowgli
 pkgver=2.1.3
 pkgrel=1
 pkgdesc="C library framework designed to reduce writing of boilerplate code"
-url="http://atheme.org/"
+url=" "
 arch="all"
 options="!check"  # No test suite.
 license="ISC"
@@ -16,7 +16,6 @@ source="https://github.com/atheme/libmowgli-2/archive/v$pkgver/libmowgli-$pkgver
 builddir="$srcdir"/$pkgname-2-$pkgver
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -28,7 +27,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
