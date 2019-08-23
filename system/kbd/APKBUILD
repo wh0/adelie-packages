@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kbd
-pkgver=2.2.0
+pkgver=2.2.0_git20190823
 pkgrel=0
 pkgdesc="Console keyboard and font management utilities"
 url=" "
@@ -13,7 +13,12 @@ makedepends="linux-headers linux-pam-dev"
 checkdepends="check-dev"
 subpackages="$pkgname-doc $pkgname-fonts::noarch $pkgname-keymaps::noarch
 	$pkgname-lang"
-source="https://mirrors.kernel.org/pub/linux/utils/kbd/kbd-$pkgver.tar.xz"
+source="https://dev.sick.bike/dist/$pkgname-$pkgver.tar.xz"
+
+prepare() {
+	default_prepare
+	autoreconf -vif
+}
 
 build() {
 	./configure \
@@ -47,4 +52,4 @@ keymaps() {
 	mv "$pkgdir"/usr/share/unimaps "$subpkgdir"/usr/share/
 }
 
-sha512sums="5f407c20739487e423e8390e429d30838a1a69a0a50db083803ce56da919e25ce480b63fd1bcfac9eb362095f17e575783b09eaa55e26b442bfa3ed838e04f13  kbd-2.2.0.tar.xz"
+sha512sums="7f6202aeb17d6224095447a92d999478220457e1e7cadb90a7c40ca7f3b0c5b1f672db1995fb69652ca37558a75df582bfb5fea5772f3b1e040fe39f8f54504e  kbd-2.2.0_git20190823.tar.xz"
