@@ -2,7 +2,7 @@
 # Maintainer: 
 pkgname=pciutils
 pkgver=3.6.2
-pkgrel=1
+pkgrel=2
 pkgdesc="PCI bus configuration space access library and tools"
 url="http://mj.ucw.cz/pciutils.html"
 arch="all"
@@ -34,6 +34,12 @@ package() {
 		SHAREDIR="$pkgdir"/usr/share/hwdata \
 		MANDIR="$pkgdir"/usr/share/man \
 		install install-lib
+
+	mkdir "$pkgdir"/usr/bin/
+	mv "$pkgdir"/usr/sbin/lspci "$pkgdir"/usr/bin/lspci
+	mkdir "$pkgdir"/usr/share/man/man1
+	mv "$pkgdir"/usr/share/man/man8/lspci.8 \
+		"$pkgdir"/usr/share/man/man1/lspci.1
 
 	rm "$pkgdir"/usr/sbin/update-pciids
 	rm "$pkgdir"/usr/share/man/man8/update-pciids.8
