@@ -1,6 +1,6 @@
 #!/bin/sh -e
 . /etc/default/grub
-if [ "$ADELIE_MANUAL_CONFIG" -eq 1 ]; then
+if [ "$ADELIE_MANUAL_CONFIG" = 1 ]; then
 	cat >&2 <<-EOF
 	*
 	* You have specified that you are using a manual GRUB configuration.
@@ -10,5 +10,7 @@ if [ "$ADELIE_MANUAL_CONFIG" -eq 1 ]; then
 	exit 0
 fi
 
-cp -p /boot/grub/grub.cfg /boot/grub/grub.cfg.update-grub-old
+if [ -e /boot/grub/grub.cfg ]; then
+	cp -p /boot/grub/grub.cfg /boot/grub/grub.cfg.update-grub-old
+fi
 exec grub-mkconfig -o /boot/grub/grub.cfg
