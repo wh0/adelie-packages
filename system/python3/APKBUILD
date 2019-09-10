@@ -136,7 +136,13 @@ EOF
 	# dumb
 	fail="$fail test_ssl"					# tries to do SSLv2 which we have disabled in OpenSSL
 
-	make quicktest TESTOPTS="--exclude $fail"
+	# needs network but doesn't declare it
+	fail="$fail test_normalization"
+
+	# defaults from Tools/scripts/run_tests.py, with -network added
+	use="all,-largefile,-audio,-gui,-network"
+
+	make quicktest TESTOPTS="--use '$use' --exclude $fail"
 }
 
 package() {
