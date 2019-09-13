@@ -44,7 +44,8 @@ build() {
 }
 
 check() {
-	CTEST_OUTPUT_ON_FAILURE=TRUE bin/ctest
+	# skip CTestTestUpload: tries to upload something during check...
+	CTEST_OUTPUT_ON_FAILURE=TRUE bin/ctest -E CTestTestUpload
 }
 
 package() {
