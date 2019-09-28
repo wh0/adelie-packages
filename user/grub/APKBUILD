@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=grub
 pkgver=2.02
-pkgrel=7
+pkgrel=8
 pkgdesc="Bootloader with support for Linux, Multiboot and more"
 url="https://www.gnu.org/software/grub/"
 arch="all !s390x"
@@ -12,6 +12,8 @@ license="GPL-3.0+"
 depends=""
 makedepends="bison flex freetype-dev linux-headers lvm2-dev python3 xz unifont
 	automake autoconf libtool"
+# [22:02] <@awilfox> [[sroracle]]: grub breaks without its locale files present
+# [22:02] <@awilfox> it cannot be split
 subpackages="$pkgname-dev $pkgname-doc"
 
 # currently grub only builds on x86*, aarch64 and ppc* systems
@@ -27,6 +29,9 @@ for f in $flavors; do
 	subpackages="$subpackages $pkgname-$f"
 done
 
+install="$pkgname.post-upgrade"
+triggers="$pkgname.trigger=/boot"
+
 source="https://ftp.gnu.org/gnu/grub/grub-$pkgver.tar.xz
 	fix-gcc-no-pie-specs.patch
 	grub2-accept-empty-module.patch
@@ -34,6 +39,8 @@ source="https://ftp.gnu.org/gnu/grub/grub-$pkgver.tar.xz
 	the-arch-everyone-uses-and-nobody-loves.patch
 	x86_64_asm.patch
 	default-grub
+	update-grub
+	quirk-01_radeon_agpmode
 	"
 
 prepare() {
@@ -119,8 +126,14 @@ package() {
 
 	rm -f "$pkgdir"/usr/lib/charset.alias
 	install -D -m644 "$srcdir"/default-grub "$pkgdir"/etc/default/grub
+	install -D -m755 "$srcdir"/update-grub "$pkgdir"/usr/sbin
 	# remove grub-install warning of missing directory
 	mkdir -p "$pkgdir"/usr/share/locale
+
+	for i in "$srcdir"/quirk-*; do
+		install -Dm755 "$i" \
+			"$pkgdir"/etc/grub-quirks.d/"${i##"$srcdir"/quirk-}"
+	done
 }
 
 bios() {
@@ -163,4 +176,6 @@ f2a7d9ab6c445f4e402e790db56378cecd6631b5c367451aa6ce5c01cd95b95c83c3dd24d6d4b857
 4e7394e0fff6772c89683039ccf81099ebbfe4f498e6df408977a1488fd59389b6e19afdbf0860ec271e2b2aea0df7216243dcc8235d1ca3af0e7f4d0a9d60a4  grub-xen-host_grub.cfg
 088455205f2f397d60e43eab19ed73994880ea1f442661f7975846cceaf2b112d92fd1341119d7dbfad3af2174dfd4d4721f31dead1ac35f4a3cb7c0d92f8a04  the-arch-everyone-uses-and-nobody-loves.patch
 8752b5e689ec3b7e1f438c7207adc517d7acb4f7d15fda2907bc9177883a686f23994c66641bfc0c7620365415972b5d8b74f511c13dd234f5f3461dda4bb445  x86_64_asm.patch
-048d061ac0aab0106f59a3d257739ff5de6c7dc08a4dc9b8b12e9bd2b1ec11f9bc6214013f3d1083b11c3ce41185fcbb5615beb2f290380abf392bb4c3f0d509  default-grub"
+1e6ae4a3884829864dbd789d3c3a0d43a5aa5f279c3ebb25f71775686e9236bc1c6295e5064ad32b384635987ee0814df95e9ca33bc57bc8e0aeb47bec34270e  default-grub
+0907a810e9ba5be92d10dae38403d1e50fb9b324799df36d2241ff59f545dace37a65f2b1c8f07367220da4fd341d8f21dd9a4fab8da6c87ae52d7ffbca3dbd7  update-grub
+78b7ec141a364994c7de181e47fedca820add9960c56c7adf4c14ee11d5249a0887fd788ecd5d24b9bdd102b7c40395181e2f7c3fe5ab795dd7c0057ba1115c5  quirk-01_radeon_agpmode"
