@@ -10,7 +10,7 @@ depends=""
 makedepends_build="libtool autoconf automake po4a"
 makedepends_host="libcap-dev acl-dev linux-headers"
 makedepends="$makedepends_build $makedepends_host"
-checkdepends="bash"
+checkdepends="bash sharutils"
 subpackages="$pkgname-doc"
 source="http://ftp.debian.org/debian/pool/main/f/$pkgname/${pkgname}_${pkgver}.orig.tar.xz
 	fakeroot-hide-dlsym-errors.patch
@@ -38,7 +38,7 @@ build() {
 }
 
 check() {
-	make check
+	make check VERBOSE=x
 }
 
 package() {
