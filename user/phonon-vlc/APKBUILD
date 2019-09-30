@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=phonon-vlc
-pkgver=0.10.3
+pkgver=0.11.1
 pkgrel=0
 pkgdesc="Phonon backend utilising VLC for media playback"
 url="https://www.kde.org/"
@@ -11,7 +11,10 @@ depends="vlc"
 makedepends="cmake extra-cmake-modules phonon-dev qt5-qtbase-dev
 	qt5-qttools-dev vlc-dev"
 subpackages="$pkgname-lang"
-source="https://download.kde.org/stable/phonon/phonon-backend-vlc/$pkgver/phonon-backend-vlc-$pkgver.tar.xz"
+source="https://download.kde.org/stable/phonon/phonon-backend-vlc/$pkgver/phonon-backend-vlc-$pkgver.tar.xz
+	ecm.patch
+	"
+builddir="$srcdir/phonon-backend-vlc-$pkgver"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -37,4 +40,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="77f66536b9debc62807ca952173640a40ab9b82e17a2ac85e524c1f5dada16a39c7bb1c72230f3ca14a9c826adaf79b9439aa223be960cded634dbd00e91127f  phonon-backend-vlc-0.10.3.tar.xz"
+sha512sums="4a068478eb1467477cf5c21813723779742eb15766aee2df8184da8c0b58598c5eff8aecefdcfed8e6136495f3caf7691c99d43e98226ab477c162ff19e1fa4e  phonon-backend-vlc-0.11.1.tar.xz
+cfbbe25bd2225754a616dccd9f009027880da8d795dfe43a691d95710069af12a6729cd799f75ff66e01369bb96c31d83eb4d4408743f9a06d35e6daa4233ed0  ecm.patch"
