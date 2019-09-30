@@ -1,4 +1,4 @@
-#!/bin/sh -e
+#!/bin/sh
 
 # This script performs a "poor man's reboot" when the
 # init infrastructures are not there to do a proper one.
