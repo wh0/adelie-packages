@@ -1,0 +1,25 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=stdman
+pkgver=2018.03.11
+pkgrel=0
+pkgdesc="Manual pages for the C++ standard library from cppreference.com"
+url="https://en.cppreference.com/w/"
+arch="noarch"
+options="!check"  # No test suite, just documentation.
+license="CC-BY-SA-3.0 AND GFDL"
+depends=""
+makedepends=""
+subpackages=""
+source="stdman-$pkgver.tar.gz::https://github.com/jeaye/stdman/archive/$pkgver.tar.gz"
+
+build() {
+	./configure \
+		--prefix=/usr
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="597117d1b3b101dae9e3aa600751fac73dd43b565d007beb939be29c3e4bce5b4715bb24bdce93f2547dd77a04f648cde69054591b791b6543ac074d88975987  stdman-2018.03.11.tar.gz"
