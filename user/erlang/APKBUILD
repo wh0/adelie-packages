@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=erlang
-pkgver=22.0.7
+pkgver=22.1.1
 pkgrel=0
 pkgdesc="Soft real-time system programming language"
 url="https://www.erlang.org/"
@@ -13,7 +13,6 @@ makedepends="autoconf automake flex libxml2-utils libxslt-dev m4 ncurses-dev
 subpackages="$pkgname-dev"
 source="erlang-$pkgver.tar.gz::https://github.com/erlang/otp/archive/OTP-$pkgver.tar.gz
 	fix-wx-linking.patch
-	safe-signal-handling.patch
 	"
 builddir="$srcdir/otp-OTP-$pkgver"
 
@@ -28,7 +27,8 @@ build() {
 		--localstatedir=/var \
 		--enable-shared-zlib \
 		--enable-ssl=dynamic-ssl-lib \
-		--enable-threads
+		--enable-threads \
+		--disable-hipe
 	make
 }
 
@@ -51,6 +51,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="cf84cc20b97ed46f9ab3c7f1d77bcf6254ac3ebbb5c1e4e5202f4d5ba3d9c3bf5542567b047edaa68c204bc67ca667b1d96eb8153ac660e628c78fe271b6a8d9  erlang-22.0.7.tar.gz
-91c62e6a894d6f1ae371025e49c02ff25f1cc244fb18c8eae87c9e031d8216bab901b8d278df67db08f260f0d56fa18122f191405e4d58ca64934259f156b907  fix-wx-linking.patch
-dc2fe08e40c73b48b356382c43c982f9f0091e601bbdf6e032358bd5c74c3573b423ef4df454b87c8534105fdbc19ce2245609cc7d5679109c15abaf56d3ef69  safe-signal-handling.patch"
+sha512sums="ee1a3bb355ffd083c3355caf60189799d322cff2a01314ba5df141ccdc4de45dbfe3967e661e3dfbcf14fc04dc1f855d7a3660f9b2daa2451a83422eda7cba39  erlang-22.1.1.tar.gz
+91c62e6a894d6f1ae371025e49c02ff25f1cc244fb18c8eae87c9e031d8216bab901b8d278df67db08f260f0d56fa18122f191405e4d58ca64934259f156b907  fix-wx-linking.patch"
