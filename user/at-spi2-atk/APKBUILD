@@ -1,7 +1,7 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: 
 pkgname=at-spi2-atk
-pkgver=2.32.0
+pkgver=2.34.0
 pkgrel=0
 pkgdesc="GTK+ module to bridge ATK to D-Bus at-spi"
 url="https://wiki.linuxfoundation.org/accessibility/d-bus"
@@ -15,26 +15,17 @@ makedepends="$depends_dev at-spi2-core-dev glib-dev intltool libxml2-dev meson
 subpackages="$pkgname-dev"
 source="https://download.gnome.org/sources/at-spi2-atk/${pkgver%.*}/at-spi2-atk-$pkgver.tar.xz"
 
-prepare() {
-	cd "$builddir"
-	default_prepare
-	mkdir _build
-}
-
 build() {
-	cd "$builddir"/_build
-	meson -Dprefix=/usr
-	ninja
+	meson -Dprefix=/usr build
+	ninja -C build
 }
 
 check() {
-	cd "$builddir"/_build
-	ninja test
+	ninja -C build test
 }
 
 package() {
-	cd "$builddir"/_build
-	DESTDIR="$pkgdir" ninja install
+	DESTDIR="$pkgdir" ninja -C build install
 }
 
-sha512sums="095ceaa33d5b35f1f4f81a31bea00487c054493cb29d4fdbcf74331ec8d1b9570dc7cb93e1cc06da9ea3f5805e7a3a9e7bf80cfdbce86a1822c2a46327109393  at-spi2-atk-2.32.0.tar.xz"
+sha512sums="515ad4d0a000fa47a7848f3ea9f95f8e0c582f9d9876725deb8e521c60e290f73655445456e6c238f382cb8773b56db2795c221029ec931bad68395326b6bb04  at-spi2-atk-2.34.0.tar.xz"
