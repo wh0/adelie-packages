@@ -2,7 +2,7 @@
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=s6-linux-init
 pkgver=1.0.3.0
-pkgrel=0
+pkgrel=1
 pkgdesc="A s6-based init system"
 url="https://skarnet.org/software/$pkgname/"
 arch="all"
@@ -12,10 +12,9 @@ _skalibs_version=2.9.0.0
 depends="execline s6 s6-linux-init-common"
 makedepends="skalibs-dev>=$_skalibs_version execline-dev s6-dev utmps-dev"
 subpackages="$pkgname-common:common:noarch $pkgname-early-getty:earlygetty:noarch $pkgname-libs $pkgname-dev $pkgname-libs-dev:libsdev $pkgname-doc"
-source="https://skarnet.org/software/$pkgname/$pkgname-$pkgver.tar.gz rc.init runlevel rc.shutdown reboot.sh"
+source="https://skarnet.org/software/$pkgname/$pkgname-$pkgver.tar.gz rc.init runlevel rc.shutdown reboot.sh earlygetty.run"
 install="$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall"
 provides="/sbin/init=0"
-_earlytty=tty2
 
 build() {
 	cd "$builddir"
@@ -46,7 +45,7 @@ package() {
 
 	./s6-linux-init-maker \
 	  -u catchlog \
-	  -G "/sbin/agetty -- 38400 $_earlytty linux" \
+	  -G "sleep 86400" \
 	  -1 \
 	  -L \
 	  -p "/usr/bin:/usr/sbin:/bin:/sbin" \
@@ -78,12 +77,14 @@ common() {
 
 
 earlygetty() {
-	pkgdesc="Files for an early getty on $_earlytty"
+	pkgdesc="Files for a configurable early getty"
         depends="s6-linux-init-common"
         svcimg="$pkgdir/etc/s6-linux-init/current/run-image/service"
         subsvcimg="$subpkgdir/etc/s6-linux-init/current/run-image/service"
 	mkdir -p -m 0755 "$subsvcimg"
-	mv "$svcimg/s6-linux-init-early-getty" "$subsvcimg/getty-$_earlytty"
+	mv "$svcimg/s6-linux-init-early-getty" "$subsvcimg/"
+	cp -f "$srcdir/earlygetty.run" "$subsvcimg/s6-linux-init-early-getty/run"
+	chmod 0755 "$subsvcimg/s6-linux-init-early-getty/run"
 }
 
 
