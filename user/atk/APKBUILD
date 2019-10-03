@@ -1,6 +1,6 @@
 # Maintainer: 
 pkgname=atk
-pkgver=2.32.0
+pkgver=2.34.1
 pkgrel=0
 pkgdesc="A library providing a set of interfaces for accessibility"
 url="https://www.gtk.org/"
@@ -11,26 +11,17 @@ makedepends="glib-dev gobject-introspection-dev gtk-doc meson musl-utils ninja"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.gnome.org/sources/$pkgname/${pkgver%.*}/$pkgname-$pkgver.tar.xz"
 
-prepare() {
-	cd "$builddir"
-	default_prepare
-	mkdir _build
-}
-
 build() {
-	cd "$builddir"/_build
-	meson -Dprefix=/usr -Dintrospection=true -Ddocs=true
-	ninja
+	meson -Dprefix=/usr -Dintrospection=true -Ddocs=true build
+	ninja -C build
 }
 
 check() {
-	cd "$builddir"/_build
-	ninja test
+	ninja -C build test
 }
 
 package() {
-	cd "$builddir"/_build
-	DESTDIR="$pkgdir" ninja install
+	DESTDIR="$pkgdir" ninja -C build install
 }
 
-sha512sums="8cd2a3ee006f21835f3e564f2e1de4ae61bd9529b4c0b4f2e3ece88e905e2dd36b67affb089f41582806a1397576602a526a4b8698303708894f20af97ecac22  atk-2.32.0.tar.xz"
+sha512sums="a7c8ec7c2166bb8734b065402bf7700cdc69f56c0958663e88596b155a20063e4cfbf1754d8b8ed94a4e509db2e97e2603b0a8037e61028acc85930e631a633e  atk-2.34.1.tar.xz"
