@@ -120,7 +120,8 @@ prepare() {
 			echo "ac_add_options --disable-elf-hack" >> "$builddir"/mozconfig
 			;;
 		ppc)
-			echo "ac_add_options --disable-webrtc" >> "$builddir"/mozconfig
+			echo "ac_add_options --disable-webrtc" >> "$builddir"/mozconfig;
+			export LDFLAGS="$LDFLAGS -latomic"
 			;;
 	esac
 
