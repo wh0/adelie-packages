@@ -1,22 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=qastools
-pkgver=0.21.0
+pkgver=0.22.0
 pkgrel=0
 pkgdesc="ALSA mixer and utilities for Qt"
-url="https://xwmw.org/qastools/index.html"
+url="https://gitlab.com/sebholt/qastools"
 arch="all"
-license="GPL-3.0-only"
+license="MIT"
 depends="bash"
 makedepends="alsa-lib-dev cmake eudev-dev qt5-qtbase-dev qt5-qtsvg-dev
 	qt5-qttools-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://downloads.sourceforge.net/qastools/qastools_$pkgver.tar.xz"
-builddir="$srcdir/${pkgname}_${pkgver}"
+source="https://gitlab.com/sebholt/qastools/-/archive/v$pkgver/qastools-v$pkgver.tar.bz2"
+builddir="$srcdir/$pkgname-v$pkgver"
 langdir="/usr/share/qastools/l10n"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -31,13 +30,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="17c837ef508a5bf1853f597abd38c3c950914c8cefe98f83a47a911462e1da11f410e3fe3f8426e3f17a3aac8980ee6459f50de2480120813202b342a1e3509b  qastools_0.21.0.tar.xz"
+sha512sums="5f4c845df00e00236d61ad1009fc6aa529996e02a03aeb92211a12facf9bdce5e1626f4c97d96d88827dfe689bd961d1a2fd3f9164dca6947c08b4fc1d78483d  qastools-v0.22.0.tar.bz2"
