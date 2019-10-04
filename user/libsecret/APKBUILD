@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libsecret
-pkgver=0.18.8
+pkgver=0.19.1
 pkgrel=0
 pkgdesc="Library for storing and retrieving passphrases"
 url="https://wiki.gnome.org/Projects/Libsecret"
@@ -10,9 +10,9 @@ options="!check"  # Test suites require DBus-Python.
 license="LGPL-2.1+ AND LGPL-2.0+"
 depends=""
 makedepends="docbook-xsl glib-dev gobject-introspection-dev libgcrypt-dev
-	libxslt"
+	libxslt vala-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://ftp.acc.umu.se/pub/gnome/sources/libsecret/0.18/libsecret-$pkgver.tar.xz"
+source="https://ftp.acc.umu.se/pub/gnome/sources/libsecret/${pkgver%.*}/libsecret-$pkgver.tar.xz"
 
 build() {
 	./configure \
@@ -33,4 +33,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="9e2ec8d458af6ed078bf3c6d956599f73f2cc7720332c424e9aede1f77f3d969c5122cf7b70899bc07ad96a3a628bf79bc5fffa88274d1ef2bcaaca6719f90d4  libsecret-0.18.8.tar.xz"
+sha512sums="134f98f09a1cc7c61b9011b2fb35900d9beccfc06d978f1ffab8b5286dc6caa176832e55e3bed498c6f3526f6f34998307f67cf7accc4c79e9abf1c17cc9c7c2  libsecret-0.19.1.tar.xz"
