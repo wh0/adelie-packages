@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libqmi
-pkgver=1.22.4
+pkgver=1.24.0
 pkgrel=0
 pkgdesc="Library for interfacing with Qualcomm modems"
 url="https://www.freedesktop.org/wiki/Software/libqmi/"
@@ -10,7 +10,9 @@ license="LGPL-2.0+"
 depends=""
 makedepends="glib-dev libgudev-dev python3"
 subpackages="$pkgname-dev $pkgname-doc"
-source="https://www.freedesktop.org/software/libqmi/libqmi-$pkgver.tar.xz"
+source="https://www.freedesktop.org/software/libqmi/libqmi-$pkgver.tar.xz
+	endian.patch
+	"
 
 build() {
 	./configure \
@@ -32,4 +34,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="eaa17cb7a19c73db0e1c50c714dab73ad5f97d85de86b74135085ecf31d048b80f2476509139832327925eeca97bee24e18bab33d87e814fe9b7f190ee823a34  libqmi-1.22.4.tar.xz"
+sha512sums="e899765e67c1db0f758030e78b296015c476f938bb2afa01594b3e71a0b8d5fc2237c8272497aec891d5555523ecf0fecd69c4d0e14165c07072780621b3b502  libqmi-1.24.0.tar.xz
+af01895913a66de52a79cb6de63a56025c8ee84ca7d62b91d3798d626b2eb133bc3c933fdac49d7b73874f3f641c158fb466b7567e6224d7d8a0b58e932a14d5  endian.patch"
