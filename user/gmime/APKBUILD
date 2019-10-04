@@ -1,7 +1,7 @@
 # Contributor: Luis Ressel <aranea@aixah.de>
 # Maintainer: Luis Ressel <aranea@aixah.de>
 pkgname=gmime
-pkgver=3.2.3
+pkgver=3.2.4
 pkgrel=0
 pkgdesc="MIME utility library"
 url="https://developer.gnome.org/gmime/"
@@ -9,14 +9,19 @@ arch="all"
 license="LGPL-2.1+"
 depends=""
 depends_dev="gpgme-dev libidn2-dev zlib-dev"
-makedepends="$depends_dev"
 checkdepends="gnupg"
+makedepends="$depends_dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://download.gnome.org/sources/$pkgname/${pkgver%.*}/$pkgname-$pkgver.tar.xz
-	3.2.3-broken-tests.patch"
+	3.2.3-broken-tests.patch
+	"
+
+prepare() {
+	default_prepare
+	autoreconf -vif
+}
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -29,20 +34,13 @@ build() {
 	make
 }
 
-prepare() {
-	default_prepare
-	autoreconf -vif
-}
-
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="abaf9059baf0c045d5b62757953ee2fa0779462eb32142bb41be40c376fc7ac2b3e4a56fd66177fbbe1dca35c6168a251542b14a844125c2cfcc9a99888179b4  gmime-3.2.3.tar.xz
+sha512sums="34592e89a2f923dacc37ac535da785918c2c0d6a63b0f2ec1d86393264aace44d1060e8ef4a77e60fd57e97475435f8e79d87e46b269ae332db9b9aaf98bf61b  gmime-3.2.4.tar.xz
 443e768e15eb25116368739957ac31a30cd10a921c113b76af1a0baf0c690ca1346463577289d24ce8f46deb014dd014040033bc1f3d02d8a2190c70dd4c2a74  3.2.3-broken-tests.patch"
