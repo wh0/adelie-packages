@@ -2,7 +2,7 @@
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=mdevd
 pkgver=0.1.1.0
-pkgrel=1
+pkgrel=2
 pkgdesc="A small uevent manager daemon"
 url="https://skarnet.org/software/$pkgname/"
 arch="all"
@@ -11,8 +11,6 @@ license="ISC"
 _skalibs_version=2.9.0.0
 makedepends="skalibs-dev>=$_skalibs_version"
 subpackages="$pkgname-doc $pkgname-openrc"
-provides="udev=176"
-replaces="eudev"
 source="https://skarnet.org/software/$pkgname/$pkgname-$pkgver.tar.gz mdev.conf mdevd.run mdevd.initd"
 
 build() {
@@ -44,7 +42,6 @@ doc() {
 
 
 openrc() {
-        replaces="eudev-openrc"
 	rldir="$subpkgdir"/etc/runlevels/sysinit
         default_openrc
         mkdir -p "$rldir"
