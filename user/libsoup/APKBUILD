@@ -1,11 +1,12 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=libsoup
-pkgver=2.66.2
+pkgver=2.68.1
 pkgrel=0
 pkgdesc="GObject-based HTTP library"
 url="https://wiki.gnome.org/Projects/libsoup"
 arch="all"
+options="!check"  # HSTS tests fail because .localdomain names fail to resolve.
 license="LGPL-2.0+ AND LGPL-2.1+"
 makedepends="glib-dev libxml2-dev sqlite-dev libpsl-dev intltool vala-dev
 	gobject-introspection-dev glib-networking meson ninja krb5-dev"
@@ -13,20 +14,16 @@ subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.gnome.org/sources/libsoup/${pkgver%.*}/libsoup-$pkgver.tar.xz"
 
 build() {
-	mkdir -p "$builddir"/build
-	cd "$builddir"/build
-	meson -Dprefix=/usr ..
-	ninja
+	meson -Dprefix=/usr build
+	ninja -C build
 }
 
 check() {
-	cd "$builddir"/build
-	ninja test
+	ninja -C build test
 }
 
 package() {
-	cd "$builddir"/build
-	DESTDIR="$pkgdir" ninja install
+	DESTDIR="$pkgdir" ninja -C build install
 }
 
-sha512sums="1df443470239f23d22301e37e36f3d34963352ee0122f317cd15b19d90115831091bddcee27bc6f0d4994adcf4e5bd9c0395de2bd7f39ae305ba0edea7789092  libsoup-2.66.2.tar.xz"
+sha512sums="e670de61c7a20994cafcddf8eb33d5210d6b623955c66ca21fc13c13d0596e72d0f487e6cc29cde73edcff6307dedd33063013a49643081830876209a336c46b  libsoup-2.68.1.tar.xz"
