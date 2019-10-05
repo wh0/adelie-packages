@@ -11,14 +11,11 @@ makeservice() {
   tty="$1"
   eval 'options="$GETTYS_'"$tty"'_OPTIONS"'
   eval 'baud="$GETTYS_'"$tty"'_BAUDRATE"'
-  if test -z "$baud" ; then
-    baud=38400
-  fi
   mkdir -p -m 0755 "/var/lib/s6/services/getty-$tty"
   {
     echo '#!/bin/execlineb -P'
     echo
-    echo "/sbin/agetty $options -- $baud $tty linux"
+    echo "/sbin/agetty $options -- $tty $baud"
   } > "/var/lib/s6/services/getty-$tty/run"
   chmod 0755 "/var/lib/s6/services/getty-$tty/run"
 }
@@ -30,6 +27,17 @@ nomatchname() {
     fi
   done
   return 0
+}
+
+notearly() {
+  if test -d /etc/s6-linux-init/current/run-image/service/s6-linux-init-early-getty ; then
+    if early=`head -n 1 /run/kernel_env/earlygetty` ; then
+      early="${early%%,*}"
+    else
+      early=tty2
+    fi
+    test "$1" != "$early"
+  fi
 }
 
 start() {
@@ -46,13 +54,9 @@ start() {
   done
 
   for i in $GETTYS ; do
-    if test -c /dev/"$i" ; then
-      if test -d "/etc/s6-linux-init/current/run-image/service/getty-$i" ; then
-        :
-      else
-        makeservice "$i"
-        ln -nsf "/var/lib/s6/services/getty-$i" "/run/service/getty-$i"
-      fi
+    if test -c /dev/"$i" && notearly "$i" ; then
+      makeservice "$i"
+      ln -nsf "/var/lib/s6/services/getty-$i" "/run/service/getty-$i"
     fi
   done
 
