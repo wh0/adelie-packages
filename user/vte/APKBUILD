@@ -1,37 +1,31 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=vte
-pkgver=0.56.3
+pkgver=0.58.0
 pkgrel=0
 pkgdesc="Virtual terminal emulator library for Gnome"
 url="https://www.gnome.org"
 arch="all"
 license="LGPL-2.1+ AND GPL-3.0+ AND LGPL-3.0+ AND MIT AND LGPL-2.0+"
-makedepends="intltool gtk+3.0-dev gnutls-dev zlib-dev pcre2-dev
-	gobject-introspection-dev vala vala-dev libxml2-utils"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+makedepends="gnutls-dev gtk+3.0-dev gnutls-dev gobject-introspection-dev
+	libxml2-utils meson ninja pcre2-dev vala vala-dev zlib-dev"
+subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.gnome.org/sources/vte/${pkgver%.*}/vte-$pkgver.tar.xz
 	exitcode.patch
 	"
 
 build() {
-	./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
-		--prefix=/usr \
-		--sysconfdir=/etc \
-		--mandir=/usr/share/man \
-		--localstatedir=/var
-	make
+	meson -Dprefix=/usr build
+	ninja -C build
 }
 
 check() {
-	make check
+	ninja -C build test
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
+	DESTDIR="$pkgdir" ninja -C build install
 }
 
-sha512sums="f78b3d532ca47e53c1bb51db6780697ce4692d493c0030d2dc4beb63a2595e44a43eb409ee31b94e4551eae259ac1baa8f06825a02fd66df8352e192f4ea1988  vte-0.56.3.tar.xz
+sha512sums="4d0fc725e0c71921b3d235d434600ad3c0807d5c0e7bd62fb782d857254db334bb851b75382c9613a5af753b5d6a1c05b174731427a8560b9b14101b3cc38c06  vte-0.58.0.tar.xz
 4987254439a136f66a7b7be1300f5efbf85db74bdb64fdd8d0c9a555173a172b4fd519174f932e73d58a2618ef37273e82fe681bb129891f2792a414025f6c61  exitcode.patch"
