@@ -1,19 +1,18 @@
 # Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 # Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
 pkgname=luarocks
-pkgver=3.1.3
+pkgver=3.2.1
 pkgrel=0
 pkgdesc="Package manager for Lua software"
 url="https://luarocks.org/"
 arch="noarch"
 options="!check"  # No test suite
 license="MIT"
-depends=""
+depends="lua5.3"
 makedepends="lua5.3-dev"
 source="https://luarocks.github.io/luarocks/releases/luarocks-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--prefix=/usr \
 		--sysconfdir=/etc \
@@ -23,8 +22,7 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="233e17cd89f99eb387b9e5256edb10c920fb0dd7a173561b24c09c45c341de62f85dba85787788546deef206022602d3f707291935da1a2aee5c05fcad6ddc1b  luarocks-3.1.3.tar.gz"
+sha512sums="9abf2c5477b9ab8e3caf485dd10fc154435b41efc13c7709f36a9182ccbd98d022738627f76901977a9b7c42ae61e5f139e78070d469094a7571910afbb747ff  luarocks-3.2.1.tar.gz"
