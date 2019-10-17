@@ -1,6 +1,10 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-test-deep
+_pkgreal=Test-Deep
+_author=RJBS
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=1.128
 pkgrel=0
 pkgdesc="Extremely flexible deep comparison"
@@ -8,25 +12,21 @@ url="https://metacpan.org/pod/Test::Deep"
 arch="noarch"
 license="Artistic-1.0-Perl AND GPL-2.0"
 depends="perl"
-makedepends="perl-dev"
-install=""
+makedepends=""
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/R/RJ/RJBS/Test-Deep-$pkgver.tar.gz"
-builddir="$srcdir/Test-Deep-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

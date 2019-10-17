@@ -1,32 +1,32 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-module-pluggable
-_pkgname=Module-Pluggable
+_pkgreal=Module-Pluggable
+_author=SIMONW
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=5.2
 pkgrel=0
 pkgdesc="Add plugin support to Perl modules"
 url="https://metacpan.org/release/Module-Pluggable"
 arch="noarch"
 license="Artistic-1.0-Perl OR GPL-2.0-only"
-depends=""
+depends="perl"
 makedepends="perl-dev"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/S/SI/SIMONW/Module-Pluggable-$pkgver.tar.gz"
-builddir="$srcdir/Module-Pluggable-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

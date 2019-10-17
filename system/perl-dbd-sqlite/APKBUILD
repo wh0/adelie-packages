@@ -1,7 +1,10 @@
 # Contributor: Jeff Bilyk <jbilyk at gmail>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-dbd-sqlite
-_pkgname=DBD-SQLite
+_pkgreal=DBD-SQLite
+_author=ISHIGAKI
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=1.64
 pkgrel=0
 pkgdesc="Perl DBI SQLite module"
@@ -9,12 +12,12 @@ url="https://metacpan.org/release/DBD-SQLite"
 arch="all"
 license="GPL-2.0-only OR Artistic-1.0-Perl"
 depends="perl-dbi"
-makedepends="perl perl-dev sqlite-dev"
-source="https://search.cpan.org/CPAN/authors/id/I/IS/ISHIGAKI/${_pkgname}-$pkgver.tar.gz
+makedepends="perl-dev sqlite-dev"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz
 	perl-DBD-SQLite-bz543982.patch
 	"
 subpackages="$pkgname-dev $pkgname-doc"
-builddir="$srcdir"/${_pkgname}-$pkgver
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 prepare() {
 	export CFLAGS=$(perl -MConfig -E 'say $Config{ccflags}')

@@ -1,18 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-class-inspector
-_pkgname=Class-Inspector
+_pkgreal=Class-Inspector
+_author=PLICEASE
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=1.36
 pkgrel=0
 pkgdesc="Inspect Perl classes and structures"
 url="https://metacpan.org/release/Class-Inspector"
 arch="noarch"
 license="Artistic-1.0-Perl OR GPL-2.0-only"
-depends=""
+depends="perl"
 makedepends="perl-dev"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/P/PL/PLICEASE/Class-Inspector-$pkgver.tar.gz"
-builddir="$srcdir/Class-Inspector-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor

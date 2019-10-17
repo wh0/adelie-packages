@@ -1,6 +1,10 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-xml-sax
+_pkgreal=XML-SAX
+_author=GRANTM
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=1.02
 pkgrel=0
 pkgdesc="Perl SAX parser"
@@ -8,13 +12,13 @@ url="https://metacpan.org/release/XML-SAX"
 arch="noarch"
 license="Artistic-1.0-Perl OR GPL-1.0+"
 depends="perl-xml-namespacesupport perl-xml-sax-base"
-makedepends="perl-dev"
+makedepends=""
 install="$pkgname.post-install $pkgname.pre-deinstall"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/G/GR/GRANTM/XML-SAX-$pkgver.tar.gz
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz
 	install-fix.patch
 	"
-builddir="$srcdir/XML-SAX-$pkgver"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor

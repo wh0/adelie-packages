@@ -1,6 +1,10 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-test-data-split
+_pkgreal=Test-Data-Split
+_author=SHLOMIF
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.2.1
 pkgrel=0
 pkgdesc="Split data-driven Perl tests into several test scripts"
@@ -8,25 +12,22 @@ url="https://metacpan.org/release/Test-Data-Split"
 arch="noarch"
 license="MIT"
 depends="perl-io-all perl-list-moreutils perl-moox perl-moox-late"
-makedepends="perl-dev perl-module-build"
+makedepends="perl-module-build"
 checkdepends="perl-test-differences"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Test-Data-Split-$pkgver.tar.gz"
-builddir="$srcdir/Test-Data-Split-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

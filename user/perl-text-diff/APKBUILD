@@ -1,32 +1,32 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-text-diff
+_pkgreal=Text-Diff
+_author=NEILB
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=1.45
 pkgrel=0
 pkgdesc="Perform diffs on files and record sets"
 url="https://metacpan.org/pod/Text::Diff"
 arch="noarch"
 license="GPL-2.0+ OR Artistic-1.0-Perl"
-depends="perl perl-algorithm-diff"
-makedepends="perl-dev"
-install=""
+depends="perl-algorithm-diff"
+makedepends=""
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/N/NE/NEILB/Text-Diff-$pkgver.tar.gz"
-builddir="$srcdir/Text-Diff-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

@@ -1,6 +1,10 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-task-freecellsolver-testing
+_pkgreal=Task-FreecellSolver-Testing
+_author=SHLOMIF
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.0.11
 pkgrel=0
 pkgdesc="Perl module for testing the Freecell Solver package"
@@ -13,24 +17,21 @@ depends="perl-code-tidyall perl-env-path perl-file-which
 	perl-string-shellquote perl-task-test-run-allplugins
 	perl-template-toolkit perl-test-data-split perl-test-differences
 	perl-test-perltidy perl-test-runvalgrind perl-test-trailingspace"
-makedepends="perl-dev perl-module-build"
+makedepends="perl-module-build"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Task-FreecellSolver-Testing-v$pkgver.tar.gz"
-builddir="$srcdir/Task-FreecellSolver-Testing-v$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-v$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-v$pkgver"
 
 build() {
-	cd "$builddir"
 	perl Build.PL installdirs=vendor
 	./Build
 }
 
 check() {
-	cd "$builddir"
 	./Build test
 }
 
 package() {
-	cd "$builddir"
 	./Build install destdir="$pkgdir"
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

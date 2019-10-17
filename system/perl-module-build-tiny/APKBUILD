@@ -3,43 +3,32 @@
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-module-build-tiny
 _pkgreal=Module-Build-Tiny
+_author=LEONT
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.039
 pkgrel=0
 pkgdesc="A tiny replacement for Module::Build"
 url="https://metacpan.org/release/Module-Build-Tiny"
 arch="noarch"
 license="GPL-2.0-only OR Artistic-1.0-Perl"
-cpandepends="perl-extutils-installpaths perl-extutils-config perl-extutils-helpers perl-test-harness"
-cpanmakedepends=""
-depends="$cpandepends"
-makedepends="perl-dev $cpanmakedepends"
+depends="perl-extutils-installpaths perl-extutils-config perl-extutils-helpers perl-test-harness"
+makedepends=""
 subpackages="$pkgname-doc"
-source="https://search.cpan.org/CPAN/authors/id/L/LE/LEONT/$_pkgreal-$pkgver.tar.gz"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgreal-$pkgver"
 
-prepare() {
-	cd "$builddir"
-	if [ -e Build.PL ]; then
-		perl Build.PL --installdirs=vendor || return 1
-	else
-		PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor || return 1
-	fi
-}
-
 build() {
-	cd "$builddir"
-	export CFLAGS=`perl -MConfig -E 'say $Config{ccflags}'`
+	perl Build.PL --installdirs=vendor
 	./Build
 }
 
 check() {
-	cd "$builddir"
 	./Build test
 }
 
 package() {
-	cd "$builddir"
-	./Build install --destdir="$pkgdir" --create_packlist=0 || return 1
+	./Build install --destdir="$pkgdir" --create_packlist=0
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }
 

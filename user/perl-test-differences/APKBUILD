@@ -1,32 +1,32 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-test-differences
+_pkgreal=Test-Differences
+_author=DCANTRELL
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.67
 pkgrel=0
 pkgdesc="Test strings and data structures and show differences if not ok"
 url="https://metacpan.org/pod/Test::Differences"
 arch="noarch"
 license="Artistic-1.0-Perl OR GPL-1.0"
-depends="perl perl-text-diff perl-capture-tiny perl-test-pod-coverage perl-test-pod"
-makedepends="perl-dev"
-install=""
+depends="perl-text-diff perl-capture-tiny perl-test-pod-coverage perl-test-pod"
+makedepends=""
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/D/DC/DCANTRELL/Test-Differences-$pkgver.tar.gz"
-builddir="$srcdir/Test-Differences-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }
