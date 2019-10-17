@@ -1,6 +1,10 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-test-runvalgrind
+_pkgreal=Test-RunValgrind
+_author=SHLOMIF
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.2.1
 pkgrel=0
 pkgdesc="Tests an external program is 'valgrind clean' from Perl"
@@ -8,12 +12,12 @@ url="https://metacpan.org/release/Test-RunValgrind"
 arch="noarch"
 license="MIT"
 depends="perl-path-tiny perl-test-trap"
-makedepends="perl-dev perl-module-build"
+makedepends="perl-module-build"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Test-RunValgrind-$pkgver.tar.gz
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz
 	portable-memory-assumptions.patch
 	"
-builddir="$srcdir/Test-RunValgrind-$pkgver"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	perl Build.PL installdirs=vendor

@@ -3,6 +3,9 @@
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-net-snmp
 _pkgreal=Net-SNMP
+_author=DTOWN
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=6.0.1
 pkgrel=3
 pkgdesc="Object oriented interface to SNMP"
@@ -12,27 +15,20 @@ license="GPL-2.0-only OR Artistic-1.0-Perl"
 depends="perl-crypt-des perl-crypt-rijndael perl-digest-hmac perl-digest-sha1"
 makedepends="perl-dev perl-module-build"
 subpackages="$pkgname-doc"
-source="https://search.cpan.org/CPAN/authors/id/D/DT/DTOWN/$_pkgreal-v$pkgver.tar.gz"
+source="https://search.cpan.org/CPAN/authors/id/$_a/$_au/$_author/$_pkgreal-v$pkgver.tar.gz"
 builddir="$srcdir/$_pkgreal-v$pkgver"
 
-prepare() {
-	cd "$builddir"
-	perl Build.PL installdirs=vendor
-}
-
 build() {
-	cd "$builddir"
 	export CFLAGS=`perl -MConfig -E 'say $Config{ccflags}'`
+	perl Build.PL installdirs=vendor
 	./Build
 }
 
 check() {
-	cd "$builddir"
 	./Build test
 }
 
 package() {
-	cd "$builddir"
 	./Build install destdir="$pkgdir"
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

@@ -1,6 +1,10 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-devel-overloadinfo
+_pkgreal=Devel-OverloadInfo
+_author=ILMARI
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.005
 pkgrel=0
 pkgdesc="Introspect overloaded Perl operators"
@@ -11,22 +15,19 @@ depends="perl-mro-compat perl-package-stash perl-sub-identify"
 makedepends="perl-dev"
 checkdepends="perl-test-fatal"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/I/IL/ILMARI/Devel-OverloadInfo-$pkgver.tar.gz"
-builddir="$srcdir/Devel-OverloadInfo-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

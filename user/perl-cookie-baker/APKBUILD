@@ -1,18 +1,22 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-cookie-baker
+_pkgreal=Cookie-Baker
+_author=KAZEBURO
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.11
 pkgrel=0
 pkgdesc="Cookie string generator and parser for Perl"
 url="https://metacpan.org/release/Cookie-Baker"
 arch="noarch"
 license="Artistic-1.0-Perl OR GPL-2.0-only"
-depends="perl-uri-escape"
+depends="perl-uri"
 checkdepends="perl-test-time"
 makedepends="perl-dev perl-module-build-tiny"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/K/KA/KAZEBURO/Cookie-Baker-$pkgver.tar.gz"
-builddir="$srcdir/Cookie-Baker-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	perl Build.PL --destdir="$pkgdir" --prefix="/usr" --installdirs=vendor

@@ -1,17 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-time-duration
+_pkgreal=Time-Duration
+_author=NEILB
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=1.21
 pkgrel=0
 pkgdesc="Rounded or exact English expression of time durations in Perl"
 url="https://metacpan.org/release/Time-Duration"
 arch="noarch"
 license="Artistic-1.0-Perl"
-depends=""
-makedepends="perl-dev"
+depends="perl"
+makedepends=""
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/N/NE/NEILB/Time-Duration-$pkgver.tar.gz"
-builddir="$srcdir/Time-Duration-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor

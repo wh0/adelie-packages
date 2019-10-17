@@ -1,32 +1,32 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-types-serialiser
+_pkgreal=Types-Serialiser
+_author=MLEHMANN
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=1.0
 pkgrel=0
 pkgdesc="Simple data types for common serialisation formats"
 url="https://metacpan.org/pod/Types::Serialiser"
 arch="noarch"
 license="Artistic-1.0-Perl AND GPL-2.0"
-depends="perl perl-common-sense"
-makedepends="perl-dev"
-install=""
+depends="perl-common-sense"
+makedepends=""
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/M/ML/MLEHMANN/Types-Serialiser-$pkgver.tar.gz"
-builddir="$srcdir/Types-Serialiser-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

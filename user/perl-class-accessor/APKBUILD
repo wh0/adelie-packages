@@ -1,6 +1,10 @@
 # Contributor: Alyx Wolcott <alyx@leuhta.com>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-class-accessor
+_pkgreal=Class-Accessor
+_author=KASEI
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.51
 pkgrel=0
 pkgdesc="Perl class accessor generator"
@@ -10,8 +14,8 @@ license="Artistic-1.0-Perl"
 depends="perl-sub-name"
 makedepends="perl-dev perl-module-install"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/K/KA/KASEI/Class-Accessor-$pkgver.tar.gz"
-builddir="$srcdir/Class-Accessor-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor

@@ -1,6 +1,10 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-code-tidyall
+_pkgreal=Code-TidyAll
+_author=DROLSKY
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.74
 pkgrel=0
 pkgdesc="Your all-in-one Perl code tidier and validator"
@@ -17,8 +21,8 @@ makedepends="perl-dev"
 checkdepends="perl-lib-relative perl-test-class-most perl-test-differences
 	perl-test-fatal perl-test-warnings"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/Code-TidyAll-$pkgver.tar.gz"
-builddir="$srcdir/Code-TidyAll-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor

@@ -1,6 +1,10 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-template-toolkit
+_pkgreal=Template-Toolkit
+_author=ATOOMIC
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=2.29
 pkgrel=0
 pkgdesc="Comprehensive template processing system"
@@ -11,8 +15,8 @@ depends="perl-appconfig"
 makedepends="perl-dev"
 checkdepends="perl-cgi perl-test-leaktrace"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Template-Toolkit-$pkgver.tar.gz"
-builddir="$srcdir/Template-Toolkit-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor

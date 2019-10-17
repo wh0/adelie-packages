@@ -1,6 +1,10 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-mouse
+_pkgreal=Mouse
+_author=SKAJI
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=2.5.9
 pkgrel=0
 pkgdesc="Moose minus the antlers"
@@ -11,14 +15,11 @@ depends="perl"
 makedepends="perl-dev perl-module-build-xsutil"
 checkdepends="perl-test-exception perl-test-fatal perl-test-leaktrace perl-test-output perl-test-requires perl-try-tiny"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/S/SK/SKAJI/Mouse-v$pkgver.tar.gz"
-builddir="$srcdir/Mouse-v$pkgver"
-
-prepare() {
-	perl Build.PL installdirs=vendor
-}
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-v$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-v$pkgver"
 
 build() {
+	perl Build.PL installdirs=vendor
         ./Build
 }
 

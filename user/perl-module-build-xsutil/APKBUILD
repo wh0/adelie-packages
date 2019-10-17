@@ -1,6 +1,10 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-module-build-xsutil
+_pkgreal=Module-Build-XSUtil
+_author=HIDEAKIO
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.19
 pkgrel=0
 pkgdesc="A Module::Build class for building XS modules"
@@ -10,28 +14,20 @@ license="Artistic-1.0-Perl AND GPL-2.0"
 depends="perl perl-module-build perl-devel-checkcompiler"
 makedepends="perl-dev"
 checkdepends="perl-capture-tiny perl-cwd-guard perl-file-copy-recursive-reduced"
-install=""
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/H/HI/HIDEAKIO/Module-Build-XSUtil-$pkgver.tar.gz"
-builddir="$srcdir/Module-Build-XSUtil-$pkgver"
-
-prepare() {
-	cd "$builddir"
-	perl Build.PL installdirs=vendor
-}
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
+	perl Build.PL installdirs=vendor
 	./Build
 }
 
 check() {
-	cd "$builddir"
 	./Build test
 }
 
 package() {
-	cd "$builddir"
 	./Build install destdir="$pkgdir"
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }

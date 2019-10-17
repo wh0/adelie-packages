@@ -1,32 +1,32 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
 pkgname=perl-sub-exporter-progressive
+_pkgreal=Sub-Exporter-Progressive
+_author=FREW
+_au=${_author%%"${_author#??}"}
+_a=${_author%%"${_author#?}"}
 pkgver=0.001013
 pkgrel=0
 pkgdesc="Only use Sub::Exporter if you need it"
 url="https://metacpan.org/pod/Sub::Exporter::Progressive"
 arch="noarch"
 license="Artistic-1.0-Perl AND GPL-2.0"
-depends="perl perl-sub-exporter"
-makedepends="perl-dev"
-install=""
+depends="perl-sub-exporter"
+makedepends=""
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/F/FR/FREW/Sub-Exporter-Progressive-$pkgver.tar.gz"
-builddir="$srcdir/Sub-Exporter-Progressive-$pkgver"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	cd "$builddir"
 	PERL_MM_USE_DEFAULT=1 perl Makefile.PL INSTALLDIRS=vendor
 	make
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }
