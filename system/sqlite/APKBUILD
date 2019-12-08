@@ -1,7 +1,9 @@
 # Contributor: Łukasz Jendrysik <scadu@yandex.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=sqlite
-pkgver=3.29.0
+pkgver=3.30.1
+_pkgver=${pkgver%.*}0${pkgver#*.*.}00
+_pkgver=${_pkgver%.*}${_pkgver#*.}
 pkgrel=0
 pkgdesc="C library that implements an SQL database engine"
 url="https://sqlite.org/"
@@ -9,9 +11,9 @@ arch="all"
 license="Public-Domain"
 depends=""
 makedepends="libedit-dev zlib-dev"
-source="https://sqlite.org/2019/$pkgname-autoconf-3290000.tar.gz"
+source="https://sqlite.org/2019/$pkgname-autoconf-$_pkgver.tar.gz"
 subpackages="$pkgname-doc $pkgname-dev $pkgname-libs"
-builddir="$srcdir/$pkgname-autoconf-3290000"
+builddir="$srcdir/$pkgname-autoconf-$_pkgver"
 
 build() {
 	local _amalgamation="-DSQLITE_ENABLE_FTS4 \
@@ -59,4 +61,4 @@ libs() {
 	mv "$pkgdir"/usr/lib "$subpkgdir"/usr/
 }
 
-sha512sums="85dcaa72cc2476c628e801d4ce46cf10ed8997f56cb0334062df5553f18c29d607883a1049bf75258204f2f53a29a02a01f014dcca383b05dfac1e2123778024  sqlite-autoconf-3290000.tar.gz"
+sha512sums="9ec0283c417fb0323b0e43550af2a49e9a63988e4212c27ea62cc9da3534caa6faf5bdc7e051b6772c4ce61560a433b3d3288b68e05e9ba8495f61a3bcebda3e  sqlite-autoconf-3300100.tar.gz"
