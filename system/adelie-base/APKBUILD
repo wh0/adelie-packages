@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-base
 pkgver=0.9.3
-pkgrel=0
+pkgrel=1
 pkgdesc="The Adélie Linux Base System"
 url="https://www.adelielinux.org/"
 arch="noarch"
@@ -17,7 +17,8 @@ depends="adelie-core binutils console-setup debianutils file gettys-openrc
 	libarchive-tools man-db patch sed sharutils sysklogd zsh"
 makedepends=""
 makedepends_host="$depends"
-subpackages="adelie-core:core $pkgname-doc $pkgname-posix $pkgname-lsb dev-kit:devkit docs"
+subpackages="adelie-core:core $pkgname-doc $pkgname-posix $pkgname-lsb dev
+	dev-kit:devkit docs symbols"
 provides="alpine-base"
 source="https://distfiles.adelielinux.org/source/$pkgname/$pkgname-$pkgver.tar.xz
 	group
@@ -93,9 +94,23 @@ devkit() {
 	return 0
 }
 
+dev() {
+	depends=""
+	pkgdesc="Metapackage that will magically install all development files for your system"
+	mkdir -p "$subpkgdir"
+	return 0
+}
+
 docs() {
 	depends=""
 	pkgdesc="Metapackage that will magically install all documentation for your system"
+	mkdir -p "$subpkgdir"
+	return 0
+}
+
+symbols() {
+	depends=""
+	pkgdesc="Metapackage that will magically install all debugging symbols for your system"
 	mkdir -p "$subpkgdir"
 	return 0
 }
