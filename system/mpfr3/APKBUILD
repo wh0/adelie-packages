@@ -11,12 +11,11 @@ depends_dev="gmp-dev"
 makedepends_build="texinfo"
 makedepends_host="gmp-dev"
 makedepends="$makedepends_build $makedepends_host"
-source="https://www.mpfr.org/mpfr-$pkgver/mpfr-$pkgver.tar.xz"
 subpackages="$pkgname-doc mpfr-dev"
+source="https://www.mpfr.org/mpfr-$pkgver/mpfr-$pkgver.tar.xz"
 builddir="$srcdir/mpfr-$pkgver"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -27,12 +26,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

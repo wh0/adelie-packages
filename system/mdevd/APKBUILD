@@ -14,13 +14,11 @@ subpackages="$pkgname-doc $pkgname-openrc"
 source="https://skarnet.org/software/$pkgname/$pkgname-$pkgver.tar.gz mdev.conf mdevd.run mdevd.initd"
 
 build() {
-	cd "$builddir"
 	./configure --enable-allstatic --enable-static-libc
 	make
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	mkdir -p -m 0755 "$pkgdir/etc"
 	cp -f "$srcdir/mdev.conf" "$pkgdir/etc/"
