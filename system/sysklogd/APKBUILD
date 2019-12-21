@@ -27,12 +27,10 @@ source="http://www.infodrom.org/projects/$pkgname/download/$pkgname-$pkgver.tar.
 	LICENSE"
 
 build() {
-	cd "$builddir"
 	make CFLAGS="$CFLAGS -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE" LIBS="-lutmps -lskarnet"
 }
 
 package() {
-	cd "$builddir"
 	make INSTALL="install -D" prefix="$pkgdir" install
 
 	install -D -m644 "$srcdir"/sysklogd.logrotate \

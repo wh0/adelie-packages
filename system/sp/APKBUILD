@@ -6,12 +6,10 @@ pkgrel=0
 pkgdesc="An SGML system conforming to ISO 8879"
 url="http://www.jclark.com/sp/"
 arch="all"
+options="!check"  # No test suite.
 license="X11"
 depends=""
-depends_dev=""
 makedepends="$depends_dev"
-install=""
-options="!check"
 subpackages=""
 source="ftp://ftp.jclark.com/pub/sp/sp-$pkgver.tar.gz
 	configure.patch
@@ -19,12 +17,10 @@ source="ftp://ftp.jclark.com/pub/sp/sp-$pkgver.tar.gz
 	"
 
 build() {
-	cd "$builddir"
 	make
 }
 
 package() {
-	cd "$builddir"
 	# it will not create the prefix directory itself
 	mkdir -p "$pkgdir"/usr
 	make DESTDIR="$pkgdir" install
