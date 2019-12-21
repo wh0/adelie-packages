@@ -3,19 +3,14 @@
 pkgname=git
 pkgver=2.24.0
 pkgrel=0
-pkgdesc="A distributed version control system"
+pkgdesc="Distributed version control system"
 url="https://www.git-scm.com/"
 arch="all"
 license="GPL-2.0+"
 depends="perl-error"
-replaces="git-perl perl-git"
-
-# secfixes:
-#   2.19.2:
-#   - CVE-2018-19486
-#   2.14.1:
-#   - CVE-2017-1000117
-
+checkdepends="python3"
+makedepends="zlib-dev openssl-dev curl-dev expat-dev perl-dev
+	pcre2-dev asciidoctor xmlto perl-error docbook-xsl-ns"
 # note that order matters
 subpackages="$pkgname-doc
 	$pkgname-bash-completion:completion:noarch
@@ -28,15 +23,19 @@ subpackages="$pkgname-doc
 	$pkgname-subtree::noarch
 	$pkgname-subtree-doc:subtree_doc:noarch
 	"
-makedepends="zlib-dev openssl-dev curl-dev expat-dev perl-dev
-	pcre2-dev asciidoctor xmlto perl-error docbook-xsl-ns"
-checkdepends="python3"
+replaces="git-perl perl-git"
 source="https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz
 	dont-test-other-encodings.patch
 	git-daemon.initd
 	git-daemon.confd
 	"
 _gitcoredir=/usr/libexec/git-core
+
+# secfixes:
+#   2.19.2:
+#   - CVE-2018-19486
+#   2.14.1:
+#   - CVE-2017-1000117
 
 prepare() {
 	default_prepare
