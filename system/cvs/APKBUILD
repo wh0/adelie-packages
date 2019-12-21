@@ -20,6 +20,11 @@ source="https://ftp.gnu.org/non-gnu/cvs/source/feature/$pkgver/$pkgname-$pkgver.
 #     - CVE-2010-3846
 #     - CVE-2017-12836
 
+prepare() {
+	default_prepare
+	update_config_sub
+}
+
 build() {
 	./configure \
 		--build=$CBUILD \
