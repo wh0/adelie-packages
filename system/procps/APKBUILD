@@ -6,9 +6,10 @@ pkgdesc="Utilities for monitoring your system and processes on your system"
 url="https://gitlab.com/procps-ng/procps"
 arch="all"
 license="GPL-2.0+ LGPL-2.0+"
+depends=""
+checkdepends="dejagnu"
 makedepends_build="autoconf automake libtool gettext-tiny"
 makedepends_host="ncurses-dev utmps-dev"
-checkdepends="dejagnu"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang libproc"
 source="https://gitlab.com/procps-ng/procps/-/archive/v$pkgver/procps-v$pkgver.tar.bz2
 	0001-pt_BR-fix-translation-error.patch
@@ -16,15 +17,12 @@ source="https://gitlab.com/procps-ng/procps/-/archive/v$pkgver/procps-v$pkgver.t
 builddir="$srcdir/$pkgname-v$pkgver"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	printf "$pkgver" > .tarball-version
 	./autogen.sh
 }
 
 build() {
-	cd "$builddir"
-
 	export LIBS="$LIBS -lutmps -lskarnet"
 	export VERSION="$pkgver"
 	./configure \
@@ -47,14 +45,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	# can't use `make check`; 'po' dir has no check target
 	make check-TESTS
 }
 
 package() {
-	cd "$builddir"
-
 	make DESTDIR="$pkgdir" ldconfig=true install="install -D" \
 		install
 

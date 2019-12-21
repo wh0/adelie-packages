@@ -9,9 +9,10 @@ arch="all"
 options="!check"  # killall(8) is known-broken on musl:
                   # https://gitlab.com/psmisc/psmisc/issues/18
 license="GPL-2.0+"
+depends=""
+checkdepends="dejagnu"
 makedepends_build="autoconf>=2.69 automake"
 makedepends_host="ncurses-dev"
-checkdepends="dejagnu"
 subpackages="$pkgname-doc"
 [ "$CBUILD" != "$CHOST" ] || subpackages="$subpackages $pkgname-lang"
 source="$pkgname-$pkgver.tar.bz2::https://gitlab.com/$pkgname/$pkgname/repository/archive.tar.bz2?ref=v$pkgver
@@ -24,12 +25,10 @@ prepare() {
 
 	default_prepare
 
-	cd "$builddir"
 	sh autogen.sh
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -46,12 +45,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
