@@ -10,12 +10,10 @@ arch="all"
 license="GPL-2.0+"
 depends="libxslt perl-yaml-syck perl-test-pod bash docbook-xsl"
 makedepends="bash"
-install=""
 subpackages="$pkgname-doc"
 source="https://releases.pagure.org/xmlto/xmlto-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +24,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
 }
 
