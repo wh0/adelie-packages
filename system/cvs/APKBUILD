@@ -10,7 +10,6 @@ options="!check"  # "Note that the test can take an hour or more to run"
 license="GPL-2.0+"
 depends=""
 makedepends="zlib-dev"
-install=
 subpackages="$pkgname-doc"
 source="https://ftp.gnu.org/non-gnu/cvs/source/stable/$pkgver/$pkgname-$pkgver.tar.gz
 	cvs-musl.patch
@@ -24,7 +23,6 @@ source="https://ftp.gnu.org/non-gnu/cvs/source/stable/$pkgver/$pkgname-$pkgver.t
 #     - CVE-2017-12836
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -38,7 +36,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
 }
 

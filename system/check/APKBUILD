@@ -7,13 +7,13 @@ pkgdesc="A unit test framework for C"
 url="https://libcheck.github.io/check/"
 arch="all"
 license="LGPL-2.1+"
-makedepends="pkgconfig"
+depends=""
 checkdepends="diffutils"
+makedepends="pkgconfig"
 subpackages="$pkgname-doc $pkgname-dev"
 source="https://github.com/libcheck/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -25,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
