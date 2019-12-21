@@ -91,7 +91,7 @@ package() {
 		-e "s,@MOD_PATCH_VERSION@,${NSS_VPATCH},g" \
 		> "$pkgdir"/usr/bin/nss-config
 	chmod 755 "$pkgdir"/usr/bin/nss-config
-	local minor="${pkgver#*.}"
+	minor="${pkgver#*.}"
 	minor=${minor%.*}
 	for file in $(find dist/*.OBJ/lib -name "*.so"); do
 		install -m755 $file \
@@ -120,7 +120,6 @@ static() {
 
 dev() {
 	# we cannot use default_dev because we need the .so symlinks in main package
-	local i= j=
 	pkgdesc="Development files for Network Security Services"
 	depends="$pkgname $depends_dev"
 
