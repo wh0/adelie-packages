@@ -2,7 +2,7 @@
 pkgname=bzip2
 pkgver=1.0.8
 pkgrel=0
-pkgdesc="A high-quality data compression program"
+pkgdesc="Block-sorting file compressor"
 url="https://www.sourceware.org/bzip2/"
 arch="all"
 license="BSD-4-Clause"
@@ -40,18 +40,15 @@ prepare() {
 }
 
 build () {
-	cd "$builddir"
 	make -f Makefile-libbz2_so all
 	make all
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make PREFIX="$pkgdir"/usr install
 	install -D libbz2.so.$pkgver "$pkgdir"/usr/lib/libbz2.so.$pkgver
 	ln -s libbz2.so.$pkgver "$pkgdir"/usr/lib/libbz2.so
