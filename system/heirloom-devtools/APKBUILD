@@ -20,12 +20,10 @@ source="https://downloads.sourceforge.net/heirloom/heirloom-devtools/$pkgver/hei
 	$pkgname-$pkgver-64-bit.patch"
 
 build() {
-	cd "$builddir"
 	make -j1 CXXFLAGS="${CXXFLAGS} -DMAXNETNAMELEN=255"
 }
 
 package() {
-	cd "$builddir"
 	make ROOT="$pkgdir" install
 }
 
