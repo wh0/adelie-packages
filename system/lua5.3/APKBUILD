@@ -69,7 +69,7 @@ package() {
 		INSTALL_LIB="$pkgdir"/usr/lib/$pkgname \
 		alpine_install
 
-	for $_solib in "$pkgdir"/usr/lib/$pkgname/*.so.*; do
+	for _solib in "$pkgdir"/usr/lib/$pkgname/*.so.*; do
 		ln -s $pkgname/${_solib##*/} "$pkgdir"/usr/lib/${_solib##*/}
 	done
 
@@ -116,9 +116,7 @@ package() {
 dev() {
 	default_dev
 
-	mkdir -p "$subpkgdir"/usr/$pkgname "$subpkgdir"/usr/lib/$pkgname
-	ln -s ../include/$pkgname "$subpkgdir"/usr/$pkgname/include
-	ln -s ../lib/$pkgname "$subpkgdir"/usr/$pkgname/lib
+	mkdir -p "$subpkgdir"/usr/lib/$pkgname
 	mv "$pkgdir"/usr/lib/$pkgname/liblua.so "$subpkgdir"/usr/lib/$pkgname/
 }
 
