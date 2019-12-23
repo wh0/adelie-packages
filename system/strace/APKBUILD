@@ -11,7 +11,6 @@ depends=""
 makedepends="linux-headers autoconf automake"
 subpackages="$pkgname-doc"
 source="https://github.com/strace/strace/releases/download/v$pkgver/strace-$pkgver.tar.xz
-	ipc64.patch
 	nlattr-fix.patch
 	"
 
@@ -32,6 +31,10 @@ build() {
 	esac
 
 	ac_cv_have_long_long_off_t=yes \
+	ac_cv_header_sys_ipc_h=no \
+	ac_cv_header_sys_msg_h=no \
+	ac_cv_header_sys_sem_h=no \
+	ac_cv_header_sys_shm_h=no \
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -52,5 +55,4 @@ package() {
 }
 
 sha512sums="4ddba2ec4457a2257c18b26dca851e49a275813c4eb3069379a93fcc60228f9b63a3dee9e3719ae606a7cc61d55ab21ce147327223903c302c061e381097a8d7  strace-5.4.tar.xz
-1f046959e7148af4d458ae91385eeb21024d26c04218affaa5de7275a66dd53ac5e02e86d46bb519777d181957f2b70b3900ed23386f1bef1ce757d36ac0bedf  ipc64.patch
 6616161b6e015c5e56b7171995d28ab63a865156b7f9826b4be26beaac863f0ebc341014910ea53157a810c6afafc10ce80b2d31f4d649d28718a9be78795c6c  nlattr-fix.patch"
