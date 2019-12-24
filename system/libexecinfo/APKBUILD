@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libexecinfo
 pkgver=1.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Library for inspecting backtraces"
 url="https://www.freshports.org/devel/libexecinfo"
 arch="all"
@@ -17,19 +17,15 @@ source="https://pkg.freebsd.org/local-distfiles/itetcu/$pkgname-$pkgver.tar.bz2
 	"
 
 build() {
-	cd "$builddir"
 	make
 }
 
 check() {
-	cd "$builddir"
 	${CC:-cc} -I. -L. -ggdb -fno-omit-frame-pointer $CFLAGS -o test test.c -lexecinfo
 	./test
 }
 
 package() {
-	cd "$builddir"
-
 	install -D -m755 "$builddir"/execinfo.h \
 		"$pkgdir"/usr/include/execinfo.h
 	install -D -m755 "$builddir"/stacktraverse.h \
