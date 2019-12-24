@@ -6,14 +6,14 @@ pkgdesc="Utility libraries for X C-language Binding"
 url="https://xcb.freedesktop.org/"
 arch="all"
 license="X11"
+depends=""
 depends_dev="libxcb-dev util-macros"
-makedepends="$depends_dev m4 gperf"
 checkdepends="check-dev"
+makedepends="$depends_dev m4 gperf"
 subpackages="$pkgname-dev"
 source="https://xcb.freedesktop.org/dist/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -23,12 +23,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
