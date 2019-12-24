@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libxvmc
 pkgver=1.0.12
-pkgrel=0
+pkgrel=1
 pkgdesc="X11 Video Motion Compensation extension library"
 url="https://www.X.Org/"
 arch="all"
@@ -30,9 +30,6 @@ check() {
 
 package() {
 	make DESTDIR="$pkgdir" install
-
-	# Conflicts with xorgproto until 2019.2, which is unreleased.
-	rm "$pkgdir"/usr/include/X11/extensions/vldXvMC.h
 }
 
 sha512sums="62cb9a72b20af3b081d2d555a253b0e2b8b26b31f4fad10bd3e53bbf96e1663b61bd8df2b78b16f18218cd37cce0c9e6809ae16ded226b37a8b199e41b223955  libXvMC-1.0.12.tar.bz2"
