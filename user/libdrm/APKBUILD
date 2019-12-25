@@ -10,15 +10,21 @@ options="!check"
 license="MIT"
 depends=""
 depends_dev="linux-headers"
+checkdepends="bash cunit-dev"
 makedepends="$depends_dev bash eudev-dev libpciaccess-dev libpthread-stubs
 	xmlto"
-checkdepends="bash cunit-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://dri.freedesktop.org/$pkgname/$pkgname-$pkgver.tar.bz2
 	ioctl.patch
 	"
 
 build() {
+	case $CARCH in
+	arm*|aarch64*) _arch_conf="--enable-omap-experimental-api
+		--enable-exynos-experimental-api
+		--enable-tegra-experimental-api" ;;
+	esac
+
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,9 +32,9 @@ build() {
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
-		--enable-freedreno \
 		--enable-udev \
-		--disable-valgrind
+		--disable-valgrind \
+		$_arch_conf
 	make
 }
 
