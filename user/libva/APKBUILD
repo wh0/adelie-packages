@@ -9,15 +9,9 @@ arch="all"
 options="!check"  # No test suite.
 license="MIT"
 depends=""
-depends_dev="mesa-dev"
-makedepends="$depends_dev autoconf automake libtool cmd:which"
+makedepends="libdrm-dev libx11-dev libxext-dev libxfixes-dev cmd:which"
 subpackages="$pkgname-dev"
-source="$pkgname-$pkgver.tar.gz::https://github.com/intel/$pkgname/archive/$pkgver.tar.gz"
-
-prepare() {
-	default_prepare
-	./autogen.sh
-}
+source="https://github.com/intel/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.bz2"
 
 build() {
 	./configure \
@@ -39,4 +33,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="ce810faa216fc9b3f466565b598018b20b8590692ec6b88874d2920bce8c5e875e429957e370ebba95aa2375f80c1c0f0d68cb6eb2276494c74b9da2a5547f96  libva-2.5.0.tar.gz"
+sha512sums="ffaeb9cf8ed1f93073c1cb3e58f5b3d3612e81622d02f8e428c089f625d4370b496b7681ac2fc2823c48670c9fd3da50893b1db51de768cf0f5d866e2ee78106  libva-2.5.0.tar.bz2"
