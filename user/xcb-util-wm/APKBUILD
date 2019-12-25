@@ -9,14 +9,12 @@ arch="all"
 license="MIT"
 depends=""
 depends_dev="xcb-util-dev"
-makedepends="$depends_dev m4 util-macros"
 checkdepends="check"
-replaces="xcb-util"
+makedepends="$depends_dev m4 util-macros"
 subpackages="$pkgname-dev"
 source="https://xcb.freedesktop.org/dist/xcb-util-wm-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -29,12 +27,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

@@ -8,12 +8,11 @@ url="https://www.cyrusimap.org/sasl/"
 arch="all"
 options="!check"  # No test suite.
 license="BSD-4-Clause"
+depends=""
+makedepends="db-dev openssl-dev krb5-dev autoconf automake libtool"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-gssapi $pkgname-gs2
 	$pkgname-scram $pkgname-ntlm $pkgname-crammd5 $pkgname-digestmd5
 	libsasl $pkgname-openrc"
-depends=""
-makedepends="db-dev openssl-dev krb5-dev
-	autoconf automake libtool"
 source="https://github.com/cyrusimap/$pkgname/releases/download/$pkgname-$pkgver/$pkgname-$pkgver.tar.gz
 	saslauthd.initd
 	"
@@ -23,7 +22,6 @@ source="https://github.com/cyrusimap/$pkgname/releases/download/$pkgname-$pkgver
 #   - CVE-2013-4122
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -47,7 +45,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
 	install -D -m644 COPYING "$pkgdir"/usr/share/licenses/$pkgname/COPYING
 
@@ -57,7 +54,7 @@ package() {
 
 _plugindir=usr/lib/sasl2
 _plugin() {
-	depends=
+	depends=""
 	replaces="libsasl"
 	pkgdesc="Cyrus SASL plugin for $2"
 	mkdir -p "$subpkgdir"/$_plugindir
@@ -72,7 +69,7 @@ crammd5() { _plugin crammd5 CRAM-MD5; }
 digestmd5() { _plugin digestmd5 DIGEST-MD5; }
 
 libsasl() {
-	depends=
+	depends=""
 	pkgdesc="Cyrus Simple Authentication and Security Layer (SASL) library"
 	mkdir -p "$subpkgdir"/usr
 	mv "$pkgdir"/usr/lib "$subpkgdir"/usr/

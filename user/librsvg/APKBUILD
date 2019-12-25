@@ -8,15 +8,13 @@ arch="all"
 options="!check"  # Depends on specific font hinting.
 license="LGPL-2.0+"
 subpackages="$pkgname-dev $pkgname-doc"
-depends=
+depends=""
 depends_dev="gtk+2.0-dev libcroco-dev libgsf-dev"
 makedepends="$depends_dev bzip2-dev cairo-dev glib-dev
 	gobject-introspection-dev"
-install=
 source="https://download.gnome.org/sources/$pkgname/${pkgver%.*}/$pkgname-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -27,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR=""$pkgdir"" install
 	rm -rf "$pkgdir"/usr/lib/mozilla
 }
