@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kservice
-pkgver=5.54.0
+pkgver=5.65.0
 pkgrel=0
 pkgdesc="Framework for implementing plugins and services"
 url="https://www.kde.org/"
@@ -16,13 +16,7 @@ makedepends="$depends_dev cmake extra-cmake-modules kdoctools-dev python3
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kservice-$pkgver.tar.xz"
 
-prepare() {
-	cd "$builddir"
-	mkdir -p build
-}
-
 build() {
-	cd "$builddir"/build
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -36,13 +30,12 @@ build() {
 		-DBUILD_TESTING=OFF \
 		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS} \
-		..
-	make
+		-Bbuild
+	make -C build
 }
 
 package() {
-	cd "$builddir"/build
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="df64846676aa7877a34d245adb612b938eaa220e30f58ae9ea7800e97e1278f83b6777a8e65a3841535b450145dce194c45c5d3fad1c366d334f4cdfe8058475  kservice-5.54.0.tar.xz"
+sha512sums="70423e3bc1704c2fb1963ac13976c9b61c0371a9e267539390651cea5740790b852c852dfd6de4229892c77e26b2e26eaf8759f06b23e2fba66eab858fff6014  kservice-5.65.0.tar.xz"
