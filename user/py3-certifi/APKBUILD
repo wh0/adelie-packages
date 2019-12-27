@@ -2,7 +2,7 @@
 # Maintainer:
 pkgname=py3-certifi
 _pkgname=${pkgname#py3-}
-pkgver=2019.9.11
+pkgver=2019.11.28
 pkgrel=0
 pkgdesc="Python package for providing Mozilla's CA Bundle"
 url="https://pypi.org/project/certifi"
@@ -12,7 +12,7 @@ license="MPL-2.0"
 depends="python3 ca-certificates"
 makedepends="python3-dev"
 subpackages=""
-source="https://files.pythonhosted.org/packages/source/${_pkgname:0:1}/$_pkgname/$_pkgname-$pkgver.tar.gz
+source="https://files.pythonhosted.org/packages/source/c/$_pkgname/$_pkgname-$pkgver.tar.gz
 	use-system-certs.patch"
 builddir="$srcdir/$_pkgname-$pkgver"
 
@@ -21,9 +21,8 @@ build() {
 }
 
 package() {
-	mkdir -p "$pkgdir"
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 }
 
-sha512sums="aab5734bf65cbad12772bb120153b0325a5c3226339e0a03fdf4c3413303feb930b6d53d1d9dab93bd4f3cf00d2bfbe86419c4c462570340f1a4aa143a31373c  certifi-2019.9.11.tar.gz
+sha512sums="6821444f02db0d9d03ab1891731178af1d7858df3c729f079147a9c588cf97a456e050da3421a0d2a3559145610826669034a8d46cd50b7c76e90249db1b09ad  certifi-2019.11.28.tar.gz
 f9c7d953b08d6ef87bae07605e2c09e9de1d1e60285fa1f5043beeae1d9f00f3b70fdf598585cd350df2632e22c0197ea2e8b76127e2927ad53880b60b349c9c  use-system-certs.patch"
