@@ -1,14 +1,12 @@
 # Maintainer: 
 pkgname=gtk+3.0
-pkgver=3.24.12
+pkgver=3.24.13
 pkgrel=0
 pkgdesc="The GTK+ Toolkit (v3)"
 url="https://www.gtk.org/"
-install="$pkgname.post-install $pkgname.post-upgrade $pkgname.post-deinstall"
 arch="all"
 options="!check"  # Test suite is known to fail upstream
 license="LGPL-2.1+"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 depends="adwaita-icon-theme shared-mime-info gtk-update-icon-cache"
 makedepends="at-spi2-atk-dev atk-dev cairo-dev cups-dev expat-dev
 	fontconfig-dev gdk-pixbuf-dev glib-dev gnutls-dev
@@ -16,9 +14,8 @@ makedepends="at-spi2-atk-dev atk-dev cairo-dev cups-dev expat-dev
 	libxcomposite-dev libxcursor-dev libxdamage-dev libxext-dev
 	libxfixes-dev libxi-dev libxinerama-dev libxrandr-dev pango-dev
 	tiff-dev zlib-dev"
-replaces="gtk+"
-replaces_dev="gtk+-dev"
-replaces_doc="gtk+-doc"
+install="$pkgname.post-install $pkgname.post-upgrade $pkgname.post-deinstall"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.gnome.org/sources/gtk+/${pkgver%.*}/gtk+-$pkgver.tar.xz"
 builddir="$srcdir"/gtk+-$pkgver
 
@@ -51,4 +48,4 @@ package() {
 	rm -f "$pkgdir"/usr/share/man/man1/gtk-update-icon-cache.1
 }
 
-sha512sums="97554657d83db71ff8b3ea5f650ad38b1ffcc3e8d620be876b5ca435f693e229dffc7341a84bde71bdae13293f2c1d3b2ab1b80a02791132c8a7693cdc21f612  gtk+-3.24.12.tar.xz"
+sha512sums="9129d4574cca258b4a517d8d65dad246a746fc3dc574b78e098db9aa9743956ce227efbf963f63e1e0f1a1a09810716150526b2bfe8015a5960bad38b0c88406  gtk+-3.24.13.tar.xz"
