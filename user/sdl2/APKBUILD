@@ -6,37 +6,33 @@ pkgrel=0
 pkgdesc="Low level audio, keyboard, mouse, joystick and graphics library"
 url="https://www.libsdl.org/"
 arch="all"
+options="!check"  # No test suite.
 license="zlib"
 depends=""
 makedepends="alsa-lib-dev libx11-dev libxcursor-dev libxext-dev libxi-dev
 	libxkbcommon-dev libxrandr-dev libxrender-dev libusb-dev mesa-dev
-	libxscrnsaver-dev dbus-dev eudev-dev pulseaudio-dev"
+	libxscrnsaver-dev dbus-dev eudev-dev pulseaudio-dev cmake"
 subpackages="$pkgname-dev"
 source="https://www.libsdl.org/release/SDL2-$pkgver.tar.gz"
 builddir="$srcdir/SDL2-$pkgver"
 
 build() {
 	# pmOS needs DirectFB for battery animations and LUKS unlocking
-	./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
-		--prefix=/usr \
-		--enable-alsa \
-		--enable-clock_gettime \
-		--disable-arts \
-		--disable-esd \
-		--disable-nas \
-		--disable-rpath \
-		--with-x \
-	make
-}
-
-check() {
-	[ "$($builddir/sdl2-config --version)" = "$pkgver" ]
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS} -Bbuild
+	make -C build
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" -C build install
 }
 
 sha512sums="f49b869362699b3282f6e82920e59c7fac581bcbf955f18a81cc126293c08093a90df7fcb39517cc8bc32708d2213fe645a42b655d6d811c1386efebb3d3c798  SDL2-2.0.10.tar.gz"
