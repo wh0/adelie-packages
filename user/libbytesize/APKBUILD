@@ -8,13 +8,13 @@ url="https://github.com/storaged-project/libbytesize/"
 arch="all"
 options="!check"  # Requires locale(1).
 license="LGPL-2.1+"
+depends=""
 makedepends="gmp-dev mpfr-dev pcre2-dev python3"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang py3-bytesize:py:noarch"
 source="https://github.com/storaged-project/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.gz
 	no-msgcat.patch"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -30,12 +30,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
