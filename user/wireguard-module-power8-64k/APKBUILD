@@ -3,11 +3,11 @@
 # KEEP THIS IN SYNC with the other wireguard-module packages.
 _kflavour="-power8-64k"
 _kver="4.14.138-mc15"
-pkgver=0.0.20191012
+pkgver=0.0.20191226
 pkgrel=0
 _pkgname="wireguard-module$_kflavour"
 pkgname="$_pkgname-$_kver"
-_pkgreal="WireGuard"
+_pkgreal="wireguard-linux-compat"
 pkgdesc="Kernel module for the WireGuard VPN, built for easy-kernel"
 url="https://www.wireguard.com/"
 arch="ppc64"
@@ -16,7 +16,7 @@ license="GPL-2.0-only"
 provides="$_pkgname=$pkgver"
 depends="easy-kernel$_kflavour-modules-$_kver"
 makedepends="easy-kernel$_kflavour-src-$_kver"
-source="https://git.zx2c4.com/WireGuard/snapshot/$_pkgreal-$pkgver.tar.xz"
+source="https://git.zx2c4.com/$_pkgreal/snapshot/$_pkgreal-$pkgver.tar.xz"
 builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
@@ -29,4 +29,4 @@ package() {
 	make -C src DEPMOD=true KERNELDIR="/usr/src/linux-$_kver$_kflavour" INSTALL_MOD_PATH="$pkgdir" module-install
 }
 
-sha512sums="b15424036f26298d8511ca0d0d6a485ff0992726d61fabff8bf6dd64d0a65423bf901e5eb14d3080372017390b05d25faff89a72128932c7408f93f59165c321  WireGuard-0.0.20191012.tar.xz"
+sha512sums="7eba183128555ca5fd8b171179fe8ec7b9a67c618ad000bc9c5475ff74097e0e2c220a1f1dd82393fbde6dbbba5c1114bfd725e733a5f4acfbb23248538f6afb  wireguard-linux-compat-0.0.20191226.tar.xz"
