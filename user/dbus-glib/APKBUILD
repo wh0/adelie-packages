@@ -5,16 +5,14 @@ pkgrel=0
 pkgdesc="GLib bindings for D-Bus"
 url="https://www.freedesktop.org/wiki/Software/DBusBindings"
 arch="all"
-options="!checkroot"
 license="AFL-2.1 OR GPL-2.0+"
 subpackages="$pkgname-dev $pkgname-doc"
-depends=
-makedepends="dbus-dev expat-dev glib-dev"
+depends=""
 checkdepends="dbus"
-source="http://dbus.freedesktop.org/releases/$pkgname/$pkgname-$pkgver.tar.gz"
+makedepends="dbus-dev expat-dev glib-dev"
+source="https://dbus.freedesktop.org/releases/$pkgname/$pkgname-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -27,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
