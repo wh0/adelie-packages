@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kactivities-stats
-pkgver=5.54.0
+pkgver=5.65.0
 pkgrel=0
 pkgdesc="Gather statistics about KDE activities"
 url="https://api.kde.org/frameworks/kactivities/html/index.html"
@@ -9,20 +9,13 @@ arch="all"
 options="!check"  # No test suite.
 license="LGPL-2.1-only OR LGPL-3.0-only"
 depends=""
-depends_dev="qt5-qtbase-dev kactivities-dev"
-makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev doxygen
-	graphviz boost-dev kconfig-dev qt5-qtdeclarative-dev"
+depends_dev="kactivities-dev"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qtbase-dev boost-dev
+	qt5-qtdeclarative-dev qt5-qttools-dev doxygen graphviz kconfig-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kactivities-stats-$pkgver.tar.xz"
 
-prepare() {
-	cd "$builddir"
-	default_prepare
-	mkdir -p build
-}
-
 build() {
-	cd "$builddir"/build
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -34,13 +27,12 @@ build() {
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DBUILD_QCH:BOOL=ON \
-		${CMAKE_CROSSOPTS} ..
-	make
+		${CMAKE_CROSSOPTS} -Bbuild
+	make -C build
 }
 
 package() {
-	cd "$builddir"/build
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="142a8e92bef7069eae70187e1c04a29f65ab4bc12b7e146d21e8da3c4818941af59844e702e9682d8bcd64d6e76b30f012db2cdd1476962b59e0b27c1114c311  kactivities-stats-5.54.0.tar.xz"
+sha512sums="ab67acc4cc88dc2475977c525a02447064c90fd19f595f7c3d78572097fe2d4173c31674fe19aab8e635820c0917b59047626cf15b25d50abf58a56dd9a16f04  kactivities-stats-5.65.0.tar.xz"
