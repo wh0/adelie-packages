@@ -9,17 +9,15 @@ arch="all"
 license="LGPL-2.1-only"
 depends=""
 makedepends=""
-subpackages="$pkgname-dev $pkgname-doc"
-source="https://distfiles.gentoo.org/distfiles/dotconf-$pkgver.tar.gz"
+subpackages="$pkgname-doc $pkgname-dev"
+source="http://distfiles.gentoo.org/distfiles/dotconf-$pkgver.tar.gz"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	update_config_sub
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -31,12 +29,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
