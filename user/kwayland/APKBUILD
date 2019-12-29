@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kwayland
-pkgver=5.54.0
+pkgver=5.65.0
 pkgrel=0
 pkgdesc="Qt wrapper libraries for Wayland"
 url="https://www.kde.org/"
@@ -11,12 +11,11 @@ license="LGPL-2.1-only OR LGPL-3.0-only"
 depends=""
 depends_dev="qt5-qtbase-dev wayland-dev"
 makedepends="$depends_dev cmake extra-cmake-modules doxygen graphviz
-	qt5-qttools-dev"
+	qt5-qttools-dev wayland-protocols"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kwayland-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -28,18 +27,16 @@ build() {
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DBUILD_QCH:BOOL=ON \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="8b6eaa2f57b09857447f702e2e0f253413edd6938459d407437aac7dddf1313002f6c4c4f32df861c723479fdf4642084a360cd6406729cb42c627f488ac6aa7  kwayland-5.54.0.tar.xz"
+sha512sums="e7ecc5e2b2044fbc90e9b0d2358fbb813ed01e6873f0c37ed2fa561aae3b5c14e7ca8f491de41e3c0a0f0e055cd16cbe83eb3bba248a0611a4eb1964192b5336  kwayland-5.65.0.tar.xz"
