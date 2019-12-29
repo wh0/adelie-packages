@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=kde-cli-tools
-pkgver=5.12.8
+pkgver=5.12.9
 pkgrel=0
 pkgdesc="KDE command-like utilities"
 url="https://www.kde.org/"
@@ -9,6 +9,7 @@ arch="all"
 options="!check"  # MIME types for some reason think .doc == .txt
 license="(GPL-2.0-only OR GPL-3.0-only) AND GPL-2.0+ AND GPL-2.0-only AND LGPL-2.1-only"
 depends=""
+checkdepends="shared-mime-info"
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtsvg-dev
 	qt5-qtx11extras-dev kactivities-dev kcmutils-dev kconfig-dev
 	kdelibs4support-dev kdesu-dev kdoctools-dev ki18n-dev kiconthemes-dev
@@ -27,7 +28,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -39,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="54bed8cd64fb59abdfcea0a346e76cbc79f35b4d7c23e8a072e30b2489d636d47f119c8dc9f254c15b26c3bb69098a864589088ab4e2a1c2669375d1810276c3  kde-cli-tools-5.12.8.tar.xz"
+sha512sums="09c0e62421273d72fb51e1db476b3625f8db79f4046003a6fca2698e3462da03c48259347eb14360fb7a8cd2d70b981a5c7e975c4ff86e9697be9c8a0e3ecfba  kde-cli-tools-5.12.9.tar.xz"
