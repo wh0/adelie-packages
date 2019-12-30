@@ -8,10 +8,10 @@ arch="noarch"
 license="X11"
 depends="util-macros"
 makedepends=""
+subpackages=""
 source="https://www.X.Org/releases/individual/data/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -20,12 +20,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
