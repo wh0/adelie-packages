@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kolf
-pkgver=19.08.2
+pkgver=19.12.0
 pkgrel=0
 pkgdesc="2D miniature golf game from KDE"
 url="https://www.kde.org/applications/games/kolf/"
@@ -10,13 +10,12 @@ license="GPL-2.0-only"
 depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev kcompletion-dev
 	kconfig-dev kconfigwidgets-dev kcoreaddons-dev kcrash-dev
-	kdbusaddons-dev kdelibs4support-dev kdoctools-dev ki18n-dev kio-dev
-	kwidgetsaddons-dev kxmlgui-dev libkdegames-dev"
+	kdbusaddons-dev kdoctools-dev ki18n-dev kio-dev kwidgetsaddons-dev
+	kxmlgui-dev libkdegames-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/kolf-$pkgver.tar.xz"
+source="https://download.kde.org/stable/release-service/$pkgver/src/kolf-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -27,18 +26,16 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="456ac17fb28a4bfbb449f31c2400fcfbac5cd5bf0d3596d359eae69b05c89adab517bd2cbbf83358d529bf228ba217f0d8c6fd3648013762dab9cfca1003ecef  kolf-19.08.2.tar.xz"
+sha512sums="7c289cddb7d9c9edbcf1ff9c73f098299a7115226210904985709dc0fb60e4c4c1505e7f6b5eea16d26bece350e1fbd72ac707049462ef148458ab6f792b376a  kolf-19.12.0.tar.xz"

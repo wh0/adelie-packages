@@ -1,9 +1,9 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=lskat
-pkgver=19.08.2
+pkgver=19.12.0
 pkgrel=0
-pkgdesc="Lieutenant Skat is an interactive two-player card game"
+pkgdesc="Lieutenant Skat, an interactive two-player card game"
 url="https://games.kde.org/game.php?game=lskat"
 arch="all"
 license="GPL-2.0-only"
@@ -13,10 +13,9 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtdeclarative-dev
 	kdbusaddons-dev kdoctools-dev kguiaddons-dev ki18n-dev kxmlgui-dev
 	kwidgetsaddons-dev libkdegames-dev phonon-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/lskat-$pkgver.tar.xz"
+source="https://download.kde.org/stable/release-service/$pkgver/src/lskat-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -27,18 +26,16 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="cb83c64de6cb6988bdd9a0abe14aa88085bcc76f5932709fc74baf91d9f98a9189d29081d422db573c31f84333e9e05de65714311c418b5b218e90c8ed66995e  lskat-19.08.2.tar.xz"
+sha512sums="5852d00e4f9f3d1a4d67e78da89b55c4bfbc90501707880d37cb4e531cef438470aff4b5c0edeb35eb23135ebf057fd62e21c91668e5a12a9de367454bc842f3  lskat-19.12.0.tar.xz"
