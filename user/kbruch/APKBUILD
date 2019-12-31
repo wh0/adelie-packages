@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kbruch
-pkgver=19.08.2
+pkgver=19.12.0
 pkgrel=0
 pkgdesc="Practice calculating percentages and fractions"
 url="https://www.kde.org/applications/education/kbruch/"
@@ -11,10 +11,9 @@ depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev kconfig-dev kcrash-dev
 	kdoctools-dev ki18n-dev kwidgetsaddons-dev kxmlgui-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/kbruch-$pkgver.tar.xz"
+source="https://download.kde.org/stable/release-service/$pkgver/src/kbruch-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -25,18 +24,16 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="4bbe24de8767b1d449ac2b253569b88e8c3d7a7021c78daf057da5b1d153dcb717c03df9dcd416cf787274fda5d6c4825e8d396848da39d585317a472f30f809  kbruch-19.08.2.tar.xz"
+sha512sums="e49d479623835477970305222c6f50a584b90ac0e6a7e3e45fff75892e8e0212d5277a788471a3265982e4ce6bb7aeca2e8aae9bcfecafad0a7772c79b1ea281  kbruch-19.12.0.tar.xz"
