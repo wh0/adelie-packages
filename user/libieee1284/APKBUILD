@@ -8,10 +8,12 @@ url="http://cyberelk.net/tim/software/libieee1284/"
 arch="all"
 options="!check"  # No test suite.
 license="GPL-2.0+"
+depends=""
 makedepends="file"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://downloads.sourceforge.net/sourceforge/$pkgname/$pkgname-$pkgver.tar.bz2
-	include.patch"
+	include.patch
+	"
 
 prepare() {
 	default_prepare
@@ -19,8 +21,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
-
 	./configure \
 		--prefix=/usr \
 		--mandir=/usr/share/man \
@@ -30,7 +30,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
