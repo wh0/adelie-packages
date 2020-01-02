@@ -12,7 +12,7 @@ depends=""
 depends_dev="libgcrypt-dev libjpeg-turbo-dev gnutls-dev libpng-dev
 	libice-dev libx11-dev libxdamage-dev libxext-dev libxfixes-dev
 	libxi-dev libxinerama-dev libxrandr-dev libxtst-dev"
-makedepends="$depends_dev autoconf automake libtool"
+makedepends="$depends_dev cmake"
 subpackages="$pkgname-dev"
 source="https://github.com/LibVNC/libvncserver/archive/LibVNCServer-$pkgver.tar.gz
 	CVE-2018-15127.patch"
@@ -35,7 +35,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
