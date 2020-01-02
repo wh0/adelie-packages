@@ -7,12 +7,12 @@ pkgdesc="Library for reading DVD video discs"
 url="http://dvdnav.mplayerhq.hu/"
 arch="all"
 license="GPL-2.0+ AND LGPL-2.1+ AND GPL-2.0-only"
+depends=""
 makedepends="libdvdcss-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://download.videolan.org/pub/videolan/$pkgname/$pkgver/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -24,12 +24,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
