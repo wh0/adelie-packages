@@ -19,13 +19,11 @@ source="http://www.quut.com/gsm/gsm-$pkgver.tar.gz
 builddir="$srcdir"/gsm-${pkgver%.*}-pl${pkgver##*.}
 
 build() {
-	cd "$builddir"
 	export RPM_OPT_FLAGS="$CFLAGS -fPIC"
 	make all
 }
 
 package() {
-	cd "$builddir"
 	mkdir -p "$pkgdir"/usr/bin \
 		"$pkgdir"/usr/include/gsm \
 		"$pkgdir"/usr/lib \

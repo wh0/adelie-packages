@@ -8,7 +8,7 @@ url=" "
 arch="all"
 license="MIT"
 depends=""
-makedepends="doxygen graphviz"
+makedepends="cmake doxygen graphviz"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://github.com/rttrorg/rttr/releases/download/v$pkgver/rttr-$pkgver-src.tar.gz
 	arm64.patch
@@ -27,7 +27,7 @@ build() {
 		-DBUILD_SHARED_LIBS=True \
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS -Wno-error=class-memaccess -DNDEBUG" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 

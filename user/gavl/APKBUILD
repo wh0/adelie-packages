@@ -12,7 +12,8 @@ depends=""
 makedepends="doxygen"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://downloads.sourceforge.net/sourceforge/gmerlin/gavl-$pkgver.tar.gz
-	musl-sched_h.patch"
+	musl-sched_h.patch
+	"
 
 prepare() {
 	default_prepare
@@ -20,7 +21,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -32,7 +32,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
