@@ -14,7 +14,6 @@ subpackages="$pkgname-lang $pkgname-doc"
 source="https://user-dirs.freedesktop.org/releases/xdg-user-dirs-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,7 +25,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

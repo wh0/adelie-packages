@@ -7,6 +7,7 @@ pkgdesc="Library for file management"
 url="https://wiki.lxde.org/en/PCManFM"
 arch="all"
 license="GPL-2.0+"
+depends=""
 makedepends="dbus-glib-dev glib-dev gtk+2.0-dev intltool libexif-dev
 	libfm-extra-dev menu-cache-dev udisks2-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
@@ -15,7 +16,6 @@ source="https://downloads.sourceforge.net/pcmanfm/$pkgname-$pkgver.tar.xz
 	"
 
 build() {
-	cd "$builddir"
 	mv data/libfm.conf data/libfm.conf.sample
 	./configure \
 		--prefix=/usr \
@@ -26,12 +26,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

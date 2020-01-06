@@ -8,17 +8,16 @@ url="https://lxqt.org"
 arch="noarch"
 options="!check"  # No test suite.
 license="LGPL-2.1+"
+depends=""
 makedepends="automake autoconf glib-dev intltool"
 source="lxmenu-data-$pkgver.tar.gz::https://github.com/lxde/lxmenu-data/archive/$pkgver.tar.gz"
 
 prepare() {
 	default_prepare
-	cd "$builddir"
 	./autogen.sh
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -29,7 +28,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
