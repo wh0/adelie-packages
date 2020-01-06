@@ -8,14 +8,13 @@ url="https://mate-desktop.org"
 arch="all"
 license="GPL-3.0+ AND LGPL-2.0+"
 depends=""
-makedepends="ayatana-ido-dev gtk+3.0-dev intltool libayatana-indicator-dev
+makedepends="ayatana-ido-dev bash gtk+3.0-dev intltool libayatana-indicator-dev
 	mate-panel-dev"
 subpackages="$pkgname-lang"
 source="https://pub.mate-desktop.org/releases/${pkgver%.*}/mate-indicator-applet-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
-	./configure \
+	bash ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -26,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
