@@ -6,14 +6,14 @@ pkgrel=0
 pkgdesc="GObject-based library for JSON (de)serialization"
 url="https://live.gnome.org/JsonGlib"
 arch="all"
-options="!check" # no tests
+options="!check"  # No test suite.
 license="LGPL-2.1+"
+depends=""
 makedepends="glib-dev gobject-introspection-dev meson ninja"
 subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.gnome.org/sources/json-glib/1.4/json-glib-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
         meson \
                 --prefix=/usr \
                 --sysconfdir=/etc \
@@ -25,7 +25,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	DESTDIR="$pkgdir" ninja -C output install
 }
 

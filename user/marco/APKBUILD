@@ -9,13 +9,13 @@ arch="all"
 license="GPL-2.0+ AND MIT-advertising AND MIT-CMU"
 depends=""
 makedepends="gtk+3.0-dev intltool itstool libcanberra-dev libice-dev libsm-dev
-	libxml2-utils zenity"
+	libxml2-utils startup-notification-dev zenity"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://pub.mate-desktop.org/releases/${pkgver%.*}/marco-$pkgver.tar.xz
-	correctly-posix.patch"
+	correctly-posix.patch
+	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -27,12 +27,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

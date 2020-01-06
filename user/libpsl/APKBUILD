@@ -7,13 +7,14 @@ pkgdesc="C library for examining the Public Suffix List"
 url="https://rockdaboot.github.io/libpsl"
 arch="all"
 license="MIT AND BSD-3-Clause"
+depends=""
 makedepends="python3 libidn2-dev libunistring-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://github.com/rockdaboot/libpsl/releases/download/libpsl-$pkgver/libpsl-$pkgver.tar.gz
-	use-python3.patch"
+	use-python3.patch
+	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -25,12 +26,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
