@@ -9,11 +9,11 @@ url="https://xorg.freedesktop.org"
 arch="pmmx x86_64"
 options="!check"  # No test suite.
 license="MIT"
-subpackages="$pkgname-doc"
 depends="mesa-dri-intel"
 makedepends="xorg-server-dev libxi-dev libdrm-dev mesa-dev libxvmc-dev
 	xcb-util-dev eudev-dev util-macros autoconf automake libtool xorgproto
 	"
+subpackages="$pkgname-doc"
 source="https://dev.sick.bike/$pkgname-$pkgver.tar.gz
 	pmmx.patch
 	"
@@ -21,13 +21,11 @@ giturl="https://gitlab.freedesktop.org/xorg/driver/xf86-video-intel.git"
 reporev="3d395062ce73f85e8340218df01c2ebf4bc25023"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	autoreconf -vif
 }
 
 build() {
-	cd "$builddir"
 	export LDFLAGS="$LDFLAGS -Wl,-z,lazy"
 	./configure \
 		--build=$CBUILD \
@@ -40,7 +38,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	install -Dm644 COPYING "$pkgdir"/usr/share/licenses/$pkgname/COPYING
 	rm "$pkgdir"/usr/libexec/xf86-video-intel-backlight-helper
