@@ -3,16 +3,15 @@ pkgname=iceauth
 pkgver=1.0.8
 pkgrel=0
 pkgdesc="X.Org ICE authority file utility"
-url="http://xorg.freedesktop.org"
+url="https://www.X.org/"
 arch="all"
 license="MIT"
-subpackages="$pkgname-doc"
+depends=""
 makedepends="libice-dev util-macros"
+subpackages="$pkgname-doc"
 source="http://www.x.org/releases/individual/app/iceauth-$pkgver.tar.bz2"
 
-
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -22,12 +21,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
