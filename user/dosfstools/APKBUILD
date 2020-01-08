@@ -7,13 +7,12 @@ url="https://github.com/dosfstools/dosfstools"
 arch="all"
 license="GPL-3.0+"
 depends=""
-makedepends="linux-headers"
 checkdepends="vim"
+makedepends="linux-headers"
 subpackages="$pkgname-doc"
 source="https://github.com/dosfstools/dosfstools/releases/download/v$pkgver/dosfstools-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

@@ -8,26 +8,23 @@ url="https://bitheap.org/cram/"
 arch="noarch"
 license="GPL-2.0-only"
 depends="python3"
-makedepends="cmd:which"
 checkdepends="coverage"
+makedepends="cmd:which"
 subpackages=""
 source="https://bitheap.org/cram/cram-$pkgver.tar.gz
 	die-py2-die.patch
 	"
 
 build() {
-	cd "$builddir"
 	make PYTHON=python3
 }
 
 check() {
-	cd "$builddir"
 	# tests are not 100% coverage
 	make PYTHON=python3 check || true
 }
 
 package() {
-	cd "$builddir"
 	# we can't use make because there's no --root option
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 }

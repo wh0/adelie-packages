@@ -7,17 +7,16 @@ url="http://www.nongnu.org/dmidecode"
 arch="all"
 options="!check"  # No test suite.
 license="GPL-2.0-only"
+depends=""
+makedepends=""
 subpackages="$pkgname-doc"
-source="http://download.savannah.gnu.org/releases/dmidecode/dmidecode-$pkgver.tar.xz
-	"
+source="http://download.savannah.gnu.org/releases/dmidecode/dmidecode-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	make prefix=/usr
 }
 
 package() {
-	cd "$builddir"
 	make prefix=/usr DESTDIR="${pkgdir}" install
 }
 

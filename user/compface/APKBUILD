@@ -9,13 +9,11 @@ arch="all"
 options="!check"  # No test suite.
 license="MIT"
 depends=""
-depends_dev=""
-makedepends="$depends_dev"
+makedepends=""
 subpackages="$pkgname-dev $pkgname-doc"
 source="http://ftp.xemacs.org/pub/xemacs/aux/compface-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -27,7 +25,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make prefix="$pkgdir"/usr MANDIR="$pkgdir"/usr/share/man install
 }
 
