@@ -6,8 +6,8 @@ pkgrel=0
 pkgdesc="Dynamic Lua binding to GObject libraries using GObject-Introspection"
 url="https://github.com/pavouk/lgi"
 arch="all"
+options="!check"  # Test suite requires D-Bus.
 license="MIT"
-options="!check" # checks require dbus
 depends=""
 makedepends="glib-dev gobject-introspection-dev libffi-dev lua5.3-dev"
 subpackages="$pkgname-doc"
@@ -15,18 +15,15 @@ source="lgi-$pkgver.tar.gz::https://github.com/pavouk/lgi/archive/$pkgver.tar.gz
 builddir="$srcdir"/lgi-$pkgver
 
 build() {
-	cd "$builddir"
 	make PREFIX=/usr LUA_VERSION="5.3" \
 		LUA_CFLAGS="$(pkg-config --cflags lua)"
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make install PREFIX=/usr LUA_VERSION="5.3" DESTDIR="$pkgdir"
 	
 	mkdir -p "$pkgdir"/usr/share/doc/lua-lgi

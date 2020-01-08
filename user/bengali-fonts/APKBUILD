@@ -19,14 +19,12 @@ source="https://savannah.nongnu.org/download/freebangfont/Akaash-0.8.5.tar.gz
 builddir="$srcdir"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	# don't capitalise extension
 	mv Ani/mitra.TTF Ani/mitra.ttf
 }
 
 package() {
-	cd "$builddir"
 	install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF \
 		$(find . -name *.ttf)
 }

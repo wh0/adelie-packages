@@ -11,10 +11,10 @@ depends=""
 makedepends="c-ares-dev curl-dev glew-dev ncurses-dev sdl2-dev zlib-dev"
 subpackages="$pkgname-doc"
 source="https://download.bzflag.org/bzflag/source/$pkgver/$pkgname-$pkgver.tar.bz2
-	defineAddrLen.patch"
+	defineAddrLen.patch
+	"
 
 build() {
-	cd "$builddir"
 	LIBS="-ltinfo" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +26,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

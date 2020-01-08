@@ -6,15 +6,16 @@ pkgrel=0
 pkgdesc="IRC gateway server to IM services"
 url="https://www.bitlbee.org"
 arch="all"
+options="!check"  # Tests are not compatible with new check.
 license="GPL-2.0+ AND LGPL-2.1-only AND BSD-2-Clause AND GPL-2.0-only AND ISC"
 depends=""
-makedepends="glib-dev gnutls-dev libgcrypt-dev linux-pam-dev python3"
 checkdepends="check-dev"
+makedepends="glib-dev gnutls-dev libgcrypt-dev linux-pam-dev python3"
 subpackages="$pkgname-dev $pkgname-doc"
 source="http://get.bitlbee.org/src/bitlbee-$pkgver.tar.gz"
 
 build() {
-	./configure \
+	PYTHON=python3 ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
