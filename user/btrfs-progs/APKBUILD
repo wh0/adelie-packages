@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=btrfs-progs
-pkgver=5.2.2
+pkgver=5.4
 pkgrel=0
 pkgdesc="File system utilities for Btrfs"
 url="https://btrfs.wiki.kernel.org/index.php/Main_Page"
@@ -11,7 +11,9 @@ depends=""
 makedepends="asciidoctor attr-dev e2fsprogs-dev libexecinfo-dev lzo-dev
 	util-linux-dev xmlto zlib-dev zstd-dev"
 subpackages="$pkgname-doc"
-source="https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v$pkgver.tar.xz"
+source="https://mirrors.edge.kernel.org/pub/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v$pkgver.tar.xz
+	asciidoctor-build.patch
+	"
 builddir="$srcdir"/$pkgname-v$pkgver
 
 build() {
@@ -31,4 +33,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="97eaf3dd8ce1629f0acace23f3eedc7c6942299ddb65cdc3b0a7b623026db1063d72f3c1b6297782705e08dfc4c361384e17b5e27a16e756cd0a81e35e79aa9c  btrfs-progs-v5.2.2.tar.xz"
+sha512sums="cc445b9e2b7c5a0adeaa0c467de797f240e4ee9b58c6ac51b9dad51bc0ba0c580fd265efebc04fa46dc23e5b3c4d6baf3ad0b8e2e82728cf34ef51973f028a90  btrfs-progs-v5.4.tar.xz
+e32ff862d8f8606957225df2b53c1a4b08f655b2d2a1b15b5402f2ce538c5639d373e0a2eaff209dd5c6333754eab052f82481da7b5a42ae945ef48fad886d5d  asciidoctor-build.patch"
