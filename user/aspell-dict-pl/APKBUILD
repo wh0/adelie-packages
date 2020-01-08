@@ -6,7 +6,7 @@ pkgrel=0
 pkgdesc="Polish dictionaries for aspell"
 url="https://sjp.pl/slownik/ort/"
 arch="noarch"
-options="!check" # no tests
+options="!check"  # No test suite.
 license="GPL-2.0-only"
 depends="aspell"
 makedepends="debianutils-which"
@@ -14,12 +14,12 @@ source="https://distfiles.adelielinux.org/source/sjp-aspell6-pl-6.0_$pkgver-0.ta
 builddir="$srcdir/aspell6-pl-6.0_$pkgver-0"
 
 build() {
-    cd "$builddir"
-    ./configure --vars DESTDIR="$pkgdir"
+	./configure --vars DESTDIR="$pkgdir"
+	make
 }
 
 package() {
-    cd "$builddir"
-    make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" install
 }
+
 sha512sums="a898462495e4797173141f2f82ce74fadb80dfc469e7c4b44871f2622137d5958fad30fd0525ac9cf7a07c31b74d805bb789f022ccbcacadd0d4d1f172986665  sjp-aspell6-pl-6.0_20190107-0.tar.bz2"

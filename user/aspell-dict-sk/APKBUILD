@@ -7,7 +7,7 @@ pkgrel=0
 pkgdesc="Slovak dictionaries for aspell"
 url="http://www.sk-spell.sk.cx/aspell-sk"
 arch="noarch"
-options="!check" # no tests
+options="!check"  # No test suite.
 license="GPL-2.0-only"
 depends="aspell"
 makedepends="debianutils-which"
@@ -15,12 +15,12 @@ source="http://www.sk-spell.sk.cx/file_download/103/aspell6-sk-$_pkgver.tar.bz2"
 builddir="$srcdir/aspell6-sk-$_pkgver"
 
 build() {
-    cd "$builddir"
-    ./configure --vars DESTDIR="$pkgdir"
+	./configure --vars DESTDIR="$pkgdir"
+	make
 }
 
 package() {
-    cd "$builddir"
-    make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" install
 }
+
 sha512sums="fcdf5c043168c887f93dfad5b9c6e07d9edd0c6194139e61bee2ba3928798792d8e8b446754bc55a67acc6d333034ebed9655cc3c15ad638f834b5a9efcc63cd  aspell6-sk-2.02-0.tar.bz2"
