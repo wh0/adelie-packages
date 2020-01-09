@@ -9,14 +9,12 @@ arch="all"
 license="(MPL-2.0 OR LGPL-2.1+) AND BSD-3-Clause"
 depends=""
 depends_dev="boost-dev zlib-dev"
-makedepends="$depends_dev doxygen"
 checkdepends="cppunit-dev"
+makedepends="$depends_dev doxygen"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://sourceforge.net/projects/libwpd/files/$pkgname/$pkgname-$pkgver/$pkgname-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
-
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -32,12 +30,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
