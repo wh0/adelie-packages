@@ -14,13 +14,10 @@ subpackages="$pkgname-doc"
 source="https://www.rodsbooks.com/gdisk/gptfdisk-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	make LDFLAGS="$LDFLAGS -ltinfo"
 }
 
 package() {
-	cd "$builddir"
-	local _app
 	for _app in cgdisk fixparts gdisk sgdisk; do
 		install -D -m755 $_app "$pkgdir"/usr/sbin/$_app
 		install -D -m644 $_app.8 "$pkgdir"/usr/share/man/man8/$_app.8

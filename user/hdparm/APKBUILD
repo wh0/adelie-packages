@@ -6,11 +6,12 @@ pkgrel=0
 pkgdesc="Utility for manipulating IDE device parameters"
 url="https://sourceforge.net/projects/hdparm"
 arch="all"
+options="!check"  # This application has no tests.
 license="BSD-2-clause OR GPL-2.0-or-later"
+depends=""
 makedepends="linux-headers"
-options="!check"  # this application has no tests
 subpackages="$pkgname-doc"
-source="http://downloads.sourceforge.net/sourceforge/$pkgname/$pkgname-$pkgver.tar.gz"
+source="https://downloads.sourceforge.net/sourceforge/$pkgname/$pkgname-$pkgver.tar.gz"
 
 prepare() {
 	default_prepare
@@ -18,13 +19,11 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	export CFLAGS="$CFLAGS -D_GNU_SOURCE"
 	make
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	install -D -m755 contrib/idectl "$pkgdir"/sbin
 	install -D -m755 contrib/ultrabayd "$pkgdir"/sbin

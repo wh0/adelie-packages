@@ -9,13 +9,13 @@ arch="all"
 options="!check"  # Times out even on 64-thread POWER9.
 license="GPL-2.0-only"
 depends=""
-makedepends="cups-dev"
+makedepends="bash cups-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang $pkgname-libs"
 install="$pkgname.post-install $pkgname.post-upgrade"
 source="https://downloads.sourceforge.net/gimp-print/gutenprint-$pkgver.tar.xz"
 
 build() {
-	./configure \
+	bash ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
