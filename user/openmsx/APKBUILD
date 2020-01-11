@@ -18,13 +18,11 @@ source="https://binaries.openttd.org/extra/openmsx/0.3.1/openmsx-$pkgver-source.
 builddir="$srcdir/$pkgname-$pkgver-source"
 
 build() {
-	cd "$builddir"
 	make _V="" bundle
 }
 
 package() {
 	cd "$builddir"/$pkgname-$pkgver
-	local _file
 	for _file in *.mid openmsx.obm; do
 		install -D -m644 -g games $_file \
 			"$pkgdir"/usr/share/games/openttd/gm/$_file

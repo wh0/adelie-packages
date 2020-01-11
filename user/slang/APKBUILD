@@ -8,7 +8,7 @@ url="http://www.jedsoft.org/slang/"
 arch="all"
 license="GPL-2.0+ AND NTP"
 depends=""
-makedepends="pcre-dev"
+makedepends="pcre-dev zlib-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://www.jedsoft.org/releases/slang/slang-$pkgver.tar.bz2"
 
@@ -19,7 +19,10 @@ build() {
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
-		--localstatedir=/var
+		--localstatedir=/var \
+		--with-zlib=/ \
+		--with-zinc=/usr/include \
+		--with-pcre=/usr
 	make -j1
 }
 

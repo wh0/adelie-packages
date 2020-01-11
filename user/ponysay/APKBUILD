@@ -14,12 +14,10 @@ subpackages="$pkgname-doc $pkgname-bash-completion:bashcomp:noarch
 source="ponysay-$pkgver.tar.gz::https://github.com/erkin/ponysay/archive/$pkgver.tar.gz"
 
 check() {
-	cd "$builddir"
 	./dependency-test.sh
 }
 
 package() {
-	cd "$builddir"
 	python3 setup.py install --prefix=/usr --destdir="$pkgdir" --with-man \
 		--freedom=sloppy --without-fish --with-custom-env-python=python3
 }

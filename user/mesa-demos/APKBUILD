@@ -5,15 +5,15 @@ pkgname=mesa-demos
 pkgver=8.4.0
 pkgrel=1
 pkgdesc="Mesa demos and utils"
-url="http://mesa3d.org"
+url="https://mesa3d.org"
 arch="all"
+options="!check"  # No test suite.
 license="X11"
-options="!check"  # No testsuite
+depends=""
 makedepends="mesa-dev glew-dev glu-dev freeglut-dev freetype-dev libtool"
-source="ftp://ftp.freedesktop.org/pub/mesa/demos/$pkgname-$pkgver.tar.bz2"
+source="https://mesa.freedesktop.org/archive/demos/$pkgname-$pkgver.tar.bz2"
 
 build() {
-        cd "$builddir"
         export LDFLAGS="$LDFLAGS -Wl,-z,lazy"
 	./configure \
 		--build=$CBUILD \
@@ -23,7 +23,6 @@ build() {
 }
 
 package() {
-        cd "$builddir"
         make -j1 DESTDIR="$pkgdir" install
 	# conflicts with X11 bitmap tool
 	mv "$pkgdir"/usr/bin/bitmap "$pkgdir"/usr/bin/bitmap-demo

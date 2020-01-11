@@ -3,7 +3,7 @@
 pkgname=minicom
 pkgver=2.7.1
 pkgrel=0
-pkgdesc="menu driven communications program for terminals"
+pkgdesc="Menu-driven communications program for terminals"
 url="https://fossies.org/linux/minicom/"
 arch="all"
 license="GPL-2.0+"
@@ -11,10 +11,10 @@ depends=""
 makedepends="ncurses-dev gettext-tiny-dev linux-headers"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://fossies.org/linux/misc/$pkgname-$pkgver.tar.gz
-	fix-includes.patch"
+	fix-includes.patch
+	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +26,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

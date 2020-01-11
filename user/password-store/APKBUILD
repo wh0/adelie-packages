@@ -10,8 +10,7 @@ arch="noarch"
 options="!check"  # this is a shell script and has no tests
 license="GPL-2.0+"
 depends="bash gnupg libqrencode tree xclip"
-depends_dev=""
-makedepends="$depends_dev"
+makedepends=""
 subpackages="$pkgname-doc
 	$pkgname-contrib
 	$pkgname-bash-completion:bashcomp
@@ -20,7 +19,6 @@ subpackages="$pkgname-doc
 source="https://git.zx2c4.com/password-store/snapshot/$pkgname-$pkgver.tar.xz"
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" \
 		WITH_ALLCOMP=yes install
 }
