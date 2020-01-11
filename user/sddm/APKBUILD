@@ -5,6 +5,8 @@ pkgver=0.18.1
 pkgrel=2
 pkgdesc="Simple Desktop Display Manager"
 url="https://github.com/sddm/sddm/"
+pkgusers="sddm"
+pkggroups="sddm"
 arch="all"
 license="GPL-2.0+"
 depends="consolekit2 dbus-x11"
@@ -14,8 +16,6 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev libxcb-dev upower-dev
 subpackages="$pkgname-lang $pkgname-openrc"
 install="sddm.post-install"
 langdir="/usr/share/sddm/translations"
-pkgusers="sddm"
-pkggroups="sddm"
 source="https://github.com/sddm/sddm/releases/download/v$pkgver/sddm-$pkgver.tar.xz
 	ck2-support.patch
 	pam-path-fix.patch
@@ -37,7 +37,7 @@ build() {
 		-DENABLE_JOURNALD=OFF \
 		-DUID_MIN=500 \
 		-DUID_MAX=65000 \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 

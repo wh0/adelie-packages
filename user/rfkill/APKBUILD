@@ -10,18 +10,16 @@ options="!check"  # No test suite.
 license="MIT"
 depends=""
 makedepends=""
-install=""
 subpackages="$pkgname-doc"
 source="https://www.kernel.org/pub/software/network/rfkill/rfkill-$pkgver.tar.xz
-	dont-use-git.patch"
+	dont-use-git.patch
+	"
 
 build() {
-	cd "$builddir"
 	make
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
