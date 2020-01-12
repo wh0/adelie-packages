@@ -1,13 +1,14 @@
 # Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 # Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=mpv
-pkgver=0.29.1
-pkgrel=2
+pkgver=0.30.0
+pkgrel=0
 pkgdesc="An improved fork of mplayer"
 url="https://mpv.io"
 arch="all"
-options="!check" # no tests
+options="!check"  # No test suite.
 license="LGPL-2.1+ AND GPL-2.0+ AND ISC AND BSD-2-Clause AND MIT AND BSD-3-Clause"
+depends=""
 makedepends="python3
 	zlib-dev libarchive-dev py3-docutils uchardet-dev ncurses-dev
 	
@@ -32,10 +33,8 @@ build() {
 		--disable-javascript \
 		--disable-wayland \
 		--disable-gl-wayland \
-		--enable-dvdread \
 		--enable-dvdnav \
-		--enable-cdda \
-		--enable-tv
+		--enable-cdda
 	python3 ./waf build
 }
 
@@ -43,4 +42,4 @@ package() {
 	python3 ./waf install --destdir="$pkgdir"
 }
 
-sha512sums="ec57c9ceaaf2915ee237dd5a1c5ea5d22725d8611e28a9b998e5bb0d8ab5bdf3631d0267fc7b54da31cb1eaa145ef35841e68846bd41c3b9e1024902e92fd086  mpv-0.29.1.tar.gz"
+sha512sums="2b3cc626575b5e56308f5f9ecf926957a36c861c85f700a4a3ede72cf7f7ea08729d20f810693117e21aeeff649f08718e73ead7d117521bf88d746708a72c66  mpv-0.30.0.tar.gz"
