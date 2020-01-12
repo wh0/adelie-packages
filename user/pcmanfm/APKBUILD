@@ -7,12 +7,12 @@ pkgdesc="GTK-based file manager"
 url="https://sourceforge.net/projects/pcmanfm/"
 arch="all"
 license="GPL-2.0+"
+depends=""
 makedepends="intltool gtk+2.0-dev libfm-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://downloads.sourceforge.net/pcmanfm/pcmanfm-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -24,12 +24,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
