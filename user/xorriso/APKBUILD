@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=xorriso
-pkgver=1.5.2
+pkgver=1.5.3
 pkgrel=0
 pkgdesc="ISO 9660 Rock Ridge filesystem manipulator"
 url="https://www.gnu.org/software/xorriso/"
@@ -13,7 +13,6 @@ subpackages="$pkgname-doc"
 source="https://www.gnu.org/software/xorriso/xorriso-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -25,13 +24,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="7247c00cda11a5341ab100f1091200e396b76cb5c852a3958fe3b9b735aa6a9142a0f22d2892275887bf52de175776e731fd853fff8c6ce20a096435fa05daf9  xorriso-1.5.2.tar.gz"
+sha512sums="7c0076449a54880e3988879f9c5689d1a0b8edd8b15e037c510aa960f25fba4d27b9fc2fdc0c5d959b7d46fb09ec861f33cf0fa2766aa0b93712ac6663cfa1e1  xorriso-1.5.3.tar.gz"
