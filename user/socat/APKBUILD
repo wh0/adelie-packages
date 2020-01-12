@@ -12,10 +12,10 @@ depends=""
 makedepends="openssl-dev"
 subpackages="$pkgname-doc"
 source="http://www.dest-unreach.org/socat/download/socat-$pkgver.tar.gz
-	netdb-internal.patch"
+	netdb-internal.patch
+	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -27,7 +27,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

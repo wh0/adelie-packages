@@ -9,14 +9,13 @@ arch="all"
 options="!check"  # Tests are not shipped in the release tarball...
 license="Apache-2.0"
 depends=""
-makedepends="pcre-dev xz-dev zlib-dev"
 checkdepends="cram"
+makedepends="pcre-dev xz-dev zlib-dev"
 subpackages="$pkgname-doc"
 source="https://geoff.greer.fm/ag/releases/the_silver_searcher-$pkgver.tar.gz"
 builddir="$srcdir/the_silver_searcher-$pkgver"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -28,12 +27,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

@@ -6,21 +6,18 @@ pkgrel=0
 pkgdesc="Utility to trace the network route of packets"
 url="http://traceroute.sourceforge.net/"
 arch="all"
+options="!check"  # No test suite.
 license="GPL-2.0"
 depends=""
 makedepends=""
-install=""
-options="!check"
 subpackages="$pkgname-doc"
-source="http://downloads.sourceforge.net/$pkgname/$pkgname-$pkgver.tar.gz"
+source="https://downloads.sourceforge.net/$pkgname/$pkgname-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	make
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" prefix="/usr" install
 	ln -s traceroute "$pkgdir"/usr/bin/traceroute6
 }

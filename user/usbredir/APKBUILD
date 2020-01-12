@@ -7,12 +7,12 @@ url="https://www.spice-space.org/usbredir.html"
 arch="all"
 options="!check"  # No test suite.
 license="GPL-2.0-or-later AND LGPL-2.1-or-later"
+depends=""
 makedepends="libusb-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-server"
 source="https://www.spice-space.org/download/usbredir/usbredir-$pkgver.tar.bz2	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +26,10 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 

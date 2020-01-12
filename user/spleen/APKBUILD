@@ -14,8 +14,7 @@ subpackages=""
 source="https://github.com/fcambus/spleen/releases/download/$pkgver/spleen-$pkgver.tar.gz"
 
 package() {
-	local _font
-	for _font in *.pcf; do
+	for _font in "$builddir"/*.pcf; do
 		gzip -9 $_font
 		install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/misc/ $_font.gz
 	done

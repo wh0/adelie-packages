@@ -11,12 +11,10 @@ license="OFL-2.0"
 depends=""
 makedepends=""
 source="https://github.com/source-foundry/Hack/releases/download/v$pkgver/Hack-v$pkgver-ttf.zip"
-builddir="$srcdir"/ttf
 
 package() {
-	cd "$builddir"
 	for variant in Regular Bold BoldItalic Italic; do
-		install -m644 -D Hack-$variant.ttf \
+		install -m644 -D "$srcdir"/ttf/Hack-$variant.ttf \
 			"$pkgdir"/usr/share/fonts/truetype/Hack-$variant.ttf
 	done
 }
