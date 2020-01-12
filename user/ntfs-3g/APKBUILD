@@ -11,10 +11,12 @@ url="https://www.tuxera.com/community/open-source-ntfs-3g/"
 arch="all"
 options="!check"  # No test suite.
 license="LGPL-2.1-only AND BSD-2-Clause AND GPL-2.0+ AND GPL-3.0+"
+depends=""
 makedepends="attr-dev util-linux-dev linux-headers fuse-dev"
 subpackages="$pkgname-doc $pkgname-dev $pkgname-libs"
 source="https://tuxera.com/opensource/$_pkgname-$pkgver.tgz
-	CVE-2019-9755.patch"
+	CVE-2019-9755.patch
+	"
 builddir="$srcdir/$_pkgname-$pkgver"
 
 # secfixes:
@@ -22,7 +24,6 @@ builddir="$srcdir/$_pkgname-$pkgver"
 #     - CVE-2019-9755
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -36,7 +37,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	mkdir -p "$pkgdir"/lib
 	make -j1 DESTDIR="$pkgdir" LDCONFIG=: install
 	ln -s /bin/ntfs-3g "$pkgdir"/sbin/mount.ntfs

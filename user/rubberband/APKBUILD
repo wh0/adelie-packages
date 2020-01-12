@@ -6,15 +6,16 @@ pkgrel=0
 pkgdesc="Library for audio time-stretching and pitch-shifting"
 url="https://www.breakfastquay.com/rubberband/"
 arch="all"
-options="!check" # no tests
+options="!check"  # No test suite.
 license="BSD-4-Clause AND BSD-3-Clause AND GPL-2.0+"
+depends=""
 makedepends="libsamplerate-dev libsndfile-dev fftw-dev vamp-sdk-dev ladspa-dev"
 subpackages="$pkgname-dev"
 source="https://breakfastquay.com/files/releases/rubberband-$pkgver.tar.bz2
-	no-jni.patch"
+	no-jni.patch
+	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,7 +27,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
