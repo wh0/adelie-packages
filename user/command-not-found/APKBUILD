@@ -11,13 +11,12 @@ license="MIT"
 depends="apk-tools"
 makedepends=""
 subpackages="$pkgname-bash $pkgname-zsh"
-source="$pkgname-$pkgver.tar.gz::https://git.dereferenced.org/kaniini/command-not-found/archive/v$pkgver.tar.gz
+source="https://distfiles.adelielinux.org/source/$pkgname-$pkgver.tar.gz
 	explicit-apk-path.patch
 	"
 builddir="$srcdir/$pkgname"
 
 package() {
-	cd "$builddir"
 	install -d -D -m755 "$pkgdir"/usr/libexec
 	install -m755 command-not-found.sh "$pkgdir"/usr/libexec/command-not-found
 }
@@ -25,17 +24,15 @@ package() {
 bash() {
 	pkgdesc="$pkgdesc (Bash shell support)"
 	install_if="$pkgname=$pkgver-r$pkgrel bash"
-	cd "$builddir"
 	install -d -D -m755 "$subpkgdir"/etc/profile.d/ 
-	install -m755 profiles/command-not-found.ash "$subpkgdir"/etc/profile.d/command-not-found.sh
+	install -m755 "$builddir"/profiles/command-not-found.ash "$subpkgdir"/etc/profile.d/command-not-found.sh
 }
 
 zsh() {
 	pkgdesc="$pkgdesc (Z shell support)"
 	install_if="$pkgname=$pkgver-r$pkgrel zsh"
-	cd "$builddir"
 	install -d -D -m755 "$subpkgdir"/etc/zprofile.d/ 
-	install -m755 profiles/command-not-found.zsh "$subpkgdir"/etc/zprofile.d/command-not-found.zsh
+	install -m755 "$builddir"/profiles/command-not-found.zsh "$subpkgdir"/etc/zprofile.d/command-not-found.zsh
 }
 
 sha512sums="a9fc6cf063195abf4bbf015f770b93fb23e2afc0efbed10a54adc1e0d38d7f9a57ab5817a52e483dd01aa21888e76f5aaefdbf89c835f227be2f150848ddb7ad  command-not-found-0.3.tar.gz

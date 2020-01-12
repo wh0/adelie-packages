@@ -43,11 +43,10 @@ doc() {
 	pkgdesc="Example scripts for $pkgname"
 	depends="$pkgname"
 
-	cd "$builddir"
-	local destdir="$subpkgdir/usr/share/doc/$pkgname"
+	destdir="$subpkgdir/usr/share/doc/$pkgname"
 	install -d "$destdir"/Scripts
-	install -m 644 Scripts/* "$destdir"/Scripts/
-	install -Dm644 LICENSE "$subpkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -m 644 "$builddir"/Scripts/* "$destdir"/Scripts/
+	install -Dm644 "$builddir"/LICENSE "$subpkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
 
 sha512sums="757bfdab2ba418195e96e696d2d111de3b38b6bafe4f6f94012f024f59c9bc8542fdab54f643eaf7b2867a9214db806e72eecbdd636bfceb55b47d3164f643ec  py3-pillow-6.2.1.tar.gz

@@ -38,16 +38,15 @@ package() {
 doc() {
 	default_doc
 
-	cd "$builddir"
-	local docdir="$subpkgdir/usr/share/doc/$pkgname"
+	docdir="$subpkgdir/usr/share/doc/$pkgname"
 	mkdir -p "$docdir"
-	cp -R docs/* "$docdir"
-	cp *.txt "$docdir"
+	cp -R "$builddir"/docs/* "$docdir"
+	cp "$builddir"/*.txt "$docdir"
 
-	local licdir="$subpkgdir/usr/share/licenses/$pkgname"
+	licdir="$subpkgdir/usr/share/licenses/$pkgname"
 	mkdir -p "$licdir"
-	rm -f licenses/docutils.conf
-	cp licenses/* "$licdir"
+	rm -f "$builddir"/licenses/docutils.conf
+	cp "$builddir"/licenses/* "$licdir"
 }
 
 sha512sums="b4528c7eba5a27e40f290a9df6894c277d11906d02f6842b9f364b29af9aa1e46f6008c87e4355947bcfa9f2db1cae9f38cf9fa7b8008ba45fa6d685922003a6  py3-docutils-0.15.2.tar.gz"
