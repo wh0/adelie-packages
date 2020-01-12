@@ -19,19 +19,16 @@ source="luasocket-$_ver.tar.gz::https://github.com/diegonehab/luasocket/archive/
 builddir="$srcdir/$_name-$_ver"
 
 build() {
-	cd "$builddir"
 	make LUAV=""
 }
 
 check() {
-	cd "$builddir"
 	mkdir -p src/socket && cp src/socket-$_ver.so src/socket/core.so
 	mkdir -p src/mime   && cp src/mime-1.0.3.so src/mime/core.so
 	LUA_CPATH=./src/?.so LUA_PATH="./src/?.lua;;" lua test/hello.lua
 }
 
 package() {
-	cd "$builddir"
 	make prefix=/usr DESTDIR="$pkgdir" LUAV="5.3" install-unix
 }
 
