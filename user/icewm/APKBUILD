@@ -1,29 +1,21 @@
 # Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 # Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=icewm
-pkgver=1.5.5
+pkgver=1.6.4
 pkgrel=0
 pkgdesc="A window manager designed for speed, usability, and consistency"
 url="https://github.com/bbidulock/icewm"
 arch="all"
-options="!check" # no tests
+options="!check"  # No test suite.
 license="LGPL-2.0-only AND MirOS"
 depends=""
 makedepends="libxft-dev libxinerama-dev libxpm-dev libjpeg-turbo-dev
 	libxrandr-dev glib-dev fribidi-dev gdk-pixbuf-dev librsvg-dev
-	alsa-lib-dev libsndfile-dev libao-dev asciidoctor $depends_dev"
-install=""
+	alsa-lib-dev libsndfile-dev libao-dev asciidoctor"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://github.com/ice-wm/icewm/releases/download/$pkgver/icewm-$pkgver.tar.xz"
-
-prepare() {
-	default_prepare
-	cd "$builddir"
-	autoreconf -vif
-}
+source="https://github.com/ice-wm/icewm/releases/download/$pkgver/icewm-$pkgver.tar.lz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -35,13 +27,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5d75d33bf6e45ea0b46ace5173d825e9d1a12318cf7a5319b20ea704b019f6c09391f0f199b0fac678ba0f160d8236fc1cfee5d3b47d1895b7ba3721ff62a05e  icewm-1.5.5.tar.xz"
+sha512sums="6a8c3b2e561c4471759b0566a4c5dc390f4abd6f266ab738a80a21445dffe9f45b24eca898507ff7c9b84ea12331262b81967b5a76be0b19e737842a66bcb000  icewm-1.6.4.tar.lz"
