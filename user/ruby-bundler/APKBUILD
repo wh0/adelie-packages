@@ -2,15 +2,16 @@
 # Maintainer: Alyx Wolcott <alyx@leuhta.com>
 _gemname=bundler
 pkgname=ruby-$_gemname
-pkgver=2.0.2
+pkgver=2.1.2
 pkgrel=0
 pkgdesc="Manage an application's gem dependencies"
 url="https://bundler.io/"
 arch="noarch"
+options="!check"
 license="MIT"
 depends="ruby ruby-dev"
+makedepends=""
 subpackages="$pkgname-doc"
-options="!check"
 source="https://rubygems.org/downloads/$_gemname-$pkgver.gem"
 builddir="$srcdir/$_gemname-$pkgver"
 
@@ -25,7 +26,7 @@ package() {
 		--verbose \
 		"$srcdir"/$_gemname-$pkgver.gem
 
-	local n; for n in 1 5; do
+	for n in 1 5; do
 		mkdir -p "$pkgdir"/usr/share/man/man$n
 		mv "$gemdir"/gems/$_gemname-$pkgver/man/*.$n "$pkgdir"/usr/share/man/man$n/
 	done
@@ -38,4 +39,4 @@ package() {
 }
 
 
-sha512sums="f41fe9e385fbf42859f3514b71abdaa1fd787f4ff4b1169b8ee40ea7778c114657c60ca3d6d6d72fbe972af0558f0cccd9c9f28cad7fc712ada27f037dce8a6a  bundler-2.0.2.gem"
+sha512sums="2a3b42fa2c6f40998c900eaf9d81d6417970f3daa572e4f1c5cc954fd8ce1e3cacbda0dc9b77d44b2fa756cfb1e72838ef3edee1812881198bbe8c946017e22b  bundler-2.1.2.gem"
