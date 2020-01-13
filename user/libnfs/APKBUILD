@@ -7,6 +7,7 @@ pkgdesc="Client library for accessing NFS shares"
 url="https://github.com/sahlberg/libnfs"
 arch="all"
 license="LGPL-2.1+ AND BSD-2-Clause-FreeBSD AND GPL-3.0+"
+depends=""
 makedepends="autoconf automake libtool"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://github.com/sahlberg/libnfs/archive/libnfs-$pkgver.tar.gz
@@ -15,7 +16,6 @@ source="https://github.com/sahlberg/libnfs/archive/libnfs-$pkgver.tar.gz
 builddir="$srcdir"/libnfs-libnfs-$pkgver
 
 build() {
-	cd "$builddir"
 	./bootstrap
 	./configure \
 		--build=$CBUILD \
@@ -29,12 +29,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
         make DESTDIR="$pkgdir" install
 }
 

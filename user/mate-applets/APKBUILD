@@ -16,7 +16,6 @@ subpackages="$pkgname-doc $pkgname-lang"
 source="https://pub.mate-desktop.org/releases/1.22/mate-applets-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	rm -r mateweather/docs/ru
 	./configure \
 		--build=$CBUILD \
@@ -29,12 +28,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
