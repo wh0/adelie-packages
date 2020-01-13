@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=qt-creator
-pkgver=4.9.2
+pkgver=4.11.0
 pkgrel=0
 pkgdesc="Cross-platform multi-language programming IDE"
 url="https://doc.qt.io/qtcreator/index.html"
@@ -20,13 +20,11 @@ builddir="$srcdir/$pkgname-opensource-src-$pkgver"
 build() {
 	export LLVM_INSTALL_DIR=/usr
 	qmake -r "QMAKE_CFLAGS += $CFLAGS" "QMAKE_CXXFLAGS += $CXXFLAGS" "QMAKE_LFLAGS += $LDFLAGS" "QMAKE_LIBS += -lexecinfo"
-	ln -s /usr/bin/python3 "$srcdir"/python
-	PATH="$PATH:$srcdir" make
-	rm "$srcdir"/python
+	make
 }
 
 package() {
 	make install INSTALL_ROOT="$pkgdir"/usr
 }
 
-sha512sums="a67a4c53c4b3777bf05151aaa317bb72a46dc3040769e900e72b25458feb42220a68556f63ff75623c873c10a10d882df80fe0d582eedaccd6facb1d9cfa0bf8  qt-creator-opensource-src-4.9.2.tar.gz"
+sha512sums="29e5c72d4002cdddecbdea689dd5048aa8d0b74c980a6b8096b03c3c39f4868e4490c4516ba287a4082eaaa4ec412309c1d498a4f97754720c88ae4ab53d30b8  qt-creator-opensource-src-4.11.0.tar.gz"
