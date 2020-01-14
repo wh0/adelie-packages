@@ -37,7 +37,6 @@ _archlib=/usr/lib/perl5/core_perl
 prepare() {
 	chmod +w "$builddir"/*.c
 	default_prepare
-	cd "$builddir"
 	sed	-e 's/less -R/less/g' \
 		-e 's/libswanted="\(.*\) nsl\(.*\)"/libswanted="\1\2"/g' \
 		-i ./Configure ||
@@ -50,7 +49,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	BUILD_ZLIB=0
 	BUILD_BZIP2=0
 	BZIP2_LIB=/usr/lib
@@ -89,12 +87,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	if [ -n "$(find $pkgdir/usr/local -type f)" ]; then
 		error "files found under /usr/local"
