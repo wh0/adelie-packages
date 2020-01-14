@@ -14,8 +14,8 @@ depends="iproute2"
 depends_dev=""
 makedepends="$depends_dev linux-headers python3 sqlite-dev openssl-dev curl-dev
 	gmp-dev libcap-dev"
-install="$pkgname.pre-install"
 subpackages="$pkgname-doc $pkgname-dbg $pkgname-openrc"
+install="$pkgname.pre-install"
 source="https://download.strongswan.org/$pkgname-$pkgver.tar.bz2
 	0205-ike-Adhere-to-IKE_SA-limit-when-checking-out-by-conf.patch
 	1001-charon-add-optional-source-and-remote-overrides-for-.patch
@@ -31,8 +31,6 @@ source="https://download.strongswan.org/$pkgname-$pkgver.tar.bz2
 #     - CVE-2018-17540
 
 build() {
-	cd "$builddir"
-
 	# notes about configuration:
 	# - try to keep options in ./configure --help order
 	# - apk depends on openssl, so we use that
@@ -86,12 +84,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	env TESTS_SUITES_EXCLUDE=printf make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	install -m755 -D "$srcdir/$pkgname.initd" "$pkgdir/etc/init.d/$pkgname"
 	install -m755 -D "$srcdir/charon.initd" "$pkgdir/etc/init.d/charon"
