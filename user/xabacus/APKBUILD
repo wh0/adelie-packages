@@ -1,7 +1,7 @@
 # Contributor: Horst Burkhardt <horst@adelielinux.org>
 # Maintainer: Horst Burkhardt <horst@adelielinux.org>
 pkgname=xabacus
-pkgver=8.2.1
+pkgver=8.2.4
 pkgrel=0
 pkgdesc="Simple X11 abacus widget"
 url="http://www.sillycycle.com/abacus.html"
@@ -11,18 +11,16 @@ license="MIT"
 depends=""
 makedepends="libx11-dev libxpm-dev libxt-dev libxml2-dev"
 subpackages="$pkgname-doc"
-# Refuses cURL user agents: 406 Not Acceptable
-#source="http://www.sillycycle.com/abacus/$pkgname-$pkgver.tar.xz"
-source="https://distfiles.adelielinux.org/source/$pkgname-$pkgver.tar.bz2"
+source="$pkgname-$pkgver.tar.bz2::http://www.sillycycle.com/abacus/$pkgname-$pkgver.tar.xz"
 
 build() {
-	./configure --prefix=/usr
+	./configure \
+		--prefix=/usr
 	make
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
-	make DESTDIR="$pkgdir" install-png install-xpm
+	make DESTDIR="$pkgdir" install install-png install-xpm
 }
 
-sha512sums="06f26af541bb7b9a17acce7b56c7edd28aac50ef4c63a1cc73ae8269842d95618cd99eeafb62f045ec4ad543a3ecad529473e138c0933c4674a91027fa32e548  xabacus-8.2.1.tar.bz2"
+sha512sums="6a65e36c678cbb39d95932da265d40c61afb21eccc87264e07e80fb98b75c4e4a4777ee2bce458eb2e811b720656732e7c780e61e436287f91df83015c7e58c0  xabacus-8.2.4.tar.bz2"
