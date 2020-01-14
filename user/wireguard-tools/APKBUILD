@@ -12,15 +12,12 @@ depends="bash iproute2"
 makedepends="libmnl-dev"
 subpackages="$pkgname-bash-completion:bashcomp:noarch $pkgname-doc"
 source="https://git.zx2c4.com/$pkgname/snapshot/$pkgname-$pkgver.tar.xz"
-builddir="$srcdir/$pkgname-$pkgver"
 
 build() {
-	cd "$builddir"
 	make RUNSTATEDIR=/run -C src
 }
 
 package() {
-	cd "$builddir"
 	make WITH_BASHCOMPLETION=yes WITH_WGQUICK=yes DESTDIR="$pkgdir" -C src install
 }
 

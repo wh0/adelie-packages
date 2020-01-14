@@ -10,11 +10,12 @@ url="https://chrony.tuxfamily.org"
 pkgusers="$pkgname"
 pkggroups="$pkgname"
 arch="all"
+options="!check"  # Test suite no longer functions after 2020-01-01.
 license="GPL-2.0-only"
-install="$pkgname.pre-install $pkgname.pre-upgrade"
 depends=""
-makedepends="asciidoctor libcap-dev libedit-dev texinfo"
 checkdepends="bash"
+makedepends="asciidoctor libcap-dev libedit-dev texinfo"
+install="$pkgname.pre-install $pkgname.pre-upgrade"
 subpackages="$pkgname-doc $pkgname-openrc"
 source="https://download.tuxfamily.org/$pkgname/$pkgname-$pkgver.tar.gz
 	fix-tests.patch
@@ -41,7 +42,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	CPPFLAGS="$CPPFLAGS -I./pps-tools/" ./configure \
 		--prefix=/usr \
 		--infodir=/usr/share/info \
@@ -55,12 +55,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 
 	mkdir -p "$pkgdir"/etc/logrotate.d
