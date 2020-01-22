@@ -17,7 +17,7 @@ checkdepends="cpputest"
 makedepends="$depends_dev asciidoctor"
 subpackages="$pkgname-dev $pkgname-spell:_plugin $pkgname-lua:_plugin
 	$pkgname-perl:_plugin $pkgname-python:_plugin $pkgname-ruby:_plugin
-	$pkgname-tcl:_plugin $pkgname-guile:_plugin $pkgname-doc $pkgname-lang"
+	$pkgname-tcl:_plugin $pkgname-guile:_plugin $pkgname-doc"
 source="https://www.weechat.org/files/src/$pkgname-$pkgver.tar.gz"
 
 # secfixes:
@@ -31,6 +31,7 @@ build() {
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DENABLE_JAVASCRIPT=OFF \
 		-DENABLE_MAN=ON \
+		-DENABLE_NLS=OFF \
 		-DENABLE_PHP=OFF \
 		-Bbuild .
 	make -C build
