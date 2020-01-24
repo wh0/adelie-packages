@@ -2,7 +2,6 @@
 # Contribtor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=lua-expat
-_name=expat
 pkgver=1.3.3
 pkgrel=0
 pkgdesc="SAX XML parser based on the Expat library"
@@ -11,7 +10,9 @@ arch="all"
 license="MIT"
 depends="lua5.3"
 makedepends="lua5.3-dev expat-dev"
-source="$pkgname-$pkgver.tar.gz::https://github.com/tomasguisasola/luaexpat/archive/v1.3.3.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://github.com/tomasguisasola/luaexpat/archive/v1.3.3.tar.gz
+	32bit.patch
+	"
 builddir="$srcdir/luaexpat-$pkgver"
 
 build() {
@@ -29,4 +30,5 @@ package() {
 		LUA_V=5.3 DESTDIR="$pkgdir" install
 }
 
-sha512sums="aa3f730c64cae3791fc1125302178ec2398d2380e8ec0e65ca4b29f532f181f149baaf555bf687e502b28726d3fd0baafd4f73cf26f04f625d18bbaddb043d63  lua-expat-1.3.3.tar.gz"
+sha512sums="aa3f730c64cae3791fc1125302178ec2398d2380e8ec0e65ca4b29f532f181f149baaf555bf687e502b28726d3fd0baafd4f73cf26f04f625d18bbaddb043d63  lua-expat-1.3.3.tar.gz
+ac5b05991dfe36bcc0c9ff7570110dbb1face387c0b65e4735b99cedaff5e29311a919b5e8ce6dae2ac674eadd2fa0bea6ec547754071d325dcce6460eeef36e  32bit.patch"
