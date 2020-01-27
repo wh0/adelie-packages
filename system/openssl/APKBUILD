@@ -97,6 +97,13 @@ check() {
 package() {
 	make DESTDIR="$pkgdir" install
 	rm "$pkgdir"/usr/bin/c_rehash
+
+	for _manfile in "$pkgdir"/usr/share/man/man1/*; do
+		case _manfile in
+		openssl*) ;;
+		*) mv $_manfile "$pkgdir"/usr/share/man/man1/openssl-$(basename $_manfile)
+		esac
+	done
 }
 
 libcrypto() {
