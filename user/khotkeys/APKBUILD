@@ -1,21 +1,18 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=khotkeys
-pkgver=5.12.9
+pkgver=5.17.90
 pkgrel=0
 pkgdesc="Hot key mapping for KDE Plasma 5"
 url="https://www.KDE.org/"
 arch="all"
 license="LGPL-2.0+"
 depends=""
-makedepends="cmake extra-cmake-modules qt5-qtbase-dev kcmutils-dev
+makedepends="cmake extra-cmake-modules qt5-qtbase-dev kcmutils-dev libx11-dev
 	kdbusaddons-dev kdelibs4support-dev kglobalaccel-dev ki18n-dev kio-dev
-	kxmlgui-dev libice-dev libx11-dev plasma-framework-dev
-	plasma-workspace-dev"
+	kxmlgui-dev libice-dev libkworkspace-dev plasma-framework-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/plasma/$pkgver/khotkeys-$pkgver.tar.xz
-	cmake-fixes.patch
-	"
+source="https://download.kde.org/unstable/plasma/$pkgver/khotkeys-$pkgver.tar.xz"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -40,5 +37,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="c2d047b0d7a461f5a1bfa3bdea7e93c40238251e6c1a3edec710f044de02c2f69287a8f2d6cf6f166d448e306d8f7be9199a710ab0e5d1c3d1e2af8a0c234398  khotkeys-5.12.9.tar.xz
-1c2558d8b142bc1de236e35b8f55a825f55d4c38c2b5cb2fbf02dcae1128325f45b15246f9c9d874d1afd2a4483df8501877121c6052b6d067892c5fbeca1dc5  cmake-fixes.patch"
+sha512sums="2a31751706a68c3481291a7e925225d6310fdc2838cc841ce31f0f15a2f38d52f91d49489aec2e3796a87ba27036959080bb9d099e12590c7266e72730404558  khotkeys-5.17.90.tar.xz"

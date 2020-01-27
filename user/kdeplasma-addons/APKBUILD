@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=kdeplasma-addons
-pkgver=5.12.9
+pkgver=5.17.90
 pkgrel=0
 pkgdesc="Extra applets and toys for KDE Plasma"
 url="https://www.kde.org/"
@@ -11,12 +11,10 @@ depends="qt5-qtquickcontrols qt5-qtquickcontrols2"
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtdeclarative-dev
 	qt5-qtx11extras-dev kactivities-dev kconfig-dev kconfigwidgets-dev
 	kcmutils-dev kcoreaddons-dev kdoctools-dev ki18n-dev knewstuff-dev
-	kross-dev krunner-dev kservice-dev kunitconversion-dev
-	kdelibs4support-dev plasma-framework-dev plasma-workspace-dev"
+	kross-dev krunner-dev kservice-dev kunitconversion-dev kholidays-dev
+	plasma-framework-dev plasma-workspace-dev"
 subpackages="$pkgname-lang"
-source="https://download.kde.org/stable/plasma/$pkgver/kdeplasma-addons-$pkgver.tar.xz
-	headers.patch
-	"
+source="https://download.kde.org/unstable/plasma/$pkgver/kdeplasma-addons-$pkgver.tar.xz"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -43,5 +41,4 @@ package() {
 	make -C build DESTDIR="$pkgdir" install
 }
 
-sha512sums="82293bb79e88c998b9b052142e2a00de5bdf155c690b61fccca70d9c0c893e123a2b047ed8064a3473877763a72bc9408bfc7df17b3797e99f60e99f1a546756  kdeplasma-addons-5.12.9.tar.xz
-3419d34fa752bf64433eadba37b223aae28272642f49cb97ae8df0b094be7cfb255c1383b467913285e96946fe7376dc8dec50cc7ff8da9465614faf7c2b0050  headers.patch"
+sha512sums="1254682f9a1d5b2e42aa19a9ba1eefcfa09a857180cb1c3a45693918ad44a125f40e7d114d1f96067678273892044ea1b3ae1099ff39a6e92ee1fd6834faefec  kdeplasma-addons-5.17.90.tar.xz"

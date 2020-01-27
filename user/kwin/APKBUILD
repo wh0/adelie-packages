@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=kwin
-pkgver=5.12.9
+pkgver=5.17.90
 pkgrel=0
 pkgdesc="Modern, stylish window manager (requires OpenGL)"
 url="https://www.kde.org/"
@@ -17,14 +17,14 @@ makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev python3
 	libdrm-dev libinput-dev libx11-dev libxi-dev libxkbcommon-dev mesa-dev
 	wayland-dev xcb-util-cursor-dev xcb-util-image-dev xcb-util-wm-dev
 
-	breeze-dev kactivities-dev kcompletion-dev kconfigwidgets-dev
-	kcmutils-dev kcrash-dev kdeclarative-dev kdecoration-dev
+	breeze breeze-dev kactivities-dev kcompletion-dev kconfigwidgets-dev
+	kcmutils-dev kcrash-dev kdeclarative-dev kdecoration-dev kirigami2-dev
 	kglobalaccel-dev ki18n-dev kiconthemes-dev kidletime-dev kinit-dev
 	kio-dev knewstuff-dev knotifications-dev kpackage-dev kscreenlocker-dev
 	kservice-dev ktextwidgets-dev kwayland-dev kwidgetsaddons-dev
-	kxmlgui-dev plasma-framework-dev"
+	kxmlgui-dev plasma-framework-dev qt5-qtvirtualkeyboard-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/plasma/$pkgver/kwin-$pkgver.tar.xz"
+source="https://download.kde.org/unstable/plasma/$pkgver/kwin-$pkgver.tar.xz"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -37,6 +37,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_TESTING=OFF \
 		${CMAKE_CROSSOPTS} .
 	make
 }
@@ -49,4 +50,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5c0df1234c118bed3dc70fbbf72dbcab4afae54857310da781d43f8967902369d5516f1710ac19f545b04a449e10dd9d91de803110f764094abc823614f78191  kwin-5.12.9.tar.xz"
+sha512sums="f7a1fa4cc1dfd333d7de26ad5aa76c01358111980cd5d818b1eae1609c82de45c2ea682936db79083b1000a1384f01559a86c3822ecb039a61798f81d7b03a63  kwin-5.17.90.tar.xz"
