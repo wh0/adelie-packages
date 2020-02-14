@@ -5,7 +5,7 @@
 # Proxy-For: solar
 pkgname=perl
 pkgver=5.26.3
-pkgrel=0
+pkgrel=1
 pkgdesc="Larry Wall's Practical Extraction and Report Language"
 url="https://www.perl.org/"
 arch="all"
@@ -96,6 +96,7 @@ package() {
 		error "files found under /usr/local"
 	fi
 	find "$pkgdir" -name '.*' -delete
+	rm "$pkgdir"/usr/bin/xsubpp
 }
 
 dev() {
@@ -106,7 +107,6 @@ dev() {
 	mv "$pkgdir"/usr/bin/h2xs \
 		"$pkgdir"/usr/bin/perlivp \
 		"$pkgdir"/usr/bin/enc2xs \
-		"$pkgdir"/usr/bin/xsubpp \
 		"$subpkgdir"/usr/bin/
 
 	default_dev
