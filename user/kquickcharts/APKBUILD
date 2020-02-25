@@ -1,0 +1,42 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kquickcharts
+pkgver=5.67.0
+pkgrel=0
+pkgdesc="A QtQuick plugin providing high-performance charts"
+url="https://www.kde.org/"
+arch="all"
+options="!check"  # Requires X11
+license="LGPL-2.1+"
+depends=""
+depends_dev="qt5-qtbase-dev"
+makedepends="$depends_dev qt5-qtdeclarative-dev qt5-qtquickcontrols2-dev cmake
+	extra-cmake-modules"
+subpackages="$pkgname-dev"
+source="https://download.kde.org/stable/frameworks/5.67/kquickcharts-$pkgver.tar.xz"
+
+build() {
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		${CMAKE_CROSSOPTS} \
+		.
+	make
+}
+
+check() {
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="f014f9a1ced9e1a45726c1e82f365433e62c9b4c0db5cd157b4b980c45b2477e067d9d2bb67f8a4bf608663f2f4a6754a6150c5424b47bf035c000a6dd0ae37c  kquickcharts-5.67.0.tar.xz"
