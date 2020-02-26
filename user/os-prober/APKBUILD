@@ -35,8 +35,9 @@ package() {
 			install -Dm755 $file "$pkgdir/usr/lib/$probes"
 		done
 		if [ -e "$probes/${PROBE_ARCH}" ]; then
-			install -Dm755 $probes/${PROBE_ARCH}/* \
-				"$pkgdir/usr/lib/$probes"
+			mkdir -p "$pkgdir/usr/lib/$probes/${PROBE_ARCH}"
+			cp -a $probes/${PROBE_ARCH}/* \
+				"$pkgdir/usr/lib/$probes/${PROBE_ARCH}"
 		fi
 	done
 	mkdir -p "$pkgdir"/usr/lib/os-prober "$pkgdir"/usr/bin
