@@ -1,0 +1,44 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=networkmanager-qt
+pkgver=5.67.0
+pkgrel=0
+pkgdesc="Qt framework for NetworkManager"
+url="https://www.kde.org/"
+arch="all"
+options="!check"  # Requires the system to have NM running.
+license="LGPL-2.1-only OR LGPL-3.0-only"
+depends=""
+makedepends="cmake extra-cmake-modules networkmanager-dev qt5-qtbase-dev
+	doxygen qt5-qttools-dev"
+subpackages="$pkgname-dev $pkgname-doc"
+# We don't want to pull NM into plasma-meta, so we do this as a workaround.
+install_if="plasma-desktop networkmanager"
+source="https://download.kde.org/stable/frameworks/${pkgver%.*}/networkmanager-qt-$pkgver.tar.xz"
+
+build() {
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
+		${CMAKE_CROSSOPTS} \
+		.
+	make
+}
+
+check() {
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="fd1f0322f83b9252e168c32acc475eb732564fe1b88368ec18afef736089920bb5bd6b24a669703a61cedff73caca7e2a25fb3087d3d73abbc2dd52bcdf024e6  networkmanager-qt-5.67.0.tar.xz"
