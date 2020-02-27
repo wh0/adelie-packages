@@ -11,7 +11,7 @@ license="GPL-2.0+ AND LGPL-2.1-only"
 # lvm2 will dlopen libs so we need to add explicit depend
 depends="lvm2-libs=$pkgver-r$pkgrel util-linux"
 depends_dev="linux-headers"
-makedepends_build="coreutils libaio-dev"
+makedepends_build="bash coreutils libaio-dev"
 makedepends_host="$depends_dev util-linux-dev"
 makedepends="$makedepends_build $makedepends_host"
 replaces="device-mapper $pkgname-dmeventd"
@@ -59,7 +59,7 @@ build () {
 		--with-thin-dump=/sbin/thin_dump \
 		--with-thin-repair=/sbin/thin_repair \
 		--with-dmeventd-path=/sbin/dmeventd
-	make
+	make SHELL=/bin/bash
 }
 
 package() {
