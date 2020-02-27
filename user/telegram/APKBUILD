@@ -1,20 +1,20 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=telegram
-pkgver=1.9.6
+pkgver=1.9.19
 pkgrel=0
 pkgdesc="Telegram messaging app"
 url="https://telegram.org/"
 arch="all"
 options="!check"  # No test suite.
 license="GPL-3.0-only WITH OpenSSL-exception"
-depends=""
-makedepends="cmake enchant-dev ffmpeg-dev lz4-dev minizip-dev openal-soft-dev openssl-dev opus-dev pulseaudio-dev python3 qt5-qtbase-dev range-v3 xxhash-dev xz-dev zlib-dev"
+depends="qt5-qtimageformats"
+makedepends="cmake enchant-dev ffmpeg-dev hunspell-dev libdbusmenu-qt-dev
+	lz4-dev minizip-dev openal-soft-dev openssl-dev opus-dev pulseaudio-dev
+	python3 qt5-qtbase-dev range-v3 xxhash-dev xz-dev zlib-dev"
 subpackages=""
-source="https://github.com/telegramdesktop/tdesktop/releases/download/v1.9.6/tdesktop-$pkgver-full.tar.gz
+source="https://github.com/telegramdesktop/tdesktop/releases/download/v$pkgver/tdesktop-$pkgver-full.tar.gz
 	endian.patch
-	headers.patch
-	ppc.patch
 	"
 builddir="$srcdir/tdesktop-$pkgver-full"
 
@@ -35,7 +35,10 @@ build() {
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DDESKTOP_APP_DISABLE_CRASH_REPORTS=ON \
 		-DDESKTOP_APP_USE_GLIBC_WRAPS=OFF \
+		-DDESKTOP_APP_USE_PACKAGED_EXPECTED=OFF \
+		-DDESKTOP_APP_USE_PACKAGED_GSL=OFF \
 		-DDESKTOP_APP_USE_PACKAGED_RLOTTIE=OFF \
+		-DDESKTOP_APP_USE_PACKAGED_VARIANT=OFF \
 		-DTDESKTOP_API_ID="${TELEGRAM_API_ID}" \
 		-DTDESKTOP_API_HASH="${TELEGRAM_API_HASH}" \
 		-DTDESKTOP_DISABLE_GTK_INTEGRATION=ON \
@@ -48,16 +51,13 @@ build() {
 }
 
 package() {
-	install -D -m755 "$builddir"/bin/Telegram "$pkgdir"/usr/bin/telegram-desktop
+	install -D -m755 "$builddir"/bin/telegram-desktop "$pkgdir"/usr/bin/telegram-desktop
 	install -D -m644 "$builddir"/lib/xdg/telegramdesktop.desktop "$pkgdir"/usr/share/applications/telegramdesktop.desktop
-	install -D -m644 "$builddir"/lib/xdg/tg.protocol "$pkgdir"/usr/share/kservices5/tg.protocol
 	for _icon in 16 32 48 64 128 256 512; do
 		install -D -m644 "$builddir"/Telegram/Resources/art/icon$_icon.png \
 			"$pkgdir"/usr/share/icons/hicolor/${_icon}x${_icon}/apps/telegram.png
 	done
 }
 
-sha512sums="12446b8c467226b7ebfb96d3e8cdc77fbaeb9de6065e43e2de727564735f3047f2810d20bb12649eaffb41c09d2295a7918d041058ab1f96ba3dcdcf019d857e  tdesktop-1.9.6-full.tar.gz
-f39b541c915830adf359d864e197f773822f9925817664a596b595ef31b0c2d0d7f073284c45fb1236b61565e2d7959e030783b7a8350399513ff13f9c27aa2a  endian.patch
-9b9a9b623edcce37339e52e3e306a7106b6289749fca1b2dc7450c299da1a6f8d3f3f12b4973ecfbf3797f75ba88cf7f644adee896b053a683df4e4754d5d057  headers.patch
-685142055710f5a499d1f7c72a57c9c979dedce91c078204a6880080473db989e690d1bd1cce916e0a2cebb285741570665b4940ca7a5a36eecdd54eb39e8003  ppc.patch"
+sha512sums="29070c6e1d813943d5062dc1703f383a18323b5698fbc4e6f2c89b33366da9da5d1ec84dc29950288e7e7d112024de2924244ec9c800d59d4b210e6288c7291d  tdesktop-1.9.19-full.tar.gz
+c478bd59187493d60172d805ca19e9e09fa2c81b87d5dbbd5f3cd9aae0f207b463d127e06f2053f7b7b6ac00b3191d59e36ec6c5453a1da4d6535d1caad27242  endian.patch"
