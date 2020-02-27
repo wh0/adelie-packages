@@ -1,0 +1,22 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=breeze-grub
+pkgver=5.18.1
+pkgrel=0
+pkgdesc="KDE Breeze theme for GRUB boot screen"
+url="https://www.kde.org/"
+arch="noarch"
+options="!check"  # Theme files, no code.
+license="GPL-3.0+"
+depends="grub"
+makedepends=""
+subpackages=""
+install_if="grub breeze"
+source="https://download.kde.org/stable/plasma/$pkgver/breeze-grub-$pkgver.tar.xz"
+
+package() {
+	mkdir -p "$pkgdir"/usr/share/grub/themes
+	cp -r breeze "$pkgdir"/usr/share/grub/themes/
+}
+
+sha512sums="af034a3f34354fdb5ea485df8826d2987f25a55f8f5585fe324e385d0ed6bd345ffdca08c169293be61c1655b267b78ccd6b2980dd356c7421b646eb2ad0c908  breeze-grub-5.18.1.tar.xz"
