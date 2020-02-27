@@ -1,0 +1,42 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=modemmanager-qt
+pkgver=5.67.0
+pkgrel=0
+pkgdesc="Qt framework for ModemManager"
+url="https://www.kde.org/"
+arch="all"
+options="!check"  # Requires MM running.
+license="LGPL-2.1-only OR LGPL-3.0-only"
+depends=""
+makedepends="cmake extra-cmake-modules modemmanager-dev qt5-qtbase-dev
+	doxygen qt5-qttools-dev"
+subpackages="$pkgname-dev $pkgname-doc"
+source="https://download.kde.org/stable/frameworks/5.67/modemmanager-qt-$pkgver.tar.xz"
+
+build() {
+	if [ "$CBUILD" != "$CHOST" ]; then
+		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
+	fi
+	cmake \
+		-DCMAKE_INSTALL_PREFIX=/usr \
+		-DCMAKE_INSTALL_LIBDIR=lib \
+		-DBUILD_SHARED_LIBS=True \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
+		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
+		${CMAKE_CROSSOPTS} \
+		.
+	make
+}
+
+check() {
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="8882f4fc2dd22529336db0480e77c352ec3c915c018de3ced7a8c299cd098f4b7981ca015b74ed8d14088c2665d3e59bf9e40b7eb777b3f8e102286c8d04093d  modemmanager-qt-5.67.0.tar.xz"
