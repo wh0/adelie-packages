@@ -3,8 +3,8 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=zsh
-pkgver=5.7.1
-pkgrel=3
+pkgver=5.8
+pkgrel=0
 pkgdesc="A very advanced and programmable command interpreter (shell)"
 url="https://www.zsh.org/"
 arch="all"
@@ -25,6 +25,8 @@ subpackages="$pkgname-doc
 [ "$CBUILD" != "$CHOST" ] || subpackages="$subpackages $pkgname-zftp"
 
 # secfixes:
+#   5.8-r0:
+#     - CVE-2019-20044
 #   5.6.2-r0:
 #     - CVE-2018-0502
 #     - CVE-2018-13259
@@ -44,7 +46,6 @@ _comps="android-tools:Unix/_adb
 	graphicsmagick:Unix/_graphicsmagick
 	imagemagick:Unix/_imagemagick
 	lynx:Unix/_lynx
-	mercurial:Unix/_hg
 	rsync:Unix/_rsync
 	subversion:Unix/_subversion
 	tmux:Unix/_tmux
@@ -178,7 +179,7 @@ _submv() {
 	mv "$pkgdir"/$path "$subpkgdir"/${path%/*}/
 }
 
-sha512sums="a6aa88e1955a80229a4784a128866e325f79a8b5f73c922ab480048411036f1835cbb31daa30ab38bd16ab2a50040eda8f4f1f64704b21b6acc3051b1dbf18d0  zsh-5.7.1.tar.xz
+sha512sums="96198ecef498b7d7945fecebbe6bf14065fa8c5d81a7662164579eba8206b79575812d292adea1864bc7487ac0818ba900e25f9ab3802449340de80417c2c533  zsh-5.8.tar.xz
 d820fcf65bb3c52f23e968110b5df1188fc0b64079312f64d22ffe35de3b4f3055d4d629b3b0f97a1bfaddf62dbc80676af31c3a1a79645632082abfc854cf97  skel
 63167188e22bf8933eb420a5ba068ab897531b90c8d8b8ec892f26a9180267a971013046a72b810d5b9d3add427cf650df608b0e008cd0789681ed1371b172c3  zprofile
 1675e016f97333cad89b587f4292d81b6bc10e27b75482e3e0c3808539c95bd49b907b6579fb98d817f77f2f2384c0df5afa3e2b6f43b6ae9b466925cd9ccffc  zshrc"
