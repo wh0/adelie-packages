@@ -9,12 +9,10 @@ arch="all"
 license="GPL-2.0+"
 depends=""
 makedepends="lzo-dev"
-install=""
 subpackages="$pkgname-doc"
 source="http://www.lzop.org/download/lzop-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +24,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

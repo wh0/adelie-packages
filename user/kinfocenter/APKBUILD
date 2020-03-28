@@ -1,10 +1,10 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=kinfocenter
-pkgver=5.12.8
+pkgver=5.18.3
 pkgrel=0
 pkgdesc="Information about the running computer"
-url="https://www.kde.org/applications/system/kinfocenter/"
+url="https://userbase.kde.org/KInfoCenter"
 arch="all"
 license="GPL-2.0-only"
 depends=""
@@ -12,7 +12,7 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev kcompletion-dev ki18n-dev
 	kconfig-dev kconfigwidgets-dev kcoreaddons-dev kdbusaddons-dev kio-dev
 	kdoctools-dev kiconthemes-dev kcmutils-dev kdelibs4support-dev glu-dev
 	kservice-dev solid-dev kwidgetsaddons-dev kxmlgui-dev kdeclarative-dev
-	kpackage-dev libraw1394-dev pciutils-dev kwayland-dev"
+	kpackage-dev libraw1394-dev pciutils-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/kinfocenter-$pkgver.tar.xz"
 
@@ -27,7 +27,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -39,4 +39,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="3c473afa486b80a679d6f78c8000b115b65465b7fc5a6c95af35899f6cb50971422203fc28149b534ad6107e1a78b646b96e60fa5be0182fa5cd0b92a2c6da71  kinfocenter-5.12.8.tar.xz"
+sha512sums="e91dc288079dad21191591f14295c8f16c625fa34461690562d8354e82c98824d8d3dbc4c0665a861d9133dc5aa76391cba148dcde4780ead90f02f01f39bace  kinfocenter-5.18.3.tar.xz"

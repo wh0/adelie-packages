@@ -13,15 +13,14 @@ arch="noarch"
 license="MIT"
 depends="perl-class-xsaccessor perl-dir-manifest perl-exception-class
 	perl-list-moreutils"
-makedepends="perl-dev perl-module-build"
 checkdepends="perl-test-differences perl-path-tiny"
+makedepends="perl-dev perl-module-build"
 subpackages="$pkgname-doc"
 source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	perl Build.PL installdirs=vendor
-	export CFLAGS=`perl -MConfig -E 'say $Config{ccflags}'`
 	./Build
 }
 

@@ -14,7 +14,6 @@ subpackages="$pkgname-doc"
 source="https://www.x.org/releases/individual/app/xload-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	CFLAGS="$CFLAGS -DRLOADSTUB" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

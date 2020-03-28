@@ -1,12 +1,12 @@
 # Contributor: Luis Ressel <aranea@aixah.de>
-# Maintainer: Luis Ressel <aranea@aixah.de>
+# Maintainer: 
 pkgname=cmus
 pkgver=2.8.0
 pkgrel=1
 pkgdesc="An ncurses based music player with plugin support for many formats"
 url="https://cmus.github.io/"
 arch="all"
-options="!check" # no test suite
+options="!check"  # No test suite.
 license="GPL-2.0+"
 depends=""
 makedepends="alsa-lib-dev faad2-dev ffmpeg-dev flac-dev libao-dev libcddb-dev
@@ -14,10 +14,10 @@ makedepends="alsa-lib-dev faad2-dev ffmpeg-dev flac-dev libao-dev libcddb-dev
 	opusfile-dev pulseaudio-dev wavpack-dev"
 subpackages="$pkgname-doc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/$pkgname/$pkgname/archive/v$pkgver.tar.gz
-	ppc-libatomic.patch"
+	ppc-libatomic.patch
+	"
 
 build() {
-	cd "$builddir"
 	./configure prefix=/usr \
 		CONFIG_AAC=y \
 		CONFIG_ALSA=y \
@@ -57,7 +57,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" PREFIX=/usr install
 }
 

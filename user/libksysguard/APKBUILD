@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=libksysguard
-pkgver=5.12.8
+pkgver=5.18.3
 pkgrel=0
 pkgdesc="KDE system monitor library"
 url="https://www.kde.org/"
@@ -13,7 +13,8 @@ depends_dev="qt5-qtbase-dev kconfig-dev"
 makedepends="$depends_dev cmake extra-cmake-modules python3 libx11-dev zlib-dev
 	qt5-qtscript-dev ki18n-dev kauth-dev kcompletion-dev kconfigwidgets-dev
 	kcoreaddons-dev kiconthemes-dev plasma-framework-dev kservice-dev
-	kwindowsystem-dev kwidgetsaddons-dev"
+	kwindowsystem-dev kwidgetsaddons-dev qt5-qtwebchannel-dev kio-dev
+	kglobalaccel-dev"
 subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/libksysguard-$pkgver.tar.xz"
 
@@ -28,7 +29,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -40,4 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="9913b5491ad8305efa20e933db3a108da93b83323cde33cdef24f3b40beadb166de99cbd5cbde033d82de913c5a66b493860f9d14351a7b20c401bd1a5648039  libksysguard-5.12.8.tar.xz"
+sha512sums="7e7e4971008407d763f58260fb06d91eff58aad4380358bda61572b5d8e55bbddcff5155bd1f40f7f8463874013957f7aa7f3a17dcfe2b47f911302218226cd5  libksysguard-5.18.3.tar.xz"

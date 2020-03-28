@@ -8,7 +8,7 @@ url="http://www.mega-nerd.com/libsndfile"
 arch="all"
 license="LGPL-2.1-only OR LGPL-3.0-only"
 subpackages="$pkgname-dev $pkgname-doc"
-depends=
+depends=""
 depends_dev="flac-dev libogg-dev libvorbis-dev"
 makedepends="$depends_dev alsa-lib-dev linux-headers"
 source="http://www.mega-nerd.com/$pkgname/files/$pkgname-$pkgver.tar.gz
@@ -32,7 +32,6 @@ source="http://www.mega-nerd.com/$pkgname/files/$pkgname-$pkgver.tar.gz
 #   - CVE-2017-8365
 
 build() {
-	cd "$builddir"
 	ac_cv_sys_largefile_CFLAGS="-D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64" \
 	./configure \
 		--build=$CBUILD \
@@ -44,12 +43,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

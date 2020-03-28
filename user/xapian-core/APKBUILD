@@ -1,7 +1,7 @@
 # Contributor: Francesco Colista <fcolista@alpinelinux.org>
 # Maintainer: 
 pkgname=xapian-core
-pkgver=1.4.12
+pkgver=1.4.14
 pkgrel=0
 pkgdesc="Open source search engine library"
 url="https://xapian.org/"
@@ -13,12 +13,8 @@ depends_dev="zlib-dev util-linux-dev"
 makedepends="$depends_dev libtool"
 subpackages="$pkgname-dev $pkgname-doc libxapian"
 source="http://oligarchy.co.uk/xapian/$pkgver/$pkgname-$pkgver.tar.xz
-	timeval-t.patch"
-
-case "$CARCH" in
-armhf) options="!check" ;; # FIXME
-s390x) options="!check" ;; # FIXME
-esac
+	timeval-t.patch
+	"
 
 # secfixes:
 #   1.4.6-r0:
@@ -46,10 +42,9 @@ package() {
 libxapian() {
 	pkgdesc="Xapian search engine library"
 
-	cd "$builddir"
 	install -d "$subpkgdir"/usr/lib
 	mv "$pkgdir"/usr/lib/$subpkgname* "$subpkgdir"/usr/lib
 }
 
-sha512sums="230b39e012366267cf5ea09d01d3b463818c0d05861b8c8643bc6fc238be21bd3f4862adeba864b4af2962b1c0748b3d380dfe845da467f5164b0d938288c430  xapian-core-1.4.12.tar.xz
+sha512sums="c08c9abe87e08491566b7cfa8cda9e2a80e4959a647428b6d82bce7af1c967b4cb463607ffb8976372a980c163923ced36117a66e0b5a1f35659393def3d371b  xapian-core-1.4.14.tar.xz
 639c0ecd75be0627d334628b5adf581a7da92c4f86dfb86a92669368ff8a874d4bf4e344b8f3b1276d22d126d2bc44c8ab727e39e1c29c0358fe7bbc8aa8050d  timeval-t.patch"

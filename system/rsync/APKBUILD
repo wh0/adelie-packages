@@ -1,13 +1,15 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=rsync
 pkgver=3.1.3
-pkgrel=0
-pkgdesc="A file transfer program to keep remote files in sync"
+pkgrel=2
+pkgdesc="File transfer program to keep remote files in sync"
 url="https://rsync.samba.org/"
 arch="all"
 license="GPL-3.0+"
-makedepends="perl acl-dev attr-dev popt-dev"
+depends=""
+checkdepends="fakeroot"
+makedepends="perl acl-dev attr-dev popt-dev zlib-dev"
 subpackages="$pkgname-doc $pkgname-openrc rrsync::noarch"
 source="https://download.samba.org/pub/$pkgname/$pkgname-$pkgver.tar.gz
 	rsyncd.initd
@@ -15,6 +17,13 @@ source="https://download.samba.org/pub/$pkgname/$pkgname-$pkgver.tar.gz
 	rsyncd.conf
 	rsyncd.logrotate
 	"
+
+# secfixes:
+#   3.1.3-r2:
+#     - CVE-2016-9840
+#     - CVE-2016-9841
+#     - CVE-2016-9842
+#     - CVE-2016-9843
 
 build() {
 	# Force IPv6 enabled, upstream bug https://bugzilla.samba.org/show_bug.cgi?id=10715
@@ -27,7 +36,8 @@ build() {
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
 		--enable-acl-support \
-		--enable-xattr-support
+		--enable-xattr-support \
+		--with-included-zlib=no
 	make
 }
 

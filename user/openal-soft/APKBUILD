@@ -6,6 +6,7 @@ pkgrel=0
 pkgdesc="Software implementation of OpenAL API"
 url="https://kcat.strangesoft.net/openal.html"
 arch="all"
+options="!check"  # No test suite.
 license="LGPL-2.0+"
 depends=""
 depends_dev="alsa-lib-dev"
@@ -13,14 +14,8 @@ makedepends="$depends_dev cmake linux-headers pulseaudio-dev"
 subpackages="$pkgname-dev"
 source="https://kcat.strangesoft.net/openal-releases/${pkgname}-${pkgver}.tar.bz2"
 
-prepare() {
-	default_prepare
-	mkdir -p "$builddir"/build
-}
-
 build() {
 	local _cpuext_neon=""
-	cd "$builddir"/build
 	case "$CARCH" in
 		armhf) _cpuext_neon="-DALSOFT_CPUEXT_NEON=OFF" ;;
 	esac
@@ -28,18 +23,12 @@ build() {
 		-DCMAKE_INSTALL_PREFIX="/usr" \
 		-DCMAKE_INSTALL_LIBDIR="lib" \
 		$_cpuext_neon \
-		"$builddir"
-	make
-}
-
-check() {
-	cd "$builddir"/build
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+		-Bbuild
+	make -C build
 }
 
 package() {
-	cd "$builddir"/build
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" -C build install
 }
 
 sha512sums="356a3f12bbe284bfac71f4f2a9f83d084083a832012222e73743042ac27812cf051c12b0ddcf53c010ff77e44ae2e9033cea9b9324d316a22a59a154307a64a4  openal-soft-1.19.1.tar.bz2"

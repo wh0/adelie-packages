@@ -16,7 +16,6 @@ source="https://www.freedesktop.org/software/accountsservice/accountsservice-$pk
 	"
 
 build() {
-	cd "$builddir"
 	CPPFLAGS="-D_PATH_WTMPX=\\\"/run/utmps/wtmp\\\"" meson \
 		--prefix=/usr \
 		--sysconfdir=/etc \
@@ -36,12 +35,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	ninja -C output test
 }
 
 package() {
-	cd "$builddir"
 	DESTDIR="$pkgdir" ninja -C output install
 }
 

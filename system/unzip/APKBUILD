@@ -19,8 +19,6 @@ source="$pkgname-$pkgver.tgz::https://distfiles.adelielinux.org/source/$pkgname$
 builddir="$srcdir/$pkgname$_pkgver"
 
 build() {
-	cd "$builddir"
-
 	make -f unix/Makefile \
 		CC="${CHOST}-gcc" \
 		LOCAL_ZIP="${CFLAGS} ${CPPFLAGS}" \
@@ -28,13 +26,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make -f unix/Makefile check
 }
 
 package() {
-	cd "$builddir"
-
 	make -f unix/Makefile \
 		MANDIR=${pkgdir}/usr/share/man/man1/ \
 		prefix=${pkgdir}/usr install

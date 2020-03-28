@@ -1,8 +1,8 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kdoctools
-pkgver=5.54.0
-pkgrel=1
+pkgver=5.68.0
+pkgrel=0
 pkgdesc="Tools to generate user-readable documentation from DocBook XML"
 url="https://www.kde.org/"
 arch="all"
@@ -10,12 +10,12 @@ license="LGPL-2.1-only OR LGPL-3.0-only"
 depends="libxml2-utils docbook-xml docbook-xsl"
 depends_dev="qt5-qtbase-dev karchive-dev libxml2-dev ki18n-dev libxslt-dev
 	perl-uri-escape"
-makedepends="$depends_dev cmake extra-cmake-modules python3"
+makedepends="$depends_dev cmake extra-cmake-modules doxygen graphviz python3
+	qt5-qttools-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kdoctools-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -26,19 +26,18 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		-DBUILD_QCH=ON \
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
 check() {
-	cd "$builddir"
 	# Requires catalogue files to be already installed
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E 'kdoctools_install'
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b389fd1a7b2ea32d13ddca128ed2cb6375856f1c40f83c29a46e9ed1713de6e28e4415743403de37cf1f8a4ddcba4d7cc1e295e5c50443c4faf02939854f72cb  kdoctools-5.54.0.tar.xz"
+sha512sums="5f39e0193bf8cbad90a579394730e72fce741673ef7a600198b5d05fac0bd25bb785c8edd68ed9d852a4b1b4be856db4fd9d37ec5719a7943177cc19a6ccd34b  kdoctools-5.68.0.tar.xz"

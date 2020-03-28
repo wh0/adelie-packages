@@ -4,16 +4,16 @@ pkgver=2.32
 pkgrel=5
 pkgdesc="Tools necessary to build programs"
 url="https://www.gnu.org/software/binutils/"
+arch="all"
+# non-PIC is unsupported by musl/ppc
+[ "${CARCH}" != "ppc" ] || options='!check'
+license="GPL-2.0+ AND GPL-3.0+ AND LGPL-2.0+ AND LGPL-2.1+ AND LGPL-3.0+ AND BSD-3-Clause"
 depends=""
 makedepends_build="byacc flex texinfo"
 makedepends_host="zlib-dev"
 makedepends="$makedepends_build $makedepends_host"
 checkdepends="dejagnu"
-arch="all"
-license="GPL-2.0+ AND GPL-3.0+ AND LGPL-2.0+ AND LGPL-2.1+ AND LGPL-3.0+ AND BSD-3-Clause"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang $pkgname-libs"
-# non-PIC is unsupported by musl/ppc
-[ "${CARCH}" != "ppc" ] || options='!check'
 source="https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.xz
 	arm-pie.patch
 	binutils-ld-fix-static-linking.patch
@@ -90,7 +90,6 @@ build() {
 	*)      _hash_style_configure="--enable-default-hash-style=gnu"	;;
 	esac
 
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -117,8 +116,11 @@ build() {
 	make
 }
 
+check() {
+	make check
+}
+
 package() {
-	cd "$builddir"
 	make install DESTDIR="$pkgdir"
 	if [ -d "$pkgdir"/usr/lib64 ]; then
 		die "Something really bad happened."
@@ -131,11 +133,6 @@ package() {
 		rm -r "$pkgdir"/usr/share
 		rm -f "$pkgdir"/usr/lib/libiberty.a
 	fi
-}
-
-check() {
-	cd "$builddir"
-	make check
 }
 
 libs() {

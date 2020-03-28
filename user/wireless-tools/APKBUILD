@@ -17,16 +17,13 @@ depends=""
 makedepends="linux-headers"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://hewlettpackard.github.io/wireless-tools/wireless_tools.$_pkgver.tar.gz"
-
 builddir="$srcdir/$_pkgname.$_pkgmaj"
 
 build() {
-	cd "$builddir"
 	make
 }
 
 package() {
-	cd "$builddir"
 	make INSTALL_DIR="$pkgdir"/usr/sbin \
 		INSTALL_LIB="$pkgdir"/usr/lib \
 		INSTALL_INC="$pkgdir"/usr/include \

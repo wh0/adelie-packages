@@ -1,8 +1,8 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=okular
-pkgver=19.08.2
-pkgrel=0
+pkgver=19.12.3
+pkgrel=1
 pkgdesc="Universal document reader developed by KDE"
 url="https://okular.kde.org/"
 arch="all"
@@ -14,12 +14,16 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtsvg-dev kconfig-dev
 	kio-dev kjs-dev kparts-dev kwallet-dev kwindowsystem-dev khtml-dev
 	threadweaver-dev kactivities-dev poppler-qt5-dev tiff-dev qca-dev
 	libjpeg-turbo-dev kpty-dev kirigami2-dev djvulibre-dev libkexiv2-dev
-	libspectre-dev ebook-tools-dev"
+	libspectre-dev ebook-tools-dev libzip-dev poppler-dev qt5-qtspeech-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/okular-$pkgver.tar.xz
+source="https://download.kde.org/stable/release-service/$pkgver/src/okular-$pkgver.tar.xz
 	es-doc-fix.patch
-	pt-doc-fix.patch
+	CVE-2020-9359.patch
 	"
+
+# secfixes:
+#   19.12.3-r1:
+#     - CVE-2020-9359
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -32,7 +36,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS -D_GNU_SOURCE" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -45,6 +49,6 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="fbf6285e65f45b2d49596169216ded2da26a73abec1d2279bc510db5df0bb6dbf9794e864de06837c5b7bf1db19de1774c38c18eb78c4b0c2d3ac49cb35bb9f7  okular-19.08.2.tar.xz
-d82dd9de666a28ef605d8a81e74851f265be4ccaeaa39a1cdee9eb1db830fcd0d581d01d6e89a1d36b8ea5c9c8113f1016090dc0e9f17070d388166d9e967458  es-doc-fix.patch
-43daf92826a87b58fbafdaf282af4c2fddbf2a7d8c8c6491418ee962e4bccd6dcbbf8ff36b63f7b1ead181b957ba0f66e08e73c3e755397aafdbf99f3397da1e  pt-doc-fix.patch"
+sha512sums="ccc3c357fefe04691bba7bc803321789c3a1fdad4cfc610e9c425b2373efd94340fa2ceb2e357569ad14f1c0c69ef0db8079d9bc082a6d5708ccbfb3b65d8b3d  okular-19.12.3.tar.xz
+de32eabda7ee84c4d894b02c56c7d66d8e2332688c726ad95e1b61c1e730035081ff7721275c7b7a9884aabc268ee0115d9ab8e5f52ae8838e1c09c471c81932  es-doc-fix.patch
+02b27bd206006dbbafbe74e60665ad5159ef6ea32b8bf1526b9c655c046cb6de08630f28d64c9935e73d5707a30d0835f2ab8cd4521740e5236cefc3d3057d29  CVE-2020-9359.patch"

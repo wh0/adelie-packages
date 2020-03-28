@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=powerdevil
-pkgver=5.12.8
+pkgver=5.18.3
 pkgrel=0
 pkgdesc="KDE Plasma power management utilities"
 url="https://www.kde.org/"
@@ -11,7 +11,7 @@ depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtx11extras-dev
 	kactivities-dev kauth-dev kconfig-dev kdbusaddons-dev kglobalaccel-dev
 	ki18n-dev kidletime-dev kio-dev knotifyconfig-dev kdelibs4support-dev
-	kwayland-dev libkscreen-dev plasma-workspace-dev solid-dev eudev-dev"
+	kwayland-dev libkscreen-dev libkworkspace-dev solid-dev eudev-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/powerdevil-$pkgver.tar.xz"
 
@@ -26,7 +26,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -38,4 +38,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="ad159287ababd4410d2277bc43c0f006209f457a1c08ba903db25f60c62be95fd3b114abd56d5c64ebaccbecb523338766bc28468dc54fa7fc072f6381b8e181  powerdevil-5.12.8.tar.xz"
+sha512sums="5a1731ca06acec967c8db5b9a41ac444d8ef4a26b1a9d56defe5c5c2a0d2a49563baa7d7584b96503625ff0fd4e21ea80d35167bec1118e6dc1cbef56e654be5  powerdevil-5.18.3.tar.xz"

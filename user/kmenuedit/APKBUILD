@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=kmenuedit
-pkgver=5.12.8
+pkgver=5.18.3
 pkgrel=0
 pkgdesc="Menu editor for Plasma 5"
 url="https://www.KDE.org/"
@@ -9,7 +9,8 @@ arch="all"
 license="GPL-2.0+ AND GPL-2.0-only"
 depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev kdbusaddons-dev ki18n-dev
-	kiconthemes-dev kio-dev kxmlgui-dev sonnet-dev kdelibs4support-dev"
+	kiconthemes-dev kglobalaccel-dev kinit-dev kio-dev kitemviews-dev kxmlgui-dev
+	sonnet-dev kdoctools-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/kmenuedit-$pkgver.tar.xz"
 
@@ -24,7 +25,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -36,4 +37,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="1de4301df485237c0c0c855e7d2f8a4774fb3054ee5c458ea2d58acd2899965cf960a1020e157f394c9a0786e47efb9f0dfa1201718d5ccfbedaeca041974ea2  kmenuedit-5.12.8.tar.xz"
+sha512sums="9ff340ea66f0b316412df26de55e86778987a9bb20291246cb8414dc5f6643df693927ac2a765dc3c9e2e5072e3b17e986959859707f09c45156c8cbac173fd5  kmenuedit-5.18.3.tar.xz"

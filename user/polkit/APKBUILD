@@ -10,11 +10,11 @@ options="!check suid"  # Requires running ConsoleKit and PolKit for JS backend
 license="LGPL-2.0+"
 depends=""
 makedepends="glib-dev gobject-introspection-dev gtk-doc intltool linux-pam-dev
-	mozjs-dev"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
+	mozjs-dev autoconf automake libtool"
 pkgusers="polkitd"
 pkggroups="polkitd"
 install="$pkgname.pre-install $pkgname.pre-upgrade"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://www.freedesktop.org/software/polkit/releases/polkit-$pkgver.tar.gz
 	0001-make-netgroup-support-optional.patch
 	fix-consolekit-db-stat.patch
@@ -26,13 +26,11 @@ source="https://www.freedesktop.org/software/polkit/releases/polkit-$pkgver.tar.
 #     - CVE-2018-19788
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	autoreconf -vif
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -56,12 +54,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

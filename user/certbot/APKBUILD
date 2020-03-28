@@ -1,7 +1,7 @@
 # Contributor: zlg <zlg+adelie@zlg.space>
 # Maintainer:
 pkgname=certbot
-pkgver=0.39.0
+pkgver=1.0.0
 pkgrel=0
 pkgdesc="The EFF's reference ACME client"
 url="https://certbot.eff.org/"
@@ -17,6 +17,7 @@ _depends_acme="python3 py3-cryptography py3-josepy py3-mock py3-openssl py3-requ
 makedepends="python3-dev $_depends_acme"
 subpackages="py3-acme:acme"
 source="certbot-$pkgver.tar.gz::https://github.com/certbot/certbot/archive/v$pkgver.tar.gz"
+builddir="$srcdir"/$pkgname-$pkgver/$pkgname
 
 build() {
 	python3 setup.py build
@@ -33,9 +34,9 @@ package() {
 acme() {
 	pkgdesc="ACME protocol implementation for Python"
 	depends="$_depends_acme"
-	cd "$builddir"/acme
+	cd "$builddir"/../acme
 	python3 setup.py build
 	python3 setup.py install --prefix=/usr --root="$subpkgdir"
 }
 
-sha512sums="17ab17a5f74e3fba58b1a8b9afe0c3656c7b2a5ea3585edb05ad84e36250c6a8d4d28bd692bc97d033c95eb0bbeff4eb84981ae0006e36d55846cd38373b86a0  certbot-0.39.0.tar.gz"
+sha512sums="649ddd3d9305e166ef36de4e4e48b1171d5f369d9d60c026ab37a03e7b221cd815e93e69460662e6436b56cec076005582457e9d45499114306ad808a2497912  certbot-1.0.0.tar.gz"

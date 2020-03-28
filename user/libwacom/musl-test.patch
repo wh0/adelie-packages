@@ -1,0 +1,22 @@
+--- libwacom-1.2/meson.build.old	2019-12-22 21:45:06.000000000 +0000
++++ libwacom-1.2/meson.build	2019-12-25 11:43:51.004107631 +0000
+@@ -555,7 +555,7 @@
+ 	# because of the tricks we use in calling the function and exposing
+ 	# it to begin with, LTO gets confused and this fails to link.
+ 	# Let's just disable it here.
+-	if not get_option('b_lto')
++	if not get_option('b_lto') and get_option('test_deprecated')
+ 		test_deprecated = executable('test-deprecated',
+ 					     'test/test-deprecated.c',
+ 					     dependencies: [dep_libwacom, dep_dl],
+--- libwacom-1.2/meson_options.txt.old	2019-11-07 02:25:47.000000000 +0000
++++ libwacom-1.2/meson_options.txt	2019-12-25 11:45:11.585452086 +0000
+@@ -10,4 +10,8 @@
+        type: 'boolean',
+        value: true,
+        description: 'Build the tests [default=true]')
++option('test_deprecated',
++       type: 'boolean',
++       value: true,
++       description: 'Test the deprecated ABI (fails on musl) [default=true]')
+ 

@@ -46,16 +46,14 @@ check() {
 
 	# check for Qt - this historically has no tests
 	msg "Checking for Transmission Qt"
-	cd qt
-	make check
+	make -C qt check
 }
 
 package() {
 	make DESTDIR="$pkgdir" install
 
 	# install for Qt
-	cd "$builddir"/qt
-	make INSTALL_ROOT="$pkgdir/usr" install
+	make INSTALL_ROOT="$pkgdir/usr" -C qt install
 }
 
 qt() {

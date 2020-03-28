@@ -38,18 +38,15 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	export BRANDING="Adélie Linux"
 	make LIBEXECDIR=/lib/rc MKNET=no
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make LIBEXECDIR=/lib/rc DESTDIR="$pkgdir/" install
 
 	# we cannot have anything turned on by default

@@ -1,16 +1,16 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libtasn1
-pkgver=4.14
+pkgver=4.16.0
 pkgrel=0
 pkgdesc="Highly portable ASN.1 library"
 url="https://www.gnu.org/software/libtasn1/"
 arch="all"
 license="LGPL-2.1+"
+depends=""
 makedepends="texinfo"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-tools"
-source="ftp://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz
-	"
+source="https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz"
 
 # secfixes:
 #   4.14-r0:
@@ -21,7 +21,6 @@ source="ftp://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz
 #     - CVE-2017-10790
 
 build() {
-	cd "$builddir"
 	CFLAGS="-Wno-error=inline" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -33,12 +32,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
@@ -49,4 +46,4 @@ tools() {
 	mv -i "$pkgdir"/usr/bin "$subpkgdir"/usr/
 }
 
-sha512sums="efdcf3729e9e057cafbfdc9929f08531de03cf3b64e7db62cb53c26bf34c8db4d73786fd853620ab1a10dbafe55e119ad17bfeb40e191071945c7b4db9c9e223  libtasn1-4.14.tar.gz"
+sha512sums="b356249535d5d592f9b59de39d21e26dd0f3f00ea47c9cef292cdd878042ea41ecbb7c8d2f02ac5839f5210092fe92a25acd343260ddf644887b031b167c2e71  libtasn1-4.16.0.tar.gz"

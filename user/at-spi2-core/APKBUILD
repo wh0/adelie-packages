@@ -8,15 +8,13 @@ url="https://wiki.linuxfoundation.org/accessibility/d-bus"
 arch="all"
 options="!check"  # Requires running at-spi2 daemon.
 license="LGPL-2.0+"
-depends=""
-depends_dev="libxtst-dev"
-makedepends="$depends_dev dbus-dev glib-dev intltool gobject-introspection-dev
-	dbus meson ninja"
+depends="gobject-introspection"
+makedepends="dbus-dev glib-dev gobject-introspection-dev libxtst-dev meson ninja"
 subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.gnome.org/sources/at-spi2-core/${pkgver%.*}/at-spi2-core-$pkgver.tar.xz"
 
 build() {
-	meson --prefix=/usr builddir/
+	meson -Dprefix=/usr builddir/
 	ninja -C builddir/
 }
 

@@ -15,18 +15,14 @@ source="https://www.apache.org/dist/serf/serf-$pkgver.tar.bz2
 	"
 
 build() {
-	cd "$builddir"
 	scons PREFIX=/usr -j "$JOBS"
 }
 
 check() {
-	cd "$builddir"
 	scons test
 }
 
 package() {
-	cd "$builddir"
-	local _header
 	install -D -m644 libserf-1.a "$pkgdir"/usr/lib/libserf-1.a
 	install -D -m755 libserf-1.so.1.3.0 "$pkgdir"/usr/lib/libserf-1.so.1.3.0
 	ln -s libserf-1.so.1.3.0 "$pkgdir"/usr/lib/libserf-1.so.1

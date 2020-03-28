@@ -7,28 +7,28 @@ url="http://lloyd.github.com/yajl/"
 arch="all"
 license="ISC"
 depends=""
-makedepends="cmake"
 checkdepends="cmd:which"
+makedepends="cmake"
 subpackages="$pkgname-dev $pkgname-tools"
 source="yajl-$pkgver.tar.gz::https://github.com/lloyd/yajl/archive/$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
-	cmake -DCMAKE_INSTALL_PREFIX="/usr" .
+	cmake \
+		-DCMAKE_INSTALL_PREFIX="/usr" \
+		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
+		.
 	make
 }
 
-package() {
-	cd "$builddir"
-	make install DESTDIR="$pkgdir"
-	mv "$pkgdir"/usr/share/pkgconfig "$pkgdir"/usr/lib/
-}
-
 check() {
-	cd "$builddir"
 	make test
 	# make test-api just checks the return status of gen-extra-close
 	# and also forkbombs, so elide that
+}
+
+package() {
+	make install DESTDIR="$pkgdir"
+	mv "$pkgdir"/usr/share/pkgconfig "$pkgdir"/usr/lib/
 }
 
 tools() {

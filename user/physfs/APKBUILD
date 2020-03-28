@@ -8,7 +8,7 @@ url="https://www.icculus.org/physfs"
 arch="all"
 license="Zlib"
 depends=""
-makedepends=""
+makedepends="cmake"
 subpackages="$pkgname-dev $pkgname-tools"
 source="https://icculus.org/physfs/downloads/physfs-$pkgver.tar.bz2"
 
@@ -18,12 +18,11 @@ build() {
 	fi
 	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
-		-DCMAKE_INSTALL_LIBDIR=lib \
 		-DBUILD_SHARED_LIBS=True \
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 

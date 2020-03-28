@@ -1,7 +1,7 @@
-# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=mate-control-center
-pkgver=1.22.2
+pkgver=1.24.0
 pkgrel=0
 pkgdesc="Configuration utilities for the MATE desktop environment"
 url="https://mate-desktop.org"
@@ -10,13 +10,12 @@ license="GPL-2.0-only AND GPL-2.0+ AND LGPL-2.0+ AND LGPL-2.1+ AND MIT"
 depends=""
 makedepends="accountsservice-dev dbus-dev dbus-glib-dev desktop-file-utils
 	gtk+3.0-dev intltool itstool libcanberra-dev libmatekbd-dev
-	libxklavier-dev libxml2-dev libxml2-utils marco-dev mate-desktop-dev
-	mate-menus-dev mate-settings-daemon-dev"
+	libxklavier-dev libxml2-dev libxml2-utils marco-dev mate-desktop-dev>=1.24.0
+	mate-menus-dev mate-settings-daemon-dev>=1.24.0 polkit-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://pub.mate-desktop.org/releases/${pkgver%.*}/mate-control-center-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -28,13 +27,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="994563b8970ebf51ba44afe49122e82ff67fdb6c78ab2e8175acc6f619d40a82284cbafc1d61b89b25ac9e8488b00f63433eda94118d40a4fbff0d644ae1ddd5  mate-control-center-1.22.2.tar.xz"
+sha512sums="78e70bc94a34f8e6083d1951b12fcb9f7e8b7c55c5fac612ee27c8175e91b3872f6ecf15162e747444586612a94f857a02fb91a6fad142b5d0a16e749792c2ce  mate-control-center-1.24.0.tar.xz"

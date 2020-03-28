@@ -7,13 +7,12 @@ pkgdesc="Library to decrypt Advanced Access Content System content"
 url="https://www.videolan.org/developers/libaacs.html"
 arch="all"
 license="LGPL-2.1+"
+depends=""
 makedepends="bison flex libgcrypt-dev libgpg-error-dev"
 subpackages="$pkgname-dev"
 source="https://download.videolan.org/pub/videolan/libaacs/$pkgver/libaacs-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
-
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,12 +25,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

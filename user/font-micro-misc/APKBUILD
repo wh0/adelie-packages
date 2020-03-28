@@ -7,19 +7,17 @@ pkgdesc="Smol X11 font"
 url="https://www.X.Org/"
 arch="noarch"
 license="Public-Domain"
-depends="encodings font-alias fontconfig mkfontdir"
+depends="encodings font-alias fontconfig mkfontscale"
 makedepends="bdftopcf util-macros"
 subpackages=""
 source="https://www.x.org/releases/individual/font/font-micro-misc-$pkgver.tar.bz2"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	update_config_sub
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -31,12 +29,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" -name fonts.dir -exec rm {} +
 }

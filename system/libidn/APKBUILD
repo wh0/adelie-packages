@@ -7,17 +7,14 @@ pkgdesc="Library for internationalized domain names"
 url="https://www.gnu.org/software/libidn/"
 arch="all"
 license="(GPL-2.0+ OR LGPL-3.0+) AND GPL-3.0+"
-depends=
-makedepends=
+depends=""
 checkdepends="diffutils"
-install=
+makedepends=""
 subpackages="$pkgname-doc $pkgname-dev $pkgname-lang"
 source="https://ftp.gnu.org/gnu/libidn/$pkgname-$pkgver.tar.gz
 	localename-test-fix.patch
 	gnulib-tests-dont-require-gpg-passphrase.patch
 	"
-
-builddir="$srcdir/$pkgname-$pkgver"
 
 # secfixes:
 #   1.33-r0:
@@ -27,8 +24,6 @@ builddir="$srcdir/$pkgname-$pkgver"
 #   - CVE-2016-6263
 
 build() {
-	cd "$builddir"
-
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -40,12 +35,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

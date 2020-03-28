@@ -12,10 +12,10 @@ depends=""
 depends_dev="perl"
 makedepends="$depends_dev"
 source="https://downloads.sourceforge.net/hunspell/$pkgname-$pkgver.tar.gz
-	mawk.patch"
+	mawk.patch
+	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -27,12 +27,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
 	# The en_US dictionary that comes with has an unacceptable license
 	# and it isn't really needed anyway since libreoffice has its own

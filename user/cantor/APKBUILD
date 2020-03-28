@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=cantor
-pkgver=19.08.2
+pkgver=19.12.3
 pkgrel=0
 pkgdesc="KDE worksheet interface for popular mathematical applications"
 url="https://edu.kde.org/cantor/"
@@ -9,18 +9,18 @@ arch="all"
 options="!check"  # Tests require X11.
 license="GPL-2.0-only"
 depends="r"
+depends_dev="libspectre-dev"
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtsvg-dev
 	qt5-qtxmlpatterns-dev karchive-dev kcompletion-dev kconfig-dev
 	kcoreaddons-dev kcrash-dev kdoctools-dev ki18n-dev kiconthemes-dev
 	kio-dev knewstuff-dev kparts-dev kpty-dev ktexteditor-dev
-	ktextwidgets-dev kxmlgui-dev libspectre-dev
+	ktextwidgets-dev kxmlgui-dev $depends_dev poppler-dev poppler-qt5-dev
 	
 	analitza-dev gfortran libqalculate-dev python3-dev r r-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/applications/$pkgver/src/cantor-$pkgver.tar.xz"
+source="https://download.kde.org/stable/release-service/$pkgver/src/cantor-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -31,18 +31,16 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="f9a089297c288bd4013da68b9388407f990aa20f508b759bd1839a85a714728fe2322daa198c522869285b64c02b84a587f605b4f1e8cc22b9c0aafc3138fd35  cantor-19.08.2.tar.xz"
+sha512sums="83324f7a1702b5ed5d74ecab7664b653b8f318b03b6c856c7a70133b2aaf0927cf8b16a8ba9e27a7224d4d8d5900f1dcdbc89e70f40871f000db29f6f072668a  cantor-19.12.3.tar.xz"

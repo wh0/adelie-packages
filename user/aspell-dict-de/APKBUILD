@@ -1,12 +1,12 @@
-# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=aspell-dict-de
 pkgver=20161207
 pkgrel=0
 pkgdesc="German dictionaries for aspell"
 url="http://j3e.de/ispell/igerman98/index.html"
 arch="noarch"
-options="!check" # no tests
+options="!check"  # No test suite.
 license="GPL-2.0-only"
 depends="aspell"
 makedepends="debianutils-which"
@@ -15,17 +15,17 @@ builddir="$srcdir/igerman98-$pkgver"
 _langs="de_DE de_AT de_CH"
 
 build() {
-    cd "$builddir"
-    for i in $_langs; do
-	    make aspell/${i}.rws
-    done
+	for i in $_langs; do
+		make aspell/${i}.rws
+	done
 }
 
 package() {
-    cd "$builddir"/aspell
-    mkdir -p "$pkgdir"/usr/share/aspell
-    for i in $_langs; do
-	    install -m644 ${i}.alias ${i}.dat ${i}_affix.dat ${i}.multi ${i}.rws "$pkgdir"/usr/share/aspell
-    done
+	mkdir -p "$pkgdir"/usr/share/aspell
+	cd aspell
+	for i in $_langs; do
+		install -m644 ${i}.alias ${i}.dat ${i}_affix.dat ${i}.multi ${i}.rws "$pkgdir"/usr/share/aspell
+	done
 }
+
 sha512sums="62be84ac76fd2a0acc25439aa4c04339e54a1c7a2f619d76e0e01cfb53eeeca263c5cc335e315f9adeee9bab5cc392d4c473ca55cbed371c04c123d6fa2272aa  igerman98-20161207.tar.bz2"

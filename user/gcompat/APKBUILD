@@ -25,12 +25,10 @@ ppc64*) _ld="ld64.so.2" ;;
 esac
 
 build() {
-	cd "$builddir"
 	make LINKER_PATH="/lib/ld-musl-${_link_arch}.so.1" LOADER_NAME="$_ld" WITH_LIBUCONTEXT=YesPlease
 }
 
 package() {
-	cd "$builddir"
 	make LINKER_PATH="/lib/ld-musl-${_link_arch}.so.1" LOADER_NAME="$_ld" WITH_LIBUCONTEXT=YesPlease DESTDIR="$pkgdir" install
 }
 

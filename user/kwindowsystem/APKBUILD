@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kwindowsystem
-pkgver=5.54.0
+pkgver=5.68.0
 pkgrel=0
 pkgdesc="Framework for introspecting the running X11 window manager"
 url="https://www.kde.org/"
@@ -10,14 +10,13 @@ options="!check"  # Requires X11 running
 license="MIT AND (LGPL-2.1-only OR LGPL-3.0-only)"
 depends=""
 depends_dev="qt5-qtbase-dev libx11-dev libxcb-dev xcb-util-keysyms-dev
-	qt5-qtx11extras-dev libxrender-dev"
+	xcb-util-wm-dev qt5-qtx11extras-dev libxrender-dev"
 makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev doxygen
 	graphviz"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kwindowsystem-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
 	fi
@@ -29,18 +28,16 @@ build() {
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DBUILD_QCH:BOOL=ON \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
 check() {
-	cd "$builddir"
 	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="144181636b5f272a4a248bfa90ebc2410ab4b0adca034b086ce86fc208d63607f00f1b8e2193647d5fc72c696f3b02d5d718a3125d4703c548e7a8a85da47690  kwindowsystem-5.54.0.tar.xz"
+sha512sums="1c7abbdcd3d4b32c4e04eecabafe319f6b7d40d8634e769db4ec3871cfb68030ed6d402ea78ab5de1c873ec710aedff2a80fce6a56135ee57dd81c69c32a03f9  kwindowsystem-5.68.0.tar.xz"

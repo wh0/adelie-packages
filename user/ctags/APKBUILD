@@ -14,7 +14,6 @@ subpackages="$pkgname-doc"
 source="https://prdownloads.sourceforge.net/ctags/ctags-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -26,7 +25,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	install -D -m755 ctags "$pkgdir"/usr/bin/ctags
 	install -D -m644 ctags.1 "$pkgdir"/usr/share/man/man1/ctags.1
 }

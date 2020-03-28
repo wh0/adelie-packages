@@ -1,5 +1,5 @@
-# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=yubico-c
 pkgver=1.13
 pkgrel=2
@@ -8,19 +8,19 @@ url="https://developers.yubico.com/yubico-c/"
 arch="all"
 license="BSD-2-Clause"
 depends=""
-makedepends="asciidoctor"
+makedepends="asciidoctor autoconf automake libtool"
 subpackages="$pkgname-dev $pkgname-doc"
 source="yubico-c-libyubikey-$pkgver.tar.gz::https://github.com/Yubico/yubico-c/archive/libyubikey-$pkgver.tar.gz
-	use-asciidoctor.patch"
+	use-asciidoctor.patch
+	"
 builddir="$srcdir/$pkgname-libyubikey-$pkgver"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	autoreconf -vif
 }
+
 build() {
-	cd "$builddir"
 	./configure \
                 --build=$CBUILD \
                 --host=$CHOST \
@@ -32,12 +32,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir/" install
 }
 

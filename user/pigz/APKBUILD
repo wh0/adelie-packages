@@ -7,23 +7,21 @@ pkgdesc="Parallel implementation of gzip"
 url="http://zlib.net/pigz/"
 arch="all"
 license="zlib"
+depends=""
 makedepends="zlib-dev"
 subpackages="$pkgname-doc"
 source="http://zlib.net/pigz/pigz-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	export CXXFLAGS="$CXXFLAGS -std=gnu++98"
 	make
 }
 
 check() {
-	cd "$builddir"
 	make tests
 }
 
 package() {
-	cd "$builddir"
 	mkdir -p "$pkgdir"/usr/bin
 	mkdir -p "$pkgdir"/usr/share/man/man1
 	for i in pigz unpigz; do

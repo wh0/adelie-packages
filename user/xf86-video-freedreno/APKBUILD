@@ -5,7 +5,7 @@ pkgver=1.4.0
 pkgrel=0
 pkgdesc="Libre Adreno video driver for X11"
 url="https://www.X.Org/"
-arch="all"
+arch="aarch64 aarch64_be armel armeb armhf armv7"
 license="X11 AND BSD-3-Clause"
 depends=""
 makedepends="eudev-dev libdrm-dev util-macros xorgproto-dev xorg-server-dev"
@@ -16,7 +16,6 @@ source="https://www.x.org/releases/individual/driver/xf86-video-freedreno-$pkgve
 	"
 
 build() {
-	cd "$builddir"
 	CFLAGS="$CFLAGS -Wno-error=deprecated-declarations" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -28,12 +27,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

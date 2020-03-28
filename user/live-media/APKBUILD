@@ -1,12 +1,14 @@
 # Maintainer: 
 pkgname=live-media
-pkgver=2019.09.30
+pkgver=2019.12.30
 pkgrel=0
 pkgdesc="Libraries for multimedia streaming"
 url="http://live555.com/liveMedia"
 arch="all"
 options="!check"  # No test suite.
 license="LGPL-3.0+"
+depends=""
+makedepends="openssl-dev"
 subpackages="$pkgname-dev $pkgname-utils"
 source="http://live555.com/liveMedia/public/live.$pkgver.tar.gz"
 builddir="$srcdir"/live
@@ -23,7 +25,6 @@ build() {
 }
 
 package() {
-	local testprog f so
 	mkdir -p "$pkgdir"/usr/lib
 	for f in BasicUsageEnvironment UsageEnvironment liveMedia groupsock; do
 		mkdir -p "$pkgdir"/usr/include/$f
@@ -50,4 +51,4 @@ utils() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr/
 }
 
-sha512sums="6378d08153d0178d3b9ec191a7f57ed5c6bf6adf304bf1107db67bb6d050827b1a85ce157df576c2644aa3a819c47aa4dbf0300e3b223456cc6649eeadbd2324  live.2019.09.30.tar.gz"
+sha512sums="223ce65751099e5f84767939e75cefa19f10780d7e894991b4f7164c4bafa4ed8942713f237df74933caa0e1f0ead83bf69c95f232f84f7220082613cc84bc83  live.2019.12.30.tar.gz"

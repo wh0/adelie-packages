@@ -14,12 +14,10 @@ subpackages="$pkgname-doc"
 source="https://github.com/rhboot/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	make EFIDIR="Adelie" libdir="/usr/lib" LIBS="intl"
 }
 
 package() {
-	cd "$builddir"
 	make EFIDIR="Adelie" libdir="/usr/lib" LIBS="intl" DESTDIR="$pkgdir" install
 }
 

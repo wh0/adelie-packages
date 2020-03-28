@@ -13,13 +13,11 @@ arch="noarch"
 license="Artistic-1.0-Perl AND GPL-2.0"
 depends="perl"
 makedepends="perl-dev perl-module-build-tiny"
-install=""
 subpackages="$pkgname-doc"
 source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
-	export CFLAGS=`perl -MConfig -E 'say $Config{ccflags}'`
 	perl Build.PL --destdir="$pkgdir" --prefix="/usr" --installdirs=vendor
 	./Build
 }

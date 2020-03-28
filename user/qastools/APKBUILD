@@ -11,9 +11,9 @@ depends="bash"
 makedepends="alsa-lib-dev cmake eudev-dev qt5-qtbase-dev qt5-qtsvg-dev
 	qt5-qttools-dev"
 subpackages="$pkgname-doc $pkgname-lang"
+langdir="/usr/share/qastools/l10n"
 source="https://gitlab.com/sebholt/qastools/-/archive/v$pkgver/qastools-v$pkgver.tar.bz2"
 builddir="$srcdir/$pkgname-v$pkgver"
-langdir="/usr/share/qastools/l10n"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -24,8 +24,7 @@ build() {
 		-DBUILD_SHARED_LIBS=True \
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
-		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 

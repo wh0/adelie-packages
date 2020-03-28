@@ -1,25 +1,34 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=nvi
-pkgver=1.79
-pkgrel=1
+pkgver=1.81.6
+pkgrel=0
 pkgdesc="Berkeley text editor"
 url="https://sites.google.com/a/bostic.com/keithbostic/vi/"
 arch="all"
 options="!check"  # No test suite.
 license="BSD-4-Clause-UC"
 depends=""
-makedepends="ncurses-dev"
+makedepends="db-dev ncurses-dev"
 subpackages="$pkgname-doc"
-source="https://sites.google.com/a/bostic.com/keithbostic/files/nvi-$pkgver.tar.gz
+source="https://fossies.org/linux/privat/old/nvi-$pkgver.tar.gz
 	build-fix.patch
 	"
 
+prepare() {
+	default_prepare
+
+	cd "$builddir"/dist
+	chmod u+w config.sub
+	update_config_sub
+}
+
 build() {
+	mkdir -p "$builddir"/build
 	cd "$builddir"/build
 	# Note!  --disable-curses means disable *builtin* curses.
 	# It makes vi(1) use ncurses instead.  That is what we want.
-	LIBS="-ltinfow" ./configure \
+	LIBS="-ltinfow" ../dist/configure \
 		--prefix=/usr \
 		--mandir="$pkgdir"/usr/share/man \
 		--build=$CBUILD \
@@ -30,8 +39,8 @@ build() {
 
 package() {
 	cd "$builddir"/build
-	mkdir -p "$pkgdir"
-	make prefix="$pkgdir"/usr install
+	mkdir -p "$pkgdir/usr/bin"
+	make prefix="$pkgdir/usr" install -j1
 	mv "$pkgdir"/usr/bin/ex "$pkgdir"/usr/bin/ex.nvi
 	mv "$pkgdir"/usr/share/man/cat1/ex.0 "$pkgdir"/usr/share/man/cat1/ex.nvi.0
 	mv "$pkgdir"/usr/share/man/man1/ex.1 "$pkgdir"/usr/share/man/man1/ex.nvi.1
@@ -40,5 +49,5 @@ package() {
 	mv "$pkgdir"/usr/share/man/man1/view.1 "$pkgdir"/usr/share/man/man1/view.nvi.1
 }
 
-sha512sums="d1d8adb2aeeee127f5e6fe5cc8b9e3e26fe22084075d17cceecd9cee7956131becee764d721af69626d60d6d75873d5073dc9817995f0274ed307e044921a1d0  nvi-1.79.tar.gz
-591f28094731a438841ce806db870592b659dbe2548de438005adb706d2dab0d9817531b07c77c6aa3c8d6cfc7739b485c6835aed174cb84b219f978a5ae5f51  build-fix.patch"
+sha512sums="1be798daf0cd05010ddaf0aa0510dc799708fd79d4b243e2700adff18e931ddd9d11621796fa8086088c3e93ba20f15ab86783732665169c52b73eaf587ff0b3  nvi-1.81.6.tar.gz
+b84cfb83ea5ed15f5c7d9e608771a2248531be388fa19340e90074d37e10f6f75c8b965a40f5288275973f23ed6fda54aa4ef990b43d4828d174b66fd3ced1e9  build-fix.patch"

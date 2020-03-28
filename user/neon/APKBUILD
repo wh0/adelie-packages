@@ -5,7 +5,7 @@ pkgrel=3
 pkgdesc="HTTP and WebDAV client library with a C interface"
 url=" "
 arch="all"
-license="GPL LGPL"
+license="LGPL-2.0+"
 depends="ca-certificates"
 depends_dev="expat-dev openssl-dev zlib-dev"
 makedepends="$depends_dev"
@@ -13,7 +13,6 @@ subpackages="$pkgname-dev $pkgname-doc"
 source="https://distfiles.adelielinux.org/source/$pkgname-$pkgver.tar.gz"
 
 build () {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -30,12 +29,10 @@ build () {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 sha512sums="634caf87522e0bd2695c6fba39cae2465e403f9fbd8007eb10e4e035c765d24cb8da932c67bfa35c34aa51b90c7bc7037ebebaa1ec43259366d5d07233efc631  neon-0.30.2.tar.gz"

@@ -1,26 +1,24 @@
-# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=aspell-dict-be
 pkgver=0.01
 pkgrel=0
 pkgdesc="Belarusian dictionaries for aspell"
 url="http://aspell.net"
 arch="noarch"
+options="!check"  # No test suite.
 license="LGPL-2.1-only"
-options="!check" # no tests
 depends="aspell"
 makedepends="debianutils-which"
-source="ftp://ftp.gnu.org/gnu/aspell/dict/be/aspell5-be-$pkgver.tar.bz2"
+source="https://ftp.gnu.org/gnu/aspell/dict/be/aspell5-be-$pkgver.tar.bz2"
 builddir="$srcdir/aspell5-be-$pkgver"
 
 build() {
-	cd "$builddir"
 	./configure --vars DESTDIR="$pkgdir"
 	make
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

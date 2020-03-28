@@ -15,7 +15,6 @@ source="https://ftp.gnu.org/gnu/$pkgname/${pkgname}-${pkgver}.tar.gz
 	libtool-fix-cross-compile.patch"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -25,16 +24,14 @@ build() {
 	make
 }
 
-package() {
-	cd "$builddir"
-	make DESTDIR="$pkgdir" install
-}
-
 check() {
-	cd "$builddir"
 	# Test 70 and 117 are known to fail
 	# Test 170 repeats the entire test suite with shorter max_cmd_len
 	make check TESTSUITEFLAGS="1-69 71-116 118-169"
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
 }
 
 libltdl() {

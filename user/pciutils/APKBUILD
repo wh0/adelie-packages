@@ -17,7 +17,6 @@ source="https://www.kernel.org/pub/software/utils/$pkgname/$pkgname-$pkgver.tar.
 	"
 
 build() {
-	cd "$builddir"
 	sed -i -e "106s/^/\#/" Makefile
 	make OPT="$CFLAGS" ZLIB=no \
 		SHARED=yes \
@@ -28,7 +27,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make PREFIX="$pkgdir"/usr \
 		SHARED=yes \
 		SHAREDIR="$pkgdir"/usr/share/hwdata \

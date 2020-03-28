@@ -6,15 +6,15 @@ pkgdesc="Library for decoding ATSC A/52 streams"
 url="http://liba52.sourceforge.net/"
 arch="all"
 license="GPL-2.0+"
-subpackages="$pkgname-dev $pkgname-doc"
+depends=""
 makedepends="autoconf automake libtool linux-headers"
+subpackages="$pkgname-dev $pkgname-doc"
 source="http://liba52.sourceforge.net/files/$pkgname-$pkgver.tar.gz
 	automake.patch
 	$pkgname-$pkgver-build.patch
 	"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	update_config_sub
 	libtoolize --force && \
@@ -22,7 +22,6 @@ prepare() {
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -32,12 +31,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	install -m644 liba52/a52_internal.h "$pkgdir"/usr/include/a52dec/
 }

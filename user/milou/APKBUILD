@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=milou
-pkgver=5.12.8
+pkgver=5.18.3
 pkgrel=0
 pkgdesc="Search and launch plasmoid"
 url="https://www.kde.org/"
@@ -9,7 +9,7 @@ arch="all"
 license="GPL-2.0+ AND (GPL-2.0-only OR GPL-3.0-only) AND (LGPL-2.1-only OR LGPL-3.0-only)"
 depends=""
 makedepends="cmake extra-cmake-modules python3 kcoreaddons-dev kdeclarative-dev
-	ki18n-dev krunner-dev kservice-dev plasma-framework-dev"
+	ki18n-dev kitemmodels-dev krunner-dev kservice-dev plasma-framework-dev"
 subpackages="$pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/milou-$pkgver.tar.xz"
 
@@ -24,7 +24,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -36,4 +36,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="87b34643c32e9c57cc3aa8b12b536d2cb1bf38fb8f4c4ea7df7b6022c498d3f3d796cb825b14d9fa7b636c30bfb2d136d4771b68e9951d4e5e9fc98bd4a53a28  milou-5.12.8.tar.xz"
+sha512sums="db82ef379714d7e678dea901a77dcfba986d2b27e0168ecdc44875c612eff6cebd63521916a0a4c23daf855c5bee5c75e96a8700d28b7ae87940aacc28f2d913  milou-5.18.3.tar.xz"

@@ -1,5 +1,5 @@
-# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=cloc
 pkgver=1.84
 pkgrel=0
@@ -9,22 +9,20 @@ arch="noarch"
 license="GPL-2.0+"
 depends="perl perl-regexp-common perl-algorithm-diff"
 checkdepends="perl-parallel-forkmanager"
+makedepends=""
 subpackages="$pkgname-doc"
 source="https://github.com/AlDanial/cloc/releases/download/$pkgver/cloc-$pkgver.tar.gz"
 
 build() {
-	cd Unix
-	make DESTDIR="$pkgdir" doc
+	make DESTDIR="$pkgdir" -C Unix doc
 }
 
 check() {
-	cd Unix
-	make DESTDIR="$pkgdir" test-perl
+	make DESTDIR="$pkgdir" -C Unix test-perl
 }
 
 package() {
-	cd Unix
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" -C Unix install
 }
 
 sha512sums="cfcc1854d7f3257bcd66f13b1053a856ae31acc35f94537e20cbb341ab256390bded1f00ff6b1ce2bc60a1a69379b6915d398297e2f878bc4eea190c59b22669  cloc-1.84.tar.gz"

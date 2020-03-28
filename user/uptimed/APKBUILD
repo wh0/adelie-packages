@@ -1,21 +1,22 @@
 # Contributor: Bartłomiej Piotrowski <bpiotrowski@alpinelinux.org>
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=uptimed
 pkgver=0.4.2
 pkgrel=0
-pkgdesc='System uptime record daemon'
+pkgdesc="System uptime record daemon"
 arch="all"
-options="!check"  # No tests
+options="!check"  # No test suite.
 url="https://github.com/rpodgorny/uptimed"
 license="GPL-2.0-only"
-subpackages="$pkgname-doc $pkgname-openrc"
+depends=""
 makedepends="autoconf automake libtool"
+subpackages="$pkgname-doc $pkgname-openrc"
 source="$pkgname-$pkgver.tar.gz::https://github.com/rpodgorny/uptimed/archive/v$pkgver.tar.gz
-	uptimed.init"
+	uptimed.init
+	"
 
 build() {
-	cd "$builddir"
 	autoreconf -vif
 	./configure \
 		--build=$CBUILD \
@@ -27,7 +28,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make install DESTDIR="$pkgdir"
 	mv "$pkgdir"/etc/uptimed.conf-dist \
 		"$pkgdir"/etc/uptimed.conf

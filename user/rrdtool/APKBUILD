@@ -19,7 +19,6 @@ source="https://oss.oetiker.ch/$pkgname/pub/$pkgname-$pkgver.tar.gz
 	"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -33,12 +32,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC make check
 }
 
 package() {
-	cd "$builddir"
 	export INSTALLDIRS=vendor
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" -name '.packlist' -delete
@@ -52,7 +49,7 @@ dev() {
 }
 
 perl_rrd() {
-	depends=
+	depends=""
 	pkgdesc="Perl interface for rrdtool"
 	mkdir -p "$subpkgdir"/usr/lib \
 		"$pkgdir"/usr/share
@@ -61,7 +58,7 @@ perl_rrd() {
 }
 
 cached() {
-	depends=
+	depends=""
 	pkgdesc="RRDtool data caching daemon"
 	mkdir -p "$subpkgdir"/usr/sbin \
 		"$subpkgdir"/var/lib/rrdcached/db \
@@ -71,14 +68,14 @@ cached() {
 }
 
 cgi() {
-	depends=
+	depends=""
 	pkgdesc="Create web pages containing RRD graphs based on templates"
 	mkdir -p "$subpkgdir"/usr/bin
 	mv "$pkgdir"/usr/bin/rrdcgi "$subpkgdir"/usr/bin
 }
 
 utils() {
-	depends=
+	depends=""
 	pkgdesc="RRDtool standalone utilities"
 	mkdir -p "$subpkgdir"/usr/bin
 	mv "$pkgdir"/usr/bin/rrdinfo \

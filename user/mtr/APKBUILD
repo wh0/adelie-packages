@@ -41,15 +41,13 @@ build() {
 }
 
 package() {
-	cd "$builddir"/curses
-	make DESTDIR="$pkgdir" install
+	make DESTDIR="$pkgdir" -C curses install
 }
 
 gtk() {
 	pkgdesc="Graphical traceroute tool"
 	depends=""
-	cd "$builddir"/gtk
-	make DESTDIR="$subpkgdir" install
+	make DESTDIR="$subpkgdir" -C "$builddir"/gtk install
 	install -D -m 644 "$srcdir"/mtr-gtk.desktop \
 		"$subpkgdir"/usr/share/applications/mtr-gtk.desktop
 	install -D -m 644 "$builddir"/img/mtr_icon.xpm \

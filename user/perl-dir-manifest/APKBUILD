@@ -5,7 +5,7 @@ _pkgreal=Dir-Manifest
 _author=SHLOMIF
 _au=${_author%%"${_author#??}"}
 _a=${_author%%"${_author#?}"}
-pkgver=0.2.0
+pkgver=0.6.1
 pkgrel=0
 pkgdesc="Perl module to turn a directory and files into a dictionary"
 url="https://metacpan.org/release/Dir-Manifest"
@@ -19,7 +19,6 @@ builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
 	perl Build.PL installdirs=vendor
-	export CFLAGS=`perl -MConfig -E 'say $Config{ccflags}'`
 	./Build
 }
 
@@ -32,4 +31,4 @@ package() {
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }
 
-sha512sums="202f6342d42e36830215d3b678b9a1be159680fc8a222def00e4f5688403a4f413ad8efa4460824664e37db76fb0d19c5c61b4e5af0060b7567e722992049ffc  Dir-Manifest-0.2.0.tar.gz"
+sha512sums="e816d1f656bc992fc1f065b0adff53e83af03da9842987df9382ec12875ca7081ca4aa49d775c84d9f6602cb550acb1b8baf3c1f528a999e3bf39dcea2498efd  Dir-Manifest-0.6.1.tar.gz"

@@ -11,19 +11,17 @@ license="GPL-2.0"
 depends=""
 makedepends="libtommath-dev"
 subpackages=""
-source="http://www.convertlit.com/${pkgname}${pkgver/./}src.zip
+source="http://www.convertlit.com/${pkgname}$(echo $pkgver | sed s/\\.//)src.zip
 	lib.patch
 	"
 builddir="$srcdir/"
 
 build() {
-	cd "$builddir"
 	make -C lib
 	make -C clit18
 }
 
 package() {
-	cd "$builddir"
 	install -D -m755 clit18/clit "$pkgdir"/usr/bin/clit
 }
 

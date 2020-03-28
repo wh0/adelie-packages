@@ -10,7 +10,7 @@ options="!check"
 license="GPL-2.0+"
 provides=/usr/sbin/sendmail
 provider_priority=10
-depends=
+depends=""
 makedepends="openssl-dev autoconf"
 subpackages="$pkgname-doc"
 # No HTTPS
@@ -21,7 +21,6 @@ source="http://ftp.debian.org/debian/pool/main/s/$pkgname/${pkgname}_${pkgver}.o
 	"
 
 build() {
-	cd "$builddir"
 	sed -i -e 's:$(CC) -o:$(CC) @LDFLAGS@ -o:' Makefile.in
 	autoconf
 
@@ -37,7 +36,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make prefix="$pkgdir"/usr \
 		etcdir="$pkgdir"/etc \
 		mandir="$pkgdir"/usr/share/man \

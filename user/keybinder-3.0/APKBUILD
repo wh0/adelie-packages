@@ -1,5 +1,5 @@
-# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=keybinder-3.0
 pkgver=0.3.2
 pkgrel=0
@@ -7,12 +7,12 @@ pkgdesc="GTK+ library for managing global keybindings"
 url="https://github.com/kupferlauncher/keybinder"
 arch="all"
 license="Public-Domain AND MIT"
+depends=""
 makedepends="gtk+3.0-dev vala gobject-introspection-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://github.com/kupferlauncher/keybinder/releases/download/keybinder-3.0-v$pkgver/keybinder-3.0-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -24,12 +24,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

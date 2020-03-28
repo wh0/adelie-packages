@@ -11,23 +11,20 @@ options="!check"  # Requires running X11 server
 license="BSD-3-Clause"
 depends=""
 depends_dev="libx11-dev libxtst-dev libxinerama-dev libxkbcommon-dev"
-makedepends="$depends_dev perl"
 #checkdepends="xvfb ruby-minitest cmd:which lsof xdpyinfo xterm xwininfo"
+makedepends="$depends_dev perl"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://github.com/jordansissel/xdotool/releases/download/v$pkgver/xdotool-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	make WITHOUT_RPATH_FIX=1
 }
 
 check() {
-	cd "$builddir"
 	make test
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" PREFIX="/usr" INSTALLMAN="/usr/share/man" install
 }
 

@@ -2,7 +2,7 @@
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=ruby-rspec-core
 _gemname=${pkgname#ruby-}
-pkgver=3.8.2
+pkgver=3.9.1
 pkgrel=0
 pkgdesc="RSpec runner and formatters"
 url="https://relishapp.com/rspec/rspec-core"
@@ -10,8 +10,10 @@ arch="noarch"
 options="!check"  # rspec's tests are written in rspec
 license="MIT"
 depends="ruby ruby-rspec-support~=${pkgver%.*}"
+makedepends=""
 source="$pkgname-$pkgver.tar.gz::https://github.com/rspec/$_gemname/archive/v$pkgver.tar.gz
-	gemspec.patch"
+	gemspec.patch
+	"
 builddir="$srcdir/$_gemname-$pkgver"
 
 build() {
@@ -35,5 +37,5 @@ package() {
 		"$gemdir"/doc
 }
 
-sha512sums="2fe88ee3d66ecf134562dfa7b1001f23a1a750640c4f65cdec64d85dd735e0fde9d91479286f8f9c38064746813f41632d12d21b3926724ccd7c9ded50d2a7c8  ruby-rspec-core-3.8.2.tar.gz
+sha512sums="2da714ebf35e78be789758857efbebc69548df7a11fff8bcd74a854b61485ef726cf0cec781e27a97d20f4eac0010aad50656b6074248c94b1833d4cb267189a  ruby-rspec-core-3.9.1.tar.gz
 e0cbcfddcc4c73d9b9673907e3b1a785b399c0b3b213761e9dbca9fadc55d50a88389eaf561f5603bd674eb94ce9f2ecf829d884eaa77df8ef1b565c0c7f25f2  gemspec.patch"

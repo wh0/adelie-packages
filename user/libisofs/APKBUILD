@@ -1,18 +1,18 @@
-# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=libisofs
-pkgver=1.5.0
+pkgver=1.5.2
 pkgrel=0
 pkgdesc="Library for creating and managing iso9660-based filesystems"
 url="https://dev.lovelyhq.com/libburnia/web/wikis/home"
 arch="all"
 license="GPL-2.0+ AND Unicode-TOU"
+depends=""
 makedepends="zlib-dev"
 subpackages="$pkgname-dev"
 source="http://files.libburnia-project.org/releases/libisofs-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -24,13 +24,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="1d0bc488c18b95971b7aa89765d7b5772b64d17eadeae9ec52c0f880c6f68acee80ee39b603752a1f9fbe0f35029c27023d5a6710d149a0f568bb396c3dcede8  libisofs-1.5.0.tar.gz"
+sha512sums="65048f2e33e96091ebce5b432ea607242050a3561c8eac18364bbe966d38c4f12ac1f4b38da5ea95ad4414f2b79b5fca99c1c0827e754bbbf6f7668d7e2c2bab  libisofs-1.5.2.tar.gz"

@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=comfortaa
-pkgver=3.001
+pkgver=3.101
 pkgrel=0
 pkgdesc="Stylish, modern, free TrueType font"
 url="https://www.deviantart.com/aajohan/art/Comfortaa-font-105395949"
@@ -11,13 +11,11 @@ license="OFL-1.1"
 depends="fontconfig"
 makedepends=""
 subpackages=""
-source="https://distfiles.adelielinux.org/source/comfortaa-$pkgver.zip"
-builddir="$srcdir/$pkgver"
+source="$pkgname-$pkgver.tar.gz::https://github.com/alexeiva/comfortaa/archive/3.101.tar.gz"
 
 package() {
-	cd "$builddir"
 	mkdir -p "$pkgdir"/usr/share/fonts/X11/TTF/
-	install -D -m644 *.ttf "$pkgdir"/usr/share/fonts/X11/TTF/
+	install -D -m644 "$builddir"/fonts/TTF/*.ttf "$pkgdir"/usr/share/fonts/X11/TTF/
 }
 
-sha512sums="caf998f9a1dd994f790a2ace1fcc8bf5632f21a61d849e6b5590d808d646556115ec08142397817d9dcfc1bb507d62ca52caf061e5c6048f89bc77f6e74c1f4b  comfortaa-3.001.zip"
+sha512sums="0411960f72729513c234de753271e311465968ea62975201e1d54125aee16520a065f983b37e588f91cf7e5d0f439e7f1095ea02ea13f94b605b4b72ff626b7f  comfortaa-3.101.tar.gz"

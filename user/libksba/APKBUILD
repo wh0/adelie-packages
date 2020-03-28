@@ -8,12 +8,12 @@ url="https://www.gnupg.org/software/libksba/index.html"
 arch="all"
 # tools are GPL 3, libs are LGPL3/GPL2
 license="(LGPL-3.0+ OR GPL-2.0+) AND GPL-3.0+"
+depends=""
 makedepends="libgpg-error-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://www.gnupg.org/ftp/gcrypt/$pkgname/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -22,12 +22,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

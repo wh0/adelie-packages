@@ -7,19 +7,17 @@ pkgdesc="Type 1 X11 fonts from Bitstream"
 url="https://www.X.Org/"
 arch="noarch"
 license="MIT"
-depends="fontconfig mkfontdir mkfontscale"
+depends="fontconfig mkfontscale"
 makedepends="util-macros"
 subpackages=""
 source="https://www.x.org/releases/individual/font/font-bitstream-type1-$pkgver.tar.bz2"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	update_config_sub
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -31,12 +29,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	find "$pkgdir" -name fonts.dir -exec rm {} +
 	find "$pkgdir" -name fonts.scale -exec rm {} +

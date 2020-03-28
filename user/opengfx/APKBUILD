@@ -17,13 +17,10 @@ source="https://binaries.openttd.org/extra/opengfx/$pkgver/$pkgname-$pkgver-sour
 builddir="$srcdir/$pkgname-$pkgver-source"
 
 build() {
-	cd "$builddir"
 	make GIMP="" _V="" bundle_tar
 }
 
 package() {
-	cd "$builddir"
-	local _file
 	for _file in *.grf opengfx.obg; do
 		install -D -m644 -g games $_file \
 			"$pkgdir"/usr/share/games/openttd/data/$_file

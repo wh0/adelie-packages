@@ -15,12 +15,8 @@ source="https://downloads.sourceforge.net/arabeyes/ae_fonts_$pkgver.tar.bz2"
 builddir="$srcdir"/${pkgname}_$pkgver
 
 package() {
-	cd "$builddir"
-	local _fontdir
 	for _fontdir in AAHS AGA FS Kasr MCS Shmookh; do
-		cd $_fontdir
-		install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF/ *.ttf
-		cd "$OLDPWD"
+		install -m644 -Dt "$pkgdir"/usr/share/fonts/X11/TTF/ "$builddir"/$_fontdir/*.ttf
 	done
 }
 

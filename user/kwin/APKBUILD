@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=kwin
-pkgver=5.12.8
+pkgver=5.18.3
 pkgrel=0
 pkgdesc="Modern, stylish window manager (requires OpenGL)"
 url="https://www.kde.org/"
@@ -14,15 +14,15 @@ depends_dev="qt5-qtbase-dev libepoxy-dev libxcb-dev kconfig-dev	kcoreaddons-dev
 makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev python3
 	qt5-qtdeclarative-dev qt5-qtscript-dev qt5-qtsensors-dev eudev-dev
 	qt5-qtmultimedia-dev qt5-qtx11extras-dev fontconfig-dev freetype-dev
-	libdrm-dev libinput-dev libx11-dev libxkbcommon-dev mesa-dev
+	libdrm-dev libinput-dev libx11-dev libxi-dev libxkbcommon-dev mesa-dev
 	wayland-dev xcb-util-cursor-dev xcb-util-image-dev xcb-util-wm-dev
 
-	breeze-dev kactivities-dev kcompletion-dev kconfigwidgets-dev
-	kcmutils-dev kcrash-dev kdeclarative-dev kdecoration-dev
+	breeze breeze-dev kactivities-dev kcompletion-dev kconfigwidgets-dev
+	kcmutils-dev kcrash-dev kdeclarative-dev kdecoration-dev kirigami2-dev
 	kglobalaccel-dev ki18n-dev kiconthemes-dev kidletime-dev kinit-dev
 	kio-dev knewstuff-dev knotifications-dev kpackage-dev kscreenlocker-dev
 	kservice-dev ktextwidgets-dev kwayland-dev kwidgetsaddons-dev
-	kxmlgui-dev plasma-framework-dev"
+	kxmlgui-dev plasma-framework-dev qt5-qtvirtualkeyboard-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/kwin-$pkgver.tar.xz"
 
@@ -37,7 +37,8 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		-DBUILD_TESTING=OFF \
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -49,4 +50,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="56b4cb7ffb8df382fbea7c21cff529241e9cf124d97f08ec94dff8d91bcdb8df43c5d1471b63bf608594d23cb430e79ee96ebc25b75233105a3f8750c7f46fd0  kwin-5.12.8.tar.xz"
+sha512sums="2eda8f94e095b9941e528e05c9c5720d213eae97c46ff5caff673a94ba4e20826f97a32d53704b422875d26be8eb38101a17ae99b726067dd89c7c62fbaf0bff  kwin-5.18.3.tar.xz"

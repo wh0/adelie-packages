@@ -17,12 +17,10 @@ subpackages="$pkgname-doc $pkgname-dev"
 source="https://kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-$pkgver.tar.xz"
 
 build () {
-	cd "$builddir"
 	make BUILD_CC=gcc CC="${CC:-gcc}" lib=lib prefix=/usr DESTDIR="$pkgdir"
 }
 
 package() {
-	cd "$builddir"
 	make lib=/lib prefix=/usr RAISE_SETFCAP=no DESTDIR="$pkgdir" install
 }
 

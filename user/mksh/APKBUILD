@@ -8,12 +8,12 @@ url="http://mirbsd.de/mksh"
 arch="all"
 license="MirOS OR ISC"
 depends=""
-makedepends=""
 checkdepends="ed perl"
+makedepends=""
 subpackages="$pkgname-doc"
 install="mksh.post-install mksh.post-upgrade mksh.pre-deinstall"
 source="http://www.mirbsd.org/MirOS/dist/mir/${pkgname}/${pkgname}-R${pkgver}.tgz"
-builddir=$srcdir/$pkgname
+builddir="$srcdir"/$pkgname
 
 build() {
 	# Build the main shell:
@@ -27,10 +27,10 @@ build() {
 }
 
 check() {
-	echo "Running the test suite for mksh:"
+	msg "Running the test suite for mksh"
 	./test_mksh.sh
 
-	echo "Running the test suite for lksh:"
+	msg "Running the test suite for lksh:"
 	./test_lksh.sh
 }
 

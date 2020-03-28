@@ -16,12 +16,10 @@ source="ftp://ftp.altlinux.org/pub/people/ldv/utempter/$pkgname-$pkgver.tar.bz2
 	"
 
 build() {
-	cd "$builddir"
 	make LDLIBS="-lutmps -lskarnet"
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	# we need to be setuid, not setgid
 	chmod 4711 "$pkgdir"/usr/lib/utempter/utempter

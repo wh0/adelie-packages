@@ -7,10 +7,11 @@ url="https://cgit.freedesktop.org/xcb/pthread-stubs"
 arch="all"
 options="!dbg"
 license="X11"
+depends=""
+makedepends=""
 source="http://xcb.freedesktop.org/dist/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -19,12 +20,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
 }
 

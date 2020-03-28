@@ -1,13 +1,14 @@
 # Contributor: Carlo Landmeter <clandmeter@gmail.com>
 # Maintainer:
 pkgname=mlt
-pkgver=6.16.0
+pkgver=6.20.0
 pkgrel=0
 pkgdesc="MLT multimedia framework"
 url="https://www.mltframework.org/"
 arch="all"
 options="!check"  # No test suite.
 license="LGPL-2.1+ AND GPL-3.0+"
+depends=""
 makedepends="bsd-compat-headers ffmpeg-dev fftw-dev frei0r-plugins-dev
 	gtk+2.0-dev libexif-dev libsamplerate-dev libxml2-dev sdl-dev sdl2-dev
 	qt5-qtbase-dev qt5-qtsvg-dev sdl_image-dev sox-dev"
@@ -17,10 +18,11 @@ source="https://github.com/mltframework/mlt/releases/download/v$pkgver/mlt-$pkgv
 	"
 
 build() {
-	local _maybe_asm=""
+	_maybe_asm=""
 
 	case $CTARGET_ARCH in
 		pmmx)  _maybe_asm="--disable-sse --target-arch=i586" ;;
+		ppc)   export LDFLAGS="$LDFLAGS -latomic" ;;
 	esac
 
 	./configure \
@@ -43,5 +45,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="554e8b9baa7a8578cc52315fe0583c61762bf6fbbcdd4a1e4f25753846d92f013e7d74745498625fcc781de993aa0526fd761920450b4314e67105783b9bde26  mlt-6.16.0.tar.gz
+sha512sums="939e837fb07ff0eace308987d83913e979f82c6eb156b40fde784f3f2b031b5f6896ac96dcde1627925cbb6fc76725f3fc4e5b2d0616fae11263648bcdbe82e3  mlt-6.20.0.tar.gz
 d00f01d50d5c78b1da5b43dc2b0bbfc49d5e383b602169ae9554734d29f6d43b9da8f97546141933c06ff0367bb4c9f0d2161bbcb6f016265bb0aa1dcbfcb3b1  mlt-6.14.0-locale-header.patch"

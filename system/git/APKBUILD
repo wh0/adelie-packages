@@ -1,21 +1,16 @@
 # Contributor: Łukasz Jendrysik <scadu@yandex.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=git
-pkgver=2.22.1
+pkgver=2.25.1
 pkgrel=0
-pkgdesc="A distributed version control system"
+pkgdesc="Distributed version control system"
 url="https://www.git-scm.com/"
 arch="all"
 license="GPL-2.0+"
 depends="perl-error"
-replaces="git-perl perl-git"
-
-# secfixes:
-#   2.19.2:
-#   - CVE-2018-19486
-#   2.14.1:
-#   - CVE-2017-1000117
-
+checkdepends="python3"
+makedepends="zlib-dev openssl-dev curl-dev expat-dev perl-dev
+	pcre2-dev asciidoctor xmlto perl-error docbook-xsl-ns"
 # note that order matters
 subpackages="$pkgname-doc
 	$pkgname-bash-completion:completion:noarch
@@ -27,10 +22,9 @@ subpackages="$pkgname-doc
 	$pkgname-gitweb
 	$pkgname-subtree::noarch
 	$pkgname-subtree-doc:subtree_doc:noarch
+	$pkgname-lang
 	"
-makedepends="zlib-dev openssl-dev curl-dev expat-dev perl-dev
-	pcre2-dev asciidoctor xmlto perl-error"
-checkdepends="python3"
+replaces="git-perl perl-git"
 source="https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz
 	dont-test-other-encodings.patch
 	git-daemon.initd
@@ -38,10 +32,25 @@ source="https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz
 	"
 _gitcoredir=/usr/libexec/git-core
 
+# secfixes:
+#   2.24.1:
+#   - CVE-2019-1348
+#   - CVE-2019-1349
+#   - CVE-2019-1350
+#   - CVE-2019-1351
+#   - CVE-2019-1352
+#   - CVE-2019-1353
+#   - CVE-2019-1354
+#   - CVE-2019-1387
+#   - CVE-2019-19604
+#   2.19.2:
+#   - CVE-2018-19486
+#   2.14.1:
+#   - CVE-2017-1000117
+
 prepare() {
 	default_prepare
 	cat >> config.mak <<-EOF
-		NO_GETTEXT=YesPlease
 		NO_SVN_TESTS=YesPlease
 		NO_REGEX=YesPlease
 		USE_ASCIIDOCTOR=1
@@ -164,7 +173,7 @@ subtree_doc() {
 	gzip -9 "$subpkgdir"/usr/share/man/man1/git-subtree.1
 }
 
-sha512sums="8fa0900e1a583cdacbafa2e0d00a4cb50ad225c11227f6a811b721e56677b62b1354995e2b7117a66b1e89dbcb2cddc1eee7ef1e57723d9615a063a318095f14  git-2.22.1.tar.xz
-315e4666c425b31a7f7a447e777cbf2a1050feac9b4d4b8a61c05248024e790d4d18f3336faf2a2c68584e05e8194c22a09e1caba1352cfec194e0bc01277a6c  dont-test-other-encodings.patch
+sha512sums="15241143acfd8542d85d2709ac3c80dbd6e8d5234438f70c4f33cc71a2bdec3e32938df7f6351e2746d570b021d3bd0b70474ea4beec0c51d1fc45f9c287b344  git-2.25.1.tar.xz
+0a0935d876024d96156df3aeec06b47fd9e370484d4552786c450cb500ae671a631e64c30994ec39f43a2f313f75d68909688ea92b47327d1af65e365dc77480  dont-test-other-encodings.patch
 89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a  git-daemon.initd
 fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec  git-daemon.confd"

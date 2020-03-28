@@ -14,7 +14,6 @@ subpackages=""
 source="https://ftp.gnu.org/gnu/intlfonts/intlfonts-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -30,7 +29,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 	mv "$pkgdir"/usr/share/fonts/X11/misc/TrueType \
 		"$pkgdir"/usr/share/fonts/X11/TTF

@@ -6,11 +6,10 @@ pkgrel=0
 pkgdesc="HFS+ utilities ported from OS X 10.8.4 (fsck/mkfs)"
 url="https://opensource.apple.com/release/mac-os-x-10411ppc.html"
 arch="all"
+options="!check"  # No test suite.
 license="APSL-2.0"
 depends=""
 makedepends="bsd-compat-headers openssl-dev"
-install=""
-options="!check"
 subpackages="$pkgname-doc"
 source="https://opensource.apple.com/tarballs/diskdev_cmds/diskdev_cmds-$pkgver.tar.gz
 	linux.patch
@@ -19,12 +18,10 @@ source="https://opensource.apple.com/tarballs/diskdev_cmds/diskdev_cmds-$pkgver.
 builddir="$srcdir/diskdev_cmds-$pkgver"
 
 build() {
-	cd "$builddir"
 	make -f Makefile.lnx
 }
 
 package() {
-	cd "$builddir"
 	install -D -m755 "$builddir"/fsck_hfs.tproj/fsck_hfs "$pkgdir"/sbin/fsck_hfs
 	install -m755 "$builddir"/newfs_hfs.tproj/newfs_hfs "$pkgdir"/sbin/newfs_hfs
 	ln -s fsck_hfs "$pkgdir"/sbin/fsck.hfs

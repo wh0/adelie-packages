@@ -7,18 +7,17 @@ pkgdesc="Experimental D-Bus bindings for GObject"
 url="https://cgit.freedesktop.org/~david/eggdbus"
 arch="all"
 license="LGPL-2.0+"
+depends=""
 makedepends="dbus-glib-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://hal.freedesktop.org/releases/$pkgname-$pkgver.tar.gz"
 
 prepare() {
-	cd "$builddir"
 	default_prepare
 	update_config_sub
 }
 
 build() {
-	cd "$builddir"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -31,12 +30,10 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

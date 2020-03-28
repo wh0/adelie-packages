@@ -6,8 +6,8 @@ pkgrel=1
 pkgdesc="A lightweight and highly-configurable window manager"
 url="http://www.fluxbox.org"
 arch="all"
+options="!check"  # This package has a broken test suite.
 license="MIT"
-options="!check"  # This package has a broken testsuite
 depends="gxmessage"
 makedepends="libxinerama-dev libxpm-dev libxrandr imlib2-dev libxrender-dev
 	libxrandr-dev libxinerama-dev freetype-dev libxft-dev xorgproto"
@@ -15,7 +15,6 @@ subpackages="$pkgname-doc"
 source="http://downloads.sourceforge.net/sourceforge/$pkgname/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	cd "$builddir"
         # TODO: Enable NLS when we get 'gencat'
 	./configure \
 		--build=$CBUILD \
@@ -27,7 +26,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

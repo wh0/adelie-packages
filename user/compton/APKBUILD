@@ -1,20 +1,20 @@
-# Contributor: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
-# Maintainer: Kiyoshi Aman <kiyoshi.aman+adelie@gmail.com>
+# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=compton
 pkgver=4
 pkgrel=0
 pkgdesc="Lightweight compositor for X11"
 url="https://github.com/yshui/compton"
 arch="all"
-options="!check" # no tests
+options="!check"  # No test suite.
 license="MIT AND MPL-2.0"
+depends=""
 makedepends="meson libx11-dev libxext-dev libev-dev xcb-util-renderutil-dev
 	xcb-util-image-dev pixman-dev libconfig-dev pcre-dev mesa-dev
 	dbus-dev"
-source="compton-$pkgver.tar.gz::https://github.com/yshui/compton/archive/v$pkgver.tar.gz"
+source="https://distfiles.adelielinux.org/source/$pkgname-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	meson \
 		--prefix=/usr \
 		--sysconfdir=/etc \
@@ -26,7 +26,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	DESTDIR="$pkgdir" ninja -C output install
 }
 

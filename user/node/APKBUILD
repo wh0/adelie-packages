@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=node
-pkgver=10.16.3
+pkgver=10.19.0
 pkgrel=0
 pkgdesc="JavaScript runtime"
 url="https://nodejs.org/"
@@ -46,7 +46,6 @@ unpack() {
 }
 
 build() {
-	cd "$builddir"
 	export PATH="$srcdir/python/bin:$PATH"
 	# We can't use --shared-openssl until 1.1 is available.
 	python ./configure.py \
@@ -63,18 +62,16 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	export PATH="$srcdir/python/bin:$PATH"
 	make DESTDIR="$pkgdir" test-only
 }
 
 package() {
-	cd "$builddir"
 	export PATH="$srcdir/python/bin:$PATH"
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5d5457adaae87e41699cdf5bd62d32e9590248f7dadd583614cca9078a1749a4ee477433ebbe4278ec872fdfc377d99097c1e06073e0fd47c8c6597256ccdeb7  node-v10.16.3.tar.xz
+sha512sums="512efc58415ed789938c434af131d76bdd51772cac9f7e380afaa79d83cc9c433a979068fc7272adba6ba6551d195267978e1fc819236926b0d1fd6cf91c5eee  node-v10.19.0.tar.xz
 27ea43eb45fc68f3d2469d5f07636e10801dee11635a430ec8ec922ed790bb426b072da94df885e4dfa1ea8b7a24f2f56dd92f9b0f51e162330f161216bd6de6  Python-2.7.15.tar.xz
 8f64922d586bce9d82c83042a989739cc55ecc5e015778cdfbda21c257aa50527ddb18740985bcb2068e4a749b71eb8a135d9a8152b374d361589df7f33c9b60  libatomic.patch
 6d37794c7c78ef92ebb845852af780e22dc8c14653b63a8609c21ab6860877b9dffc5cf856a8516b7978ec704f312c0627075c6440ace55d039f95bdc4c85add  ppc32.patch

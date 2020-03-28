@@ -8,23 +8,20 @@ url="https://coverage.readthedocs.io/"
 arch="all"
 license="Apache-2.0"
 depends="python3"
-makedepends="python3-dev"
 checkdepends="py3-tox"
+makedepends="python3-dev"
 subpackages=""
-source="https://files.pythonhosted.org/packages/35/fe/e7df7289d717426093c68d156e0fd9117c8f4872b6588e8a8928a0f68424/coverage-$pkgver.tar.gz"
+source="https://files.pythonhosted.org/packages/source/c/coverage/coverage-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	python3 setup.py build
 }
 
 check() {
-	cd "$builddir"
 	python3 setup.py check
 }
 
 package() {
-	cd "$builddir"
 	python3 setup.py install --prefix="/usr" --root="$pkgdir"
 }
 

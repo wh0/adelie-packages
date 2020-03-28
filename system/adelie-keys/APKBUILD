@@ -1,16 +1,38 @@
 # Maintainer: Adelie Platform Group <adelie-devel@lists.adelielinux.org>
 pkgname=adelie-keys
 pkgver=1.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Adélie Linux's official signing keys"
 url="https://www.adelielinux.org/"
 arch="noarch"
 options="!check"  # No test suite
 license="Public-Domain"  # there is no way to copyright key files
-source="packages@adelielinux.org.pub"
+depends=""
+makedepends=""
+source="packages@adelielinux.org.pub
+	powerpc-1@packages.adelielinux.org.pub
+	powerpc-2@packages.adelielinux.org.pub
+	x86-1@packages.adelielinux.org.pub
+	x86-2@packages.adelielinux.org.pub
+	arm64-1@packages.adelielinux.org.pub
+	arm64-2@packages.adelielinux.org.pub
+	armv7-1@packages.adelielinux.org.pub
+	armv7-2@packages.adelielinux.org.pub
+	"
 
 package() {
-	install -D -m 644 "$srcdir"/packages@adelielinux.org.pub \
-		"$pkgdir"/etc/apk/keys/packages@adelielinux.org.pub
+	for key in $source; do
+		install -D -m 644 "$srcdir"/$key \
+			"$pkgdir"/etc/apk/keys/$key
+	done
 }
-sha512sums="d4e083e02c181079bfc6e2ff10773d0b987523851b9aa963b2c75b136ebc8bd9e17cde7f7a660f21552cddc80aed9be162930e50a45ce548f353a4c2b9aa72f4  packages@adelielinux.org.pub"
+
+sha512sums="d4e083e02c181079bfc6e2ff10773d0b987523851b9aa963b2c75b136ebc8bd9e17cde7f7a660f21552cddc80aed9be162930e50a45ce548f353a4c2b9aa72f4  packages@adelielinux.org.pub
+e21525f5f218f319990ee5fd972f1c8d71950723d73aff38c8e48eaff483a52ba883fb14e80e82f69bca800037e3aaba170b7f54676a339d37948d1ed843c862  powerpc-1@packages.adelielinux.org.pub
+6588c5592bdb57e55a684bea771eeb0d02e3cbd701d4f241f37acff17c93a8888745f6f4b5f64feb958ac0a8e1be710788872436b96812abe83d58d1b098a44b  powerpc-2@packages.adelielinux.org.pub
+e8b833be00ea8bafb2cf2d854e20370a6902689931c6386ce7f0f998cc5e0caebb6c06592d48ed49ff23cae8a50891841ac08523ed9318d73fc05413c030d9bf  x86-1@packages.adelielinux.org.pub
+619a1add8255f70ab7532120ebae8d83f8717675236c8f8af51473e0e59acf83c6dc68b5103211de022abe6a67c000630f8ad6c5841ace5355756efb52fa368d  x86-2@packages.adelielinux.org.pub
+2c5500c075d3e819aacb78ba0e867cac7e5d2c7aee8ebb4b96baf4113eae4a83f65bbb70abb9195a9adcff585f7271a7b0313d32d366e6e2ae816c9d6f32d97e  arm64-1@packages.adelielinux.org.pub
+e9702e9d6bf7cb19c23a9e146feee7152d99a5d6154d18760ec10b997c3b966b8d6be2e11ebb6283fef46ffe5219f5b32261359055e665c9725e02297601f10d  arm64-2@packages.adelielinux.org.pub
+beecae9dd76b20c02b1c75117394b79a6187e897a5f54a66a7003507ef0c27b297337508fa8da5e6ea8b79c55868609e58a7461710acc4500850255d1c4b6c95  armv7-1@packages.adelielinux.org.pub
+e6107854e25dc13892d60974d4a9eded19c1b882b8e99e651b2817cdb5c9f1a415efcd9d15ff6692d97738104b51bbf4be5a1ed34f482d170a0841be3d523a6e  armv7-2@packages.adelielinux.org.pub"

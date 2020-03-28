@@ -1,8 +1,8 @@
 # Contributor: Laurent Bercot <ska-adelie@skarnet.org>
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=skalibs
-pkgver=2.9.0.0
-pkgrel=1
+pkgver=2.9.2.0
+pkgrel=0
 pkgdesc="A set of general-purpose C programming libraries for skarnet.org software"
 url="https://skarnet.org/software/skalibs/"
 arch="all"
@@ -12,7 +12,6 @@ subpackages="$pkgname-libs $pkgname-dev $pkgname-libs-dev:libsdev $pkgname-doc"
 source="https://skarnet.org/software/$pkgname/$pkgname-$pkgver.tar.gz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--enable-shared \
 		--enable-static \
@@ -21,14 +20,13 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 
 
 libs() {
 	pkgdesc="$pkgdesc (shared libraries)"
-	depends=
+	depends=""
 	mkdir -p "$subpkgdir/lib"
 	mv "$pkgdir"/lib/*.so.* "$subpkgdir/lib/"
 }
@@ -36,7 +34,8 @@ libs() {
 
 dev() {
 	pkgdesc="$pkgdesc (development files)"
-	depends=
+	depends=""
+	install_if="dev $pkgname=$pkgver-r$pkgrel"
 	mkdir -p "$subpkgdir"
 	mv "$pkgdir/usr" "$subpkgdir/"
 }
@@ -52,10 +51,10 @@ libsdev() {
 
 doc() {
 	pkgdesc="$pkgdesc (documentation)" 
-	depends=
+	depends=""
 	install_if="docs $pkgname=$pkgver-r$pkgrel"
 	mkdir -p "$subpkgdir/usr/share/doc"
 	cp -a "$builddir/doc" "$subpkgdir/usr/share/doc/$pkgname"
 }
 
-sha512sums="7ed4b45bc527e87fb436b6ac81148a31534c91f7097fe064da586f84afa3188577720d23df9499ebe8fc3eae2cd73f7378c243ca6825e02f986f5802169eee22  skalibs-2.9.0.0.tar.gz"
+sha512sums="a351cb8d048cefa495cc35fd2758579879d5ac11d2a1fc00c694d5655aa9e430228517c01fc91bdbc70c3992f73429a68a5365cb46039a7b7bb11358f0f4506d  skalibs-2.9.2.0.tar.gz"

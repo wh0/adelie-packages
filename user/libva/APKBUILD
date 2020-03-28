@@ -1,7 +1,7 @@
 # Contributor: Carlo Landmeter <clandmeter@gmail.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libva
-pkgver=2.5.0
+pkgver=2.6.1
 pkgrel=0
 pkgdesc="Video Acceleration (VA) API for Linux"
 url="https://github.com/intel/libva"
@@ -9,15 +9,9 @@ arch="all"
 options="!check"  # No test suite.
 license="MIT"
 depends=""
-depends_dev="mesa-dev"
-makedepends="$depends_dev autoconf automake libtool cmd:which"
+makedepends="libdrm-dev libx11-dev libxext-dev libxfixes-dev cmd:which"
 subpackages="$pkgname-dev"
-source="$pkgname-$pkgver.tar.gz::https://github.com/intel/$pkgname/archive/$pkgver.tar.gz"
-
-prepare() {
-	default_prepare
-	./autogen.sh
-}
+source="https://github.com/intel/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.bz2"
 
 build() {
 	./configure \
@@ -39,4 +33,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="ce810faa216fc9b3f466565b598018b20b8590692ec6b88874d2920bce8c5e875e429957e370ebba95aa2375f80c1c0f0d68cb6eb2276494c74b9da2a5547f96  libva-2.5.0.tar.gz"
+sha512sums="b57f0c0dda5ebadc92f56bc7fb835c2931cafffca9413fb4d244ea1dd47b603376323e6bebf144ccb2d2cf3499c64b101f8e03ff1809bd81242718d224d2d17d  libva-2.6.1.tar.bz2"

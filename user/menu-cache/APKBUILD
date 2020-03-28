@@ -8,12 +8,12 @@ url="https://lxde.org/"
 arch="all"
 options="!check libtool"  # No test suite.
 license="GPL-2.0+"
+depends=""
 makedepends="glib-dev libfm-extra-dev"
 subpackages="$pkgname-dev"
 source="https://downloads.sourceforge.net/lxde/menu-cache/1.1/$pkgname-$pkgver.tar.xz"
 
 build() {
-	cd "$builddir"
 	./configure \
 		--prefix=/usr \
 		--sysconfdir=/etc \
@@ -23,7 +23,6 @@ build() {
 }
 
 package() {
-	cd "$builddir"
 	make DESTDIR="$pkgdir" install
 }
 

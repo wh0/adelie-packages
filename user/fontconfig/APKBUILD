@@ -11,11 +11,10 @@ license="MIT"
 depends=""
 makedepends="freetype-dev expat-dev python3-dev gperf util-linux-dev"
 triggers="$pkgname.trigger=/usr/share/fonts/*"
-subpackages="$pkgname-doc $pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-lang"
 source="https://www.freedesktop.org/software/fontconfig/release/${pkgname}-${pkgver}.tar.gz"
 
 build() {
-	cd "$builddir"
 	# regenerate hash functions
 	rm -f src/fcobjshash.h
 
@@ -31,15 +30,11 @@ build() {
 }
 
 check() {
-	cd "$builddir"
 	make check
 }
 
 package() {
-	cd "$builddir"
 	make -j1 DESTDIR="$pkgdir" install
-
-	install -m644 -D COPYING "$pkgdir"/usr/share/licenses/"${pkgname}"/COPYING
 }
 
 sha512sums="830df32e944ee21ad02a9df04787b9902af36ffc13913524acef6e38799a38c5df7a6e407cc0ff9c24455520549d53b3d85d22642a229ac654dc9269926f130b  fontconfig-2.13.1.tar.gz"

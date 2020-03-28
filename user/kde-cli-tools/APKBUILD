@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=kde-cli-tools
-pkgver=5.12.8
+pkgver=5.18.3
 pkgrel=0
 pkgdesc="KDE command-like utilities"
 url="https://www.kde.org/"
@@ -9,10 +9,11 @@ arch="all"
 options="!check"  # MIME types for some reason think .doc == .txt
 license="(GPL-2.0-only OR GPL-3.0-only) AND GPL-2.0+ AND GPL-2.0-only AND LGPL-2.1-only"
 depends=""
+checkdepends="shared-mime-info"
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtsvg-dev
 	qt5-qtx11extras-dev kactivities-dev kcmutils-dev kconfig-dev
-	kdelibs4support-dev kdesu-dev kdoctools-dev ki18n-dev kiconthemes-dev
-	kinit-dev kio-dev kwindowsystem-dev"
+	kdeclarative-dev kdesu-dev kdoctools-dev ki18n-dev kiconthemes-dev
+	kinit-dev kio-dev kservice-dev kwindowsystem-dev libkworkspace-dev"
 subpackages="$pkgname-lang $pkgname-doc"
 source="https://download.kde.org/stable/plasma/$pkgver/kde-cli-tools-$pkgver.tar.xz"
 
@@ -27,7 +28,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
-		${CMAKE_CROSSOPTS}
+		${CMAKE_CROSSOPTS} .
 	make
 }
 
@@ -39,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="54bed8cd64fb59abdfcea0a346e76cbc79f35b4d7c23e8a072e30b2489d636d47f119c8dc9f254c15b26c3bb69098a864589088ab4e2a1c2669375d1810276c3  kde-cli-tools-5.12.8.tar.xz"
+sha512sums="66128d713a9dfe649d8a7e3f5969e60b2030ec9ce1d07076af537861d848c45eec987b1c64419158785c97f898929e82eb281dcb245b08ee3cbf0f3b02797823  kde-cli-tools-5.18.3.tar.xz"
