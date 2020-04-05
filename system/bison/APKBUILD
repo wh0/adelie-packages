@@ -1,7 +1,7 @@
 # Contributor: Łukasz Jendrysik <scadu@yandex.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=bison
-pkgver=3.4.2
+pkgver=3.5.3
 pkgrel=0
 pkgdesc="The GNU general-purpose parser generator"
 arch="all"
@@ -9,7 +9,7 @@ arch="all"
 license="GPL-3.0+"
 url="https://www.gnu.org/software/bison/bison.html"
 depends="m4"
-checkdepends="bison flex"
+checkdepends="bison flex musl-locales"
 makedepends="perl"
 provider_priority=1
 subpackages="$pkgname-doc $pkgname-lang"
@@ -28,7 +28,7 @@ build() {
 
 check() {
 	# Work around for Bison 3.4.x test failure
-	for _calc in {,lex,mf,rec,rp}calc; do
+	for _calc in calc lexcalc mfcalc reccalc rpcalc; do
 		make -j1 examples/c/$_calc/$_calc
 	done
 	make check
@@ -40,4 +40,4 @@ package() {
 	rmdir -p "$pkgdir"/usr/lib 2>/dev/null || true
 }
 
-sha512sums="00d2b37187b93100ec4b220ce2752d12ccf68f9d0d39b380d375d36dd8a22aa1d6e60156918f95e4493f9531c5d42d8fad38fd807307b491c1ca7ca4177823d9  bison-3.4.2.tar.xz"
+sha512sums="888a1e8d4aeda3ff2d7d0a3a88b63bbfe89bdb718cc64d48c244e05fe6c6cd39526fd88143db379fef3071cf6c2dc2ab2fd69834c24acb23ed5f739584ff6308  bison-3.5.3.tar.xz"
