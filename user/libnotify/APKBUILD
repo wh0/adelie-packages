@@ -1,6 +1,6 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libnotify
-pkgver=0.7.8
+pkgver=0.7.9
 pkgrel=0
 pkgdesc="Desktop notification library"
 url="https://developer.gnome.org/notification-spec/"
@@ -9,17 +9,19 @@ options="!check"  # Test suite requires running X11
 license="LGPL-2.1+"
 depends=""
 makedepends="gdk-pixbuf-dev glib-dev gobject-introspection-dev gtk-doc
-	gtk+3.0-dev meson ninja"
+	gtk+3.0-dev meson ninja docbook-xsl-ns xmlto"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://download.gnome.org/sources/${pkgname}/${pkgver%.*}/${pkgname}-${pkgver}.tar.xz"
 
 build() {
-	meson --prefix=/usr builddir/
-	ninja -C builddir/
+	meson \
+		-Dprefix=/usr \
+		build
+	ninja -C build
 }
 
 package() {
-	DESTDIR="$pkgdir" ninja -C builddir/ install
+	DESTDIR="$pkgdir" ninja -C build install
 }
 
-sha512sums="9973d7a1af5dd7cfbaa0d0d2c9e72a40df9d814967fde47e95763a69690cc4ed32ecf713d75f91f3dff99a693eff9dab963be124e0530ebf231d517a44e75e94  libnotify-0.7.8.tar.xz"
+sha512sums="8a842b50777279efdb7d96a836a546c47decad158a4f03f7ffc818860d1f6276a657619e4f4a19a4e2f5ad55e0371c793420d50d802983700e8c342273b73874  libnotify-0.7.9.tar.xz"
