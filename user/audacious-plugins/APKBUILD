@@ -1,9 +1,7 @@
-# Contributor: Łukasz Jendrysik <scadu@yandex.com>
-# Contributor: William Pitcock <nenolod@dereferenced.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=audacious-plugins
-pkgver=3.10.1
-pkgrel=1
+pkgver=4.0
+pkgrel=0
 pkgdesc="Playlist-oriented media player (plugins)"
 url="https://audacious-media-player.org/"
 arch="all"
@@ -17,15 +15,9 @@ makedepends="audacious-dev>=${pkgver%.*} autoconf automake
 	libnotify-dev libogg-dev libsamplerate-dev libsndfile-dev libvorbis-dev
 	libxcomposite-dev libxml2-dev mpg123-dev neon-dev pulseaudio-dev
 	qt5-qtmultimedia-dev sdl-dev wavpack-dev"
-install_if="audacious=$pkgver"
 subpackages="$pkgname-lang"
+install_if="audacious=$pkgver"
 source="https://distfiles.audacious-media-player.org/$pkgname-$pkgver.tar.bz2"
-
-prepare() {
-	default_prepare
-	msg "Rebuilding configure..."
-	aclocal -I m4 && autoheader && autoconf
-}
 
 build() {
 	./configure \
@@ -44,4 +36,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="454e9ce4061e92a0ecda40f562d4cc7453fc0019fd76b25dbe9e319319fa37c22f9785cb29563e8074de8a88e6130106aca1e431790297e1b4636dc974fde565  audacious-plugins-3.10.1.tar.bz2"
+sha512sums="f9f7d249ff5b8337729ce59b24ec249b96842ed9986a6a42a4de179bed44a431316537311a5514d652c0f847d7e849afd18e0bb2a2a5628d24cc6d449c52095c  audacious-plugins-4.0.tar.bz2"
