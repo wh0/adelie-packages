@@ -1,17 +1,20 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libucontext
-pkgver=0.9.0
+pkgver=0.10
 pkgrel=0
 pkgdesc="Implementation of software-defined threading"
-url="https://code.foxkit.us/adelie/libucontext/"
+url=" "
 arch="all"
 license="ISC"
 depends=""
 makedepends=""
 subpackages="$pkgname-dev"
-source="https://distfiles.adelielinux.org/source/libucontext/libucontext-$pkgver.tar.xz"
+source="https://distfiles.dereferenced.org/libucontext/libucontext-$pkgver.tar.xz
+	git.patch
+	"
 
 case "$CTARGET_ARCH" in
+aarch64_be)	LIBUCONTEXT_ARCH="aarch64" ;;
 arm*)		LIBUCONTEXT_ARCH="arm" ;;
 ppc64le)	LIBUCONTEXT_ARCH="ppc64" ;;
 pmmx)		LIBUCONTEXT_ARCH="x86" ;;
@@ -30,4 +33,5 @@ package() {
 	make ARCH="$LIBUCONTEXT_ARCH" DESTDIR="$pkgdir" install
 }
 
-sha512sums="47ffa743e0b364d7a5d5ae633f89e83a7e3bbdf62a8a703a06a522c08b187b785548e8b8d58d53fc4fd984575f086794e74c12d40075326c6e88024e841550b6  libucontext-0.9.0.tar.xz"
+sha512sums="ef04485f66edd94711a15681953aed12652ea3821036e6a5b10d1ba3c0371ffabd689c85ee2403bc6a94544932e64855d8f5412f46b50d8b5a934f70a771fcb1  libucontext-0.10.tar.xz
+f3f5da2f76302fb3aeba8cca6e3485f264714ad12160e83ef92785a5f2a318cb4cea88e350df71dd6c976d075525361f36e67467ffb82b30fed6acee11be8095  git.patch"
