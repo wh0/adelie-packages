@@ -13,19 +13,25 @@ depends="gst-plugins-good"
 depends_dev="gobject-introspection-dev gtk+3.0-dev"
 makedepends="$depends_dev acl-dev bash cyrus-sasl-dev eudev-dev
 	gst-plugins-base-dev gstreamer-dev gstreamer-tools gtk-doc
-	json-glib-dev libjpeg-turbo-dev libucontext-dev libusb-dev
+	json-glib-dev libjpeg-turbo-dev libucontext-dev
 	libxrandr-dev lz4-dev meson openssl-dev opus-dev polkit-dev
-	py3-pyparsing py3-six spice-protocol usbredir-dev
-	usbutils zlib-dev"
+	py3-pyparsing py3-six spice-protocol
+	zlib-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang spicy
 	spice-glib:glib"
-source="https://www.spice-space.org/download/gtk/$pkgname-$pkgver.tar.xz"
+source="https://www.spice-space.org/download/gtk/$pkgname-$pkgver.tar.xz
+	macro.patch
+	"
 
 build() {
 	export CFLAGS="$CFLAGS -lucontext"
 
 	# Note: pulseaudio support is disabled because it's deprecated.
 	# Audio is still supported through gstreamer.
+	#
+	# USB redirection is disabled until there is reasonable belief
+	# that it is endian safe.
+	# https://gitlab.freedesktop.org/spice/spice-gtk/-/issues/120
 	meson \
 		--prefix=/usr \
 		--sysconfdir=/etc \
@@ -34,6 +40,7 @@ build() {
 		--buildtype=release \
 		-Dcelt051=disabled \
 		-Dpulse=disabled \
+		-Dusbredir=disabled \
 		. output
 	ninja -C output
 }
@@ -62,4 +69,5 @@ glib() {
 		"$subpkgdir"/usr/lib/girepository-1.0/
 }
 
-sha512sums="27b44ac9f0cee2737ce03bb3f47c62fc0ee2402c291c49fc56cffc4ccb63e2cab001a68ba865a6375d82cb38444408d59c68469783ee4279fa818d8682e902f3  spice-gtk-0.38.tar.xz"
+sha512sums="27b44ac9f0cee2737ce03bb3f47c62fc0ee2402c291c49fc56cffc4ccb63e2cab001a68ba865a6375d82cb38444408d59c68469783ee4279fa818d8682e902f3  spice-gtk-0.38.tar.xz
+9bae6a1866c977d6b7e032e0fe1f8ce07ccfd8777e982453629d9dce284a6f02c68ab8b073865e3c36340e22dd2f83fbda4cabd3a5bc8a274b3a0bbf9c031ccd  macro.patch"
