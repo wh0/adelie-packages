@@ -21,7 +21,6 @@ subpackages="$pkgname-doc
 	$pkgname-daemon
 	$pkgname-gitweb
 	$pkgname-subtree::noarch
-	$pkgname-subtree-doc:subtree_doc:noarch
 	$pkgname-lang
 	"
 replaces="git-perl perl-git"
@@ -163,16 +162,6 @@ subtree() {
 	cd "$builddir"/contrib/subtree
 	make prefix=/usr DESTDIR="$pkgdir"
 	make install prefix=/usr DESTDIR="$subpkgdir"
-}
-
-subtree_doc() {
-	depends=""
-	pkgdesc="Split git repository into subtrees (documentation)"
-	replaces=""
-
-	cd "$builddir"/contrib/subtree
-	make install-man prefix=/usr DESTDIR="$subpkgdir"
-	gzip -9 "$subpkgdir"/usr/share/man/man1/git-subtree.1
 }
 
 sha512sums="1ea2f0727baa29200f33469463c3b6db04a2e228e83ff552faa47fefe31063d92966d7502b2f13546c36cfc2756d42d71a26e41141c0fb972af9d6760f3aa471  git-2.25.3.tar.xz
