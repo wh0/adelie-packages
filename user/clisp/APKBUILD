@@ -9,7 +9,6 @@ pkgdesc="ANSI Common Lisp interpreter, compiler, and debugger"
 url="https://clisp.sourceforge.io"
 arch="all"
 license="GPL-2.0-only"
-depends="libsigsegv"
 depends_dev="libsigsegv-dev libffcall ncurses-dev"
 makedepends="$depends_dev"
 subpackages="$pkgname-dev $pkgname-doc"
@@ -22,8 +21,6 @@ prepare() {
 }
 
 build() {
-	ulimit -s 16384
-
 	./configure \
 		--prefix=/usr \
 		--with-ffcall \
