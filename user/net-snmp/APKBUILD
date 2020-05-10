@@ -2,7 +2,7 @@
 # Maintainer: 
 pkgname=net-snmp
 pkgver=5.8
-pkgrel=0
+pkgrel=1
 pkgdesc="Simple Network Management Protocol"
 url="http://www.net-snmp.org/"
 arch="all"
@@ -74,7 +74,7 @@ package() {
 	install -m644 -D "$srcdir"/snmpd.confd "$pkgdir"/etc/conf.d/snmpd
 	install -m644 -D "$srcdir"/snmptrapd.confd \
 		"$pkgdir"/etc/conf.d/snmptrapd
-	install -m644 -D EXAMPLE.conf "$pkgdir"/etc/snmp/snmpd.conf
+	install -m600 -D EXAMPLE.conf "$pkgdir"/etc/snmp/snmpd.conf
 	echo "authCommunity log,execute,net public" > "$pkgdir"/etc/snmp/snmptrapd.conf
 	mkdir -p "$pkgdir"/var/lib/net-snmp
 	find "$pkgdir" -name perllocal.pod -delete
