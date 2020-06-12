@@ -25,6 +25,7 @@ install=""
 
 # upstream binary versions
 RHINO_VER=1.7.7.2
+_RHINO_VER=1_7_7_2
 ANT_VER=1.9.11
 
 case $CARCH in
@@ -50,6 +51,8 @@ _jrelib="$INSTALL_BASE/jre/lib/$_jarch"
 ldpath="$_jrelib:$_jrelib/native_threads:$_jrelib/headless:$_jrelib/server:$_jrelib/jli"
 sonameprefix="$pkgname:"
 
+provides="$pkgname-bootstrap=$pkgver-r$pkgrel"
+
 subpackages="$pkgname-jre-lib:jrelib:noarch $pkgname-jre $pkgname-jre-base:jrebase
 	$pkgname-doc:doc"
 
@@ -57,7 +60,7 @@ if [ "$BOOTSTRAP" != "no" ]; then
 	makedepends="$makedepends java-gcj-compat"
 	BOOTSTRAP_JAVA_HOME=/usr/lib/jvm/java-1.5-gcj/
 else
-	makedepends="$makedepends $pkgname fastjar"
+	makedepends="$makedepends $pkgname-bootstrap fastjar"
 	BOOTSTRAP_JAVA_HOME="$INSTALL_BASE"
 fi
 
@@ -73,7 +76,7 @@ source="https://icedtea.classpath.org/download/source/icedtea-$_icedteaver.tar.g
 	langtools-$_dropsver.tar.bz2::$_dropsurl/langtools.tar.bz2
 	hotspot-$_dropsver.tar.bz2::$_dropsurl/hotspot.tar.bz2
 	https://archive.apache.org/dist/ant/binaries/apache-ant-$ANT_VER-bin.tar.gz
-	https://github.com/mozilla/rhino/releases/download/Rhino${RHINO_VER//./_}_Release/rhino-$RHINO_VER.zip
+	https://github.com/mozilla/rhino/releases/download/Rhino${_RHINO_VER}_Release/rhino-$RHINO_VER.zip
 
 	icedtea-hotspot-musl.patch
 	icedtea-hotspot-musl-ppc.patch
