@@ -1,7 +1,8 @@
 # Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 # Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=lxqt-config
-pkgver=0.14.1
+pkgver=0.15.0
+_lxqt_build=0.7.0
 pkgrel=0
 pkgdesc="Collection of tools for configuring LXQt and the underlying system"
 url="https://lxqt.org"
@@ -10,8 +11,9 @@ options="!check"  # No test suite.
 license="LGPL-2.1+"
 depends=""
 makedepends="cmake extra-cmake-modules qt5-qtsvg-dev qt5-qttools-dev
-	liblxqt-dev>=${pkgver%.*}.0 lxqt-build-tools>=0.6.0 libxcursor-dev eudev-dev
-	kwindowsystem-dev libkscreen-dev xf86-input-libinput-dev libxi-dev"
+	liblxqt-dev>=${pkgver%.*}.0 lxqt-build-tools>=$_lxqt_build
+	libxcursor-dev eudev-dev kwindowsystem-dev libkscreen-dev
+	xf86-input-libinput-dev libxi-dev"
 subpackages="$pkgname-doc"
 source="https://github.com/lxqt/lxqt-config/releases/download/$pkgver/lxqt-config-$pkgver.tar.xz"
 
@@ -37,4 +39,4 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="747644f8e0623cb2e8eadda57c7307387423152a089d5b423b06650fbf235371764a26e82363cbee9db5c1145e3fdb754e6ecdcf0930dccec375dda424c8b13f  lxqt-config-0.14.1.tar.xz"
+sha512sums="68dc8ecc38033a7a93167fb0afbe45b3e14eb1132c3faf3395ebed1fc96b5836e8db003ecffde0417dfaf9e73b70fcc69a06523319f1f858cd2020eb61113a0d  lxqt-config-0.15.0.tar.xz"
