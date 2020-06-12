@@ -1,7 +1,8 @@
 # Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 # Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=qps
-pkgver=2.0.0
+pkgver=2.1.0
+_lxqt_build=0.7.0
 pkgrel=0
 pkgdesc="Qt-based task manager"
 url="https://lxqt.org"
@@ -10,7 +11,8 @@ options="!check"  # No test suite.
 license="GPL-2.0+"
 depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtx11extras-dev
-	qt5-qttools-dev libxrender-dev lxqt-build-tools>=0.6.0"
+	qt5-qttools-dev libxrender-dev lxqt-build-tools>=$_lxqt_build
+	liblxqt-dev kwindowsystem-dev"
 subpackages="$pkgname-doc"
 source="https://github.com/lxqt/qps/releases/download/$pkgver/qps-$pkgver.tar.xz
 	qps-1.10.17-compile-fixes.patch
@@ -39,5 +41,5 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="b5c3d194e97ac61ede43e29f4f12e3775ee8afabb1c1c344d068ea0af85fc8a574667cb6c4b801af620e81da1648b0618e31df7c0d5701cf47625482e8528019  qps-2.0.0.tar.xz
+sha512sums="e5601657be94d4c21e189fc1113f4678a4bad70ca3c9c3882492625b37339d079d1e8240120bdb467bc47ca95a1b26f8e2da022c271377cf0dbf98e390bc8ac2  qps-2.1.0.tar.xz
 32c154f1d3c9e74dda3eabfd2e3b9e9f3c1d77f808dfacc9dd05c904066832d92d361ca56ef9d784d945fad60cf67d6c909cbb730a0ffed1fea3bf44c3aad5a2  qps-1.10.17-compile-fixes.patch"
