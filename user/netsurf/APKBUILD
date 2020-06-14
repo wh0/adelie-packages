@@ -10,25 +10,21 @@ options="!check" # No tests
 license="MIT AND GPL-2.0-only WITH openssl-exception"
 depends=""
 makedepends="curl-dev zlib-dev bison flex libjpeg-turbo-dev libpng-dev
-	openssl-dev expat-dev gperf gtk+2.0-dev librsvg-dev
+	openssl-dev expat-dev gperf gtk+3.0-dev librsvg-dev libwebp-dev
 	perl-html-parser vim"
 source="http://download.netsurf-browser.org/netsurf/releases/source-full/netsurf-all-$pkgver.tar.gz
-	Makefile.config
+	netsurf.desktop
 	"
 builddir="$srcdir/netsurf-all-$pkgver"
 
-prepare() {
-	default_prepare
-	cp "$srcdir"/Makefile.config "$builddir"/netsurf
-}
-
 build() {
-	make PREFIX=/usr NETSURF_USE_VIDEO=YES
+	make TARGET=gtk3 PREFIX=/usr NETSURF_USE_VIDEO=NO
 }
 
 package() {
-	make PREFIX=/usr DESTDIR="$pkgdir" install
+	make TARGET=gtk3 PREFIX=/usr DESTDIR="$pkgdir" install
+	install -D -m644 "$srcdir"/netsurf.desktop "$pkgdir"/usr/share/applications/netsurf.desktop
 }
 
 sha512sums="fc4c300eef07c540a7e07f8034db25b7e5fb731b5956029af2220f8638802aa38c055ad54b5683c14501aef9c22fb781b96613c16ae9a6996c3833ceede6f9bf  netsurf-all-3.10.tar.gz
-cb5f7ca711c4a015a49acc25882b9b95e151d69e68a21d1df068f107b2372dc7493a25c0dfc1ef0cf42ceb16ba47ceb1002f6d37c2424512b183b508ee41357e  Makefile.config"
+81cce213162cc49ea6a85b81c143c480ed202e2d2d06bb79d2eea803d7e8361b063d29c74904451cc2ba4e31cdad3524098344eb140cd5080f83beaf43aa8dbd  netsurf.desktop"
