@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=rocs
-pkgver=19.12.3
+pkgver=20.04.2
 pkgrel=0
 pkgdesc="Graph theory IDE"
 url="https://www.kde.org/applications/education/rocs/"
@@ -10,13 +10,11 @@ options="!check"  # All tests require X11.
 license="GPL-2.0-only"
 depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev kdoctools-dev boost-dev
-	grantlee-dev qt5-qtwebkit-dev qt5-qtsvg-dev qt5-qtxmlpatterns-dev
-	karchive-dev kconfig-dev kcoreaddons-dev kcrash-dev kdeclarative-dev
-	ki18n-dev kitemviews-dev ktexteditor-dev kxmlgui-dev"
+	grantlee-dev qt5-qtsvg-dev qt5-qtxmlpatterns-dev karchive-dev
+	kconfig-dev kcoreaddons-dev kcrash-dev kdeclarative-dev ki18n-dev
+	kitemviews-dev ktexteditor-dev kxmlgui-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/release-service/$pkgver/src/rocs-$pkgver.tar.xz
-	webkit.patch
-	"
+source="https://download.kde.org/stable/release-service/$pkgver/src/rocs-$pkgver.tar.xz"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -41,5 +39,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="1b4839197e5b40460a517221da4328c9283e4618eadf0dbeb20b7d5019a97f8fbac26dbf7c6a1b9b481bc4da8436ea6e632e38c1d6b33b1cb235055c76855984  rocs-19.12.3.tar.xz
-0ed6660f78096d0f6b53e563f7c632dd1616beda4032a3a6556aef20dc1c79f6a31b93a377b005a1d3acaecd9da7b20ae8c0b3e7e36d97ef65837b207d3e94b3  webkit.patch"
+sha512sums="2baa648476076d080a56ead5c95d4d7515f937d5ac9620563af133db7456386d7d7dc946c10c9c96442196f5bf94de40cc04e6d2d22fb8a0456f65e6db6bad55  rocs-20.04.2.tar.xz"
