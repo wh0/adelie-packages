@@ -1,7 +1,8 @@
 # Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 # Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=lxqt-panel
-pkgver=0.14.1
+pkgver=0.15.1
+_lxqt_build=0.7.0
 pkgrel=0
 pkgdesc="Panel for LXQt desktop"
 url="https://lxqt.org"
@@ -9,11 +10,12 @@ arch="all"
 options="!check"  # No test suite.
 license="LGPL-2.1+"
 depends=""
-makedepends="cmake extra-cmake-modules lxqt-build-tools>=0.6.0 kguiaddons-dev
-	libdbusmenu-qt-dev kwindowsystem-dev solid-dev menu-cache-dev
-	lxmenu-data liblxqt-dev>=${pkgver%.*}.0 alsa-lib-dev pulseaudio-dev
-	lxqt-globalkeys-dev>=${pkgver%.*}.0 lm_sensors-dev libstatgrab-dev
-	libsysstat-dev qt5-qttools-dev libxkbcommon-dev libxcomposite-dev"
+makedepends="cmake extra-cmake-modules lxqt-build-tools>=$_lxqt_build
+	kguiaddons-dev libdbusmenu-qt-dev kwindowsystem-dev solid-dev
+	menu-cache-dev lxmenu-data liblxqt-dev>=${pkgver%.*}.0 alsa-lib-dev
+	pulseaudio-dev lxqt-globalkeys-dev>=${pkgver%.*}.0 lm_sensors-dev
+	libstatgrab-dev libsysstat-dev qt5-qttools-dev libxkbcommon-dev
+	libxcomposite-dev"
 subpackages="$pkgname-doc"
 source="https://github.com/lxqt/lxqt-panel/releases/download/$pkgver/lxqt-panel-$pkgver.tar.xz"
 
@@ -40,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="e7cb361a13ac480cda50bc0549d5501f0d4f5bb6c8e257febf81550aaa88c0c55b615762aedb1f03fd654f79efe5aa2590b1dd592f6ae8c7e5a8d08086e0a687  lxqt-panel-0.14.1.tar.xz"
+sha512sums="8eb9856faa2ce56c56df7514772d3ae6d31339a10d16e1ed659be0a2affc57fd16e01e05cb67c4205dfb773234ca9b8a69f414f742ccc30495bf4e2acfa0513f  lxqt-panel-0.15.1.tar.xz"
