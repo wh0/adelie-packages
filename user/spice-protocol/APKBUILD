@@ -1,31 +1,29 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=spice-protocol
-pkgver=0.14.1
+pkgver=0.14.2
 pkgrel=0
 pkgdesc="Spice protocol header files"
 url="https://www.spice-space.org/"
 arch="noarch"
+options="!check"  # No test suite.
 license="BSD-3-Clause AND LGPL-2.1+"
 depends=""
-makedepends=""
+makedepends="meson ninja"
 subpackages=""
-source="https://www.spice-space.org/download/releases/$pkgname-$pkgver.tar.bz2"
+source="https://www.spice-space.org/download/releases/$pkgname-$pkgver.tar.xz"
 
 build() {
-	./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
-		--prefix=/usr 
-	make
+	meson -Dprefix=/usr -Ddatadir=lib build
+	ninja -C build
 }
 
 check() {
-	make check
+	ninja -C build check
 }
 
 package() {
-	make pkgconfigdir=/usr/lib/pkgconfig DESTDIR="$pkgdir" install
+	DESTDIR="$pkgdir" ninja -C build install
 }
 
-sha512sums="88b0e652564a1f826ee6d3c165ab05c40d13f366567db3840805f03d433d13d7f722225219c26759770d2cde33221fe6d97528521d0eb14bc069cd7ce9af8482  spice-protocol-0.14.1.tar.bz2"
+sha512sums="181015f0f56d679ebfdbd6dbed37b50b1c0be550a714e8faf70624631d9a246fe68454eb44a1bae1765e1739f2d7469ab767c44f49776751826a4919ec88160e  spice-protocol-0.14.2.tar.xz"
