@@ -1,33 +1,30 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=shared-mime-info
-pkgver=1.15
+pkgver=2.0
 pkgrel=0
 pkgdesc="MIME database for desktop software"
 url="https://freedesktop.org/wiki/Software/shared-mime-info"
 arch="all"
+options="!check"  # Requires unpackaged dependency xdgmime.
 license="GPL-2.0+"
 depends=""
-makedepends="glib-dev itstool libxml2-dev libxml2-utils"
+makedepends="glib-dev itstool libxml2-dev libxml2-utils meson ninja xmlto"
 subpackages="$pkgname-doc $pkgname-lang"
 install="$pkgname.post-deinstall"
 triggers="$pkgname.trigger=/usr/share/mime"
-source="https://gitlab.freedesktop.org/xdg/shared-mime-info/uploads/b27eb88e4155d8fccb8bb3cd12025d5b/shared-mime-info-1.15.tar.xz"
+source="https://gitlab.freedesktop.org/xdg/shared-mime-info/uploads/0440063a2e6823a4b1a6fb2f2af8350f/shared-mime-info-2.0.tar.xz"
 
 build() {
-	ac_cv_func_fdatasync=no ./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
-		--prefix=/usr \
-		--disable-update-mimedb
-	make -j1
+	meson -Dprefix=/usr build
+	ninja -C build
 }
 
 check() {
-	make check
+	ninja -C build check
 }
 
 package() {
-	make -j1 DESTDIR="$pkgdir" install
+	DESTDIR="$pkgdir" ninja -C build install
 }
 
-sha512sums="3666aa500dfa6a28bd0524400c47fa16d90ae61f8c80f350fd895972319ec2f511618b8a7fa3cbde621edee46fde19e4506bda62f0bd2d0ede1b08d7bdb9aef2  shared-mime-info-1.15.tar.xz"
+sha512sums="f4a1ea9a408ffcff325e57585dec5862405e9fd6c79e444048039f3061676501c40168cecf8935d002644a702a21f08f0f7c680ef6a65fdf188e0d892f3cc085  shared-mime-info-2.0.tar.xz"
