@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=horizon
-pkgver=0.9.2
+pkgver=0.9.3
 pkgrel=0
 pkgdesc="Installation tools for Adélie Linux"
 url="https://horizon.adelielinux.org/"
@@ -117,12 +117,25 @@ export QT_QUICK_BACKEND=software
 export QT_QPA_PLATFORMTHEME=qt5ct
 PROFILE
 	chmod 755 "$subpkgdir"/etc/profile.d/horizon-qt5.sh
+	cat >"$subpkgdir"/etc/xdg/kdeglobals <<GLOBALS
+[General]
+ColorScheme=Steel
+           
+[Icons]
+Theme=Papirus
+
+[WM]
+activeBackground=104,0,0
+GLOBALS
 
 	install -D -m644 "$builddir"/boot/horizon.sddm.conf \
 		"$subpkgdir"/etc/sddm.conf.d/horizon.conf
 
 	install -D -m755 "$builddir"/boot/start-horizon-qt5 \
 		"$subpkgdir"/usr/bin/start-horizon-qt5
+
+	install -D -m644 "$builddir"/boot/kwinrc \
+		"$subpkgdir"/etc/xdg/kwinrc
 
 	install -D -m644 "$builddir"/boot/qt5ct.conf \
 		"$subpkgdir"/etc/xdg/qt5ct/qt5ct.conf
@@ -133,4 +146,4 @@ PROFILE
 		"$subpkgdir"/usr/share/xsessions/horizon.desktop
 }
 
-sha512sums="ef7ad97508dd70bd8d179e844c8d619ff9802fbb4812bddd677fe5ed945cadad416667995a4a358dfe9b426b9c40f9b847ce5aa11e44357b7952fecbc37184fc  horizon-0.9.2.tar.xz"
+sha512sums="99c1d939abc33c4a072712e75c6c8ada16deb1fe59b9da839dffd695a0d40dbf48499cc00751285300127a7fc701e8e1c434e9f8a222f1981ccbebd6ee72e43e  horizon-0.9.3.tar.xz"
