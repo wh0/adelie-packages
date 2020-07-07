@@ -21,15 +21,24 @@ makedepends="yasm ncurses-dev openssl-dev freetype-dev fribidi-dev
 	cdparanoia-dev libbluray-dev a52dec-dev
 	"
 subpackages="$pkgname-doc"
-source="http://mplayerhq.hu/MPlayer/releases/MPlayer-$pkgver.tar.xz"
+source="http://mplayerhq.hu/MPlayer/releases/MPlayer-$pkgver.tar.xz
+	ldt.patch
+	"
 builddir="$srcdir/MPlayer-$pkgver"
 
 build() {
+	_extra_conf=""
+	case $CTARGET_ARCH in
+	pmmx) _extra_conf="--disable-sse2 --disable-sse4 --disable-qtx";;
+	esac
+
 	./configure \
 		--prefix=/usr \
 		--mandir=/usr/share/man \
 		--confdir=/etc/mplayer \
-		--disable-ffmpeg_a
+		--disable-ffmpeg_a \
+		--enable-debug=3 \
+		$_extra_conf
 	make
 }
 
@@ -38,4 +47,5 @@ package() {
 	rm -r "$pkgdir/etc"
 }
 
-sha512sums="8ef71cad187d8c8f81c837279bd3a421b440c892d3347a667670b21c954007e35cf0d15828f0901f347b9c1b053e8da4bc7f0fb6de34382d1e463074923d7b34  MPlayer-1.4.tar.xz"
+sha512sums="8ef71cad187d8c8f81c837279bd3a421b440c892d3347a667670b21c954007e35cf0d15828f0901f347b9c1b053e8da4bc7f0fb6de34382d1e463074923d7b34  MPlayer-1.4.tar.xz
+07efeaf1294fb3f0a4d8dd9885641ee919c17e93e1ada505c825645e1f04d18f615fbd0318e0cc09231b67881b18847e853b434f5d8164bd3178ab220c4523df  ldt.patch"
