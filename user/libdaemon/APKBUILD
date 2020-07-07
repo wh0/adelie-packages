@@ -12,6 +12,12 @@ makedepends="doxygen lynx"
 subpackages="$pkgname-dev $pkgname-doc"
 source="http://0pointer.de/lennart/projects/libdaemon/libdaemon-$pkgver.tar.gz"
 
+prepare() {
+	update_config_guess
+	update_config_sub
+	default_prepare
+}
+
 build() {
 	./configure \
 		--prefix=/usr \
