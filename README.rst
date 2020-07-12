@@ -10,7 +10,7 @@
 :Status:
   Production
 :Copyright:
-  © 2017-2019 Adélie Linux Team.  NCSA open source licence.
+  © 2017-2020 Adélie Linux Team.  NCSA open source licence.
 
 
 
