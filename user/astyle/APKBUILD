@@ -1,0 +1,31 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=astyle
+pkgver=3.1
+pkgrel=0
+pkgdesc="Automatic code formatting library"
+url="http://astyle.sourceforge.net/"
+arch="all"
+options="!check"  # No test suite.
+license="MIT"
+depends=""
+makedepends=""
+subpackages="$pkgname-dev"
+source="https://downloads.sourceforge.net/astyle/astyle_${pkgver}_linux.tar.gz
+	limits.patch
+	"
+builddir="$srcdir"/$pkgname
+
+build() {
+	make -C build/gcc shared
+}
+
+package() {
+	mkdir -p "$pkgdir"/usr/lib
+	install -D -m644 build/gcc/bin/libastyle.so* "$pkgdir"/usr/lib/
+	_soname=$(ls build/gcc/bin)
+	ln -s $_soname "$pkgdir"/usr/lib/libastyle.so
+}
+
+sha512sums="2e8f13d291abda66bbba30174c364c81a81a490e0a21376f7da7cf471644c22caa37b9eefb100d093bf26d1a8bfa9d2f14b4c2a9b75b3cb84428b4514e277ff2  astyle_3.1_linux.tar.gz
+a5bc2d90cbd803219e7a5ff4078ff07ffec407eb31b7694aca089bd4884b8a9e63568974e7583a6981bca78c3ed5a34710fff2c2193f80c972ba5d9dde0f06d0  limits.patch"
