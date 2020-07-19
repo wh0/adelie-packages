@@ -1,0 +1,21 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=kde-development
+pkgver=20.04.3
+pkgrel=0
+pkgdesc="Development software from the KDE Software Collection"
+url="https://www.kde.org/applications/development/"
+arch="noarch"
+options="!check"  # Empty meta package, no point in testing.
+license="NCSA"
+depends="cervisia clazy kapptemplate kcachegrind kdebugsettings kdesvn kdevelop
+	kdiff3 kirigami-gallery kompare lokalize massif-visualizer umbrello"
+makedepends=""
+source="org.adelie-linux.about-development.desktop"
+
+package() {
+	mkdir -p "$pkgdir"/usr/share/applications
+	cp -pr "$srcdir"/*.desktop "$pkgdir"/usr/share/applications/
+}
+
+sha512sums="13a1ce0507e43512ca212bbbfd05a1b19515de3b661a3a4013c1482fa46cc3a5e98738dc8f096b6ad11bc17eec6903da7e7d49d190832615e344881f181cb2a9  org.adelie-linux.about-development.desktop"
