@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=grub
 pkgver=2.04
-pkgrel=3
+pkgrel=4
 pkgdesc="Bootloader with support for Linux, Multiboot and more"
 url="https://www.gnu.org/software/grub/"
 arch="all !s390x"
@@ -31,7 +31,6 @@ for f in $flavors; do
 done
 
 install="$pkgname.post-upgrade"
-triggers="$pkgname.trigger=/boot"
 
 source="https://ftp.gnu.org/gnu/grub/grub-$pkgver.tar.xz
 	adelie-branding.patch
@@ -134,6 +133,10 @@ package() {
 		install -Dm755 "$i" \
 			"$pkgdir"/etc/grub-quirks.d/"${i##"$srcdir"/quirk-}"
 	done
+
+	mkdir -p "$pkgdir"/etc/easy-boot.d
+	ln -s ../../usr/sbin/update-grub \
+		"$pkgdir"/etc/easy-boot.d/50-grub
 }
 
 bios() {
