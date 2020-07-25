@@ -1,0 +1,18 @@
+# Welcome to Adélie Linux.
+# This file describes the PAM configuration for elogind.
+# This is *not* the configuration that adds elogind to the system;
+# that file is $SYSROOT/etc/pam.d/base-session-elogind.
+
+account		required	pam_access.so
+account		include		base-account
+
+session		required	pam_env.so
+session		required	pam_limits.so
+session		required	pam_unix.so
+session		required	pam_loginuid.so
+session		optional	pam_keyinit.so force revoke
+session		optional	pam_elogind.so
+
+auth		required	pam_deny.so
+
+password	required	pam_deny.so
