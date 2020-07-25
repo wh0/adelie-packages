@@ -2,14 +2,14 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=networkmanager
 pkgver=1.22.14
-pkgrel=0
+pkgrel=1
 pkgdesc="Network management daemon"
 url="https://wiki.gnome.org/Projects/NetworkManager"
 arch="all"
 options="!check"  # Requires dbus-python and running DBus server.
 license="GPL-2.0+ AND LGPL-2.1+"
 depends="dhcpcd iputils ppp wpa_supplicant-dbus"
-makedepends="bash bluez-dev consolekit2-dev curl-dev dbus-dev dbus-glib-dev
+makedepends="bash bluez-dev curl-dev dbus-dev dbus-glib-dev elogind-dev
 	eudev-dev glib-dev gobject-introspection-dev intltool libedit-dev
 	libndp-dev libxslt modemmanager-dev ncurses-dev newt-dev nss-dev
 	perl polkit-dev ppp-dev py3-pygobject util-linux-dev vala-dev"
@@ -56,8 +56,8 @@ build() {
 		--with-nmcli=yes \
 		--with-nmtui \
 		--with-pppd-plugin-dir=/usr/lib/pppd/$(ls -1 /usr/lib/pppd | head) \
-		--with-session-tracking=consolekit \
-		--with-suspend-resume=consolekit \
+		--with-session-tracking=elogind \
+		--with-suspend-resume=elogind \
 		--without-dhclient \
 		--without-libaudit \
 		--without-libpsl \
@@ -100,4 +100,4 @@ d81a962e32e696ca713dfcf1f8dbd9a146f94473c391f1977198ca67e11a6d427a265bacbe43197e
 22dfa5b071891ba16b9a8b90a1964d56e370cb640d78191934ae802e568f92c299b9d4d965f7081fb36a8c09378bfb0b33193b2332cbdc28c6799b152128c214  01-org.freedesktop.NetworkManager.rules
 26f962cea0b6a75549d16c19a71e3559239b08b001927882702f5d9355a2cc95f7b13c581439f758a950d9a5bfb73b86ba61a5ffb22c9abe19f5b05fe5f5834a  10-openrc-status
 f8c9331834cbc66ab0e4e6f4a120fde6a08a435d680a1e1087718fdbb2b9843a313e7ec30b7008822999dafd98e152aa7d2a96f87320ba9c91c3adb63e0b7c9a  nm.confd
-a8356480592ec5e818b390b83cb258248d64850748e9e485bed68befabf067219d02fda137ee63684e0cd2c0e4f5fca30f94f8db71f811149183ff4715159658  nm.initd"
+9a5ab7d317797489a555b185d103d3c526cd6963c6586da2f5212b41e68a9bf5dedd52d1fe58718fb686379b6e2434924d06d7da8070a62a3ec3e5626ab90d14  nm.initd"
