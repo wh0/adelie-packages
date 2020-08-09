@@ -1,0 +1,33 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+_kver="5.4.5-mc0"
+pkgname=mach64-drm
+pkgver=5.6
+pkgrel=0
+pkgdesc="Kernel driver for Mach64 GPUs"
+url=" "
+arch="pmmx ppc x86_64"
+options="!check !dbg !strip"  # No test suite.
+license="MIT"
+depends="easy-kernel-modules-$_kver"
+makedepends="easy-kernel-src-$_kver"
+subpackages=""
+source="mach64-drm-$pkgver.tar.gz::https://github.com/trya/mach64-drm/archive/v$pkgver.tar.gz
+	header-fix.patch
+	"
+
+build() {
+	make -C /usr/src/linux-$_kver M="$builddir" modules
+}
+
+package() {
+	if [ -f $HOME/kernel_key.pem ]; then
+		/usr/src/linux-$_kver/scripts/sign-file sha512 \
+			$HOME/kernel_key.pem $HOME/kernel_key.pem \
+		"$builddir"/mach64.ko
+	fi
+	make -C /usr/src/linux-$_kver DEPMOD=true INSTALL_MOD_PATH="$pkgdir" M="$builddir" modules_install
+}
+
+sha512sums="c130a93e9a578943dbdfeb31040165cba3534014bf32fb6670b688ec464d6e83e781556d4b320127e0d95ad0c30c573f667cd8e9d6cd210d0edad14faedba75f  mach64-drm-5.6.tar.gz
+2262aedb693fcba9110ad07775b4524313d16032e5afdb23bfb610ce7ee242293c282abf6d11d528b7a0d226439a08877f432f1bde04df7cb5ce503ced02ffa6  header-fix.patch"
