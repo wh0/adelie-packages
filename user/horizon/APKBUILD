@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=horizon
 pkgver=0.9.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Installation tools for Adélie Linux"
 url="https://horizon.adelielinux.org/"
 arch="all"
@@ -32,6 +32,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS -Wno-format-truncation" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DUNSUPPORTED_NONFREE_FIRMWARE=ON \
 		-DINSTALL=ON \
 		${CMAKE_CROSSOPTS} \
 		-Bbuild
@@ -45,6 +46,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS -Wno-format-truncation" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DUNSUPPORTED_NONFREE_FIRMWARE=ON \
 		-DINSTALL=OFF \
 		${CMAKE_CROSSOPTS} \
 		-Bbuild-wizard
