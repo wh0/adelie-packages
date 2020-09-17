@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=qt5-qttools
 _pkgname=qttools-everywhere-src
-pkgver=5.12.6
+pkgver=5.12.9
 pkgrel=0
 pkgdesc="Tools for Qt development"
 url="https://www.qt.io/"
@@ -96,22 +96,27 @@ dev() {
 
 _assistant() {
 	pkgdesc="Documentation browser for Qt 5"
-	# workaround for weird shell bug???
+
 	_mv_files usr/bin/assist* \
 		$_qt5_prefix/bin/assist* \
-		usr/share/applications/*assistant* \
-		usr/share/icons/hicolor/{32x32,128x128}/apps/assistant*
+		usr/share/applications/*assistant*
+	for icon_size in 32x32 128x128; do
+		_mv_files usr/share/icons/hicolor/${icon_size}/apps/assistant*
+	done
 }
 
 _dbusviewer() {
 	pkgdesc="Qt 5 D-Bus debugger and viewer"
+
 	_mv_files usr/bin/qdbusviewer* \
 		$_qt5_prefix/bin/qdbusviewer* \
-		usr/share/applications/qdbusviewer* \
-		usr/share/icons/hicolor/{32x32,128x128}/apps/qdbusviewer*
+		usr/share/applications/qdbusviewer*
+	for icon_size in 32x32 128x128; do
+		_mv_files usr/share/icons/hicolor/${icon_size}/apps/qdbusviewer*
+	done
 }
 
-sha512sums="fd35a9dad9f797657121ce9daf916483f81fcc9dc2cd8ee30333d3614a17376579278f993ed2b96c578c64c7cdad0003151ed350c129263d377e0f1b0a34f787  qttools-everywhere-src-5.12.6.tar.xz
+sha512sums="16ade87f053405a16d124a3a11ba04df028167729c0d731905630e78adbad472df586019e1e71af2fd06588d9495e5b6cb71eee7212870f9873c8d8e727626ce  qttools-everywhere-src-5.12.9.tar.xz
 d566c5284854855541df7177b23f491d96f5064b571e899a44f1d4fcf8bbf1223590b05b1954278dc6f3f56341c917f5b846594c5bd2215b6a859224038d8ad2  assistant-qt5.desktop
 72d9a2235a60c4ae05ba8395d473fe0b42c12e584da619dadb112eb67ba33a85fe0dab6c185d98112d7b25d3eeacaf02f7ef4731742e50c17eacc54c383661b3  designer-qt5.desktop
 b6d8a672d19eed39ab868ff6fc880f255da94acb9e1e84f5905c0f3b9b6055547e8a706492973692c06dc23d35ce77622fc13efc11adf21b62c3baf4ef5ab2ad  linguist-qt5.desktop
