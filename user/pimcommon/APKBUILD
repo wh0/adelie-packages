@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=pimcommon
-pkgver=20.04.3
+pkgver=20.08.1
 pkgrel=0
 pkgdesc="Common files for KDE PIM software"
 url="https://kontact.kde.org/"
@@ -9,15 +9,18 @@ arch="all"
 license="LGPL-2.0+ AND GPL-2.0+"
 depends=""
 makedepends="qt5-qtbase-dev qt5-qttools-dev cmake extra-cmake-modules boost-dev
-	karchive-dev kauth-dev kbookmarks-dev kcodecs-dev kcompletion-dev
-	kconfig-dev kconfigwidgets-dev kcontacts-dev kcoreaddons-dev ki18n-dev
-	kimap-dev kio-dev kitemmodels-dev kitemviews-dev kjobwidgets-dev
-	kmime-dev knewstuff-dev kpimtextedit-dev kservice-dev ktextwidgets-dev
-	kwidgetsaddons-dev kwindowsystem-dev kxmlgui-dev libkdepim-dev
-	purpose-dev solid-dev sonnet-dev
-	akonadi-dev akonadi-contacts-dev attica-dev libxslt-dev"
+	karchive-dev kauth-dev kbookmarks-dev kcmutils-dev kcodecs-dev
+	kcompletion-dev kconfig-dev kconfigwidgets-dev kcontacts-dev
+	kcoreaddons-dev ki18n-dev kimap-dev kio-dev kitemmodels-dev
+	kitemviews-dev kjobwidgets-dev kldap-dev kmime-dev knewstuff-dev
+	kpimtextedit-dev kservice-dev ktextwidgets-dev kwidgetsaddons-dev
+	kwindowsystem-dev kxmlgui-dev libkdepim-dev purpose-dev solid-dev
+	akonadi-dev akonadi-contacts-dev akonadi-mime-dev akonadi-search-dev
+	attica-dev kcalendarcore-dev libxslt-dev sonnet-dev"
 subpackages="$pkgname-dev $pkgname-lang"
-source="https://download.kde.org/stable/release-service/$pkgver/src/pimcommon-$pkgver.tar.xz"
+source="https://download.kde.org/stable/release-service/$pkgver/src/pimcommon-$pkgver.tar.xz
+	lts.patch
+	"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -43,4 +46,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="63396ba86cbcd6a8e53981cac79f30ead57dbe06eb1772274a185726117b2bbcb52f8c8f0dc9a8d9534f147615d985ed0d6812e466989b6968944b775ca2dd31  pimcommon-20.04.3.tar.xz"
+sha512sums="418c6d10bf789a4554c818d4a476b01e1a7bd21402ee0f4c9fbadced29b853ac9ef5d619ba7a448e4f7adde725e4b72d8c5ed5ed740dd654467e2d06f6e0e28d  pimcommon-20.08.1.tar.xz
+d231227e1188fdb976e223d0b3c2fe30ddb2a555b0498a4e49deeb519e44a75c5ab6afee0d68fd53c407e1b6bcebcfb8fa33378b92420952baef082ed4a55c39  lts.patch"
