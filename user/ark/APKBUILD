@@ -16,6 +16,11 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev karchive-dev kconfig-dev
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/release-service/$pkgver/src/ark-$pkgver.tar.xz"
 
+# secfixes:
+#   20.08.1-r0:
+#    - CVE-2020-16116
+#    - CVE-2020-24654
+
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
