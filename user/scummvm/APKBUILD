@@ -18,9 +18,13 @@ source="https://www.scummvm.org/frs/scummvm/$pkgver/scummvm-$pkgver.tar.bz2
 	"
 
 build() {
+	_extra_conf=""
+	[ $CTARGET_ARCH = "pmmx" ] && _extra_conf="--disable-nasm"
+
 	./configure \
 		--prefix=/usr \
-		--disable-readline
+		--disable-readline \
+		${_extra_conf}
 	make
 }
 
