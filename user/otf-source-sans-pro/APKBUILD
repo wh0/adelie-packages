@@ -1,7 +1,8 @@
 # Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 # Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
 pkgname=otf-source-sans-pro
-pkgver=3.006
+pkgver=3.028
+_pkgver=${pkgver%.*}v${pkgver#*.}
 pkgrel=0
 pkgdesc="Sans serif font family for user interfaces"
 url="https://adobe-fonts.github.io/source-sans-pro"
@@ -10,15 +11,15 @@ options="!check"  # No test suite.
 license="OFL-1.1"
 depends="fontconfig"
 makedepends=""
-source="https://github.com/adobe-fonts/source-sans-pro/releases/download/${pkgver}R/source-sans-pro-${pkgver}R.zip"
+source="https://github.com/adobe-fonts/source-sans-pro/releases/download/${pkgver}R/source-sans-${_pkgver}R.zip"
 builddir="$srcdir/source-sans-pro-${pkgver}R"
 
 package() {
-	cd "$builddir"/OTF
+	cd "$srcdir"/OTF
 	mkdir -p "$pkgdir"/usr/share/fonts/X11/OTF/${pkgname#*-}
 	for i in *.otf; do
 		install -Dm644 "$i" "$pkgdir"/usr/share/fonts/X11/OTF/${pkgname#*-}
 	done
 }
 
-sha512sums="f6351e7b842204ff07bbbf0c6ea1e7767d5adc4e0102435c3efab5ee1f14f7c6a6efe8c475fa286e1c82399e13bad11d75430a10338f41e6ffb9b52939cb9d25  source-sans-pro-3.006R.zip"
+sha512sums="4aa01b9b56b7449118f171ae57a43309fb6ff7bb8e9c40643dc15b1aa529d39ecf496e9e8be60ef0cdc16762cfaf5b28b6ddadf818ddaeb3cceb8bb5d55f1891  source-sans-3v028R.zip"
