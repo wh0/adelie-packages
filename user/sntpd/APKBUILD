@@ -1,24 +1,17 @@
 # Maintainer: Samuel Holland <samuel@sholland.org>
 pkgname=sntpd
-pkgver=3.0_git20190119
-_commit=7e372536855687f0af3c7ddde5fcb965b93d5d1e
+pkgver=3.0
 pkgrel=0
 pkgdesc="A small SNTP client for UNIX systems, implementing RFC 1305 and RFC 4330"
 url="https://github.com/troglobit/sntpd"
 arch="all"
 license="GPL-2.0-only"
 depends=""
-makedepends="autoconf automake"
+makedepends=""
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/troglobit/sntpd/archive/$_commit.tar.gz
+source="https://github.com/troglobit/sntpd/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz
 	select.patch
 	"
-builddir="$srcdir/$pkgname-$_commit"
-
-prepare() {
-	default_prepare
-	autoreconf -vif
-}
 
 build() {
 	./configure \
@@ -31,6 +24,8 @@ build() {
 		--localstatedir=/var \
 		--disable-debug \
 		--enable-replay \
+		--with-adjtimex \
+		--with-ntpclient \
 		--without-systemd
 	make
 }
@@ -43,5 +38,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="49a9d16c2aef82c3d009f3e5678763d440764c67e4d7b27b07deac71ae9cb6d3b64a0991d3a79904b397441d9ce480287bb022d5e466fc99bbc393dc9d79b2a5  sntpd-3.0_git20190119.tar.gz
-09ddc920bdbb00480859a8e9cd7b06bcfe73a6d51d070dde6bf78038bae11092fff9c72a401e1a3d7e3e6f6dcd1bdb6cec3b025ccc07608a8feb0ddaa854c678  select.patch"
+sha512sums="664e95e590b329dc847275c99829711c159bf91fadb2a90989c2706fbd8b074480146a7a05c5532a1bbfcaebd4b489262a44e418fa8ac57362c4f7db659fd1ea  sntpd-3.0.tar.gz
+966ae71a41f31b37b0be8dc361471f72d085ca06161deeedc37cc82d6b80852ca79b37bfc8f9948988bedaeba6a77a0b4edf19848a12e8107ec13ab86524c5dd  select.patch"
