@@ -1,7 +1,7 @@
 # Contributor: Bradley J Chambers <brad.chambers@gmail.com>
 # Maintainer: 
 pkgname=eigen
-pkgver=3.3.7
+pkgver=3.3.8
 pkgrel=0
 pkgdesc="Eigen is a C++ template library for linear algebra"
 url="http://eigen.tuxfamily.org/index.php?title=Main_Page"
@@ -11,12 +11,7 @@ license="MPL-2.0"
 depends=""
 makedepends=""
 subpackages="$pkgname-dev"
-source="$pkgname-$pkgver.tar.gz::http://bitbucket.org/eigen/$pkgname/get/$pkgver.tar.gz"
-
-prepare() {
-        mv "$srcdir"/eigen-eigen-* "$builddir"  # directory name contains hash
-        default_prepare
-}
+source="https://gitlab.com/libeigen/eigen/-/archive/$pkgver/eigen-$pkgver.tar.gz"
 
 package() {
         mkdir -p "$pkgdir"/usr/include/eigen3
@@ -24,4 +19,4 @@ package() {
         cp -r "$builddir"/unsupported "$pkgdir"/usr/include/eigen3
 }
 
-sha512sums="34cf600914cce719d61511577ef9cd26fbdcb7a6fad1d0ab8396f98b887fac6a5577d3967e84a8f56225cc50de38f3b91f34f447d14312028383e32b34ea1972  eigen-3.3.7.tar.gz"
+sha512sums="5b4b5985b0294e07b3ed1155720cbbfea322fe9ccad0fc8b0a10060b136a9169a15d5b9cb7a434470cadd45dff0a43049edc20d2e1070005481a120212edc355  eigen-3.3.8.tar.gz"
