@@ -9,9 +9,14 @@ arch="all"
 license="GPL-2.0+"
 depends=""
 makedepends="texinfo"
-subpackages="$pkgname-doc"
+subpackages="$pkgname-doc $pkgname-lang"
 source="https://downloads.sourceforge.net/sourceforge/netcat/netcat-$pkgver.tar.bz2"
 builddir="$srcdir/netcat-$pkgver"
+
+prepare() {
+	update_config_guess
+	default_prepare
+}
 
 build() {
 	./configure \
