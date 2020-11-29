@@ -11,7 +11,9 @@ license="MPL-2.0"
 depends=""
 makedepends=""
 subpackages="$pkgname-dev"
-source="https://gitlab.com/libeigen/eigen/-/archive/$pkgver/eigen-$pkgver.tar.gz"
+source="https://gitlab.com/libeigen/eigen/-/archive/$pkgver/eigen-$pkgver.tar.gz
+	assert-compile-error.patch
+	"
 
 package() {
         mkdir -p "$pkgdir"/usr/include/eigen3
@@ -19,4 +21,5 @@ package() {
         cp -r "$builddir"/unsupported "$pkgdir"/usr/include/eigen3
 }
 
-sha512sums="5b4b5985b0294e07b3ed1155720cbbfea322fe9ccad0fc8b0a10060b136a9169a15d5b9cb7a434470cadd45dff0a43049edc20d2e1070005481a120212edc355  eigen-3.3.8.tar.gz"
+sha512sums="5b4b5985b0294e07b3ed1155720cbbfea322fe9ccad0fc8b0a10060b136a9169a15d5b9cb7a434470cadd45dff0a43049edc20d2e1070005481a120212edc355  eigen-3.3.8.tar.gz
+26cdf877d4d3378b322cc08c0430b0628a07279a030732661ba4acb85d6c835956c99474fc4587a170d11437ca6715e56d8eaabb625a1eba7c46ce4d6e4d66f9  assert-compile-error.patch"
