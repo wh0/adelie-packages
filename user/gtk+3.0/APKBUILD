@@ -1,6 +1,6 @@
 # Maintainer: 
 pkgname=gtk+3.0
-pkgver=3.24.23
+pkgver=3.24.24
 pkgrel=0
 pkgdesc="The GTK+ Toolkit (v3)"
 url="https://www.gtk.org/"
@@ -13,7 +13,7 @@ makedepends="at-spi2-atk-dev atk-dev cairo-dev cups-dev expat-dev
 	gobject-introspection-dev libepoxy-dev libice-dev libx11-dev
 	libxcomposite-dev libxcursor-dev libxdamage-dev libxext-dev
 	libxfixes-dev libxi-dev libxinerama-dev libxrandr-dev pango-dev
-	tiff-dev zlib-dev"
+	tiff-dev wayland-dev wayland-protocols libxkbcommon-dev zlib-dev"
 install="$pkgname.post-install $pkgname.post-upgrade $pkgname.post-deinstall"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.gnome.org/sources/gtk+/${pkgver%.*}/gtk+-$pkgver.tar.xz"
@@ -26,6 +26,7 @@ build() {
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		--localstatedir=/var \
+		--enable-wayland-backend \
 		--enable-xkb \
 		--enable-xinerama \
 		--enable-xrandr \
@@ -48,4 +49,4 @@ package() {
 	rm -f "$pkgdir"/usr/share/man/man1/gtk-update-icon-cache.1
 }
 
-sha512sums="fe3d677f4922b4568ef406c318ac71e26aac22b808d8d42b516d0e142d38dc12bc97d8a903dfe3e819adf491b9437a49f34213bc67219bee92692e40c6ef564e  gtk+-3.24.23.tar.xz"
+sha512sums="f4e22d7c78d7c641ac7c3beeb3181000b72b025c65074bab6bd51b9a86ec4f6a2e25f06ad7671a908be421c064f4c26e2185febb424f310a2530561aebde8520  gtk+-3.24.24.tar.xz"
