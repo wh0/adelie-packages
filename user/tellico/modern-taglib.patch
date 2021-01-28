@@ -1,0 +1,13 @@
+Fix build with Taglib's built-in CMake module.
+--- tellico-3.3.1/CMakeLists.txt.old	2020-06-01 00:57:12.000000000 +0000
++++ tellico-3.3.1/CMakeLists.txt	2021-01-28 04:48:08.457839033 +0000
+@@ -128,7 +128,8 @@
+     TYPE OPTIONAL)
+ if(TAGLIB_FOUND)
+     add_definitions(${TAGLIB_CFLAGS})
+-    include_directories(${TAGLIB_INCLUDES})
++    include_directories(${Taglib_INCLUDE_DIRS})
++    set(TAGLIB_LIBRARIES ${Taglib_LIBRARIES})
+ endif(TAGLIB_FOUND)
+ 
+ find_package(Yaz 2.0)
