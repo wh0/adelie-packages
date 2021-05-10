@@ -5,21 +5,17 @@ _pkgreal=DBD-Pg
 _author=TURNSTEP
 _au=${_author%%"${_author#??}"}
 _a=${_author%%"${_author#?}"}
-pkgver=3.10.0
+pkgver=3.14.2
 pkgrel=0
 pkgdesc="PostgreSQL interface for Perl DBI"
 url="https://metacpan.org/release/DBD-Pg"
 arch="all"
-options="!check"  # https://github.com/bucardo/dbdpg/issues/56
 license="Artistic-1.0-Perl OR GPL-2.0-only"
 depends="perl perl-dbi"
 checkdepends="cmd:locale postgresql"
 makedepends="perl-dev postgresql-dev"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz
-	fix-tests.patch
-	ppc32.patch
-	"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
@@ -36,6 +32,4 @@ package() {
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }
 
-sha512sums="46c985bbdeeed4ef60d6fe06034fa0959df288f2b9bbd434e2716676a3cb7a1ded168a3cf87a6a82eb397eb8edcc023c0b85483e948ce31abcac64a1919580ba  DBD-Pg-3.10.0.tar.gz
-f7032e7e63eb403778e3f42e1b7f7d472695175d3d8c30bc10062ffee6275b8f46635ea2a82ca2cc5c9de48f7bfa64cdfce56ce58846302bb32db0e4657dcee7  fix-tests.patch
-3ff842f949e4c1805eb3c86ea8f52b12adbe65b966137c33e6b29eb1565f9983808fffacac8bda160be3bdfce0dd1cdbc79903bad0443335b48bf456dd7adb6c  ppc32.patch"
+sha512sums="341df267a7dc1e28f8c71c1b03cb485caf5c9c2ba95a801f7e855ef8c2fb2ed2df2f3cef804fd36072ee5570d30b399f6fba7516216f7d24186c5b6eeb5d5c52  DBD-Pg-3.14.2.tar.gz"
