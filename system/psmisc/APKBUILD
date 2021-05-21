@@ -15,15 +15,13 @@ makedepends_build="autoconf>=2.69 automake"
 makedepends_host="ncurses-dev"
 subpackages="$pkgname-doc"
 [ "$CBUILD" != "$CHOST" ] || subpackages="$subpackages $pkgname-lang"
-source="$pkgname-$pkgver.tar.bz2::https://gitlab.com/$pkgname/$pkgname/repository/archive.tar.bz2?ref=v$pkgver
+source="$pkgname-$pkgver.tar.bz2::https://gitlab.com/psmisc/psmisc/-/archive/v$pkgver/psmisc-v$pkgver.tar.bz2
 	fix-peekfd-on-ppc.patch
 	"
+builddir="$srcdir/$pkgname-v$pkgver"
 
 prepare() {
-	ln -fs $pkgname-v$pkgver-* "$builddir"
-
 	default_prepare
-
 	sh autogen.sh
 }
 
@@ -51,5 +49,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="0571aadcd89ecbc89f991a80b02372b3cb881abed97313640bb23905e133473e1c7a51bf8d6c6dbd3d12a013b3aad88d7f94adfcdc3f6f22a53c57e1e0b33016  psmisc-23.3.tar.bz2
+sha512sums="78e8298b4cc2d888159f2689c7957ab5f17c782d6a64642b055a455579d79759a0f62d46e473d9c0dd4e026f4917226b8907afa6178a24a5615194d38b8aed1a  psmisc-23.3.tar.bz2
 a910611896368a088503f50a04a1c2af00d57ee20f3613e81c79cd89574805a505dff43e356ed833a464e3b59d7c1e11fd52cf0bbf32fcfece4dbd2380f23b71  fix-peekfd-on-ppc.patch"
