@@ -82,7 +82,12 @@ stop() {
 	eend $?
 
 	if [ "$RC_RUNLEVEL" = "shutdown" ]; then
-		_sshd_pids=$(pgrep "${SSHD_BINARY##*/}")
+		local _p _sshd_pids
+		for _p in $(pgrep "${SSHD_BINARY##*/}"); do
+			[ "$(realpath /proc/$_p/exe)" = "${SSHD_BINARY}" ] \
+				|| continue
+			_sshd_pids="$_sshd_pids $_p"
+		done
 		if [ -n "$_sshd_pids" ]; then
 			ebegin "Shutting down ssh connections"
 			kill -TERM $_sshd_pids >/dev/null 2>&1
