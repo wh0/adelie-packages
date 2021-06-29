@@ -32,6 +32,15 @@ build() {
 	make
 }
 
+libs() {
+	pkgdesc="$pkgdesc (libraries)"
+	local file=
+	for file in "$pkgdir"/usr/lib/lib*.so.[0-9]*; do
+		mkdir -p "$subpkgdir"/usr/lib
+		mv "$file" "$subpkgdir"/usr/lib/
+	done
+}
+
 package() {
 	make DESTDIR="$pkgdir" install
 }
