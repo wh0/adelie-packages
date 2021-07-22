@@ -1,17 +1,17 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=xfce4-session
-pkgver=4.14.2
+pkgver=4.16.0
 pkgrel=0
 pkgdesc="Session management for the XFCE desktop environment"
 url="https://xfce.org"
 arch="all"
 license="GPL-2.0+ AND LGPL-2.0+"
 depends="iceauth polkit cmd:which xdg-user-dirs"
-makedepends="intltool gtk+3.0-dev libice-dev libsm-dev libxfce4util-dev
-	libxfce4ui-dev libwnck-dev iceauth dbus-glib-dev polkit-dev"
+makedepends="intltool gtk+3.0-dev libice-dev libsm-dev libxfce4util-dev>=${pkgver%.*}
+	libxfce4ui-dev>=${pkgver%.*} libwnck-dev iceauth dbus-glib-dev polkit-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://archive.xfce.org/src/xfce/xfce4-session/4.14/xfce4-session-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/xfce/xfce4-session/${pkgver%.*}/xfce4-session-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -32,4 +32,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="ab67cb576ac4880f41cf8eec05539a733da066c50913c9c2c9116ed3129b342aa3ca005ea5b46a733780cd062a4454d530240d89660b6c48a2045c821f7c490f  xfce4-session-4.14.2.tar.bz2"
+sha512sums="fd74b24d0c2762b5a99883b62ca9447c3683e42e9e39193d0f60e02b8c1ad77a3dfff4df6f3b3c345d8ea3d4c4ef93485e9b5586862bab85d4b37110d3400fad  xfce4-session-4.16.0.tar.bz2"
