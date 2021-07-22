@@ -1,7 +1,7 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=xfconf
-pkgver=4.14.3
+pkgver=4.16.0
 pkgrel=0
 pkgdesc="Configuration framework for the XFCE desktop environment"
 url="https://xfce.org"
@@ -9,9 +9,9 @@ arch="all"
 options="!check"  # Tests require X11.
 license="LGPL-2.1+ AND GPL-2.0+"
 depends="dbus"
-makedepends="intltool gtk+3.0-dev libxfce4util-dev"
+makedepends="intltool gtk+3.0-dev libxfce4util-dev>=${pkgver%.*}"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://archive.xfce.org/src/xfce/xfconf/4.14/xfconf-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/xfce/xfconf/${pkgver%.*}/xfconf-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -39,4 +39,4 @@ perl() {
 	mv "$pkgdir"/usr/lib/perl5 "$subpkgdir"/usr/lib
 }
 
-sha512sums="e3add05018215cc597bb76d852903077e1fd0a21429c462116c560739eaf32167f9dddac3adb36e89b9380b87fc4b4c38d4ee9fdd5139b540268be437fc3a713  xfconf-4.14.3.tar.bz2"
+sha512sums="d2e6b272243d6eda71f42cb3df18cb9c0745a1864718639e9aa494902dfe5b4989b2761fee2195456e5725cad0f744978f9c95c6f01e48aa016a919ce3468344  xfconf-4.16.0.tar.bz2"
