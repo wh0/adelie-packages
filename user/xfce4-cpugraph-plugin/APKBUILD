@@ -1,16 +1,16 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=xfce4-cpugraph-plugin
-pkgver=1.1.0
+pkgver=1.2.3
 pkgrel=0
 pkgdesc="Graphical CPU monitor plugin for the XFCE panel"
 url="https://xfce.org"
 arch="all"
 license="GPL-2.0+"
 depends=""
-makedepends="intltool libxfce4ui-dev xfce4-panel-dev"
+makedepends="intltool libxfce4ui-dev xfce4-panel-dev>=${pkgver%.*}"
 subpackages="$pkgname-lang"
-source="https://archive.xfce.org/src/panel-plugins/xfce4-cpugraph-plugin/1.1/xfce4-cpugraph-plugin-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/panel-plugins/xfce4-cpugraph-plugin/${pkgver%.*}/xfce4-cpugraph-plugin-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -31,4 +31,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="c928baac776517da8929b8ce3842be7e02a2b3394b7cc848028d1720ca611e1aa4ef706bd00736fecfed0b3b2d0cce94c09b0f905a226db5e50c036dabb8df2a  xfce4-cpugraph-plugin-1.1.0.tar.bz2"
+sha512sums="79d7c5b328e778156c6a35b1f4947732f42aaffb23f05fdc5e1e7668d03149f1a72ca4bf9b835904a93db6b23660cb10118b4d046b1bd2dded38ef382719052e  xfce4-cpugraph-plugin-1.2.3.tar.bz2"
