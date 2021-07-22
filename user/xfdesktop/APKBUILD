@@ -1,7 +1,7 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=xfdesktop
-pkgver=4.14.2
+pkgver=4.16.0
 pkgrel=0
 pkgdesc="Desktop manager for the XFCE desktop environment"
 url="https://xfce.org"
@@ -9,9 +9,9 @@ arch="all"
 license="GPL-2.0+"
 depends=""
 makedepends="intltool gtk+3.0-dev libxfce4util-dev libxfce4ui-dev libwnck-dev
-	exo-dev garcon-dev libnotify-dev thunar-dev"
+	exo-dev garcon-dev libnotify-dev thunar-dev>=${pkgver%.*}"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://archive.xfce.org/src/xfce/xfdesktop/4.14/xfdesktop-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/xfce/xfdesktop/${pkgver%.*}/xfdesktop-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -32,4 +32,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="8515fc1c048da50c8c2986ea8590144203fdf3107b81e2d2dd44ee408938fb71281abe52cc098508dc2ae20ef2cbc31903086941206c0cbbc92a661dbfb2c472  xfdesktop-4.14.2.tar.bz2"
+sha512sums="e62e5fb12997c3138fa36aed06388b921f5223ec09afbd22b622ef39bc421773acbf73606ffc3b38b5a01845678847cda43d193c8457608715cf750acd466129  xfdesktop-4.16.0.tar.bz2"
