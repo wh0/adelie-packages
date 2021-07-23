@@ -5,10 +5,10 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Lee Starnes <lee@canned-death.us>
 pkgname=dovecot
-pkgver=2.3.10.1
+pkgver=2.3.14
 _pkgvermajor=2.3
 pkgrel=0
-_pigeonholever=0.5.9
+_pigeonholever=0.5.14
 _pigeonholevermajor=${_pigeonholever%.*}
 pkgdesc="IMAP and POP3 server"
 url="https://www.dovecot.org/"
@@ -16,58 +16,40 @@ arch="all"
 options="libtool"
 license="LGPL-2.0+"
 depends="openssl"
+makedepends="autoconf automake libtool bzip2-dev clucene-dev expat-dev krb5-dev
+	libcap-dev libsodium-dev linux-headers linux-pam-dev mariadb-dev
+	openldap-dev openssl-dev postgresql-dev sqlite-dev zlib-dev"
 pkgusers="dovecot dovenull"
 pkggroups="dovecot dovenull"
-makedepends="
-	autoconf
-	automake
-	bzip2-dev
-	clucene-dev
-	expat-dev
-	krb5-dev
-	libcap-dev
-	openssl-dev
-	libtool
-	linux-headers
-	linux-pam-dev
-	mariadb-dev
-	openldap-dev
-	postgresql-dev
-	sqlite-dev
-	zlib-dev
-	libsodium-dev
-	"
 install="$pkgname.pre-install $pkgname.post-install $pkgname.post-upgrade"
-subpackages="
-	$pkgname-doc
-	$pkgname-dev
-	$pkgname-openrc
-	$pkgname-lmtpd
-	$pkgname-pop3d
-	$pkgname-submissiond
+subpackages="$pkgname-doc $pkgname-dev $pkgname-openrc $pkgname-lmtpd
+	$pkgname-pop3d $pkgname-submissiond
 	$pkgname-pigeonhole-plugin-ldap:_sieve_ldap
 	$pkgname-pigeonhole-plugin:_sieve
-	$pkgname-sql
-	$pkgname-pgsql
-	$pkgname-mysql
-	$pkgname-sqlite
-	$pkgname-gssapi
-	$pkgname-ldap
-	$pkgname-fts-solr:_fts_solr
-	$pkgname-fts-lucene:_fts_lucene
-	"
+	$pkgname-sql $pkgname-pgsql $pkgname-mysql $pkgname-sqlite
+	$pkgname-gssapi $pkgname-ldap $pkgname-fts-solr:_fts_solr
+	$pkgname-fts-lucene:_fts_lucene"
 source="https://www.dovecot.org/releases/$_pkgvermajor/dovecot-$pkgver.tar.gz
 	https://pigeonhole.dovecot.org/releases/$_pkgvermajor/$pkgname-$_pkgvermajor-pigeonhole-$_pigeonholever.tar.gz
 	skip-iconv-check.patch
 	split-protocols.patch
 	default-config.patch
 	ssl-paths.patch
+	test-file-cache-enomem.patch
+	time64.patch
 	dovecot.logrotate
 	dovecot.initd
 	"
 _builddir_pigeonhole="$srcdir/$pkgname-$_pkgvermajor-pigeonhole-$_pigeonholever"
 
 # secfixes:
+#   2.3.13-r0:
+#     - CVE-2020-24386
+#     - CVE-2020-25275
+#   2.3.11.3-r0:
+#     - CVE-2020-12100
+#     - CVE-2020-12673
+#     - CVE-2020-12674
 #   2.3.10.1-r0:
 #     - CVE-2020-10957
 #     - CVE-2020-10958
@@ -276,11 +258,13 @@ _submv() {
 	done
 }
 
-sha512sums="5c07436a3e861993f241caa2c60f035c533c5fceb5c8540c1717d31bedd54b82299f7ea11bfee12c72d4d33985d93a7130c4f56877864a7ad21cf7373a29cc06  dovecot-2.3.10.1.tar.gz
-1b8d2ac8d3985dde035fc45df519788a924ba971f3e39717f5196ea56a982d4156226586d0a964473525d086967883ea52f2e624e81f7035cb0952b76f2414d8  dovecot-2.3-pigeonhole-0.5.9.tar.gz
+sha512sums="69df234cb739c7ee7ae3acfb9756bc22481e94c95463d32bfac315c7ec4b1ba0dfbff552b769f2ab7ee554087ca2ebbe331aa008d3af26417016612dc7cad103  dovecot-2.3.14.tar.gz
+c5d5d309769eabe2c0971646d0c14d166b6b524acf59e1069eca803f764544fa2535c09c9a630ca706aa70442b688ee26af831d29e674823bac7ea7c0e1f33cc  dovecot-2.3-pigeonhole-0.5.14.tar.gz
 fe4fbeaedb377d809f105d9dbaf7c1b961aa99f246b77189a73b491dc1ae0aa9c68678dde90420ec53ec877c08f735b42d23edb13117d7268420e001aa30967a  skip-iconv-check.patch
 794875dbf0ded1e82c5c3823660cf6996a7920079149cd8eed54231a53580d931b966dfb17185ab65e565e108545ecf6591bae82f935ab1b6ff65bb8ee93d7d5  split-protocols.patch
 0d8f89c7ba6f884719b5f9fc89e8b2efbdc3e181de308abf9b1c1b0e42282f4df72c7bf62f574686967c10a8677356560c965713b9d146e2770aab17e95bcc07  default-config.patch
 5e68a0042a7c11b3d8c411fc157f5960e2e3305dac11f4b6b880441e2b4105769ddf6c56f67a995af6e1a58f3bfa2c199ea51318a3a0e37c7ef0ae6c4109b13f  ssl-paths.patch
+277d0b55583908cd6c063fb190eb3d2a362a3a33306e35a069a0bca28968f11627c455887d82d01884313b7f7e18530c056bd7a4cda0a1f9c4be7065cd033aa9  test-file-cache-enomem.patch
+28e0e3efcb1dd06cd971f1a8caa88989a165dbf14fdebf26ec1ab083020c6831231fec08c2a9d363e6af74003deeeb27122d044eccd02cf7945b464758e04622  time64.patch
 9f19698ab45969f1f94dc4bddf6de59317daee93c9421c81f2dbf8a7efe6acf89689f1d30f60f536737bb9526c315215d2bce694db27e7b8d7896036a59c31f0  dovecot.logrotate
 d91951b81150d7a3ef6a674c0dc7b012f538164dac4b9d27a6801d31da6813b764995a438f69b6a680463e1b60a3b4f2959654f68e565fe116ea60312d5e5e70  dovecot.initd"

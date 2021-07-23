@@ -1,30 +1,32 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Adelie Platform Group <adelie-devel@lists.adelielinux.org>
 pkgname=apk-tools
-pkgver=2.10.4
+pkgver=2.12.0
 pkgrel=0
 pkgdesc="Alpine Package Keeper - package manager"
-url="https://git.alpinelinux.org/cgit/apk-tools/"
+url="https://git.adelielinux.org/adelie/apk-tools"
 arch="all"
 license="GPL-2.0-only"
 depends="ca-certificates"
 makedepends_build=""
 makedepends_host="zlib-dev openssl openssl-dev linux-headers"
 makedepends="$makedepends_build $makedepends_host"
-subpackages="$pkgname-static"
-source="https://dev.alpinelinux.org/archive/$pkgname/$pkgname-$pkgver.tar.xz
-	dash.patch
-	pmmx.patch
-	search.patch
-	virtual.patch
+subpackages="$pkgname-dev $pkgname-static $pkgname-doc"
+source="https://dev.sick.bike/dist/$pkgname-v$pkgver+adelie.tar.gz
+	https://dev.sick.bike/dist/$pkgname-help-v$pkgver.tar.gz
+	apk.zsh-completion
+	s6-linux-init.patch
 	"
+builddir="$srcdir/$pkgname-v$pkgver"
 
 prepare() {
 	default_prepare
 	sed -i -e 's:-Werror::' Make.rules
-	echo "FULL_VERSION=$pkgver-r$pkgrel" > config.mk
-	echo "LUAAPK=" >> config.mk
-	echo "export LUAAPK" >> config.mk
+	cat >config.mk <<-EOF
+		FULL_VERSION=$pkgver-r$pkgrel
+		LUA=no
+		export LUA
+	EOF
 }
 
 build() {
@@ -42,13 +44,16 @@ package() {
 		"$pkgdir"/var/cache/misc \
 		"$pkgdir"/etc/apk/keys \
 		"$pkgdir"/etc/apk/protected_paths.d
-	# the shipped README is empty
-	rm -r "$pkgdir"/usr/share/
+	# the shipped README is not useful
+	rm -r "$pkgdir"/usr/share/doc
+
+	install -Dm644 "$srcdir"/apk.zsh-completion \
+		"$pkgdir"/usr/share/zsh/site-functions/_apk
 }
 
 static() {
 	pkgdesc="Alpine Package Keeper - static binary"
-	install -Dm755 "$srcdir"/$pkgname-$pkgver/src/apk.static \
+	install -Dm755 "$builddir"/src/apk.static \
 		"$subpkgdir"/sbin/apk.static
 
 	# Sign the static binary so it can be vefified from distros
@@ -66,8 +71,7 @@ static() {
 		"$subpkgdir"/sbin/apk.static
 }
 
-sha512sums="d2d9fde0aae9059236f68a3fc2f2186104bb9a099b15d296a6202a20ab2912638f10bb3b9edb70f359d060c5839573c3d50ef37d13095fa01c66dc3219ab6e39  apk-tools-2.10.4.tar.xz
-7f2559e72cb3a6fc7752971e65c1888fb867da07d0aa7d53af56f41ee8716f6cfe0b8c3589840032233094a31d63ac4a0a2f7681c9a5ecf72eff90b2ff826e88  dash.patch
-78f863c83af8b245aa38416c47016bcbe95ea8e33802123f6ea54b3752eb3c1ee79e5d6fc76ddedd2fba522b82a7367837f4596321085d54397b27fd5edf3b2f  pmmx.patch
-5ac09eadabe44fe05c952c25df8f6daca292c63e6e5e3481d57603b8b3f1980385ccd87ad4a87b617353d1f936591afb9ee8815e4d8ec3e33913be2b3e3a3f84  search.patch
-4e2a8db82e6e40ae4863d12ee55151468d6e8c383e2e2001015f469e07f47057bc9055ab52a4a04f2bffa41ec225f77a9bd6042d5e1fcbd2908d7393e3aed2a1  virtual.patch"
+sha512sums="739cbf487a9184aba56c87448d18acebf357b6eddb4852033cc0cd331fc910d425a5d01f7b0bf109f5cd62f78f10cca96ebcbdb4fa00d197edb90726998e1523  apk-tools-v2.12.0+adelie.tar.gz
+b8e6e6e9efe2fc3a900e5fea54ed2f047bbf8917c8c3e470e001865c2169167ce6a273869ba577aceb1a1580b7dd684de115a4d92250786958fa13b9e8abf28b  apk-tools-help-v2.12.0.tar.gz
+cedda9bf11e0a516c9bf0fd1a239ffa345cdd236419cbd8b10273410610ae7d0f0f61fd36e1e9ccc3bbf32f895508cdca4fb57a0e04f78dd88469b33bf64a32a  apk.zsh-completion
+f92e2e0c062b71e1e5cf95f0d4997166ccc7f7a5e45af8d1650f5951a1d552d89217c8c60d24f31fa626e8e0675c5e882e6b36ef1af8f7624e54627b22801381  s6-linux-init.patch"

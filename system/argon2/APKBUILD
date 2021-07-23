@@ -4,7 +4,7 @@
 pkgname=argon2
 _pkgname=phc-winner-argon2
 pkgver=20190702
-pkgrel=0
+pkgrel=1
 pkgdesc="Password hashing library"
 url="https://github.com/P-H-C/phc-winner-argon2"
 arch="all"
@@ -30,7 +30,8 @@ package() {
 	sed -i 's#libdir=${prefix}/lib#libdir=/lib#' "$builddir"/libargon2.pc
 	make OPTTARGET=none DESTDIR="$pkgdir" LIBRARY_REL=lib install
 	# ...but cryptsetup needs this in /lib for early-boot
-	mv "$pkgdir"/usr/lib "$pkgdir"/
+	mkdir "$pkgdir"/lib
+	mv "$pkgdir"/usr/lib/lib* "$pkgdir"/lib
 }
 
 sha512sums="0a4cb89e8e63399f7df069e2862ccd05308b7652bf4ab74372842f66bcc60776399e0eaf979a7b7e31436b5e6913fe5b0a6949549d8c82ebd06e0629b106e85f  argon2-20190702.tar.gz"

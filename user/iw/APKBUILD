@@ -1,12 +1,11 @@
-# Contributor: Luis Ressel <aranea@aixah.de>
+# Contributor: Mira Ressel <aranea@aixah.de>
 # Maintainer: 
 pkgname=iw
-pkgver=5.4
+pkgver=5.9
 pkgrel=0
 pkgdesc="CLI configuration utility for wireless devices"
 url="https://wireless.wiki.kernel.org/en/users/Documentation/iw"
 arch="all"
-options="!check"  # No usable test suite.
 license="ISC"
 depends=""
 makedepends="libnl3-dev linux-headers pkgconfig"
@@ -17,8 +16,12 @@ build() {
 	make V=1
 }
 
+check() {
+	make check
+}
+
 package() {
 	make V=1 DESTDIR="$pkgdir" install
 }
 
-sha512sums="84408194e5b3a2f119ae9711d856ecb4343734ebb91150e0441b2410af8f75f460ce9ab1ce7151b0dda3926270bcb80fa684058945b7549c98964a0379e39ba2  iw-5.4.tar.xz"
+sha512sums="08b0c8d92c7e695bb2a107b89c3cc406e8386393b65ecbf96ded6fd757043ccd12bedaa90c14138e03e53f107365d04e229633c1cfa024ecab5fe993578491be  iw-5.9.tar.xz"

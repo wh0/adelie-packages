@@ -1,8 +1,9 @@
-# Contributor: Kiyoshi Aman <adelie@aerdan.vulpine.house>
-# Maintainer: Kiyoshi Aman <adelie@aerdan.vulpine.house>
+# Contributor: Sheila Aman <sheila@vulpine.house>
+# Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=otf-source-code-pro
-pkgver=2.030
-_pkgver=1.050
+pkgver=2.038
+_itver=1.058
+_varver=1.018
 pkgrel=0
 pkgdesc="Monospaced font family for user interfaces and programming"
 url="https://adobe-fonts.github.io/source-code-pro/"
@@ -11,15 +12,14 @@ options="!check"  # No test suite.
 license="OFL-1.1"
 depends="fontconfig"
 makedepends=""
-source="https://github.com/adobe-fonts/source-code-pro/archive/${pkgver}R-ro/${_pkgver}R-it.zip"
-builddir="$srcdir/source-code-pro-${pkgver}R-ro-${_pkgver}R-it"
+source="https://github.com/adobe-fonts/source-code-pro/releases/download/${pkgver}R-ro/${_itver}R-it/${_varver}R-VAR/OTF-source-code-pro-${pkgver}R-ro-${_itver}R-it.zip"
+builddir="$srcdir"
 
 package() {
-	cd "$builddir"/OTF
 	mkdir -p "$pkgdir"/usr/share/fonts/X11/OTF/${pkgname#*-}
 	for i in *.otf; do
 		install -Dm644 "$i" "$pkgdir"/usr/share/fonts/X11/OTF/${pkgname#*-}
 	done
 }
 
-sha512sums="b31d4a33482e7817adbe73919fdeeb0e3c0e4564e6dc1b86e7328ca405c5bb1b36338b665b124848ada2e94917b8ce36ee8cc03dd632648b44d1421486c27d02  1.050R-it.zip"
+sha512sums="07566e6b2d5889323aa44040cab403b21a2341982f811a97039fd91a4b863732e35f3532af7b883ab751fa2f4db9080d897e403cf983e44e147a0d107c5b1838  OTF-source-code-pro-2.038R-ro-1.058R-it.zip"

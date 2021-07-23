@@ -1,0 +1,28 @@
+# Contributor: A. Wilcox <awilfox@adelielinux.org>
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=py3-netifaces
+_pkgname=netifaces
+pkgver=0.10.9
+pkgrel=0
+pkgdesc="Portable network interface information"
+url="https://pypi.org/project/netifaces/"
+arch="all"
+license="MIT"
+depends="python3"
+makedepends="python3-dev"
+source="https://pypi.io/packages/source/n/$_pkgname/$_pkgname-$pkgver.tar.gz"
+builddir="$srcdir/$_pkgname-$pkgver"
+
+build() {
+	python3 setup.py build
+}
+
+check() {
+	python3 setup.py test
+}
+
+package() {
+	python3 setup.py install --prefix=/usr --root="$pkgdir"
+}
+
+sha512sums="8fc593de4d2cbda46a3e2430ede031360f1abfc64d47d00fbec09f3395fd83479bf29d97cb6834b1df06850c9ac2745c9344b6814f34be5975d4d5df98e05e87  netifaces-0.10.9.tar.gz"
