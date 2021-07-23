@@ -1,16 +1,16 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=xfce4-taskmanager
-pkgver=1.2.3
+pkgver=1.4.2
 pkgrel=0
 pkgdesc="Process manager for the XFCE desktop environment"
 url="https://xfce.org"
 arch="all"
 license="GPL-2.0+"
 depends=""
-makedepends="intltool gtk+3.0-dev gtk+2.0-dev libxmu-dev libwnck-dev"
+makedepends="intltool gtk+3.0-dev libxmu-dev libwnck-dev"
 subpackages="$pkgname-lang"
-source="https://archive.xfce.org/src/apps/xfce4-taskmanager/1.2/xfce4-taskmanager-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/apps/xfce4-taskmanager/${pkgver%.*}/xfce4-taskmanager-$pkgver.tar.bz2"
 
 build() {
 	./configure \
@@ -20,8 +20,7 @@ build() {
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--with-locales-dir=/usr/share/locale \
-		--localstatedir=/var \
-		--enable-gtk3
+		--localstatedir=/var
 	make
 }
 
@@ -33,4 +32,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="e3fbc89e4a1f6d3cd2f03388626b86129244c9d16092c74db18459efcaffc401a4aaab0588d9b96771f609bf5b17fa0a923a17d598e148b6d71efbb08aa5faf3  xfce4-taskmanager-1.2.3.tar.bz2"
+sha512sums="cd7f26c7ab0e0557be52155d58c677258da8479c2a09b0e1dd4006fe0ecb2a3c82d68ecdf72c10e8b8977eac5a158fcb606027229e973edb6ea7570d040c2444  xfce4-taskmanager-1.4.2.tar.bz2"
