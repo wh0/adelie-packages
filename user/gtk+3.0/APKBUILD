@@ -1,6 +1,6 @@
 # Maintainer: 
 pkgname=gtk+3.0
-pkgver=3.24.24
+pkgver=3.24.30
 pkgrel=0
 pkgdesc="The GTK+ Toolkit (v3)"
 url="https://www.gtk.org/"
@@ -8,12 +8,13 @@ arch="all"
 options="!check"  # Test suite is known to fail upstream
 license="LGPL-2.1+"
 depends="adwaita-icon-theme shared-mime-info gtk-update-icon-cache"
+depends_dev="wayland-protocols"
 makedepends="at-spi2-atk-dev atk-dev cairo-dev cups-dev expat-dev
 	fontconfig-dev gdk-pixbuf-dev glib-dev gnutls-dev
 	gobject-introspection-dev libepoxy-dev libice-dev libx11-dev
 	libxcomposite-dev libxcursor-dev libxdamage-dev libxext-dev
 	libxfixes-dev libxi-dev libxinerama-dev libxrandr-dev pango-dev
-	tiff-dev wayland-dev wayland-protocols libxkbcommon-dev zlib-dev"
+	tiff-dev wayland-dev libxkbcommon-dev zlib-dev $depends_dev"
 install="$pkgname.post-install $pkgname.post-upgrade $pkgname.post-deinstall"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.gnome.org/sources/gtk+/${pkgver%.*}/gtk+-$pkgver.tar.xz"
@@ -49,4 +50,4 @@ package() {
 	rm -f "$pkgdir"/usr/share/man/man1/gtk-update-icon-cache.1
 }
 
-sha512sums="f4e22d7c78d7c641ac7c3beeb3181000b72b025c65074bab6bd51b9a86ec4f6a2e25f06ad7671a908be421c064f4c26e2185febb424f310a2530561aebde8520  gtk+-3.24.24.tar.xz"
+sha512sums="4164559f3e14501b9f9330a76535ebf5e26961d436f65e65ea609998cb120fcbcc5d9591453a64e1d414248499857288e5758274d03a7f75e9ae76cbf8c68ff9  gtk+-3.24.30.tar.xz"

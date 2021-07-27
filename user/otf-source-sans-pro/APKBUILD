@@ -1,7 +1,7 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=otf-source-sans-pro
-pkgver=3.028
+pkgver=3.046
 _pkgver=${pkgver%.*}v${pkgver#*.}
 pkgrel=0
 pkgdesc="Sans serif font family for user interfaces"
@@ -11,15 +11,14 @@ options="!check"  # No test suite.
 license="OFL-1.1"
 depends="fontconfig"
 makedepends=""
-source="https://github.com/adobe-fonts/source-sans-pro/releases/download/${pkgver}R/source-sans-${_pkgver}R.zip"
-builddir="$srcdir/source-sans-pro-${pkgver}R"
+source="https://github.com/adobe-fonts/source-sans-pro/releases/download/${pkgver}R/OTF-source-sans-${pkgver}R.zip"
+builddir="$srcdir/OTF"
 
 package() {
-	cd "$srcdir"/OTF
 	mkdir -p "$pkgdir"/usr/share/fonts/X11/OTF/${pkgname#*-}
 	for i in *.otf; do
 		install -Dm644 "$i" "$pkgdir"/usr/share/fonts/X11/OTF/${pkgname#*-}
 	done
 }
 
-sha512sums="4aa01b9b56b7449118f171ae57a43309fb6ff7bb8e9c40643dc15b1aa529d39ecf496e9e8be60ef0cdc16762cfaf5b28b6ddadf818ddaeb3cceb8bb5d55f1891  source-sans-3v028R.zip"
+sha512sums="13f369ab4ca1491a48d206f534f34ee6a42e62ee82caedd70bff7da35ebd7a9a5382a1fb73910363aa9fc4faa7d0becec717f7b94c4d1fffb67a3f6266330f8c  OTF-source-sans-3.046R.zip"

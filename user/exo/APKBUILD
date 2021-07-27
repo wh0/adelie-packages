@@ -1,17 +1,18 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=exo
-pkgver=0.12.11
+pkgver=4.16.2
 pkgrel=0
 pkgdesc="Support library for the XFCE desktop environment"
 url="https://xfce.org"
 arch="all"
 license="LGPL-2.0+ AND GPL-2.0+"
 depends=""
-makedepends="intltool glib-dev gtk+2.0-dev gtk+3.0-dev libxfce4util-dev
-	libxfce4ui-dev libice-dev"
+makedepends="intltool glib-dev gtk+2.0-dev gtk+3.0-dev
+	libxfce4util-dev>=${pkgver%.*} libxfce4ui-dev>=${pkgver%.*} libice-dev
+	wayland-protocols"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://archive.xfce.org/src/xfce/exo/0.12/exo-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/xfce/exo/${pkgver%.*}/exo-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -32,4 +33,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="ecbf20feddf86178d34a5c70212f0c2310ab1d6ce25291846d6d1d3045270ae3e68102065d7b3d8840137406f826f9bc37fed92a16c1268c3d14f2833a97d533  exo-0.12.11.tar.bz2"
+sha512sums="9c1252d78f5bb900254841a79f1c1b952cb60d9d0197e184266c35a86c340140cdff2460fa83f6fabb66380e2b3d7ab8a08719b4f4784d2215dde51410ce33e8  exo-4.16.2.tar.bz2"

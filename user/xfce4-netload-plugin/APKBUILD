@@ -1,16 +1,16 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=xfce4-netload-plugin
-pkgver=1.3.2
+pkgver=1.4.0
 pkgrel=0
 pkgdesc="Network monitor plugin for the XFCE panel"
 url="https://xfce.org"
 arch="all"
 license="GPL-2.0+"
 depends=""
-makedepends="intltool libxfce4ui-dev xfce4-panel-dev"
+makedepends="intltool libxfce4ui-dev xfce4-panel-dev>=${pkgver%.*}"
 subpackages="$pkgname-lang"
-source="https://archive.xfce.org/src/panel-plugins/xfce4-netload-plugin/1.3/xfce4-netload-plugin-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/panel-plugins/xfce4-netload-plugin/${pkgver%.*}/xfce4-netload-plugin-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -31,4 +31,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="519d18b1212d7c43e016220f94c6d0dabcf676ebe4f32e4c166497e7292dd4b297836d37cbea08572ab77ecdda2461b081411a6cd37fe3a20013b4d77419ef93  xfce4-netload-plugin-1.3.2.tar.bz2"
+sha512sums="b9740251a81382f25ed3c89f10e842ef5432e36696df304a2b038d4a0a0a8c49d9988fff5274f3421870afe4f8cca1755222d6e7c514cea51e6eea7235a00382  xfce4-netload-plugin-1.4.0.tar.bz2"

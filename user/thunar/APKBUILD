@@ -1,18 +1,18 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=thunar
-pkgver=1.8.15
+pkgver=4.16.8
 pkgrel=0
 pkgdesc="File manager for the XFCE desktop environment"
 url="https://xfce.org"
 arch="all"
 license="LGPL-2.0+ AND GPL-2.0+"
 depends=""
-makedepends="intltool gtk+3.0-dev exo-dev libxfce4ui-dev vala-dev
+makedepends="intltool gtk+3.0-dev exo-dev libxfce4ui-dev>=${pkgver%.*} vala-dev
 	gobject-introspection-dev libsm-dev libgudev-dev libnotify-dev
-	libexif-dev"
+	libexif-dev wayland-protocols"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://archive.xfce.org/src/xfce/thunar/1.8/thunar-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/xfce/thunar/${pkgver%.*}/thunar-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -33,4 +33,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="50020084105daf5d5464cdcd29827fa212b121b0f6a385b6e2820fd120b6880cffafe63f51e737bc33d13f174f83de5c165f2ce155ff6aae74cc1b285cbdc8db  thunar-1.8.15.tar.bz2"
+sha512sums="722caeef9a8a074bac705b0108faab418009e61d8e177838b6a63cbf29f7b9c78e3a135b8a59f154e978feb811d5d115810df2b2e9d53d93f1c34e62a2d5f7b8  thunar-4.16.8.tar.bz2"

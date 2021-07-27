@@ -1,7 +1,7 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=libxfce4ui
-pkgver=4.14.1
+pkgver=4.16.0
 pkgrel=0
 pkgdesc="UI library for the XFCE desktop environment"
 url="https://xfce.org"
@@ -9,9 +9,10 @@ arch="all"
 license="LGPL-2.0+ AND GPL-2.0+"
 depends=""
 makedepends="intltool gtk+3.0-dev gobject-introspection-dev vala-dev
-	libxfce4util-dev xfconf-dev startup-notification-dev"
+	libxfce4util-dev>=${pkgver%.*} xfconf-dev startup-notification-dev
+	wayland-protocols"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://archive.xfce.org/src/xfce/libxfce4ui/4.14/libxfce4ui-$pkgver.tar.bz2"
+source="https://archive.xfce.org/src/xfce/libxfce4ui/${pkgver%.*}/libxfce4ui-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -34,4 +35,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="f42f41da3a683a0c56c3b1e7ba420c4f50909d2613e681d053b09b50bc0eb7f750f44c892e94b0ee8b9207983a87c0cadbda1ad93d0df74ae351dc8812025407  libxfce4ui-4.14.1.tar.bz2"
+sha512sums="07ce8399ca860d5414f91b0795ba61eff21b6022a9e8c26de77a6c4e6c45371e10318b626a892b7e2998d95c7e92cf32c2cd48fdefc291bb5521fe8a6cf93aed  libxfce4ui-4.16.0.tar.bz2"
