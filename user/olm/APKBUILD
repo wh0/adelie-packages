@@ -1,7 +1,7 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=olm
-pkgver=3.2.1
+pkgver=3.2.6
 pkgrel=0
 pkgdesc="Implementation of the olm and megolm cryptographic ratchets"
 url="https://gitlab.matrix.org/matrix-org/olm/"
@@ -11,6 +11,10 @@ depends=""
 makedepends="cmake"
 subpackages="$pkgname-dev"
 source="https://gitlab.matrix.org/matrix-org/olm/-/archive/$pkgver/olm-$pkgver.tar.bz2"
+
+# secfixes:
+#   3.2.6-r0:
+#     - CVE-2021-34813
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -36,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="adb9cff6148d19df4b83a287723219d4da9efd162f7a2824bee63d824d22c20a10fd2c2d8ce74aff5ec006c6dc8828bd6851cc82be93bc6c4524cf7067080412  olm-3.2.1.tar.bz2"
+sha512sums="e22af4e7791962978ea4c39b9bebf807a864ca52b329f032e5e398864cd142c1f166aadbce74cb85f776cb0b8352754151f64c60dac2ce1858def73d684fd44a  olm-3.2.6.tar.bz2"
