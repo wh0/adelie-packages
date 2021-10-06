@@ -62,6 +62,12 @@ try_down ()
 
 
     ##
+    # The return code may be wrong. Look for HTML documents.
+    #
+    file -i "${TEMP}/${name}" | grep 1>/dev/null text/html && okay=-1;
+
+
+    ##
     # Record any possible failure if new, otherwise delete it.
     #
     if test ${okay} -ne 0; then
