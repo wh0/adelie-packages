@@ -1,24 +1,29 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=iputils
-pkgver=20190709
+pkgver=20210722
 pkgrel=0
 pkgdesc="IP Configuration Utilities (and Ping)"
 url="https://github.com/iputils/iputils/"
 arch="all"
-options="suid"
+options="!check suid"  # tests require binaries with suid/capabilities
 license="BSD-3-Clause AND GPL-2.0-or-later"
 depends=""
 makedepends="docbook-xsl docbook-xsl-ns libcap-dev libgcrypt-dev libxslt meson
 	openssl-dev"
 subpackages="$pkgname-doc $pkgname-lang $pkgname-openrc"
-source="$pkgname-$pkgver.tgz::https://github.com/$pkgname/$pkgname/archive/s$pkgver.tar.gz"
-builddir="$srcdir/$pkgname-s$pkgver"
+source="$pkgname-$pkgver.tgz::https://github.com/$pkgname/$pkgname/archive/$pkgver.tar.gz"
+builddir="$srcdir/$pkgname-$pkgver"
 
 build() {
         # we're waiting for idn support in musl so that we can enable it here
         # https://wiki.musl-libc.org/functional-differences-from-glibc.html#Name-Resolver/DNS
-	meson --prefix /usr --buildtype=plain builddir -DUSE_IDN=false
+	meson   --prefix /usr \
+		--buildtype=plain \
+		-DBUILD_ARPING=true \
+		-DUSE_IDN=false \
+		-DNO_SETCAP_OR_SUID=false \
+		builddir
 	ninja -v -C builddir
 }
 
@@ -33,4 +38,4 @@ package() {
 	ln -s ping "$pkgdir"/usr/bin/ping6
 }
 
-sha512sums="5db18ac49fa46ed810da4d508e78f4baf2d5c07e7f923eb49d005ad8745743d8861e5788b34a7e37fb7261cee7ddfb768b737eee9d200502ea53537142cac6b5  iputils-20190709.tgz"
+sha512sums="8f85bf468f8ef1e2832e9bbf9009552df4a6d723dd130fa0d5b2aa3bae617c972f936143c2370c3b4ce2ba2499828c91a299ee42cf81fa81aabe10552db2b328  iputils-20210722.tgz"
