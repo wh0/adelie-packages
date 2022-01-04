@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=make
 pkgver=4.3
-pkgrel=0
+pkgrel=1
 pkgdesc="GNU make utility to maintain groups of programs"
 url="https://www.gnu.org/software/make"
 arch="all"
@@ -25,7 +25,7 @@ build() {
 }
 
 check() {
-	[ "$CBUILD" != "$CHOST" ] || (ulimit -n 64 && PERL5LIB=. make check) || return 1
+	[ "$CBUILD" != "$CHOST" ] || (ulimit -n 64 && PERL5LIB=. SHELL=/bin/sh make check) || return 1
 }
 
 package() {
