@@ -1,0 +1,10 @@
+--- a/kernel/gen_kheaders.sh	2021-10-31 20:53:10.000000000 +0000
++++ b/kernel/gen_kheaders.sh	2022-01-06 19:01:21.940000000 +0000
+@@ -85,7 +85,6 @@
+ # pre-sorted, as --sort=name might not be available.
+ find $cpio_dir -printf "./%P\n" | LC_ALL=C sort | \
+     tar "${KBUILD_BUILD_TIMESTAMP:+--mtime=$KBUILD_BUILD_TIMESTAMP}" \
+-    --owner=0 --group=0 --numeric-owner --no-recursion \
+     -I $XZ -cf $tarfile -C $cpio_dir/ -T - > /dev/null
+ 
+ echo $headers_md5 > kernel/kheaders.md5
