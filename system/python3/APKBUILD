@@ -95,7 +95,11 @@ build() {
 
 	# set thread stack size to 1MB so we don't segfault before we hit
 	# sys.getrecursionlimit()
-	make EXTRA_CFLAGS="$CFLAGS -DTHREAD_STACK_SIZE=0x100000"
+	stacksize=0x100000;
+	case "$CARCH" in
+		ppc64) stacksize=0x200000;;
+	esac
+	make EXTRA_CFLAGS="$CFLAGS -DTHREAD_STACK_SIZE=$stacksize"
 }
 
 check() {
