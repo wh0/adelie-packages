@@ -1,7 +1,7 @@
-# Maintainer: 
+# Maintainer: Zach van Rijn <me@zv.io>
 pkgname=cairo
 pkgver=1.16.0
-pkgrel=2
+pkgrel=3
 pkgdesc="A vector graphics library"
 url="https://cairographics.org/"
 arch="all"
@@ -10,8 +10,7 @@ license="LGPL-2.0+ AND MPL-1.1"
 depends=""
 depends_dev="fontconfig-dev freetype-dev libxrender-dev pixman-dev
 	xcb-util-dev libxext-dev $pkgname-tools"
-makedepends="$depends_dev zlib-dev expat-dev glib-dev libpng-dev
-	autoconf automake libtool"
+makedepends="$depends_dev zlib-dev expat-dev glib-dev libpng-dev cmd:which"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-gobject $pkgname-tools"
 # fontconfig-ultimate https://github.com/bohoomil/fontconfig-ultimate
 _ultver="2016-04-23"
@@ -41,7 +40,6 @@ prepare() {
 }
 
 build() {
-	autoreconf -vif
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
