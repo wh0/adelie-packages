@@ -11,9 +11,7 @@ depends="dbus"
 makedepends="cmake dbus-dev glib-dev gobject-introspection-dev meson ninja
 	polkit-dev utmps-dev xmlto"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://www.freedesktop.org/software/accountsservice/accountsservice-$pkgver.tar.xz
-	disable-msgfmt
-	"
+source="https://www.freedesktop.org/software/accountsservice/accountsservice-$pkgver.tar.xz"
 
 build() {
 	CPPFLAGS="-D_PATH_WTMPX=\\\"/run/utmps/wtmp\\\"" meson \
@@ -30,7 +28,6 @@ build() {
 	# msgfmt(1) XML error
 	cp data/org.freedesktop.accounts.policy.in \
 		output/data/org.freedesktop.accounts.policy
-	patch -Np1 < "$srcdir"/disable-msgfmt
 	ninja -C output
 }
 
@@ -42,5 +39,4 @@ package() {
 	DESTDIR="$pkgdir" ninja -C output install
 }
 
-sha512sums="c12e6a8e80f9b087f97238da4734d2d3a14a7c5cbd870a32a04b00116f176c818c39fb886f6dc72c3e93c136b0c2074ddf8f77e20431fa3bd54f138bea9d262d  accountsservice-0.6.55.tar.xz
-218b6e28cd277365569c0a214276e7c40a41a3cfd6037a34b86b57dbab4273031089d91fa24191d9a9c30423b8dbb7d946ff62a564783d7f9d002125f9cf27e5  disable-msgfmt"
+sha512sums="c12e6a8e80f9b087f97238da4734d2d3a14a7c5cbd870a32a04b00116f176c818c39fb886f6dc72c3e93c136b0c2074ddf8f77e20431fa3bd54f138bea9d262d  accountsservice-0.6.55.tar.xz"
