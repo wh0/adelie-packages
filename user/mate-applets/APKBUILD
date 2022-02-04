@@ -1,7 +1,7 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=mate-applets
-pkgver=1.24.1
+pkgver=1.26.0
 pkgrel=0
 pkgdesc="Utility applications for the MATE desktop environment"
 url="https://mate-desktop.org"
@@ -9,15 +9,14 @@ arch="all"
 license="LGPL-2.0+ AND GPL-2.0+ AND GPL-2.0-only"
 depends=""
 makedepends="dbus-dev dbus-glib-dev gtk+3.0-dev gtksourceview-3.0-dev
-	gucharmap-dev intltool itstool libmateweather-dev libnotify-dev
-	libwnck-dev libxml2-dev libxml2-utils mate-panel-dev polkit-dev
-	upower-dev"
+	gucharmap-dev intltool itstool libmateweather-dev libnl3-dev
+	libnotify-dev libwnck-dev libxml2-dev libxml2-utils mate-panel-dev
+	polkit-dev upower-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://pub.mate-desktop.org/releases/${pkgver%.*}/mate-applets-$pkgver.tar.xz"
 
 build() {
-	rm -r mateweather/docs/ru
-	rm -r accessx-status/docs/hy
+	rm -r mateweather/docs/sr
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -36,4 +35,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="d29e39a140310fef84cb0fe631568e0177ca5faaf2bf566211a23b32613fd6aabf06dd8ecd81a16e09553c659a7feda9ba372bb62a70504a235be58e07726ed2  mate-applets-1.24.1.tar.xz"
+sha512sums="4b7676afd8a3ca9e2389f3775abcad5e84bfd628394e98c66c1e77a99503f4893bfd5c8839d63e6044b1b11990aa1d6f7fa857522c1907461ee7b1f68efc7192  mate-applets-1.26.0.tar.xz"
