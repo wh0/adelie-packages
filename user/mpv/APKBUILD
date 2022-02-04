@@ -1,7 +1,7 @@
-# Contributor: Sheila Aman <sheila@vulpine.house>
-# Maintainer: Sheila Aman <sheila@vulpine.house>
+# Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
+# Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=mpv
-pkgver=0.33.1
+pkgver=0.34.1
 pkgrel=0
 pkgdesc="An improved fork of mplayer"
 url="https://mpv.io"
@@ -23,6 +23,10 @@ makedepends="python3
 subpackages="$pkgname-doc"
 source="mpv-$pkgver.tar.gz::https://github.com/mpv-player/mpv/archive/v$pkgver.tar.gz"
 
+# secfixes:
+#   0.34.1-r0:
+#     - CVE-2021-30145
+
 build() {
 	python3 ./bootstrap.py
 	python3 ./waf configure \
@@ -42,4 +46,4 @@ package() {
 	python3 ./waf install --destdir="$pkgdir"
 }
 
-sha512sums="99d6c40d18c5cf83814b44ec6d8eade229800c5b51a734c9bbe831c3aeb95f8931124c94f6ae2360ffff62053c163bc3c55b254df021e005b350ebc3df7e952b  mpv-0.33.1.tar.gz"
+sha512sums="77ea349d6999f8cce9b5cce4cebd3506a224fc18ab08d22dd16bd34c34d012bb170879b268ddd62db40d116b4cc0b2d9d651b8097f387ed9115c426834cac77e  mpv-0.34.1.tar.gz"
