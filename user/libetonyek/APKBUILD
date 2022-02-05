@@ -1,7 +1,7 @@
 # Contributor: Timo Teräs <timo.teras@iki.fi>
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=libetonyek
-pkgver=0.1.9
+pkgver=0.1.10
 pkgrel=0
 pkgdesc="Import filter and tools for Apple iWork documents"
 url="https://wiki.documentfoundation.org/DLP/Libraries/libetonyek"
@@ -11,7 +11,7 @@ depends=""
 depends_dev="glm boost-dev"
 checkdepends="cppunit-dev"
 makedepends="$depends_dev librevenge-dev liblangtag-dev zlib-dev
-	libxml2-dev gperf doxygen mdds~1.4"
+	libxml2-dev gperf doxygen mdds"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-tools"
 source="http://dev-www.libreoffice.org/src/$pkgname/$pkgname-$pkgver.tar.xz"
 
@@ -25,8 +25,7 @@ build() {
 		--infodir=/usr/share/info \
 		--localstatedir=/var \
 		--disable-werror \
-		--disable-static \
-		--with-mdds=1.4
+		--disable-static
 	make
 }
 
@@ -43,4 +42,4 @@ tools() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr
 }
 
-sha512sums="3f439b369d450bb1a4bdb3fe92023bda234b323cf676570f1738318c56867a97910f536280b9b164c3fdaa423a3ee669c935df75a5c700bc1530ea5b9a00391e  libetonyek-0.1.9.tar.xz"
+sha512sums="516a14fcb7b7b5898484a4263d593a036ac728b90144da9d1c22a5d0fdffc879839e19a7b390f99d924c390d433e64433fb08939b1e04ca24359315571c5772b  libetonyek-0.1.10.tar.xz"
