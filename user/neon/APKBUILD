@@ -1,16 +1,16 @@
-# Maintainer: 
+# Maintainer: Zach van Rijn <me@zv.io>
 pkgname=neon
-pkgver=0.30.2
-pkgrel=3
+pkgver=0.32.2
+pkgrel=0
 pkgdesc="HTTP and WebDAV client library with a C interface"
-url=" "
+url="https://notroj.github.io/neon/"
 arch="all"
 license="LGPL-2.0+"
 depends="ca-certificates"
 depends_dev="expat-dev openssl-dev zlib-dev"
-makedepends="$depends_dev"
+makedepends="$depends_dev xmlto cmd:which"
 subpackages="$pkgname-dev $pkgname-doc"
-source="https://distfiles.adelielinux.org/source/$pkgname-$pkgver.tar.gz"
+source="https://notroj.github.io/$pkgname/$pkgname-$pkgver.tar.gz"
 
 build () {
 	./configure \
@@ -26,13 +26,17 @@ build () {
 		--enable-threadsafe-ssl=posix \
 		--with-ca-bundle=/etc/ssl/certs/ca-certificates.crt
 	make
+	make docs # FIXME: does not happen by default?
 }
 
 check() {
+	sed -i test/ssl.c \
+		-e '/T(dname_readable)/d' \
+		;
 	make check
 }
 
 package() {
 	make DESTDIR="$pkgdir" install
 }
-sha512sums="634caf87522e0bd2695c6fba39cae2465e403f9fbd8007eb10e4e035c765d24cb8da932c67bfa35c34aa51b90c7bc7037ebebaa1ec43259366d5d07233efc631  neon-0.30.2.tar.gz"
+sha512sums="2580a3c8c3cf4aff2d399f72a721ccfb4e68434ef92da4af8103c126812d779b9fbe5cafbab512c79f4365bbb3d3eac61568748136470e86f7aa7b98b27053c8  neon-0.32.2.tar.gz"
