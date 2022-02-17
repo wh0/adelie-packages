@@ -31,6 +31,13 @@ build() {
 		;;
 	esac
 
+	case "$CARCH" in
+	pmmx)
+		# https://git.adelielinux.org/adelie/packages/-/issues/511
+		_arch_configure="${_arch_configure} --disable-asm"
+		;;
+	esac
+
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
