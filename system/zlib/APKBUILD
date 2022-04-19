@@ -1,7 +1,7 @@
-# Maintainer: 
+# Maintainer: Zach van Rijn <me@zv.io>
 pkgname=zlib
-pkgver=1.2.11
-pkgrel=1
+pkgver=1.2.12
+pkgrel=0
 pkgdesc="A compression/decompression Library"
 arch="all"
 license="Zlib"
@@ -9,7 +9,10 @@ url="https://zlib.net"
 depends=""
 makedepends=""
 subpackages="$pkgname-dev $pkgname-doc"
-source="https://zlib.net/$pkgname-$pkgver.tar.gz"
+source="https://zlib.net/$pkgname-$pkgver.tar.gz
+	fix-configure-issue.patch
+	keep-legacy-crc-behavior.patch
+	"
 
 build() {
 	CHOST="${CHOST}" ./configure \
@@ -29,4 +32,6 @@ package() {
 		DESTDIR="$pkgdir"
 }
 
-sha512sums="73fd3fff4adeccd4894084c15ddac89890cd10ef105dd5e1835e1e9bbb6a49ff229713bd197d203edfa17c2727700fce65a2a235f07568212d820dca88b528ae  zlib-1.2.11.tar.gz"
+sha512sums="cc2366fa45d5dfee1f983c8c51515e0cff959b61471e2e8d24350dea22d3f6fcc50723615a911b046ffc95f51ba337d39ae402131a55e6d1541d3b095d6c0a14  zlib-1.2.12.tar.gz
+078f85be91fa0051d50950148894356a4a3e179aea78163499f929c4f4f1d7b87087d082af4ba2f6fd7eb2574f3ec4082a32f8877a863ca20673717cb66e9f4d  fix-configure-issue.patch
+38f0593a0bc17336d31191b7af684e31ec2eb34bd3add49bcb1f95c5e2bfb4405ffc341c2650d52c4fbf417ab4f80a0cc82fb868c9816b04d25210ae29a71f2c  keep-legacy-crc-behavior.patch"
