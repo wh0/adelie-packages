@@ -1,0 +1,24 @@
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=slibtool
+pkgver=0.5.34
+pkgrel=0
+pkgdesc="'Skinny' library support script"
+url="https://dev.midipix.org/cross/slibtool"
+arch="all"
+options="!check"  # https://dev.midipix.org/cross/slibtool/issue/15
+license="MIT"
+depends=""
+makedepends=""
+subpackages=""
+source="https://git.foss21.org/slibtool/snapshot/$pkgname-$pkgver.tar.xz"
+
+build() {
+	./configure \
+		--prefix=/usr
+	make
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+sha512sums="62f976d4a05c8a6464679fc98fb8734914bb27bff9ababfcda24d7be9ff8c7d2cb43ad73569403593142059d115750d1fc45660d934f43eb5e0f206d8ed43dbe  slibtool-0.5.34.tar.xz"
