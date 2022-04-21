@@ -1,7 +1,7 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=socat
-pkgver=1.7.4.1
+pkgver=1.7.4.3
 pkgrel=0
 pkgdesc="Multipurpose network relay"
 url="http://www.dest-unreach.org/socat/"
@@ -16,6 +16,9 @@ source="http://www.dest-unreach.org/socat/download/socat-$pkgver.tar.gz
 	"
 
 build() {
+	# Just like Solaris, musl doesn't have getprotobynumber_r.
+	# Setting the configure variable to 2 ensures it isn't used.
+	sc_cv_getprotobynumber_r=2 \
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -30,5 +33,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="e43c8b23a841aea5ecc3ac324185ee4ada552a8284ec41b99245def2d8b493bca9caea1af6f646f434a7eda67a1dd71e4e037eea65fce0444840236eadb126a6  socat-1.7.4.1.tar.gz
+sha512sums="81cb34c245052b6a0ae38a711591358460b6070957af4a9eeb11a3cadb4aff184eeaedabbc7ecdc7fdf21a6126c06f90f19b24a87ce74b30bfd60a3879181046  socat-1.7.4.3.tar.gz
 22a6e0c2317a9317997c98114daac258ebbcc3d8e58e49a6ebf24781b98967afed47c63807282582fa0909076fe349281f05e4462faacb90e7aabc853903d6e6  netdb-internal.patch"
