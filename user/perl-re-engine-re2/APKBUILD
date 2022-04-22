@@ -5,7 +5,7 @@ _pkgreal=re-engine-RE2
 _author=DGL
 _au=${_author%%"${_author#??}"}
 _a=${_author%%"${_author#?}"}
-pkgver=0.13
+pkgver=0.14
 pkgrel=0
 pkgdesc="RE2-based regex engine for Perl"
 url="https://metacpan.org/pod/re::engine::RE2"
@@ -15,7 +15,9 @@ license="(Artistic-2.0 OR GPL-2.0-only) AND BSD-3-Clause"
 depends="perl"
 makedepends="perl-dev perl-extutils-cppguess"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz
+	fix-nullptr-retval.patch
+	"
 builddir="$srcdir/re-engine-RE2-$pkgver"
 
 build() {
@@ -32,4 +34,5 @@ package() {
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }
 
-sha512sums="c0c04f9115b4d84786bbac7de461a2b133dcea3986f2586739d9aabc8c50b0bd66409118d9cc3397236a138c78779327844abe48d116b0b56d82e40311520cca  re-engine-RE2-0.13.tar.gz"
+sha512sums="8eab9d55185af7e5356e90c9e63495d65f4b4ace6aff3828f7178fab0104bcd8c7f58b52e49e1f24cd394183e9455b11c7a1ad2a13986c1c3ff6e11ebe5c0dbe  re-engine-RE2-0.14.tar.gz
+d5e2171796bdeb2ce1fe3e449e62c847546a7d927b972e4ac7d5e3a700419d6db779c0ff20c15f6108a7bca3de13823cdf320e32dbbd1de68c83bc6f1a7ab35d  fix-nullptr-retval.patch"
