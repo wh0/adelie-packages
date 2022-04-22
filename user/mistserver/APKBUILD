@@ -31,7 +31,8 @@ build() {
 		-DCMAKE_C_FLAGS="$CFLAGS -fPIC" \
 		${CMAKE_CROSSOPTS} \
 		.
-	make -j1
+	# FIXME: this usually succeeds on loop 3. should add a timeout/limit.
+	until make; do :; done
 }
 
 check() {
