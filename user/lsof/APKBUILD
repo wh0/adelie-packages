@@ -34,7 +34,9 @@ check() {
 	# The LTsock test will fail if /etc/hosts is not set correctly.
 	# Make sure that 127.0.0.1 and ::1 have aliases corresponding to
 	# `hostname`.
-	printf "y" | make -C tests
+	sed -i tests/CkTestDB \
+		-e 's/^# This dialect may never have been validated.*$/exit 0/'
+	make -C tests
 	make -C tests opt
 }
 
