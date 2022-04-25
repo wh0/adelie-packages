@@ -94,9 +94,9 @@ build() {
 		--with-system-ffi \
 		--with-threads
 
-	# set thread stack size to 2MB so we don't segfault before we hit
+	# set thread stack size to 1MB so we don't segfault before we hit
 	# sys.getrecursionlimit()
-	stacksize=0x200000;
+	stacksize=0x100000;
 	make EXTRA_CFLAGS="$CFLAGS -DTHREAD_STACK_SIZE=$stacksize"
 }
 
