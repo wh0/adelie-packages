@@ -15,10 +15,10 @@ diff --git a/src/makeguids.c b/src/makeguids.c
 index ec75a86..6b0d80e 100644
 --- a/src/makeguids.c
 +++ b/src/makeguids.c
-@@ -152,6 +152,15 @@ main(int argc, char *argv[])
+@@ -178,6 +178,15 @@ main(int argc, char *argv[])
  	fprintf(symout, "#include <efivar/efivar.h>\n");
  	fprintf(symout, "#include <endian.h>\n");
- 	fprintf(symout, """\n\
+ 	fprintf(symout, "\n\
 +#ifndef __bswap_constant_16\n\
 +#define __bswap_constant_16(x)\\\n\
 +	((unsigned short int) ((((x) >> 8) & 0xff) | (((x) & 0xff) << 8)))\n\
