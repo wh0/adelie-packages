@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=efibootmgr
-pkgver=16
+pkgver=17
 pkgrel=0
 pkgdesc="User-space application to modify the Intel EFI Boot Manager"
 url="https://github.com/rhboot/efibootmgr"
@@ -9,16 +9,19 @@ arch="pmmx x86_64 aarch64 ia64"
 options="!check"  # Dangerous.
 license="GPL-2.0-only"
 depends=""
-makedepends="efivar-dev"
+makedepends="efivar-dev popt-dev pkgconf"
 subpackages="$pkgname-doc"
-source="https://github.com/rhboot/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.bz2"
+source="https://github.com/rhboot/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.bz2
+	fix-efiboot-includes.patch
+	"
 
 build() {
-	make EFIDIR="Adelie" libdir="/usr/lib" LIBS="intl"
+	make EFIDIR="Adelie"
 }
 
 package() {
-	make EFIDIR="Adelie" libdir="/usr/lib" LIBS="intl" DESTDIR="$pkgdir" install
+	make EFIDIR="Adelie" DESTDIR="$pkgdir" install
 }
 
-sha512sums="936318c7163c07b716f89be3d830957d9db68ba1b059223f7ea3d9eafe0dbf1c91b9aee096f5aed70955c6052c3b8547295c0a47f17cdf43788259d87d1990b9  efibootmgr-16.tar.bz2"
+sha512sums="59a2a6e7885886ab3cdd2e733f1ae2d2fc76b307a9848706af6bf4197acbea8d2a0b1105fc4983252c8d204af974b417a03b9cc66d0541f8a68503c47268a601  efibootmgr-17.tar.bz2
+055cdebafce1993a600148d74f61785a7c217d73c9868d542ff7eecca3a0236010495473ecdcd568fbfb7301e7c55ba766d4803089af32d88772451481f83a2b  fix-efiboot-includes.patch"
