@@ -1,7 +1,7 @@
-From 288b1c1845096034f370b78f0c2ff3e31c468581 Mon Sep 17 00:00:00 2001
+From 26ba9c852ad73dcc0401b74534b34bf33d5b6444 Mon Sep 17 00:00:00 2001
 From: Samuel Holland <samuel@sholland.org>
 Date: Mon, 7 Oct 2019 18:36:28 -0500
-Subject: [PATCH 12/18] test/failed-doctest-output: Fix normalization
+Subject: [PATCH 08/14] test/failed-doctest-output: Fix normalization
 
 Otherwise we get:
 
@@ -19,18 +19,18 @@ Otherwise we get:
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/test/rustdoc-ui/failed-doctest-output.rs b/src/test/rustdoc-ui/failed-doctest-output.rs
-index d2cdeb8f8f5..0e3f765fda6 100644
+index 92473b49e14..ed29b446aba 100644
 --- a/src/test/rustdoc-ui/failed-doctest-output.rs
 +++ b/src/test/rustdoc-ui/failed-doctest-output.rs
-@@ -3,7 +3,7 @@
- // adapted to use that, and that normalize line can go away
+@@ -4,7 +4,7 @@
  
- // compile-flags:--test
+ // compile-flags:--test --test-args --test-threads=1
+ // rustc-env:RUST_BACKTRACE=0
 -// normalize-stdout-test: "src/test/rustdoc-ui" -> "$$DIR"
 +// normalize-stdout-test: "[[:graph:]]*src/test/rustdoc-ui" -> "$$DIR"
+ // normalize-stdout-test "finished in \d+\.\d+s" -> "finished in $$TIME"
  // failure-status: 101
  
- // doctest fails at runtime
 -- 
-2.21.0
+2.35.1
 

@@ -1,11 +1,8 @@
-# Contributor: Jakub Jirutka <jakub@jirutka.cz>
-# Contributor: Shiz <hi@shiz.me>
-# Contributor: Jeizsm <jeizsm@gmail.com>
 # Maintainer: Samuel Holland <samuel@sholland.org>
 pkgname=rust
-pkgver=1.38.0
-_bootver=1.37.0
-_llvmver=8
+pkgver=1.60.0
+_bootver=1.60.0
+_llvmver=14
 pkgrel=0
 pkgdesc="The Rust Programming Language"
 url="https://www.rust-lang.org"
@@ -14,15 +11,11 @@ license="(Apache-2.0 OR MIT) AND (NCSA OR MIT) AND BSD-2-Clause AND BSD-3-Clause
 depends="$pkgname-std=$pkgver-r$pkgrel gcc musl-dev"
 makedepends="
 	curl-dev
-	libgit2-dev
-	libssh2-dev
 	llvm$_llvmver-dev
 	llvm$_llvmver-test-utils
 	openssl-dev
 	python3
 	zlib-dev
-	cargo-bootstrap~$_bootver
-	$pkgname-bootstrap~$_bootver
 	"
 provides="$pkgname-bootstrap=$pkgver-r$pkgrel"
 subpackages="
@@ -39,57 +32,92 @@ subpackages="
 	cargo-doc:_cargo_doc:noarch
 	cargo-bash-completion:_cargo_bashcomp:noarch
 	cargo-zsh-completion:_cargo_zshcomp:noarch
-	miri
 	rls
 	rustfmt
 	"
+_targets="
+	aarch64-foxkit-linux-musl
+	armv7-foxkit-linux-musleabihf
+	i586-foxkit-linux-musl
+	powerpc-foxkit-linux-musl
+	powerpc64-foxkit-linux-musl
+	x86_64-foxkit-linux-musl
+	"
 source="https://static.rust-lang.org/dist/rustc-$pkgver-src.tar.xz
-	0001-Don-t-pass-CFLAGS-to-the-C-compiler.patch
-	0002-Fix-LLVM-build.patch
-	0003-Allow-rustdoc-to-work-when-cross-compiling-on-musl.patch
-	0004-Require-static-native-libraries-when-linking-static-.patch
-	0005-Remove-nostdlib-and-musl_root-from-musl-targets.patch
+	0001-Fix-LLVM-build.patch
+	0002-Fix-linking-to-zlib-when-cross-compiling.patch
+	0003-Fix-rustdoc-when-cross-compiling-on-musl.patch
+	0004-Use-static-native-libraries-when-linking-static-exec.patch
+	0005-Remove-musl_root-and-CRT-fallback-from-musl-targets.patch
 	0006-Prefer-libgcc_eh-over-libunwind-for-musl.patch
-	0007-Fix-C-aggregate-passing-ABI-on-powerpc.patch
-	0008-Fix-zero-sized-aggregate-ABI-on-powerpc.patch
-	0009-compiletest-Match-suffixed-environments.patch
-	0010-test-c-variadic-Fix-patterns-on-powerpc64.patch
-	0011-Use-rustc-workspace-hack-for-rustbook.patch
-	0012-test-failed-doctest-output-Fix-normalization.patch
-	0013-test-use-extern-for-plugins-Don-t-assume-multilib.patch
-	0014-test-sysroot-crates-are-unstable-Fix-test-when-rpath.patch
-	0015-Ignore-broken-and-non-applicable-tests.patch
-	0016-Link-stage-2-tools-dynamically-to-libstd.patch
-	0017-Move-debugger-scripts-to-usr-share-rust.patch
-	0018-Add-foxkit-target-specs.patch
-	0030-libc-linkage.patch
-	0031-typenum-pmmx.patch
-	0032-libgit2-sys-abi.patch
+	0007-Link-libssp_nonshared.a-on-all-musl-targets.patch
+	0008-test-failed-doctest-output-Fix-normalization.patch
+	0009-test-sysroot-crates-are-unstable-Fix-test-when-rpath.patch
+	0010-test-use-extern-for-plugins-Don-t-assume-multilib.patch
+	0011-Ignore-broken-and-non-applicable-tests.patch
+	0012-Link-stage-2-tools-dynamically-to-libstd.patch
+	0013-Move-debugger-scripts-to-usr-share-rust.patch
+	0014-Add-foxkit-target-specs.patch
 	0040-rls-atomics.patch
 	"
+for t in $_targets; do
+	source="$source
+		https://distfiles.adelielinux.org/source/rust/cargo-$_bootver-$t.tar.xz
+		https://distfiles.adelielinux.org/source/rust/rust-std-$_bootver-$t.tar.xz
+		https://distfiles.adelielinux.org/source/rust/rustc-$_bootver-$t.tar.xz
+		"
+done
 builddir="$srcdir/rustc-$pkgver-src"
 _rlibdir="/usr/lib/rustlib/$CTARGET/lib"
 
+prepare() {
+	default_prepare
+
+	$srcdir/cargo-$_bootver-$CBUILD/install.sh \
+		--destdir=$srcdir/prebuilt \
+		--prefix=/ \
+		--disable-ldconfig
+	$srcdir/rust-std-$_bootver-$CBUILD/install.sh \
+		--destdir=$srcdir/prebuilt \
+		--prefix=/ \
+		--disable-ldconfig
+	$srcdir/rustc-$_bootver-$CBUILD/install.sh \
+		--destdir=$srcdir/prebuilt \
+		--prefix=/ \
+		--disable-ldconfig
+}
+
 build() {
 	cat > config.toml <<- EOF
+		changelog-seen = 2
 		[build]
+		doc-stage = 2
+		build-stage = 2
+		test-stage = 2
 		build = "$CBUILD"
 		host = [ "$CHOST" ]
 		target = [ "$CTARGET" ]
-		cargo = "/usr/bin/cargo"
-		rustc = "/usr/bin/rustc"
+		cargo = "$srcdir/prebuilt/bin/cargo"
+		rustc = "$srcdir/prebuilt/bin/rustc"
+		rustfmt = "$srcdir/prebuilt/bin/rustfmt"
+		docs = true
+		compiler-docs = false
 		submodules = false
 		python = "python3"
 		locked-deps = true
 		vendor = true
 		extended = true
 		tools = [ "analysis", "cargo", "clippy", "rls", "rustfmt", "src" ]
+		verbose = 1
+		sanitizers = false
+		profiler = false
+		cargo-native-static = false
 		[install]
 		prefix = "/usr"
 		[rust]
+		optimize = true
+		debug = false
 		codegen-units = 1
-		codegen-units-std = 1
-		debug-assertions = false
 		debuginfo-level = 2
 		debuginfo-level-rustc = 0
 		debuginfo-level-tests = 0
@@ -97,58 +125,53 @@ build() {
 		incremental = false
 		parallel-compiler = false
 		channel = "stable"
+		description = "Adelie ${pkgver}-r${pkgrel}"
 		rpath = false
 		verbose-tests = true
+		optimize-tests = true
+		codegen-tests = true
 		dist-src = false
+		lld = false
+		use-lld = false
+		llvm-tools = false
+		backtrace-on-ice = true
+		remap-debuginfo = false
 		jemalloc = false
-		llvm-libunwind = false
+		llvm-libunwind = "no"
+		new-symbol-mangling = true
 		[target.$CTARGET]
 		cc = "$CTARGET-gcc"
 		cxx = "$CTARGET-g++"
+		ar = "ar"
+		ranlib = "ranlib"
 		linker = "$CTARGET-gcc"
 		llvm-config = "/usr/lib/llvm$_llvmver/bin/llvm-config"
 		crt-static = false
 		[dist]
 		src-tarball = false
+		compression-formats = [ "xz" ]
 	EOF
 
-	LIBGIT2_SYS_USE_PKG_CONFIG=1 \
 	LLVM_LINK_SHARED=1 \
 	RUST_BACKTRACE=1 \
 	python3 x.py dist -j ${JOBS:-2}
 }
 
 check() {
-	LIBGIT2_SYS_USE_PKG_CONFIG=1 \
 	LLVM_LINK_SHARED=1 \
-	python3 x.py test -j ${JOBS:-2} --no-doc --no-fail-fast \
-		src/test/codegen \
-		src/test/codegen-units \
-		src/test/compile-fail \
-		src/test/incremental \
-		src/test/mir-opt \
-		src/test/pretty \
-		src/test/run-fail \
-		src/test/run-make \
-		src/test/run-make-fulldeps \
-		src/test/rustdoc \
-		src/test/rustdoc-js \
-		src/test/rustdoc-js-std \
-		src/test/rustdoc-ui \
-		src/test/ui \
-		src/test/ui-fulldeps
+	python3 x.py test -j ${JOBS:-2} --no-doc --no-fail-fast
 }
 
 package() {
 	cd "$builddir"/build/dist
 
-	tar xf rust-$pkgver-$CTARGET.tar.gz
+	tar xf rust-$pkgver-$CTARGET.tar.xz
 	rust-$pkgver-$CTARGET/install.sh \
 		--destdir="$pkgdir" \
 		--prefix=/usr \
 		--sysconfdir="$pkgdir"/etc \
 		--disable-ldconfig
-	tar xf rust-src-$pkgver.tar.gz
+	tar xf rust-src-$pkgver.tar.xz
 	rust-src-$pkgver/install.sh \
 		--destdir="$pkgdir" \
 		--prefix=/usr \
@@ -269,14 +292,6 @@ _cargo_doc() {
 	    "$subpkgdir"/usr/share/man/man1
 }
 
-miri() {
-	pkgdesc="An interpreter for Rust's mid-level intermediate representation"
-	license="Apache-2.0 OR MIT"
-	depends="$pkgname-std=$pkgver-r$pkgrel"
-
-	_mv "$pkgdir"/usr/bin/miri "$subpkgdir"/usr/bin
-}
-
 rls() {
 	pkgdesc="The Rust language server"
 	license="Apache-2.0 OR MIT"
@@ -298,26 +313,37 @@ _mv() {
 	mv "$@"
 }
 
-sha512sums="b756d29a7a222bc7b5c7f42ff397346ab840f78e559f93e6e36b65e76eea525cf429899fe4de9fb8966623a2225b552feef9fa831bee50f9e25c976fa2af8c0a  rustc-1.38.0-src.tar.xz
-79ca3a7dcb2e448ab5798f1cfc62bba833c947dad684521c3c77b233ca3ce27301e706848f1b05c3405ebc843684f47a7809d2d9782b4f11be8c9941e1153027  0001-Don-t-pass-CFLAGS-to-the-C-compiler.patch
-61a7072b554f8e90e65f1b1e9975f7359b8523026129003a51cb216b54d8fe2ffaa6ef6ee5aeb4defcc28fb5b2d874314c61988875bc86edfdaf706efab67cd9  0002-Fix-LLVM-build.patch
-30404faeb82fa8236a481c91ba29c6ac6d4276140702164af3ec91eaaa4d13c547f2fce245ac0220a5a64ccc7c79818c2e5d70900f63fa17356e906a5b309915  0003-Allow-rustdoc-to-work-when-cross-compiling-on-musl.patch
-7b1a77764d67c48a2c9054731dff0f245b70c249ff53cdaa0d4c26f6d01ae9522302bc487b889d22c9b82a926cbf08d938a4886e5197ea814d2b0a0f0066cd6e  0004-Require-static-native-libraries-when-linking-static-.patch
-9a9d413cf866c44e1eadf51c736d376e87c83cdbee9509526666b01e73030e4e10ced0aca1b8575955f7dd90eb4b246e929ab36a624e212c8ff0ecf726914948  0005-Remove-nostdlib-and-musl_root-from-musl-targets.patch
-4183bc73eaa4195d6fbfa79caf4c7bdc5ce9f29eb9e023b11252bd57f3e5daa4ea19753f7bad7db2f7872788e2dfe821aa50c7b1d63cbe42cd024742062f27b5  0006-Prefer-libgcc_eh-over-libunwind-for-musl.patch
-177d54428bb200b6ab08c3ac1abd763c794494b80f25fa81732f1b355ecc0d3cb3ebb187fbc919aea2844577991fb66c308da27453ab1a21529dd6f70f2d2f90  0007-Fix-C-aggregate-passing-ABI-on-powerpc.patch
-ad2b8d030576538a59498bbc529da7e4839b3d85d37981c83565ecd8605c0a797d1fc355a01ea05ff617ed6b6bd4c9f344420e9e8bf10374318d1de6df712a94  0008-Fix-zero-sized-aggregate-ABI-on-powerpc.patch
-aefc44d8610436be9040329cf13fbe5c36f542b2124b533b6797fe239dcf706d004c73e319226ac19fb790c0114cdd3a49e153f66a154804dc84064cbcb32f70  0009-compiletest-Match-suffixed-environments.patch
-489b97af8624a434b8267a52c88f1ab2a9f75c668148feb5a6570aaf9696b92cc49946b628089a9e56f22a7e35e6c9b9d1844505a024da14520ae420001c4734  0010-test-c-variadic-Fix-patterns-on-powerpc64.patch
-d4711810dff2c59884efb2a141b5bbbdd43041d94b878b69b7fe9667b20e207851403ae1d5c1e100c4f17436bd1b82500207e8a45be5f7dc49449faae7b8d539  0011-Use-rustc-workspace-hack-for-rustbook.patch
-f12a6eda193bb8d1bdfae568ade26de519e6d80ffa149ef31f64d052e44eeff3ce46220fe594118d4e4cf277eda19949636472b300226fb1e38ff70a214cbdea  0012-test-failed-doctest-output-Fix-normalization.patch
-ae3fb54e0ec3a504cd58ad27159f00d2269266efd8723351df84e1c38d8345fa5ab85a0964b69cd6f0ccca1aa01a92c61f284a97fee7c0a299c1808251a48289  0013-test-use-extern-for-plugins-Don-t-assume-multilib.patch
-3ed7fda61e943a110f9c5caa2b5015704f49c18139c86ec3d187faf9191703e5003c16c462e455b2bf889e0c0f7f137de52d8cfa283e78b174089297a89f9a1f  0014-test-sysroot-crates-are-unstable-Fix-test-when-rpath.patch
-4605c006c6b389672227b836b43e3cecdf808977d3502d0dd335f996ca51aaf5f0993ab23027f523e8b81baeb2ad9aba2775137e445698cf5526f41f0a4689d3  0015-Ignore-broken-and-non-applicable-tests.patch
-5be32ec3b3dcbdf8061c57c68a6496b16e049cbcdcc5e17f75a9f76e41d5c309f4c8655ec8af3e2870c3426ded69b64878baad8e565222ea58fdf76b460f32c9  0016-Link-stage-2-tools-dynamically-to-libstd.patch
-e8415a50fb981d8bff795ad1c869a791250401e8925f3a89e4b67badcb23938e9f39917bf0bcc298c29f13dc98e48ae1131f79af3cbdb1af3733b7f03ad579af  0017-Move-debugger-scripts-to-usr-share-rust.patch
-3fc66d68c316300eafdbdf622aadb8afdbe9b4f8b110db40cac327692ed869b34a623448c3e4409a5bf2c53479a05359ecaa87c8bb65c3939c71346542aeafcf  0018-Add-foxkit-target-specs.patch
-453dd39ae08b8fa633016d9a69a675b26edd86c2a881a3f30562f29e5098b86b4ad64804f453c0f9150696315f084555eb6d0c7aad3e72381f8844c7fc27b5ef  0030-libc-linkage.patch
-0cb12e9165d198c1e04b258454dbaf5459e192ad24d64c9fa132ebe0f1bcd5da3550eae8dfdaa792fa809b505af62964ecf0219dc4373420ee8ad3e111539a09  0031-typenum-pmmx.patch
-ccf6b0f91e39d247c296f5a4330d5dd36385cb58dea6987e8b0d31cc8aa6d6612e6c86a4b2576bde4be026048058dccb71fb87e68e7f72a7e7a4360ce4dce7f5  0032-libgit2-sys-abi.patch
-ab35bacf45ef5e46be110a8d27867fd4d5deb23cd5cbe8dc7f1da2177469945f9254f2a7915ee4fc430468a4421623429f0a01eb9eba14e047384efe3d3ec152  0040-rls-atomics.patch"
+sha512sums="d0c113e8c2c67bf10773c9403dc4c4700c4deb2fb287bfec51e565d3473d2b481d8ae2c90b272cd67b3a87d7443ea25a34c7b40ba8cd7106bf5d71126ab141c3  rustc-1.60.0-src.tar.xz
+c65d52bbc3745fcc5c4fd314cc7f00be6778579983002d3f8d173611d034686293f318b07e3327d2d09d2e81f092c2f287d6aede7494e94f12e99d2575875e27  0001-Fix-LLVM-build.patch
+e28d0f44ab0b4af68ed8fbef394ca362bdbbfee7011342bfd5e4195069e716b581bd50e21494ce51f6d8f7a4797d1342fb807c910a275fb394ca503f345a8664  0002-Fix-linking-to-zlib-when-cross-compiling.patch
+7d174cd27e618212e534459455b9017636f56e9a9db81413a714f718a988a9d1fc7b4c0b98d4a2f0b1971d662c7df98be370e0d10e81d3e50d37589fe3b671fa  0003-Fix-rustdoc-when-cross-compiling-on-musl.patch
+0ea1605f7e7b94a317cead8b2552fa0d95b6bd41a4727d892fa284ccb5b718aa32a625abcaa4c651a324437c4c06e53da464c6cb21518663bda05ded4ba12815  0004-Use-static-native-libraries-when-linking-static-exec.patch
+dad4fc3ece2e093ed90e10b04a7c1fcdcec3e6fcfc5818401db19ec20365f581dc2ed1f771abca64e24edf3e6bc9c67fbecb85e1470a00359a00a47eab3b45f6  0005-Remove-musl_root-and-CRT-fallback-from-musl-targets.patch
+65116731811c178e980b1d980d524645897bc3f81e9f9ad8051235fa4bad7bbf20519173057e9d7b3f9c8459cc35dd2902c7ccd9e5070587848ea9886793ea35  0006-Prefer-libgcc_eh-over-libunwind-for-musl.patch
+21550b68581c46847ccd5fb20551441b8ce41e948a596bfaffa6f81fcb1a273756e76bcf7ac033241b248b93661a09a9962ae7ffd93b7850d13e5e51695ec705  0007-Link-libssp_nonshared.a-on-all-musl-targets.patch
+9242b001e8c4a9ae5a7a726e43724c3e07813e3105fae50efab5f289f15fb6493cb6f15694f5a0289d5a7effc0704f2fe715af981c50d54a805393c0c72e2cf7  0008-test-failed-doctest-output-Fix-normalization.patch
+45bcce759138df475f8fbeb8089420bd38a399f5a018ebdf6d5a79e7c714c9ec770c765c32dda0ab4e368c5dd226f474b6894d70b14e41bea57284eeeb1a2f58  0009-test-sysroot-crates-are-unstable-Fix-test-when-rpath.patch
+23f622841ba2030b02f52ed560c4be6800469e8021aa71842a702860c97b90edadf5de593ea4f6b9a158d7d0e4c83b52b419f770a8dac2b69633d643468c54d5  0010-test-use-extern-for-plugins-Don-t-assume-multilib.patch
+73282af6c50155a29c2c98117a1ce6d28be42d04c25dc8ea2388de6923361fb7ae44d16bb81c57bb3d326d434f11ae6cdf72b8a0293421e8d0eaa931398e52d3  0011-Ignore-broken-and-non-applicable-tests.patch
+2f139d1d544b2f1248f352bf3cadb93ca5935338a671480045979579ebab8f0f6b8f7509256fb0f31083291c58310f83c32b9034ca2229dd6dbacb6a743eae74  0012-Link-stage-2-tools-dynamically-to-libstd.patch
+62b08c73e62da98fa02c26f47a5009f9ebcab95090d51cc55ae005827f366de5b556c32c995f55f9025fadeff4e0485ed0908526845a02abe5ae8b1b86839130  0013-Move-debugger-scripts-to-usr-share-rust.patch
+530bae858f9db0049f4b4666afb05cadf25f37181597274a7a456fc51b32f04523da75ee7ab9ab1d8226c7e7ddd2b771bb9d2052cab430e482d2d1ee6b34eafc  0014-Add-foxkit-target-specs.patch
+a2a05a64ca57dcde23c11ed8bd6ce530d80b99464c895c256b4e9cba02997121205a091de43f516563d5d618ea522d89639507ba94961807ada743a3099fe8d8  0040-rls-atomics.patch
+d9140531c720f128371a7abe1b15dcafd44859e52ef64c18cbebad16fa60bb928671eced22ef2b6ec46e2826bc7a1f4e1eeffcd5f187b26b74b41e543d515a01  cargo-1.60.0-aarch64-foxkit-linux-musl.tar.xz
+b620eb8855190bb6d56d79decfef1bc90f073fb11f61cf236443c43b774502499735cc18b778886df226bdffbb834bc39ef8c910877849600377c97d0ba33cee  rust-std-1.60.0-aarch64-foxkit-linux-musl.tar.xz
+d436a1b5bccac1917ba8ef3110c66e81d146369833729081ffb56004fbbde2becee871dc636f13b722517fb443e74d8f532c7eaa92f8e1f65608c9f5bd2d5ab3  rustc-1.60.0-aarch64-foxkit-linux-musl.tar.xz
+114063a3624c2c7bc65f4176209baa13cf633a64b75fc7c962cc999f5caf3ee5b9f60e3ad2c6a93df3ea1e00ac45259ad076d8ec04a0e4d9511b21c804ae5eb5  cargo-1.60.0-armv7-foxkit-linux-musleabihf.tar.xz
+9819a4f9e7c8125896cd42fed02e84678218937cd0a8758e5b16011d4486305211b777c191cc1f9ac68f3100b7b94bd6a874a3f5f63400851bac90db055c9f6b  rust-std-1.60.0-armv7-foxkit-linux-musleabihf.tar.xz
+40a57b5a05e31145e7664db674c8793ab874cd651bcd7577aea9225904413f085086102abfe244bdc78b19b8d6e6d0bc3a7009294b9021a1befa8f2f0216f68d  rustc-1.60.0-armv7-foxkit-linux-musleabihf.tar.xz
+9c8679b6611a4b356e500fe4f4b1b3523db09ddf9abec9b39ca2e0436a0b34558790348f7594132a8a5d6b8d4390a24252ae9afa7c16962f7b3609fa970c9775  cargo-1.60.0-i586-foxkit-linux-musl.tar.xz
+a37fa51e63cfbb357b197f8c4d0ba3673e8eee5bd788cca8a79836248451f6e34304bc93960b758848089e2c99d6ae8fd20ad9f9838af53b2243d396666f6ea9  rust-std-1.60.0-i586-foxkit-linux-musl.tar.xz
+b66f58da3a9f72a051342df3e57e4a204f44570c5e05c2bd2e00d22051403fac57f0edbaf595d05f1d57ac91dcb5bdab01a32c081b9b4d45c9768f58fff85a0e  rustc-1.60.0-i586-foxkit-linux-musl.tar.xz
+649c554666a2ed39db0176daf1f76ea51093cf2aa56c692830cff22c9e79ce622be9117c1026efed5a0fdcbe65efe57f5233cc2e88126dc708527f8ee9d03687  cargo-1.60.0-powerpc-foxkit-linux-musl.tar.xz
+f262de70c936bc33ec4836a66f0320ca0a99b19c8996174dba2596a4d373cfe6e19acfe12b255fbd0fe54fe2a8a5ca31e85f7974c3504d58b219f6bca6164efa  rust-std-1.60.0-powerpc-foxkit-linux-musl.tar.xz
+f52d03674577fca4b48f9ea3d5d60170a63a4f378ab8cdffca62bb3c6e9850371ad37d125bdf155e15edae1ca7a86ef7bef6ec02216755a96cef35f3a98cdb50  rustc-1.60.0-powerpc-foxkit-linux-musl.tar.xz
+8a70eec1ccbad10022b6bbdd4c2be096130fdccad776f21608c074653afc3dc68aee0ee2475d9df877c447109584d36f94936dc22eead3700b6cee59ac5ae7e8  cargo-1.60.0-powerpc64-foxkit-linux-musl.tar.xz
+72848344807e1dff8b872848c7449631397f8167619a6916ffeb4e0a43ecc394ec32c407cf2c7a85613690abba1d39087568a307f99e0e5a9afe656133c85765  rust-std-1.60.0-powerpc64-foxkit-linux-musl.tar.xz
+7ce9d9b10e50e96b377fe1e3e1bab2b422432b234fe217c2df5bbd766d384bdeceb015e0a847a45ab2906144e09cdd2d95857941a4f46ede78597d04438e7aa5  rustc-1.60.0-powerpc64-foxkit-linux-musl.tar.xz
+249322775192152da6578122cd608cc2649edbbb9df54ea1132b2ec0b353b4ad9e2ac3295c8fb32777b3a255a4a8569feca4a63f5e1723299f53265a9d32945a  cargo-1.60.0-x86_64-foxkit-linux-musl.tar.xz
+c55fb5896fdabd091f14dfdb872cec249358dfffe8a5fd8987a3ee193cdfc741dd47e5577718e00386abf4015e0717747cc377d11a467f8774a4d0e9cd4657a9  rust-std-1.60.0-x86_64-foxkit-linux-musl.tar.xz
+f63c79a5f51c5369747d2bc3bccd06ddac3d2c36b68fd058f499217d64abddad00902c5b59be4601bd587ff9761fc95f9af8a6182868b125d9a9fdae80db4ade  rustc-1.60.0-x86_64-foxkit-linux-musl.tar.xz"
