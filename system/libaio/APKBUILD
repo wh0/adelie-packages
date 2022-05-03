@@ -1,7 +1,7 @@
 # Contributor: Leonardo Arena <rnalrd@alpinelinux.org>
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname="libaio"
-pkgver=0.3.112
+pkgver=0.3.113
 pkgrel=0
 pkgdesc="Asynchronous input/output library"
 url="http://lse.sourceforge.net/io/aio.html"
@@ -10,10 +10,11 @@ license="LGPL-2.1+"
 depends=""
 makedepends="linux-headers"
 subpackages="$pkgname-dev"
-source="http://ftp.debian.org/debian/pool/main/liba/$pkgname/${pkgname}_${pkgver}.orig.tar.xz
-	improper-strncpy-usage.patch
+source="https://releases.pagure.org/${pkgname}/${pkgname}-${pkgver}.tar.gz
 	posix-header.patch
+	disable-test-18.patch
 	"
+builddir="$srcdir/$pkgname-$pkgname-$pkgver"
 
 build() {
         make LDFLAGS="$LDFLAGS -lssp_nonshared"
@@ -28,6 +29,6 @@ package() {
 	make prefix="$pkgdir/usr" install
 }
 
-sha512sums="612f0adeea4926ced914b43ec550bf821bef348e6c787f9e3c1a545e5667121692a9af7ebaab14744aca7132a071083a1120bd01e31726932f3ceb9be51891a7  libaio_0.3.112.orig.tar.xz
-8294a17b60676838375b3f17b84af19f3f3224788bdc944eda6b235305f48b6b292899f9d528be7b4b87305e7beac409afc0f250d052454b2a739bd990104b83  improper-strncpy-usage.patch
-4cc9ad9f1020bc6397c3847cc511bed93fe4c5391ef00094b6704c8ba3f9e295e35e60536ecb3e306713caac9fdb81ecc3d083d8e96cc20db39a105d16b7ab84  posix-header.patch"
+sha512sums="8058c927de0b5f7079fc232d2be23272537694bf271488af1dc0330b58afc307931792ab138512c5e00aa3ea921935a6d862f575fb0cc2bf323de63d8df208cd  libaio-0.3.113.tar.gz
+4cc9ad9f1020bc6397c3847cc511bed93fe4c5391ef00094b6704c8ba3f9e295e35e60536ecb3e306713caac9fdb81ecc3d083d8e96cc20db39a105d16b7ab84  posix-header.patch
+1324ffbbac8132b447237d8207c45c23bb6cde42f754bcbf8e726aa4c11d617ab41a35811972a5f755d9abafc2725cdd86ffd652c28a6472f798cb02be1743c3  disable-test-18.patch"
