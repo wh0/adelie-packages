@@ -1,19 +1,20 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
-# Maintainer: 
+# Maintainer: Zach van Rijn <me@zv.io>
 pkgname=pax-utils
-pkgver=1.2.4
+pkgver=1.3.4
 pkgrel=0
 pkgdesc="ELF related utils for ELF 32/64 binaries"
 url="https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities"
 arch="all"
-options="!check"  # Requires unpackaged dependencies
+options="!check"  # depends on nx package(s)
 license="GPL-2.0-only"
 depends="scanelf"
-makedepends_build=""
-makedepends_host="linux-headers libcap-dev"
-makedepends="$makedepends_build $makedepends_host"
-source="https://distfiles.adelielinux.org/source/upstream/pax-utils-$pkgver.tar.xz
-	fix-eitype.patch"
+makedepends="linux-headers libcap-dev"
+# ATTENTION MAINTAINERS: Generate a new tarball from upstream sources:
+# git clone https://anongit.gentoo.org/git/proj/pax-utils.git
+# cd pax-utils
+# ./make-tarball.sh v$pkgver
+source="https://distfiles.adelielinux.org/source/upstream/$pkgname-$pkgver.tar.xz"
 subpackages="$pkgname-doc scanelf:_scanelf"
 
 build() {
@@ -35,5 +36,4 @@ _scanelf() {
 	mv "$pkgdir"/usr/bin/scanelf "$subpkgdir"/usr/bin/
 }
 
-sha512sums="03b84054c59e8ce64d2c07276c61245c8e9b3eca2fc430269531e2dafe120009b541ebb6adc4ff54c13a1da63caf0755fb026ba272cf17d04f75e06b893a3e95  pax-utils-1.2.4.tar.xz
-8076d3a7ae17b49945fb21bb2aa1f488f12cdca31514cc7d9b1195c93448a627dd58234fe8495c29206816d5bd04f409b2349fc050717bc8884657aaadbc1707  fix-eitype.patch"
+sha512sums="44a475860823e8b70b1d09d69e5fba3ed8298511d07e1e7b09ce62237cb8b1ecee8fc2fc550d6853d0b9f8db3c350bf78ced49d5f210997b294dc10e36627fcd  pax-utils-1.3.4.tar.xz"
