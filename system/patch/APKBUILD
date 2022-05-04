@@ -1,7 +1,7 @@
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=patch
 pkgver=2.7.6
-pkgrel=4
+pkgrel=5
 pkgdesc="Utility to apply diffs to files"
 url="https://www.gnu.org/software/patch/patch.html"
 arch="all"
@@ -28,6 +28,11 @@ source="https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.xz
 #     - CVE-2018-6952
 #     - CVE-2019-13636
 #     - CVE-2019-13638
+
+prepare() {
+	default_prepare
+	aclocal && autoheader && autoconf && automake --add-missing
+}
 
 build() {
 	./configure \
