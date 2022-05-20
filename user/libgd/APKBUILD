@@ -10,7 +10,8 @@ options="!check"  # Multiple test suite failures. Assumes SSE+ math.
 license="MIT"
 depends=""
 makedepends="autoconf automake bash fontconfig-dev freetype-dev
-	libjpeg-turbo-dev libpng-dev libtool libwebp-dev tiff-dev zlib-dev
+	libjpeg-turbo-dev libpng-dev libtool libwebp-dev libxpm-dev tiff-dev
+	zlib-dev
 	"
 # While the fontconfig/basic test checks for what happens if an empty
 # fontlist is passed to gdImageStringFT(), there still needs to be at
@@ -43,6 +44,7 @@ build() {
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--infodir=/usr/share/info \
+		--with-xpm \
 		--disable-werror
 	make
 }
