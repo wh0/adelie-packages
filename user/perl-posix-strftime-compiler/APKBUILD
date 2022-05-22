@@ -1,20 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
-# Maintainer: Adélie Perl Team <adelie-perl@lists.adelielinux.org>
+# Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=perl-posix-strftime-compiler
 _pkgreal=POSIX-strftime-Compiler
 _author=KAZEBURO
 _au=${_author%%"${_author#??}"}
 _a=${_author%%"${_author#?}"}
-pkgver=0.43
+pkgver=0.44
 pkgrel=0
 pkgdesc="Perl strftime compiler"
 url="https://metacpan.org/release/POSIX-strftime-Compiler"
 arch="noarch"
-license="Artistic-1.0-Perl OR GPL-2.0-only"
+license="Artistic-1.0-Perl OR GPL-1.0+"
 depends="perl"
 makedepends="perl-dev perl-module-build-tiny"
 subpackages="$pkgname-doc"
-source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz"
+source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-$pkgver.tar.gz
+	change-timezone-name.patch"
 builddir="$srcdir/$_pkgreal-$pkgver"
 
 build() {
@@ -31,4 +32,5 @@ package() {
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }
 
-sha512sums="3a0a118509a4da3b4af774d75be5cf05e65672c61df57117317d39f13a835c1d8cd27c9bebe4d81c20e8a628e69f698e8406b93610feb8900c1f225c9dbd4f9d  POSIX-strftime-Compiler-0.43.tar.gz"
+sha512sums="34852966a46f55a65e4ee90af3aec6478456d3a7fc8f8b8e8fc4e704a8361f46abfad5fe0f356eb3432fb2e232e65004818b19f298293cc0172d576cfe34c3e1  POSIX-strftime-Compiler-0.44.tar.gz
+372ca8d3b8dfe35cbb6f67023341e59d6bca558d6a8bf8f02e79fb1f44c8d42a7c798b82e3e8732ebe7a46588912f6a533018bd4256419cd32a1257f11f5b467  change-timezone-name.patch"
