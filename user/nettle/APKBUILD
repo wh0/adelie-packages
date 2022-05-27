@@ -10,10 +10,17 @@ arch="all"
 license="LGPL-3.0+ OR GPL-2.0+"
 depends=""
 depends_dev="gmp-dev"
-makedepends="$depends_dev m4 openssl-dev texinfo"
+makedepends="$depends_dev m4 openssl-dev texinfo autoconf automake"
 subpackages="$pkgname-dev $pkgname-utils"
 source="https://ftp.gnu.org/gnu/$pkgname/$pkgname-$pkgver.tar.gz
-	nettle-2.4-makefile.patch"
+	nettle-2.4-makefile.patch
+	ppc64.patch
+	"
+
+prepare() {
+	default_prepare
+	autoreconf -i
+}
 
 build() {
 	./configure \
@@ -47,4 +54,5 @@ utils() {
 }
 
 sha512sums="9901eba305421adff6d551ac7f478dff3f68a339d444c776724ab0b977fe6be792b1d2950c8705acbe76bd924fd6d898a65eded546777884be3b436d0e052437  nettle-3.7.3.tar.gz
-c7d9741a7a37d225f3f0db16d355e13b04cc0f1ac56882a6ff31ef15c1a1a0aee7a70cf1ec8bbf2c46b9b0dcec153da7a7aa6b8909a72d76dd4d669cbbaceaa4  nettle-2.4-makefile.patch"
+c7d9741a7a37d225f3f0db16d355e13b04cc0f1ac56882a6ff31ef15c1a1a0aee7a70cf1ec8bbf2c46b9b0dcec153da7a7aa6b8909a72d76dd4d669cbbaceaa4  nettle-2.4-makefile.patch
+10bd1d5b3c8bd9b602cfcbe9530dece8c35df0c47899cc3cc4670e6462ed662a468a7ee42de10aa180b5956b2ef6af53be36edc59cb7c5de2ed2f7c80dd56a2e  ppc64.patch"
