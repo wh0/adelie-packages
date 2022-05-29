@@ -33,7 +33,9 @@ build() {
 
 check() {
 	# Akonadi tests require D-Bus.
+	export XDG_RUNTIME_DIR=$(mktemp -d)
 	QT_QPA_PLATFORM=offscreen CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E 'akonadi-*'
+	rm -fr "${XDG_RUNTIME_DIR}"
 }
 
 package() {
