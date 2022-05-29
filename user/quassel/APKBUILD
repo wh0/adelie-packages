@@ -1,8 +1,8 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=quassel
-pkgver=0.13.1
-pkgrel=1
+pkgver=0.14.0
+pkgrel=0
 pkgdesc="Modern, cross-platform IRC client"
 url="https://quassel-irc.org/"
 arch="all"
@@ -12,12 +12,10 @@ makedepends="qt5-qtbase-dev qt5-qtmultimedia-dev libdbusmenu-qt-dev sonnet-dev
 	extra-cmake-modules kconfigwidgets-dev kcoreaddons-dev kxmlgui-dev
 	knotifications-dev knotifyconfig-dev ktextwidgets-dev qt5-qtscript-dev
 	kwidgetsaddons-dev qca-dev qt5-qttools-dev zlib-dev libexecinfo-dev
-	cmake"
+	cmake boost-dev"
 langdir="/usr/share/quassel/translations"
 subpackages="$pkgname-core $pkgname-client $pkgname-lang"
-source="https://quassel-irc.org/pub/quassel-$pkgver.tar.bz2
-	unterminated-mIRC-codes.patch
-	"
+source="https://quassel-irc.org/pub/quassel-$pkgver.tar.bz2"
 
 # secfixes:
 #   0.12.5-r0:
@@ -56,7 +54,7 @@ client() {
 	mkdir -p "$subpkgdir"/usr/bin
 	mv "$pkgdir"/usr/bin/quasselclient "$subpkgdir"/usr/bin/
 
-	for dir in applications icons pixmaps knotifications5; do
+	for dir in applications icons knotifications5; do
 		mkdir -p "$subpkgdir"/usr/share/$dir
 		mv "$pkgdir"/usr/share/$dir "$subpkgdir"/usr/share/
 	done
@@ -73,5 +71,4 @@ core() {
 	mv "$pkgdir"/usr/bin/quasselcore "$subpkgdir"/usr/bin/
 }
 
-sha512sums="4ed55e81b1638c8851ddae5d9c9d23a1c2cea92f307e19f426873c2600d8e183898d3ed7c290f2ea5d1b8c5e1be7f9ffcc3e8c3c0193d080fc879b10cc3a962c  quassel-0.13.1.tar.bz2
-7f5ffa64d0620061ac2b6eab2e163d5862d43b16e3d7572415b5819f9ee19a5482791c3cee20c3b99722f05ffed3f1f3ba6c82e7f78b6bea9170037675dd3b4a  unterminated-mIRC-codes.patch"
+sha512sums="ea6b9723acab5ce73f760692770c1340c03bf277d2c99a2520345bfb6a7bb6fdc64a01dccfd7026341b46ee727821e1bcc2f487be72dfbc155f1de1ad264763f  quassel-0.14.0.tar.bz2"
