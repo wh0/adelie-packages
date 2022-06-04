@@ -37,13 +37,26 @@ done
 parent ()
 {
     a=$("${HERE}"/sgrep " ${1} " "${HERE}"/.index | cut -d' ' -f2 | xargs);
-    if test -n "${a}"; then
+    if ! test -z "${a}"; then
         r=${a};
     else
         b=$(grep " ${1} " "${HERE}"/.index | cut -d' ' -f2 | xargs);
-        r=${b};
+        if ! test -z "${b}"; then
+            r=${b};
+        else
+            r=${1};
+        fi
     fi
     printf "%s" "${r}";
+}
+
+##
+# Prints a fatal error and exits.
+#
+nxdepf ()
+{
+    printf "E: dependency '%s' not found or excepted (needed by '%s')\n" "${1}" "${2}" 1>&2;
+    exit 1;
 }
 
 ##
@@ -152,8 +165,7 @@ EOF
             case "${repo}" in
                 system) # nothing in system may depend on anything outside of system
                     if ! test -f "${BASE}/${repo}/${_d}/APKBUILD"; then
-                        printf "E: dependency '%s' not found or excepted\n" "${_d}" 1>&2;
-                        exit 1;
+                        nxdepf "${_d}" "${p}";
                     fi
                     path="${repo}/${_d}";
                     ;;
@@ -162,8 +174,7 @@ EOF
                         if test -f "${BASE}/system/${_d}/APKBUILD"; then
                             path="system/${_d}";
                         else
-                            printf "E: dependency '%s' not found or excepted\n" "${_d}" 1>&2;
-                            exit 1;
+                            nxdepf "${_d}" "${p}";
                         fi
                     else
                         path="${repo}/${_d}";
