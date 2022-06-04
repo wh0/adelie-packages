@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kholidays
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="List of national holidays for many countries"
 url="https://www.kde.org/"
@@ -10,7 +10,7 @@ license="LGPL-2.1"
 depends=""
 makedepends="$depends_dev cmake extra-cmake-modules qt5-qtbase-dev
 	qt5-qtdeclarative-dev qt5-qttools-dev"
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kholidays-$pkgver.tar.xz"
 
 build() {
@@ -24,6 +24,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DBUILD_QCH:BOOL=ON \
 		${CMAKE_CROSSOPTS} .
 	make
 }
@@ -37,4 +38,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="f35ba7c9ee42383ff629ed61dbc054656d40c7f59172bde313e897e718ee7151db79c8827582abfeb286f05c5c7b4d875c75d9790800b43c5831eb98a66e2195  kholidays-5.74.0.tar.xz"
+sha512sums="7c362a8ba852258c95c6eceb9f7dbd82fd3bdfdeab5c844c5efd772244c823f772616e68e67f40f3c641278eec65126b9ee599942b8393103600b24d97e9e77e  kholidays-5.94.0.tar.xz"

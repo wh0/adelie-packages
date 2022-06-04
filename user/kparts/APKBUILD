@@ -1,18 +1,22 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kparts
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Framework for user interface components"
 url="https://www.kde.org/"
 arch="all"
 options="!check"  # Requires X11 running.
-license="LGPL-2.1-only AND LGPL-2.1+ AND (LGPL-2.1-only OR LGPL-3.0-only)"
+license="GPL-2.0+ AND LGPL-2.0+ AND LGPL-2.1+ AND (LGPL-2.0-only OR LGPL-3.0-only) AND CC0-1.0"
 depends=""
 depends_dev="qt5-qtbase-dev kio-dev kservice-dev ktextwidgets-dev kxmlgui-dev"
+docdepends="kio-doc kxmlgui-doc ktextwidgets-doc kcoreaddons-doc kservice-doc
+	kcompletion-doc kwidgetsaddons-doc kjobwidgets-doc kbookmarks-doc
+	kitemviews-doc kwindowsystem-doc kconfig-doc kconfigwidgets-doc
+	solid-doc sonnet-doc ki18n-doc kcodecs-doc kauth-doc"
 makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
 	qt5-qttools-dev kconfig-dev kcoreaddons-dev ki18n-dev kiconthemes-dev
-	kjobwidgets-dev kwidgetsaddons-dev"
+	kjobwidgets-dev kwidgetsaddons-dev $docdepends"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kparts-$pkgver.tar.xz"
 
@@ -40,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="477dc2bbb9f66ad9064d362e898072c3b33a59267ec46627c140cd0784858b1d2b1c2eddfe7addf50356523e86e37f1cc138c4e73ce80c61eb96711fceec86b0  kparts-5.74.0.tar.xz"
+sha512sums="1046617d69c9e67c02a1924d5a20a7e64ee69cb93477d28a8686b4658bdcba8765d9ec7b5f27e4926feaab34db459bbaac9e8f25eb4ee674a7ff622882bec4e8  kparts-5.94.0.tar.xz"

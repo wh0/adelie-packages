@@ -1,17 +1,18 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kpackage
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Frameworks for managing KDE data packages"
 url="https://www.kde.org/"
 arch="all"
 options="!check"  # Requires Plasma to be installed, causing circular dep
-license="LGPL-2.1+"
+license="LGPL-2.0+"
 depends=""
 depends_dev="qt5-qtbase-dev karchive-dev ki18n-dev kcoreaddons-dev"
+docdepends="kcoreaddons-doc"
 makedepends="$depends_dev cmake extra-cmake-modules python3 kdoctools-dev
-	qt5-qttools-dev doxygen graphviz"
+	qt5-qttools-dev doxygen graphviz $docdepends"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kpackage-$pkgver.tar.xz"
 
@@ -39,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="93790ed0cf527c93b2ba434ce0d4e753dcd31ab027c86e69d65a6f8075771b7d4b9ca9628a5164d1ff5aa4a69f84f11093df8f8d63f284127e2943aa8e443e72  kpackage-5.74.0.tar.xz"
+sha512sums="65c58a01c302e3f5ad89fab1bec3b9bf1f17a9a94408b565137a1cfb4f083436c39e41b57c11449d5f764252df86eb7e9b4a08b86d65492f0f7eb1899b8d2cc7  kpackage-5.94.0.tar.xz"

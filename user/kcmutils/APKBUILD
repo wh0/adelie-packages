@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kcmutils
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Framework for writing System Settings modules"
 url="https://api.kde.org/frameworks/kcmutils/html/index.html"
@@ -11,8 +11,10 @@ license="LGPL-2.1-only AND LGPL-2.1+"
 depends=""
 depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kitemviews-dev kservice-dev
 	kconfigwidgets-dev kiconthemes-dev kdeclarative-dev kxmlgui-dev"
+docdepends="kconfigwidgets-doc kservice-doc kcodecs-doc kwidgetsaddons-doc
+	kconfig-doc kauth-doc kcoreaddons-doc"
 makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
-	qt5-qttools-dev"
+	qt5-qttools-dev $docdepends"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kcmutils-$pkgver.tar.xz"
 
@@ -40,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="105664749e73eeb0b911479d3befe813eef290d7dafa4ec51c134a79c58826361f90e18acf6d8f5d5b7e8d5d6a5956a73bc31e2c6f3de9ad45fec80341963c7a  kcmutils-5.74.0.tar.xz"
+sha512sums="c5ca1e1b61da4c7c96bb8e95593e4799c86345a6d4ae222284c31e31ac3c60ace81bd1f8e62c5e1956b25f2f6f32d9586912505380dce888a7e76ed86f45fdca  kcmutils-5.94.0.tar.xz"

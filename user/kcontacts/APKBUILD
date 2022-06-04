@@ -1,17 +1,17 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kcontacts
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Library for working with contact information"
 url="https://www.kde.org"
 arch="all"
-license="LGPL-2.1-only"
+license="LGPL-2.0+"
 depends="iso-codes"
 depends_dev="qt5-qtbase-dev"
 makedepends="$depends_dev cmake extra-cmake-modules kconfig-dev kcoreaddons-dev
 	ki18n-dev kcodecs-dev iso-codes-dev doxygen graphviz qt5-qttools-dev"
-subpackages="$pkgname-dev $pkgname-lang"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kcontacts-$pkgver.tar.xz"
 
 build() {
@@ -31,13 +31,12 @@ build() {
 }
 
 check() {
-	# addresstest requires the library to already be installed.
-	# picturetest requires X11 running.
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -E "(address|picture)test"
+	# All tests except addressformattest require X11 running.
+	CTEST_OUTPUT_ON_FAILURE=TRUE ctest -R "addressformattest"
 }
 
 package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="a4c78e0676a52abbee473310924280a7776c79bec3cf2273379f0c90e904ea0a31f5b5bd372472b29bfa5ec3a7ca5764af9e422bfc6a06fe3158287182815c71  kcontacts-5.74.0.tar.xz"
+sha512sums="59291b9639ecf0bf3f28cf1b6cf46239381acc4354fc6cf5d9578ab4eaa5bccfa5e1504478f1be8c435b9b57c77f3c53e41bcae12ddc12ec1fa419ed4bf8f0ec  kcontacts-5.94.0.tar.xz"

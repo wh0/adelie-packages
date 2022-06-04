@@ -1,19 +1,23 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=ktexteditor
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Reusable, programmable text editor widget"
 url="https://www.kde.org/"
 arch="all"
 options="!check"  # Requires running X11 session.
-license="LGPL-2.1+ AND (LGPL-2.1-only OR LGPL-3.0-only)"
+license="LGPL-2.0+"
 depends=""
 depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev qt5-qtxmlpatterns-dev
 	karchive-dev kconfig-dev kguiaddons-dev ki18n-dev kio-dev kparts-dev
 	syntax-highlighting-dev libgit2-dev"
+docdepends="kparts-doc kio-doc kxmlgui-doc ktextwidgets-doc kcoreaddons-doc
+	kservice-doc kcompletion-doc kwidgetsaddons-doc kjobwidgets-doc
+	kbookmarks-doc kitemviews-doc solid-doc kwindowsystem-doc kconfig-doc
+	kconfigwidgets-doc sonnet-doc ki18n-doc kcodecs-doc kauth-doc"
 makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
-	qt5-qttools-dev"
+	qt5-qttools-dev $docdepends"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/ktexteditor-$pkgver.tar.xz"
 
@@ -45,4 +49,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="d37d8f132cd33d403f0c4dc3b8773661dc4e708ffea17a37344534f5370c9d41ce947f6a3045fa740bda7ca0021de0f4519be5a21e8cbd2038bca6ff4b9e8e3c  ktexteditor-5.74.0.tar.xz"
+sha512sums="cb42219ca4e2009c7df3adc85f45814e04da65e40490a37928b43623dd19c3567451c50b31d909fb08fa508c5e043016ec2f9789524ff248a27850c536fd9016  ktexteditor-5.94.0.tar.xz"

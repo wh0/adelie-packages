@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kactivities-stats
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Gather statistics about KDE activities"
 url="https://api.kde.org/frameworks/kactivities/html/index.html"
@@ -10,7 +10,9 @@ options="!check"  # No test suite.
 license="LGPL-2.1-only OR LGPL-3.0-only"
 depends=""
 depends_dev="kactivities-dev"
-makedepends="$depends_dev cmake extra-cmake-modules qt5-qtbase-dev boost-dev
+checkdepends="boost-dev"
+docdepends="kactivities-doc"
+makedepends="$depends_dev cmake extra-cmake-modules qt5-qtbase-dev $docdepends
 	qt5-qtdeclarative-dev qt5-qttools-dev doxygen graphviz kconfig-dev"
 subpackages="$pkgname-dev $pkgname-doc"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kactivities-stats-$pkgver.tar.xz"
@@ -35,4 +37,4 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="0caa8afb52b7643cf21a6d3fdaa3e987b632f1414e9888fc174623fe8b646c3eef4a8f57a2d0d22f7d726e9952a074550d1f35fb0f65cc5d061222746a6dbbac  kactivities-stats-5.74.0.tar.xz"
+sha512sums="0ae5d4ca81ef58b2d4857f737436eaed85bc50da910d7f1dc348e972c8511862b67869bd85a577eb43c06d8cd4e796092a90cb6ec1cb83013e76175643bc5cf5  kactivities-stats-5.94.0.tar.xz"

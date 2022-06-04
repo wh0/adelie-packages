@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=baloo
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Semantic desktop search framework"
 url="https://www.kde.org/"
@@ -19,12 +19,13 @@ arch="all"
 # This may be a bug in libQtTest, or in musl.  I have not debugged further.
 # This has already taken up two days of my time and I just want to ship Plasma
 options="!check"
-license="(LGPL-2.1-only OR LGPL-3.0-only) AND LGPL-2.1+"
+license="LGPL-2.0+"
 depends=""
 depends_dev="kcoreaddons-dev kfilemetadata-dev"
+docdepends="kcoreaddons-doc kfilemetadata-doc"
 makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
 	qt5-qtbase-dev qt5-qttools-dev kconfig-dev kcrash-dev kdbusaddons-dev
-	ki18n-dev kidletime-dev kio-dev lmdb-dev solid-dev"
+	ki18n-dev kidletime-dev kio-dev lmdb-dev solid-dev icu-dev $docdepends"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/baloo-$pkgver.tar.xz
 	initialise-variable.patch
@@ -55,5 +56,5 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="e044b3d0aa924154e32d2a7a66c6de0c4a8b572d3357d5c2600e9a64ae3e32751ea5953a37bbb8a0bde939732b1298486ccceaa64a84400f6179e44cd360ec5f  baloo-5.74.0.tar.xz
-a65c36808c56dff4bc3bb91e791fcc9cba3cdaca686a214adf51e4d87d86ef7ee07d9dd8e0634dfc53a732b77668c6942322c993be5054bc4fc51e7bd69908ac  initialise-variable.patch"
+sha512sums="e79fa98d86daca96fd813e8778cfffa16488d0c5fc050eaa4b72b5bfc33243fcd777e8508425bf64ecd451e0f150c02dd18fb892d215fa6a05cb17e03bd349f7  baloo-5.94.0.tar.xz
+a6e4965d63ea42a09f831489eb493a621a0fa4ec9528a86b0d444e4c4d7e6a3d29adad007d1286f829877ae7e6a7485a8f8e865d2b519c7192fcd72cb2f40505  initialise-variable.patch"

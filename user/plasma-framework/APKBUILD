@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=plasma-framework
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Frameworks for the KDE Plasma 5 desktop environment"
 url="https://www.kde.org/"
@@ -11,11 +11,13 @@ license="LGPL-2.1+ AND GPL-2.0+"
 depends="qt5-qtquickcontrols"
 depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kconfig-dev kcoreaddons-dev
 	kpackage-dev kservice-dev kwindowsystem-dev"
+docdepends="kservice-doc kpackage-doc kconfig-doc kcoreaddons-doc"
 makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen libx11-dev
 	libxcb-dev graphviz qt5-qtsvg-dev qt5-qttools-dev kdoctools-dev kio-dev
 	kactivities-dev karchive-dev kconfigwidgets-dev kdbusaddons-dev
 	kdeclarative-dev kglobalaccel-dev kguiaddons-dev kiconthemes-dev
-	kirigami2-dev ki18n-dev knotifications-dev qt5-qtquickcontrols2-dev"
+	kirigami2-dev ki18n-dev knotifications-dev qt5-qtquickcontrols2-dev
+	kwayland-dev $docdepends"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/plasma-framework-$pkgver.tar.xz"
 
@@ -43,4 +45,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="7aae44d94a175dcdbd779a6801626d20e8d986597d1d05c82c5c035997b874ebb9b4412191e1fa7a26aa4e045ceaf22a7ef359d3e817d812357d51219eb5fb46  plasma-framework-5.74.0.tar.xz"
+sha512sums="071e0ce261516e4a7ab1105f86304e5dae7c16a9663980222cf60922ae6bf785cd2b0447b7a2f2a57e2a2396c1de15655c8a7c02568d81652da946a6384b9eb7  plasma-framework-5.94.0.tar.xz"

@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kdesu
-pkgver=5.74.0
+pkgver=5.94.0
 pkgrel=0
 pkgdesc="Framework for elevating privileges"
 url="https://api.kde.org/frameworks/kdesu/html/index.html"
@@ -10,8 +10,9 @@ options="suid"  # obvious
 license="LGPL-2.1-only"
 depends=""
 depends_dev="qt5-qtbase-dev kpty-dev"
+docdepends="kcoreaddons-doc kpty-doc"
 makedepends="$depends_dev cmake extra-cmake-modules python3 doxygen graphviz
-	qt5-qttools-dev kcoreaddons-dev ki18n-dev kservice-dev"
+	qt5-qttools-dev kcoreaddons-dev ki18n-dev kconfig-dev $docdepends"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/frameworks/${pkgver%.*}/kdesu-$pkgver.tar.xz"
 
@@ -39,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="7d04ded1fd6e466d4d851bc87475c1ab9d459fe1b8c25f284a196ce90fb1ceb16d0c532a14f1bf75b005cf0f09049d07268270ffb508e0c334b8eb1a8af13b5f  kdesu-5.74.0.tar.xz"
+sha512sums="850c35338d08c16e6fc82fe844640629e1198c1f127c286bf8e443e5b7e8b3b53529e8fc24a0ea62b824c7be4e42df933e49d6c5870562d971322574581bc664  kdesu-5.94.0.tar.xz"
