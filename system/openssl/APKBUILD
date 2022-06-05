@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=openssl
 pkgver=1.1.1o
-pkgrel=0
+pkgrel=1
 pkgdesc="Toolkit for SSL and TLS"
 url="https://www.openssl.org/"
 arch="all"
@@ -14,6 +14,8 @@ subpackages="$pkgname-dbg $pkgname-dev $pkgname-doc libcrypto1.1:libcrypto
 source="https://www.openssl.org/source/${pkgname}-${pkgver}.tar.gz
 	ppc-auxv.patch
 	ppc64.patch
+	update-expired-sct-certificates.patch
+	update-epoch-time.patch
 	"
 
 # secfixes:
@@ -131,4 +133,6 @@ libssl() {
 
 sha512sums="75b2f1499cb4640229eb6cd35d85cbff2e19db17b959ac4d04b60f1b395b73567f9003521452a0fcfeea9b31b26de0a7bccf476ecf9caae02298f3647cfb7e23  openssl-1.1.1o.tar.gz
 7fd3158c6eb3451f10e4bfd78f85c3e7aef84716eb38e00503d5cfc8e414b7bdf02e0671d0299a96a453dd2e38249dcf1281136b27b6df372f3ea08fbf78329b  ppc-auxv.patch
-e040f23770d52b988578f7ff84d77563340f37c026db7643db8e4ef18e795e27d10cb42cb8656da4d9c57a28283a2828729d70f940edc950c3422a54fea55509  ppc64.patch"
+e040f23770d52b988578f7ff84d77563340f37c026db7643db8e4ef18e795e27d10cb42cb8656da4d9c57a28283a2828729d70f940edc950c3422a54fea55509  ppc64.patch
+10f59472b61e86181034b71bf9d529d9f0751ec7b45e35a2420f723033842d137ffbde04b275a76f14e98b6625a511879d629a37877b52210dd4532ed30846e0  update-expired-sct-certificates.patch
+444ede923fd3ae4d25d1d8cabaaedc916a83125f8e78ae302571ea4cbe01960ca44fedbf307ef903140e091b8dae8145d82707bd467c41845688beee169a6793  update-epoch-time.patch"
