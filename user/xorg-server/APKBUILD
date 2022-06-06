@@ -17,12 +17,12 @@ makedepends="$depends_dev autoconf automake libtool util-macros
 	xcb-util-image-dev xcb-util-keysyms-dev xcb-util-renderutil-dev
 	xcb-util-wm-dev xorgproto-dev
 	xtrans
-	openssl-dev perl zlib-dev
+	openssl-dev perl wayland-protocols zlib-dev
 	"
 # the modesetting driver is now shipped with xorg server
 replaces="xf86-video-modesetting"
 subpackages="$pkgname-dbg $pkgname-dev $pkgname-doc xvfb $pkgname-xephyr
-	$pkgname-xnest"
+	$pkgname-xnest $pkgname-xwayland"
 source="https://www.X.Org/releases/individual/xserver/$pkgname-$pkgver.tar.bz2
 	autoconfig-sis.patch
 	fix-musl-arm.patch
@@ -89,7 +89,7 @@ build() {
 		--enable-xorg \
 		--enable-xres \
 		--enable-xv \
-		--disable-xwayland \
+		--enable-xwayland \
 		--disable-config-hal \
 		--disable-dmx \
 		--disable-systemd-logind \
