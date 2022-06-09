@@ -1,18 +1,18 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=libkworkspace
-pkgver=5.18.5
+pkgver=5.24.5
 pkgrel=0
 pkgdesc="KDE Plasma 5 workspace library"
 url="https://www.kde.org/plasma-desktop"
 arch="all"
 options="!check"  # Test requires X11 accelration.
 license="(GPL-2.0-only OR GPL-3.0-only) AND LGPL-2.1+ AND GPL-2.0+ AND MIT AND LGPL-2.1-only AND LGPL-2.0+ AND (LGPL-2.1-only OR LGPL-3.0-only) AND LGPL-2.0-only"
-depends=""
+depends="kinit"
 depends_dev="qt5-qtbase-dev"
 makedepends="cmake extra-cmake-modules libice-dev libsm-dev libxau-dev
-	kcoreaddons-dev ki18n-dev kscreenlocker-dev kwin-dev kwindowsystem-dev
-	plasma-framework-dev"
+	kconfig-dev kcoreaddons-dev ki18n-dev kinit-dev kscreenlocker-dev
+	kwin-dev kwindowsystem-dev plasma-framework-dev qt5-qtx11extras-dev"
 subpackages="$pkgname-dev"
 source="https://download.kde.org/stable/plasma/$pkgver/plasma-workspace-$pkgver.tar.xz
 	session.patch
@@ -45,6 +45,6 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="870cf89649d9498831f4ef9b21d3c07504b7fc7b09b95dd7e0a1d356b41fbfceed1c4f27aa258bcf1e23cfe915d31701c155325fcd4944f9cc957a287ebc1ee2  plasma-workspace-5.18.5.tar.xz
-27d801b0d05c5fbcd172f4ff60d537f8ebc8d2658202ed290203effc7c9b81599d0bd1c644afada265200d2d48669a3762a66310780dcc23d0ea19fa7865f62b  session.patch
-4e0559902e3c718260a1f8bfdc8110b6c4dcc0647f2060a991ca27ce2c1c1b070f3d58512c5ef37db1216924a014b0ae84e2d28b2e546b113551e3d75dd2652b  standalone.patch"
+sha512sums="ae40fe545b03e42e9f8fe2e8885d3853f4b52d4fd2ed3ecf7d24fa59b4924b8f8b389e8713ec6a3a875bc66df3952de9157d4a5631b283105a9329a1a1825996  plasma-workspace-5.24.5.tar.xz
+30e7e39aa99a43c59fe7a88d389ba8309c66907bb55221d936c6a01e150f28e55b81a38dedb8dea3d73169581a29c9393b8fac0b5c7fc1e779d0b970da419d28  session.patch
+867539bf129a28d06ba4838a716ec511980bb6b10f339180175855d1e3e933f4f2391fe3d9df7ea9b2cdb965c47d6746a12804acd98d5ed0d1979bf9630d4e8b  standalone.patch"

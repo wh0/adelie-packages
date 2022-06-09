@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox-kde@adelielinux.org>
 pkgname=plasma-workspace
-pkgver=5.18.5
+pkgver=5.24.5
 pkgrel=0
 pkgdesc="KDE Plasma 5 workspace"
 url="https://www.kde.org/plasma-desktop"
@@ -16,12 +16,13 @@ depends="$depends mkfontdir"
 depends="$depends kquickcharts qt5-qtgraphicaleffects qt5-qtquickcontrols solid"
 # other runtime deps / plugins
 depends="$depends libdbusmenu-qt kcmutils kde-cli-tools kded kdesu kio-extras
-	ksysguard kwin milou plasma-integration pulseaudio-utils iso-codes xrdb"
+	ksystemstats kwin milou plasma-integration pulseaudio-utils iso-codes
+	breeze plasma-framework prison xrdb"
 depends_dev="qt5-qtbase-dev qt5-qtdeclarative-dev kdelibs4support-dev
 	kitemmodels-dev kservice-dev kwindowsystem-dev"
 makedepends="$depends_dev cmake extra-cmake-modules qt5-qtscript-dev
 	iso-codes-dev libdbusmenu-qt-dev libqalculate-dev libxtst-dev
-	xcb-util-image-dev libkworkspace-dev
+	xcb-util-image-dev libkworkspace-dev networkmanager-qt-dev
 
 	baloo-dev kactivities-dev kcmutils-dev kcrash-dev kdbusaddons-dev
 	kdeclarative-dev kdesu-dev kdoctools-dev kglobalaccel-dev kholidays-dev
@@ -29,7 +30,10 @@ makedepends="$depends_dev cmake extra-cmake-modules qt5-qtscript-dev
 	krunner-dev kscreenlocker-dev ktexteditor-dev ktextwidgets-dev
 	kwallet-dev kwayland-dev kwin-dev kxmlrpcclient-dev libksysguard-dev
 	plasma-framework-dev prison-dev kactivities-stats-dev kpeople-dev
-	kirigami2-dev kuserfeedback-dev libkscreen-dev"
+	kirigami2-dev kquickcharts-dev kuserfeedback-dev libkscreen-dev
+	breeze-dev fontconfig-dev layer-shell-qt-dev qt5-qtwayland-tools
+	libxkbcommon-dev libxft-dev qt5-qtwayland-dev wayland-dev"
+provides="user-manager=$pkgver-r$pkgrel"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/plasma/$pkgver/plasma-workspace-$pkgver.tar.xz
 	libkworkspace.patch
@@ -59,5 +63,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="870cf89649d9498831f4ef9b21d3c07504b7fc7b09b95dd7e0a1d356b41fbfceed1c4f27aa258bcf1e23cfe915d31701c155325fcd4944f9cc957a287ebc1ee2  plasma-workspace-5.18.5.tar.xz
+sha512sums="ae40fe545b03e42e9f8fe2e8885d3853f4b52d4fd2ed3ecf7d24fa59b4924b8f8b389e8713ec6a3a875bc66df3952de9157d4a5631b283105a9329a1a1825996  plasma-workspace-5.24.5.tar.xz
 f58b88928fd68518bc0524db35388cb0f0dbc2a55d85fc47e92ce7fcbaf9b155482736e282bd84104ceecc625406845840128c8d0fcd2a4d5a854673964cd94f  libkworkspace.patch"
