@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=accountsservice
-pkgver=0.6.55
+pkgver=22.08.8
 pkgrel=0
 pkgdesc="D-Bus service for accessing user account information"
 url="https://www.freedesktop.org/wiki/Software/AccountsService/"
@@ -9,7 +9,7 @@ arch="all"
 license="GPL-3.0+ AND GPL-2.0+"
 depends="dbus"
 makedepends="cmake dbus-dev glib-dev gobject-introspection-dev meson ninja
-	polkit-dev utmps-dev xmlto"
+	polkit-dev utmps-dev xmlto elogind-dev vala"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://www.freedesktop.org/software/accountsservice/accountsservice-$pkgver.tar.xz"
 
@@ -21,7 +21,7 @@ build() {
 		--localstatedir=/var \
 		-Dadmin_group=wheel \
 		-Ddocbook=true \
-		-Dsystemd=false \
+		-Delogind=true \
 		-Dsystemdsystemunitdir=no \
 		. output
 	mkdir -p output/data
@@ -39,4 +39,4 @@ package() {
 	DESTDIR="$pkgdir" ninja -C output install
 }
 
-sha512sums="c12e6a8e80f9b087f97238da4734d2d3a14a7c5cbd870a32a04b00116f176c818c39fb886f6dc72c3e93c136b0c2074ddf8f77e20431fa3bd54f138bea9d262d  accountsservice-0.6.55.tar.xz"
+sha512sums="2ca3ceb1b44338d9924b86788256d4eef7ec10e0c2197bfb8cc6c31ae224fab3051f03cb406a526f90057684965bef4ba0f2cc01b26198ec1fc6baec36ad3ff8  accountsservice-22.08.8.tar.xz"
