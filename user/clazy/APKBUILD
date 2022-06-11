@@ -8,7 +8,7 @@ url="https://kde.org/applications/development/org.kde.clazy"
 arch="all"
 license="LGPL-2.1+"
 depends=""
-makedepends="cmake clang-dev llvm-dev"
+makedepends="cmake clang-dev llvm8-dev"
 subpackages="$pkgname-doc"
 source="https://download.kde.org/stable/clazy/$pkgver/src/clazy-$pkgver.tar.xz"
 
@@ -23,6 +23,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DLLVM_CONFIG_EXECUTABLE=/usr/bin/llvm8-config \
 		${CMAKE_CROSSOPTS} \
 		.
 	make
