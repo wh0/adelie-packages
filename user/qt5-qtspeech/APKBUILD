@@ -3,14 +3,14 @@
 pkgname=qt5-qtspeech
 _pkgname=qtspeech-everywhere
 pkgver=5.15.4
-pkgrel=0
+pkgrel=1
 pkgdesc=" Library for speech processing and Text-to-Speech (TTS) in Qt"
 url="https://www.qt.io/"
 arch="all"
 options="!check"
 license="LGPL-3.0-only WITH Qt-LGPL-exception-1.1 OR GPL-3.0-only WITH Qt-GPL-exception-1.0"
 depends=""
-makedepends="qt5-qtbase-dev qt5-qtmultimedia-dev speech-dispatcher-dev"
+makedepends="qt5-qtbase-dev qt5-qtmultimedia-dev flite-dev"
 subpackages="$pkgname-dev"
 source="https://download.qt.io/official_releases/qt/${pkgver%.*}/$pkgver/submodules/$_pkgname-opensource-src-$pkgver.tar.xz
 	kde-lts.patch
@@ -18,7 +18,7 @@ source="https://download.qt.io/official_releases/qt/${pkgver%.*}/$pkgver/submodu
 builddir="$srcdir"/$_pkgname-src-$pkgver
 
 build() {
-	qmake
+	qmake -- -flite-alsa
 	make
 }
 
