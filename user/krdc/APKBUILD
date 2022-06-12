@@ -1,9 +1,9 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=krdc
-pkgver=20.08.1
+pkgver=22.04.2
 pkgrel=0
-pkgdesc="View and control remote desktops (RDP and VNC)"
+pkgdesc="View and control remote desktops (VNC)"
 url="https://www.kde.org/applications/internet/krdc/"
 arch="all"
 license="GPL-2.0-only"
@@ -27,6 +27,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DWITH_RDP:BOOL=OFF \
 		${CMAKE_CROSSOPTS} .
 	make
 }
@@ -39,4 +40,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5569d0a72ee99b5ef82d01fb746bffd32426d91b49901bb5b2ecfbb57b713ebed7fbf3d2211d4671486ea7704d26d29229aaa5a7b6e91cf7c204e08a0518d21c  krdc-20.08.1.tar.xz"
+sha512sums="56e87131310708d81de044240917f6afa6d332209ef0468f73b944f3b5781e27b9adbb1b9bdde735d8a9aa5adf73f0c7142f37716b84e59307b39a31872db3fb  krdc-22.04.2.tar.xz"

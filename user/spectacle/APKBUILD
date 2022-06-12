@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=spectacle
-pkgver=20.08.1
+pkgver=22.04.2
 pkgrel=0
 pkgdesc="Application for capturing desktop screenshots"
 url="https://www.kde.org/applications/graphics/spectacle/"
@@ -12,11 +12,10 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtdeclarative-dev
 	kcoreaddons-dev kwidgetsaddons-dev kdbusaddons-dev knotifications-dev
 	kconfig-dev ki18n-dev kio-dev kxmlgui-dev kwindowsystem-dev python3
 	kdoctools-dev kdeclarative-dev xcb-util-image-dev xcb-util-cursor-dev
-	libxcb-dev xcb-util-renderutil-dev knewstuff-dev libkipi-dev"
+	libxcb-dev xcb-util-renderutil-dev knewstuff-dev libkipi-dev
+	kwayland-dev purpose-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/release-service/$pkgver/src/spectacle-$pkgver.tar.xz
-	no-wayland.patch
-	"
+source="https://download.kde.org/stable/release-service/$pkgver/src/spectacle-$pkgver.tar.xz"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -42,5 +41,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="83adc382c66173c3733dc603a7e7b957856b735af7764c66624158f39ba8bc8ce08e12d46d12781d5a21c2e09ba17ebb651f62dcf06ad032c409aae68f1b42a0  spectacle-20.08.1.tar.xz
-a138cc146e998648d2d99b21c935ab648751c6d66d7be6030e25829a3c001384811066099e3da3f0d4c546c62fbcac243a6a2c54aac8367bcc07bd89c683f7df  no-wayland.patch"
+sha512sums="9fc2dd1792988c74ee7c7f5b6a32373dc9129e6a3beafaad82c58f3a512d9c61f8669fef53e3c682b0b4316d8eebf85833382da52ea39c3afe7df7e5efbb6ce3  spectacle-22.04.2.tar.xz"

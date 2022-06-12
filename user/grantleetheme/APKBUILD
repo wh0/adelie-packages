@@ -1,20 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=grantleetheme
-pkgver=20.08.1
+pkgver=22.04.2
 pkgrel=0
 pkgdesc="KDE Grantlee theme support library"
 url="https://kde.org/"
 arch="all"
 license="LGPL-2.1+"
 depends=""
-makedepends="qt5-qtbase-dev cmake extra-cmake-modules grantlee-dev kauth-dev
+depends_dev="grantlee-dev"
+makedepends="$depends_dev qt5-qtbase-dev cmake extra-cmake-modules kauth-dev
 	kcodecs-dev kconfigwidgets-dev kcoreaddons-dev kguiaddons-dev ki18n-dev
 	kiconthemes-dev knewstuff-dev kservice-dev kwidgetsaddons-dev
 	kxmlgui-dev attica-dev"
 subpackages="$pkgname-dev $pkgname-lang"
 source="https://download.kde.org/stable/release-service/$pkgver/src/grantleetheme-$pkgver.tar.xz
-	lts.patch
+	colour.patch
 	"
 
 build() {
@@ -41,5 +42,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="31e5979fcc5f575bdd26e4a814ae1b8717ea83473fb749cfd20ff61ea6e6cfb2276b55770b50041cb7e2bc263b674d58e1c6db51dc6d712e591587a833521f93  grantleetheme-20.08.1.tar.xz
-b22a1bc395c1639a1654e7a8a1961f5e90b2cc77432ab9d9bc5421e78c4d0299495b073ef4835e3976bc569740ae7d7f855ade582b8ec76970fee6ece2a69566  lts.patch"
+sha512sums="431d8ab311f3257ca45786f09f058b5f69842058a4d17ea461935ffaeacb9f9f1ec0453117bae298536561e4eb346c70e9c41ce36269f8b6ee24c8e6e4cadec9  grantleetheme-22.04.2.tar.xz
+4b204647d7e98812971ad9aabf9f719871ad02be50f6717d24d6ffc5ae982c307223acd0b4893c3a6534d52002870dc9a5f9b0fb1b9875b5699e2f85c98ae257  colour.patch"
