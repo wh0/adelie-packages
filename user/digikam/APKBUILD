@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=digikam
-pkgver=6.4.0
+pkgver=7.6.0
 pkgrel=0
 pkgdesc="Professional photo management and digital camera import"
 url="https://www.digikam.org/"
@@ -20,8 +20,8 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtxmlpatterns-dev
 	opencv opencv-dev imagemagick-dev kcalendarcore-dev marble-dev"
 # YES, both are needed. opencv-dev only pulls in -libs; CMake module in opencv
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/digikam/$pkgver/digikam-$pkgver.tar.xz
-	opencv42.patch
+source="https://download.kde.org/stable/digikam/$pkgver/digiKam-$pkgver.tar.xz
+	backport.patch
 	"
 
 build() {
@@ -39,8 +39,8 @@ build() {
 		-DENABLE_FACESENGINE_DNN=OFF \
 		-DENABLE_MYSQLSUPPORT=OFF \
 		-DEIGEN3_INCLUDE_DIR=/usr/include/eigen3 \
-		-DENABLE_OPENCV3=ON \
 		-DBUILD_TESTING=OFF \
+		-DENABLE_QWEBENGINE=OFF \
 		${CMAKE_CROSSOPTS} .
 	make
 }
@@ -49,5 +49,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b3b5e9903538d110613aa872c9215f5e7c19f7520a2b9060c24e686f20f72075378b447239dd3e17cb8860cdd35c699399994199b848757f0497ad25a7805e42  digikam-6.4.0.tar.xz
-55b61bd67a25a4a1ec149205fd66c234a283a57f80c0070f95f085ae5e8f6cf5b9b5ed0a85a427ef58bd0f471d784555293b7fc61cf98eeb2ab84789da1979b1  opencv42.patch"
+sha512sums="72cae1f36249687d2c82392b7d5bcede39364372f935a2d09ba561d0b7f51b6f9a1e6a83a8974616061a8200f3d997b96fb021a16323a2f30b404cf628188216  digiKam-7.6.0.tar.xz
+44f33f77b327f384764d74aade0567560f2f8cf34f53a9391da42ade06b08d9edc858c8b48cb0f2677dce8fa195e31d866585ee287a49a765d3fd2f8d5ed3c41  backport.patch"
