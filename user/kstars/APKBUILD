@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kstars
-pkgver=3.4.3
+pkgver=3.5.9
 pkgrel=0
 pkgdesc="Desktop planetarium"
 url="https://www.kde.org/applications/education/kstars/"
@@ -13,7 +13,7 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtdeclarative-dev
 	qt5-qtsvg-dev knotifyconfig-dev kauth-dev kconfig-dev kcrash-dev
 	kdoctools-dev kwidgetsaddons-dev knewstuff-dev ki18n-dev kio-dev
 	kxmlgui-dev kplotting-dev knotifications-dev eigen-dev mesa-dev
-	qt5-qtwebsockets-dev libraw-dev"
+	qt5-qtwebsockets-dev libraw-dev qtkeychain-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/kstars/kstars-$pkgver.tar.xz"
 
@@ -29,7 +29,6 @@ build() {
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
 		-DBUILD_TESTING:BOOL=OFF \
-		-DEIGEN3_INCLUDE_DIR=/usr/include/eigen3 \
 		${CMAKE_CROSSOPTS} \
 		-Bbuild
 	make -C build
@@ -43,4 +42,4 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="47adad28cccd749a7ac3c71df4b06d59a4bdf94bacc064fe5d658dcbe3150f2e4d13aaf23e0aedea57c64c28357452d731caaf764e8c91bc67f5469166cf7ad4  kstars-3.4.3.tar.xz"
+sha512sums="25ed432bc4276216c82e43f9ac952f6fa973d9baf64b2b89a62855e853f42cd1ee39cf5f0496ce1b3c6b894da227ba32c4246ab972301cd67b80679240fad757  kstars-3.5.9.tar.xz"
