@@ -1,13 +1,12 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=qt5-qtwebkit
-_realname=$pkgname
-#qtwebkit
-pkgver=5.212.0_git20191114
-_realver=$(printf '%s' "$pkgver" | sed 's/_/-/')
+_realname=qtwebkit
+pkgver=5.212.0_git20200924
+_ts=1600955993
 pkgrel=0
 pkgdesc="Open source Web browser engine"
-url="https://github.com/qtwebkit/qtwebkit"
+url="https://github.com/qtwebkit/qtwebkit/wiki"
 arch="all"
 options="!check"  # Tests fail (surprise), require X11.
 license="LGPL-2.1+ AND BSD-3-Clause AND Others"
@@ -21,12 +20,15 @@ makedepends="$depends_dev ninja sqlite-dev icu-dev ruby perl bison flex gperf
 	ruby-dev glib-dev libgcrypt-dev libtasn1-dev"
 subpackages="$pkgname-dev"
 #source="https://github.com/qtwebkit/qtwebkit/releases/download/$_realname-$_realver/$_realname-$_realver.tar.xz
-source="https://distfiles.adelielinux.org/source/$_realname-$_realver.tar.xz
-	bug-931.patch
-	cmake.patch
+source="https://download.qt.io/snapshots/ci/qtwebkit/5.212/$_ts/src/submodules/$_realname-opensource-src-5.212.tar.xz
+	armv6.patch
+	glib-compat.patch
+	icu-68.patch
+	jsc-musl.patch
 	ppc-llint.patch
+	ppc64-llint.patch
 	"
-builddir="$srcdir"/$_realname-$_realver
+builddir="$srcdir"/$_realname-opensource-src-5.212
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -41,12 +43,6 @@ build() {
 	# aarch64
 	# armv7
 	# x86_64
-	#
-	# https://github.com/qtwebkit/qtwebkit/issues/930 
-	#	-DENABLE_MEDIA_SOURCE=ON \
-	#	-DENABLE_VIDEO=ON \
-	#	-DENABLE_WEB_AUDIO=ON \
-	#	-DUSE_GSTREAMER=ON \
 	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_INSTALL_LIBDIR=lib \
@@ -61,6 +57,10 @@ build() {
 		-DPORT=Qt \
 		-DUSE_SYSTEM_MALLOC=ON \
 		-DUSE_WOFF2=OFF \
+		-DENABLE_MEDIA_SOURCE=ON \
+		-DENABLE_VIDEO=ON \
+		-DENABLE_WEB_AUDIO=ON \
+		-DUSE_GSTREAMER=ON \
 		${CMAKE_CROSSOPTS} .
 	make
 }
@@ -73,7 +73,10 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="ec009773953b9f3e2c0e47072cd678f7044b16219c85879a6031c109c7b2b84f426564bb673ccaafa0bcc3f7a656e3cb0d8e3be28d3bbfb401adcd1a6b8b9edd  qt5-qtwebkit-5.212.0-git20191114.tar.xz
-85adb979eb5d58ccab85d07d6a6db470b34bdb6fd8af2eef04ce268da41a596b4a19295c97dca1201daf4a51ca9e183bb27dd36b9b12b0e149224793d1c190a9  bug-931.patch
-4ee26787bf01f3067fae51e1942b72d783629b13fe13ffcfba9329bbea823de7b751905f01c71c6c498164cb41a33765debce375a034dde83e3f784d6e549ada  cmake.patch
-0b358e4df16e8792c995a385386bfe9e197e23854f30129b504d3ba851cdfab3a2adef462a6ae3a775ec01d02cd67ef404259491339336c6ce896d7940597c95  ppc-llint.patch"
+sha512sums="e2983ac291654ac75a8cdaaa1ca16810ae047e8d78c8910c415ab76e6efa532b75b119be8f053f00214ee5526099a75930becfbd23e8f7a4c08be32e5f41a1d7  qtwebkit-opensource-src-5.212.tar.xz
+ca77802de1b945c05b6a88d5cc0cbb093a751ef16626d221c8b2ca5cf841f5d42fffe62087df1ce0964f8ce72148c0109ff85e5cef3390125c133b310031028e  armv6.patch
+9f42f3d64657fb9487d9299ad5931381f9aa91a746a5986dc361def5e9a6e02933054a66132fa99057460ad6de0c19e9b51e07594451cc4f38b19012a69d205c  glib-compat.patch
+5f0ca182c68c55a6f221e96bf2221784c7126006ea8db3e9eee2b66dbdda18d7d0f9830e8345ac2b0bc6f557af5d2a54a321b06be4a2c845dd1003282b053443  icu-68.patch
+9e3638d4d5c6e56510525931b278c8d6e28134917c300837b4eccf1b9298af1e274668318af82091137e99b83da0f78904084b7ee9dd8422b347a0f35e765c31  jsc-musl.patch
+4a3a15f8b1e63cade07c589be45afd794b45b34ee98e4d2d3fc2f52662c26c518d400b44c9314e41113cad847b9efd544d2a4c02425c9892ca9729e218ae9306  ppc-llint.patch
+db98d710815eb68f1fb025098b04c34b33518750c193e702383ca879e145c52ba4786fa4721f384f01f90231c32be9478d507c1000eb761621751edcd071b966  ppc64-llint.patch"
