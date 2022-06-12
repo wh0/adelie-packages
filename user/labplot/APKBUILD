@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=labplot
-pkgver=2.8.0
+pkgver=2.9.0
 pkgrel=0
 pkgdesc="Interactive tool for graphing and analysis of scientific data"
 url="https://www.kde.org/applications/education/labplot2"
@@ -15,11 +15,9 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtsvg-dev kconfig-dev
 	knewstuff-dev ktextwidgets-dev kwidgetsaddons-dev gsl-dev fftw-dev
 	qt5-qtserialport-dev syntax-highlighting-dev bison libexecinfo-dev
 	cantor-dev docbook-xsl lz4-dev poppler-dev poppler-qt5-dev
-	kuserfeedback-dev"
+	kuserfeedback-dev readstat-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/labplot/$pkgver/labplot-$pkgver.tar.xz
-	cantor.patch
-	"
+source="https://download.kde.org/stable/labplot/$pkgver/labplot-$pkgver.tar.xz"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -45,5 +43,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="b96a758813a411801ca65082aab54857b2da77a705ea939f2ae49d6d75a3c472b666e61c501283482c7736975b1f589bf0710028a36b237ae2df9e56ac04f0e5  labplot-2.8.0.tar.xz
-1d8b81a2eb9e4aa2909881f0ea481252200f5821250d8e8a47ac941bd223bb86f5b1c404c2b374af69b0d491c50f9179a34f30ba5829a5279119761dcf5fe49d  cantor.patch"
+sha512sums="d06e373e463d9cf3df81eec367167350572975366785b6c88bdab947288fbc21a9eb8e706cb1a831967b8bf0a8039f2f919e14ae7cfb40b21e66f862e38c5d45  labplot-2.9.0.tar.xz"
