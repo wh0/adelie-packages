@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kphotoalbum
-pkgver=5.7.0
+pkgver=5.8.1
 pkgrel=0
 pkgdesc="Versatile photo album software by KDE"
 url="https://www.kphotoalbum.org/"
@@ -11,7 +11,8 @@ depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev phonon-dev karchive-dev
 	kcompletion-dev kconfig-dev kcoreaddons-dev kdoctools-dev ki18n-dev
 	kiconthemes-dev kjobwidgets-dev exiv2-dev ktextwidgets-dev kxmlgui-dev
-	kwidgetsaddons-dev libjpeg-turbo-dev kio-dev libkipi-dev libkdcraw-dev"
+	kwidgetsaddons-dev libjpeg-turbo-dev kio-dev libkipi-dev libkdcraw-dev
+	marble-dev purpose-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/kphotoalbum/$pkgver/kphotoalbum-$pkgver.tar.xz"
 
@@ -25,17 +26,16 @@ build() {
 		-DBUILD_SHARED_LIBS=True \
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
-		-DCMAKE_C_FLAGS="$CFLAGS" \
 		${CMAKE_CROSSOPTS} .
 	make
 }
 
 check() {
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+	QT_QPA_PLATFORM=offscreen CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="36153fd946c7819540b1867a24b968103f7101d1d9ddc49a09b70df4b419380875b3016863417ba8326b50fd844d255888cd5b6f2d4ecf1e1a607d0c97e16851  kphotoalbum-5.7.0.tar.xz"
+sha512sums="3a9eec3a12cd95c7bb0806185d7937346acd68ff29858f3cbbe5d4c0c350ff84f55282231dd3800fc5393d72d5563aa7207ec68122057079ba20e82239c6181c  kphotoalbum-5.8.1.tar.xz"
