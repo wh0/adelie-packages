@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kdiff3
-pkgver=1.8.4
+pkgver=1.9.5
 pkgrel=0
 pkgdesc="Diff/Patch frontend for KDE"
 url="https://kde.org/applications/development/org.kde.kdiff3"
@@ -12,7 +12,7 @@ makedepends="qt5-qtbase-dev cmake extra-cmake-modules kauth-dev kcodecs-dev
 	kcompletion-dev kconfigwidgets-dev kcoreaddons-dev kcrash-dev
 	kdoctools-dev ki18n-dev kiconthemes-dev kitemviews-dev kjobwidgets-dev
 	kparts-dev kservice-dev ktextwidgets-dev kwidgetsaddons-dev
-	kwindowsystem-dev kxmlgui-dev solid-dev sonnet-dev"
+	kwindowsystem-dev kxmlgui-dev solid-dev sonnet-dev boost-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://download.kde.org/stable/kdiff3/kdiff3-$pkgver.tar.xz"
 
@@ -38,11 +38,11 @@ build() {
 }
 
 check() {
-	CTEST_OUTPUT_ON_FAILURE=TRUE ctest
+	QT_QPA_PLATFORM=offscreen CTEST_OUTPUT_ON_FAILURE=TRUE ctest
 }
 
 package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="100632f7656e53f567faec8efea1aba132916e7b6c9569b2bacb7da1081f1dd126e27825663fb860f3d40cb205cf3c1817dd28ea560b9e650b5002e3d89dd9d8  kdiff3-1.8.4.tar.xz"
+sha512sums="4c9629b2a8bc506a5b224a566cf2ef9b733d78fc3185d69988ed387621039a3f91472b02344377a254b3f19771bea5ce3355b0fd866402594eb63fd940a68c41  kdiff3-1.9.5.tar.xz"
