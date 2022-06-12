@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=poppler-qt5
 _realname=poppler
-pkgver=0.83.0
+pkgver=22.06.0
 pkgrel=0
 _testver=01c92874
 pkgdesc="PDF rendering library based on xpdf 3.0 (Qt 5 bindings)"
@@ -10,13 +10,13 @@ arch="all"
 license="GPL-2.0+"
 depends=""
 depends_dev="$makedepends"
-makedepends="libjpeg-turbo-dev cairo-dev libxml2-dev fontconfig-dev
+makedepends="libjpeg-turbo-dev cairo-dev libxml2-dev fontconfig-dev boost-dev
 	qt5-qtbase-dev poppler-dev~$pkgver lcms2-dev openjpeg-dev cmake"
 subpackages="$pkgname-dev"
 source="https://poppler.freedesktop.org/poppler-$pkgver.tar.xz
 	https://distfiles.adelielinux.org/source/poppler-test-$_testver.tar.gz
 	"
-builddir="$srcdir"/$_realname-$pkgver/build
+builddir="$srcdir"/$_realname-$pkgver
 
 # secfixes: poppler
 #   0.77.0-r0:
@@ -31,19 +31,14 @@ builddir="$srcdir"/$_realname-$pkgver/build
 #     - CVE-2019-9959
 #     - CVE-2019-14494
 
-prepare() {
-	default_prepare
-	mkdir "$builddir"
-}
-
 build() {
-	cmake \
+	cmake -Bbuild \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
 		-DCMAKE_INSTALL_LIBDIR=/usr/lib \
 		-DTESTDATADIR="$srcdir/poppler-test-$_testver" \
-		..
-	make
+		.
+	make -C build
 }
 
 check() {
@@ -57,10 +52,9 @@ check() {
 }
 
 package() {
-	install -D -m644 poppler-qt5.pc "$pkgdir"/usr/lib/pkgconfig/poppler-qt5.pc
-	cd qt5
-	make DESTDIR="$pkgdir" install
+	install -D -m644 build/poppler-qt5.pc "$pkgdir"/usr/lib/pkgconfig/poppler-qt5.pc
+	make -C build/qt5 DESTDIR="$pkgdir" install
 }
 
-sha512sums="bfde1e3cc4d9c626949aab770d84fccbe47bdde2331d3b9f5b98c24319eb573a5db62acbfa5a524b21ed0f195f8b163fee64677c2bd616d31d0bb219d1e66713  poppler-0.83.0.tar.xz
+sha512sums="79e1a1440a0903ea6238dcc7afc4ecdf1f8cc53af94ec5649f631fca568711d48a7ec4046fccb8520818420dc21e4ad1aaf602c22b13f9ce22f4d06edc83c8a3  poppler-22.06.0.tar.xz
 5275541ffa0fef9c55a0c02411947c610b2e7eb621f0a0fa9529810f8b09e2b0194c1da4b64eb9641b2c3af7b099e6bb7d1212b9087a21cf3af893090a10506b  poppler-test-01c92874.tar.gz"
