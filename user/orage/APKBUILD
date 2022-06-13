@@ -1,19 +1,17 @@
-# Contributor: Sheila Aman <sheila@vulpine.house>
-# Maintainer: Sheila Aman <sheila@vulpine.house>
+# Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
+# Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=orage
-pkgver=4.12.1
-pkgrel=2
+pkgver=4.16.0
+pkgrel=0
 pkgdesc="Calendaring software for the XFCE desktop environment"
 url="https://xfce.org"
 arch="all"
 license="GPL-2.0+ AND BSD-3-Clause AND (LGPL-2.1-only OR MPL-1.0) AND (GPL-2.0+ OR Artistic-2.0) AND MPL-1.0 AND BSD-2-Clause AND LGPL-2.0+"
 depends=""
-makedepends="intltool gtk+2.0-dev dbus-glib-dev libnotify-dev popt-dev
-	xfce4-panel-dev"
-subpackages="$pkgname-doc $pkgname-lang"
-source="https://archive.xfce.org/src/apps/orage/4.12/orage-$pkgver.tar.bz2
-	libical-3.patch
-	"
+makedepends="intltool dbus-glib-dev libical-dev libnotify-dev libxfce4ui-dev
+	popt-dev xfce4-panel-dev"
+subpackages="$pkgname-lang"
+source="https://archive.xfce.org/src/apps/orage/${pkgver%.*}/orage-$pkgver.tar.bz2"
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -34,5 +32,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="3fec0201171140586cdc9bcf151450a7086515e18b5815afe4fe4c4726ba554c50582b0479e52985b330140c51b7233ef81f678f986f848afbeee74c66b2d196  orage-4.12.1.tar.bz2
-4f46c99ee3354861d2dca34b9a87bdacc8cd9ad0ad935a364b45b850c08b461c32550bb4df185b66c3963c12f8171ba700c46c263baf92ded8eabc2476bb8cc0  libical-3.patch"
+sha512sums="00f5dd069a90f5398cc6789006ba503097b5246111f88e28952de4fe7927deba8e8cfb136ed1ebe8a90e1bd656116259204f25af852aa0e502be38f37459243b  orage-4.16.0.tar.bz2"
