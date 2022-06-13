@@ -1,0 +1,36 @@
+# Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
+# Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
+pkgname=xfce4-docklike-plugin
+pkgver=0.4.0
+pkgrel=0
+pkgdesc="A modern, minimalist taskbar for XFCE"
+url="https://www.xfce.org"
+arch="all"
+license="GPL-3.0-only"
+depends=""
+makedepends="gtk+3.0-dev intltool libice-dev libwnck-dev libxfce4ui-dev xfce4-panel-dev"
+subpackages="$pkgname-lang"
+source="https://archive.xfce.org/src/panel-plugins/$pkgname/${pkgver%.*}/$pkgname-$pkgver.tar.bz2
+	$pkgname-0.4.0-fix-missing-include.patch"
+
+build() {
+	LIBS="-lintl" ./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var
+	make
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="4da41fc9ebae96e706ce4def8c34d214bcd92910a19ea89d3a83bb2a24665a2382d5006908048756501c7e21475b5ff4043eedf6463a8b5294eaa2b2720149bc  xfce4-docklike-plugin-0.4.0.tar.bz2
+6613eb5214bd88319f0bd9414cc6378647d7dd5b7f8b5624e72d8dc1ea8a7818033a3a4c9583dbe296398eb40ce1f093883fe74e31fffdfccfd2271771540da4  xfce4-docklike-plugin-0.4.0-fix-missing-include.patch"
