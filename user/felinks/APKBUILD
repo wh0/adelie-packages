@@ -8,7 +8,8 @@ url="https://github.com/rkd77/felinks"
 arch="all"
 license="GPL-2.0+"
 depends=""
-makedepends="autoconf automake bzip2-dev gettext-tiny openssl-dev zlib-dev"
+makedepends="autoconf automake bzip2-dev gettext-tiny libexecinfo-dev
+	openssl-dev zlib-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 #source="$pkgname-$pkgver.tar.gz::https://github.com/rkd77/felinks/archive/v$pkgver.tar.gz
 source="https://distfiles.adelielinux.org/source/upstream/$pkgname-$pkgver.tar.gz
@@ -22,7 +23,7 @@ prepare() {
 }
 
 build() {
-	./configure \
+	LIBS="-lexecinfo" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
