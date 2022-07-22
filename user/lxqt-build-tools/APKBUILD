@@ -1,7 +1,7 @@
 # Contributor: Sheila Aman <sheila@vulpine.house>
 # Maintainer: Sheila Aman <sheila@vulpine.house>
 pkgname=lxqt-build-tools
-pkgver=0.9.0
+pkgver=0.11.0
 pkgrel=0
 pkgdesc="Toolchain for building and packaging LXQt"
 url="https://lxqt.github.io/"
@@ -12,7 +12,9 @@ license="BSD-3-Clause"
 depends=""
 makedepends="cmake extra-cmake-modules qt5-qtbase-dev"
 subpackages=""
-source="lxqt-build-tools-$pkgver.tar.gz::https://github.com/lxde/lxqt-build-tools/archive/$pkgver.tar.gz"
+source="https://github.com/lxqt/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.xz
+	glib.patch
+	"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -33,4 +35,5 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="7f029b65a8dd136757a1151e97a884bce55a799f6ca9155f092fcb9934a4517e5c4a060cd6376de52bff38daf200b38e94cb9c8487da278705eb5f8555b63b1b  lxqt-build-tools-0.9.0.tar.gz"
+sha512sums="d421aaf74b13efa3b603b5c8a998bfd6091f5d3c45e0201d64e0c1f12d93c45fdc12d9232b0ac1c98ccf47007560c5814612162d1ac879bb3173bad57164408d  lxqt-build-tools-0.11.0.tar.xz
+1213f49c2832089ec4312f95c2cb3a4b95e379214c58f47b8815b31ac692a77d3a1e0e4bcfbbc7dbbe163b0de67faf44bb6a706893ca3c66fea3f3aaf60bd589  glib.patch"
