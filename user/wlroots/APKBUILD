@@ -11,7 +11,7 @@ depends="wayland>=1.19.0"
 makedepends="cmake elogind-dev eudev-dev ffmpeg-dev libinput-dev
 	libxkbcommon-dev mesa-dev meson ninja pixman-dev seatd-dev
 	wayland-dev>=1.19.0 wayland-protocols>=1.21 xcb-util-errors-dev
-	xcb-util-renderutil-dev xcb-util-wm-dev"
+	xcb-util-renderutil-dev xcb-util-wm-dev xorg-server-xwayland"
 subpackages="$pkgname-dev"
 source="https://github.com/swaywm/wlroots/releases/download/$pkgver/wlroots-$pkgver.tar.gz"
 
@@ -22,7 +22,6 @@ build() {
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
 		--buildtype=release \
-		-Dlogind-provider=elogind \
 		. output
 	ninja -C output
 }
