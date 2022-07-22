@@ -1,0 +1,36 @@
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
+pkgname=libxaw3d
+pkgver=1.6.3
+pkgrel=0
+pkgdesc="X11 Athena widget set, with 3D look and feel"
+url="https://www.X.Org"
+arch="all"
+license="X11 AND MIT"
+depends=""
+makedepends="byacc flex libx11-dev libxext-dev libxmu-dev libxt-dev
+	util-macros xorgproto-dev"
+subpackages="$pkgname-dev $pkgname-doc"
+source="https://www.X.Org/releases/individual/lib/libXaw3d-$pkgver.tar.bz2"
+builddir="$srcdir"/libXaw3d-$pkgver
+
+build() {
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--infodir=/usr/share/info \
+		--localstatedir=/var
+	make
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+}
+
+sha512sums="f79f997ff8442563c74f38c7d76fab2c9253691743ca3143047ce698adb4c126d02dc968be7bdc79ab3052b785fd705375d2f01171e3a3266736beb531c91424  libXaw3d-1.6.3.tar.bz2"
