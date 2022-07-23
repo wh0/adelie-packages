@@ -9,8 +9,9 @@ arch="all"
 license="MIT"
 depends=""
 makedepends="gnutls-dev libgcrypt-dev libtool libxml2-dev libxslt-dev
-	openssl-dev"
-subpackages="$pkgname-dev $pkgname-doc $pkgname-gcrypt $pkgname-gnutls"
+	nss-dev openssl-dev"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-gcrypt $pkgname-gnutls
+	$pkgname-nss"
 source="https://www.aleksey.com/xmlsec/download/$_pkgname-$pkgver.tar.gz"
 builddir="$srcdir/$_pkgname-$pkgver"
 
@@ -24,7 +25,8 @@ build() {
 		--with-openssl \
 		--with-gnutls \
 		--with-gcrypt \
-		--with-default-crypto='openssl'
+		--with-default-crypto='openssl' \
+		--enable-md5=no
 	make
 }
 
