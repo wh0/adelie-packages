@@ -69,6 +69,18 @@ prepare() {
 
 	# https://bugs.llvm.org//show_bug.cgi?id=31870
 	rm test/tools/llvm-symbolizer/print_context.c
+
+	case $CARCH in
+	pmmx|x86)
+		# https://github.com/llvm/llvm-project/issues/56746
+		rm test/Object/macho-invalid.test;;
+	esac
+
+	case $CARCH in
+	pmmx|x86|ppc|armhf|armv7)
+		# Appears to not work when building 32-bit code on 64-bit host.
+		rm test/tools/llvm-size/radix.test;;
+	esac
 }
 
 build() {
