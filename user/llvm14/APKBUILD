@@ -85,7 +85,7 @@ prepare() {
 
 build() {
 	# Auto-detect it by guessing either.
-	local ffi_include_dir="$(pkg-config --cflags-only-I libffi | sed 's|^-I||g')"
+	ffi_include_dir="$(pkg-config --cflags-only-I libffi | sed 's|^-I||g')"
 
 	cmake -G "Unix Makefiles" -Wno-dev \
 		-DCMAKE_BUILD_TYPE=Release \
@@ -145,28 +145,28 @@ package() {
 
 	# Symlink files from /usr/lib/llvm*/bin to /usr/bin.
 	mkdir -p "$pkgdir"/usr/bin
-	local name newname path
-	for path in bin/*; do
-		name=${path##*/}
-		# Add version infix/suffix to the executable name.
-		case "$name" in
-			llvm-*) newname="llvm$_majorver-${name#llvm-}";;
-			*) newname="$name$_majorver";;
-		esac
+	for full_name in bin/*; do
+		bin_name=${full_name##*/}
 		# If this package provides=llvm (i.e. it's the default/latest
 		# llvm package), omit version infix/suffix.
 		if [ "$_default_llvm" = yes ]; then
-			newname=$name
+			link_name=$bin_name
+		# ..otherwise, add version infix/suffix to the executable name.
+		else case "$bin_name" in
+			llvm-*) link_name="llvm$_majorver-${bin_name#llvm-}";;
+			*) link_name="$bin_name$_majorver";;
+		esac
 		fi
 		case "$name" in
 			FileCheck | obj2yaml | yaml2obj) continue;;
 		esac
-		ln -s ../lib/llvm$_majorver/bin/$name "$pkgdir"/usr/bin/$newname
+		ln -s ../lib/llvm$_majorver/bin/$bin_name "$pkgdir"/usr/bin/$link_name
 	done
 
 	# Move /usr/lib/$pkgname/include/ into /usr/include/$pkgname/
 	# and symlink it back.
-	_mv include/* "$pkgdir"/usr/include/$pkgname/
+	mkdir -p "$pkgdir"/usr/include/$pkgname
+	mv include/* "$pkgdir"/usr/include/$pkgname/
 	rmdir include
 	ln -s ../../include/$pkgname include
 
@@ -177,39 +177,40 @@ static() {
 	pkgdesc="LLVM $_majorver static libraries"
 	_common_subpkg
 
-	_mv "$pkgdir"/$_prefix/lib/*.a "$subpkgdir"/$_prefix/lib/
+	mkdir -p "$subpkgdir"/$_prefix/lib
+	mv "$pkgdir"/$_prefix/lib/*.a "$subpkgdir"/$_prefix/lib/
 	strip -d "$subpkgdir"/$_prefix/lib/*.a
 }
 
 libs() {
 	pkgdesc="LLVM $_majorver runtime library"
-	local soname="libLLVM-$_majorver.so"
-	local soname2="libLLVM-$pkgver.so"
+	main_soname="libLLVM-$_majorver.so"
+	ver_soname="libLLVM-$pkgver.so"
 	_common_subpkg
-
-	mkdir -p "$subpkgdir"
-	cd "$subpkgdir"
 
 	# libLLVM should be in /usr/lib. This is needed for binaries that are
 	# dynamically linked with libLLVM, so they can find it on default path.
-	_mv "$pkgdir"/$_prefix/lib/$soname usr/lib/
-	ln -s $soname usr/lib/$soname2
+	mkdir -p "$subpkgdir"/usr/lib
+	mv "$pkgdir"/$_prefix/lib/$main_soname "$subpkgdir"/usr/lib/
+	ln -s $main_soname "$subpkgdir"/usr/lib/$ver_soname
+	strip "$subpkgdir"/usr/lib/$ver_soname #797
 
 	# And also symlink it back to the LLVM prefix.
-	mkdir -p $_prefix/lib
-	ln -s ../../$soname $_prefix/lib/$soname
-	ln -s ../../$soname $_prefix/lib/$soname2
+	mkdir -p "$subpkgdir"/$_prefix/lib
+	ln -s ../../$main_soname "$subpkgdir"/$_prefix/lib/$main_soname
+	ln -s ../../$main_soname "$subpkgdir"/$_prefix/lib/$ver_soname
 }
 
 dev() {
 	_common_subpkg
 	default_dev
-	cd "$subpkgdir"
 
-	_mv "$pkgdir"/$_prefix/lib $_prefix/
-	_mv "$pkgdir"/$_prefix/include $_prefix/
+	mkdir -p "$subpkgdir"/$_prefix/bin
 
-	_mv "$pkgdir"/$_prefix/bin/llvm-config $_prefix/bin/
+	mv "$pkgdir"/$_prefix/lib "$subpkgdir"/$_prefix/
+	mv "$pkgdir"/$_prefix/include "$subpkgdir"/$_prefix/
+
+	mv "$pkgdir"/$_prefix/bin/llvm-config "$subpkgdir"/$_prefix/bin/
 }
 
 _test_utils() {
@@ -218,7 +219,7 @@ _test_utils() {
 	_common_subpkg
 	replaces=""
 
-	local litver="$(python3 "$builddir"/utils/lit/setup.py --version 2>/dev/null \
+	litver="$(python3 "$builddir"/utils/lit/setup.py --version 2>/dev/null \
 		| sed 's/\.dev.*$//')"
 	test -n "$litver" || return 1
 	provides="$provides lit=$litver-r$pkgrel"
@@ -238,12 +239,6 @@ _common_subpkg() {
 		replaces="llvm${subpkgname#$pkgname}"
 		provides="$replaces=$pkgver-r$pkgrel"
 	fi
-}
-
-_mv() {
-	local dest; for dest; do true; done  # get last argument
-	mkdir -p "$dest"
-	mv $@
 }
 
 sha512sums="6461bdde27aac17fa44c3e99a85ec47ffb181d0d4e5c3ef1c4286a59583e3b0c51af3c8081a300f45b99524340773a3011380059e3b3a571c3b0a8733e96fc1d  llvm-14.0.6.src.tar.xz
