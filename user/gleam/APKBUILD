@@ -298,7 +298,6 @@ prepare() {
 build() {
 	export CARGO_HOME="$srcdir/cargo-home"
 	cargo build --release -j $JOBS
-	export PATH="$PATH:$builddir/gleam/target/release"
 }
 
 check() {
@@ -308,9 +307,7 @@ check() {
 }
 
 package() {
-	export CARGO_HOME="$srcdir/cargo-home"
-	cargo install --path . --root="$pkgdir/usr"
-	rm "$pkgdir/usr/.crates.toml"
+	install -Dm755 target/release/gleam -t "$pkgdir"/usr/bin/ #805
 }
 
 
