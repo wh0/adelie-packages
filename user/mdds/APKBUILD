@@ -1,7 +1,7 @@
 # Contributor: Timo Teräs <timo.teras@iki.fi>
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=mdds
-pkgver=1.5.0
+pkgver=2.0.3
 pkgrel=0
 pkgdesc="Multi-dimensional data index algorithms"
 url="https://gitlab.com/mdds/mdds"
@@ -9,13 +9,13 @@ arch="noarch"
 license="MIT"
 depends=""
 checkdepends="boost-dev"
-makedepends=""
+makedepends="autoconf automake libtool"
 subpackages="$pkgname-doc"
 replaces="$pkgname-dev"
-source="http://kohei.us/files/$pkgname/src/$pkgname-$pkgver.tar.bz2"
+source="https://gitlab.com/mdds/mdds/-/archive/$pkgver/$pkgname-$pkgver.tar.bz2"
 
 build() {
-	./configure \
+	./autogen.sh \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -36,4 +36,4 @@ package() {
 	mv "$pkgdir"/usr/share/pkgconfig "$pkgdir"/usr/lib/
 }
 
-sha512sums="9ed434dbc00285defbf3e0989396a1b52439bfdda01e5fd5822fef5e42e2c9b0b9436dd11b99af84a09a1965191ec106114e4046834f5b733474759f43bbfd95  mdds-1.5.0.tar.bz2"
+sha512sums="6d069ce4d1a59f15a0aba02ecc7f2082486df734eb23f6e2f865be1dff7b22a023ec421b60b6cb13d1fbf803bf3f68964b83236481c3415e40dca66b217efca8  mdds-2.0.3.tar.bz2"
