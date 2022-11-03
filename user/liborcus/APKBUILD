@@ -1,22 +1,24 @@
 # Contributor: Timo Teräs <timo.teras@iki.fi>
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=liborcus
-pkgver=0.15.3
+pkgver=0.17.2
 pkgrel=0
 pkgdesc="Library for processing spreadsheet documents"
 url="https://gitlab.com/orcus/orcus"
 arch="all"
 license="MPL-2.0 AND MIT"
 depends=""
-depends_dev="boost-dev mdds~1.5 libixion-dev~0.15"
-makedepends="$depends_dev zlib-dev"
+depends_dev="boost-dev mdds libixion-dev"
+makedepends="$depends_dev zlib-dev autoconf automake libtool cmd:which"
 subpackages="$pkgname-dev"
-source="http://kohei.us/files/orcus/src/$pkgname-$pkgver.tar.xz
-	sepples-is-a-sin.patch
-	"
+source="https://gitlab.com/orcus/orcus/-/archive/$pkgver/orcus-$pkgver.tar.bz2"
+
+builddir="$srcdir/orcus-$pkgver"
 
 build() {
-	./configure \
+	export LDFLAGS="-lstdc++fs" #826
+
+	./autogen.sh \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -35,5 +37,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="bb5495a64ac5f984e107feb36dfe5c801d2ce7e2fcbee8f8bc779d87001e1fcb1d1f70ee2695eb976f1553c59908a15f887ceeb7ccfc556d4476ea846c5036f2  liborcus-0.15.3.tar.xz
-a5eca9d173942926a2c2469b9a40099ae22f42e11c44590045b126c1acca07aedbf27af7ae336ae6f6e1271036f795ead0ca00e77e53c67581ed4c387600f9a9  sepples-is-a-sin.patch"
+sha512sums="76ec54dc8ee63e2b6487c865483b7c4eb67b47ac5e9be03dd1ad67705659f640b0cb58cc2dc6fef68210879509d1b53fa460c35f3c3c2900d05d1ca9c0d6cfbd  orcus-0.17.2.tar.bz2"
