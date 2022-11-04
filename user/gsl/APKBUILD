@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gsl
 pkgver=2.7.1
-pkgrel=1
+pkgrel=2
 pkgdesc="Modern numerical library for C and C++"
 url="https://www.gnu.org/software/gsl/gsl.html"
 arch="all"
@@ -26,6 +26,14 @@ prepare() {
 					;
 			done
 			skipthis="spmatrix";
+			for k in $skipthis; do
+				sed -i $k/Makefile.in \
+					-e '/^TESTS = /d' \
+					;
+			done
+			;;
+		ppc)	#764 (applies to this entire block)
+			skipthis="complex";
 			for k in $skipthis; do
 				sed -i $k/Makefile.in \
 					-e '/^TESTS = /d' \
