@@ -1,6 +1,6 @@
-# Maintainer: 
+# Maintainer: Zach van Rijn <me@zv.io>
 pkgname=libexif
-pkgver=0.6.22
+pkgver=0.6.24
 _pkgver=$(printf '%s' "$pkgver" | tr . _)
 pkgrel=0
 pkgdesc="Library to parse EXIF metadata"
@@ -10,9 +10,7 @@ license="LGPL-2.0+"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 depends=""
 makedepends=""
-source="https://github.com/libexif/libexif/releases/download/libexif-$_pkgver-release/libexif-$pkgver.tar.xz
-	CVE-2020-0198.patch
-	"
+source="https://github.com/libexif/$pkgname/releases/download/v$pkgver/$pkgname-$pkgver.tar.bz2"
 
 # secfixes:
 #   0.6.21-r3:
@@ -30,11 +28,6 @@ source="https://github.com/libexif/libexif/releases/download/libexif-$_pkgver-re
 #     - CVE-2020-13113
 #     - CVE-2020-13114
 
-prepare() {
-	default_prepare
-	update_config_sub
-}
-
 build() {
 	./configure \
 		--build=$CBUILD \
@@ -51,5 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="0a9e7bf0258ed98a794b667d45e8fc65299101a2a2d2e39c358715b20b003beff258782f0736cd5b53978428a2f878a989f303bee249a978850a065f33c534af  libexif-0.6.22.tar.xz
-7df084f9acdc09bd05fadfb66332956d8587fcaac9d693000f47fadeba17b3c49eafa402d1e2c9b7d394e697feccd1f760bab8b64378deaea1777c5a3b90c3b2  CVE-2020-0198.patch"
+sha512sums="35c9e7af2c3d44a638dc6bbe8f96962d41c0f3fe4a257494f7a73baefab9aba507477175289ccf9002a66cc16ca53d5d1f44d6fef9e014b27f687ecdc58f5111  libexif-0.6.24.tar.bz2"
