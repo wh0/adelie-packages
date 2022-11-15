@@ -2,7 +2,7 @@
 # Maintainer: CyberLeo <cyberleo@cyberleo.net>
 pkgname=mbuffer
 pkgver=20220418
-pkgrel=0
+pkgrel=1
 pkgdesc="mbuffer is a tool for buffering data streams."
 url="https://www.maier-komor.de/mbuffer.html"
 arch="all"
@@ -11,7 +11,9 @@ depends=""
 makedepends="cmd:which openssl-dev"
 subpackages="$pkgname-doc"
 source="https://www.maier-komor.de/software/$pkgname/$pkgname-$pkgver.tgz
-	test-static-file-instead.patch"
+	test-static-file-instead.patch
+	clamp-32-bit-parameters.patch
+	"
 
 build() {
 	./configure \
@@ -33,4 +35,5 @@ package() {
 }
 
 sha512sums="aad7f764c82e3bdd4ee3fc5ac8174e716fd44cdb0418f1994d3f506d2e58264a13e15596bc8e78e9e8bb2d181875294448085bab122a2a31356d4336bb8b54a4  mbuffer-20220418.tgz
-28b7c7c7ee2b2130315cd6c4765d492e9d29376670a03ab0a1ab862a1ec5dea93e91e9de5e08604db69fe4139370eedb2a0754f16e5ebec3de9b48dc2a1dbea7  test-static-file-instead.patch"
+28b7c7c7ee2b2130315cd6c4765d492e9d29376670a03ab0a1ab862a1ec5dea93e91e9de5e08604db69fe4139370eedb2a0754f16e5ebec3de9b48dc2a1dbea7  test-static-file-instead.patch
+73a8a854c8f1aae866abf2b52aa5fc2d276dd5a0cc8595e176bb852e731ba4b310833a9b58260b323abf413b0fec74bdb39f89d708ffb81fc5ea82680c535268  clamp-32-bit-parameters.patch"
