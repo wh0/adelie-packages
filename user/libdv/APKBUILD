@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libdv
 pkgver=1.0.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Quasar DV codec for digital camcorders"
 url="http://libdv.sourceforge.net/"
 arch="all"
@@ -10,7 +10,9 @@ license="LGPL-2.1+"
 depends=""
 makedepends="popt-dev"
 subpackages="$pkgname-dev $pkgname-doc"
-source="https://downloads.sourceforge.net/libdv/libdv-$pkgver.tar.gz"
+source="https://downloads.sourceforge.net/libdv/libdv-$pkgver.tar.gz
+	pic.patch
+	"
 
 prepare() {
 	default_prepare
@@ -37,4 +39,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="19887a6f452fa7da8924901ad841f5c4a434a3bde56c932ddb43717592aa744281e3a8ad220231e11d7e6bc3b0e704952a8324e5f85d4e088675edceeeca7dc8  libdv-1.0.0.tar.gz"
+sha512sums="19887a6f452fa7da8924901ad841f5c4a434a3bde56c932ddb43717592aa744281e3a8ad220231e11d7e6bc3b0e704952a8324e5f85d4e088675edceeeca7dc8  libdv-1.0.0.tar.gz
+48b976dff545a41fad573f9e780da93ff4d9e236b06c5a97eeefda6c3cde4693a9a15edb67080a619c059a0e5bc8f8c3a48d6b4cf1754e0d41349fc594b94e9c  pic.patch"
