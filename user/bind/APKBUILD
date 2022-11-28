@@ -4,12 +4,12 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=bind
-pkgver=9.16.21
+pkgver=9.16.35
 _p=${pkgver#*_p}
 _ver=${pkgver%_p*}
 _major=${pkgver%%.*}
 [ "$_p" != "$pkgver" ] && _ver="${_ver}-P$_p"
-pkgrel=1
+pkgrel=0
 pkgdesc="The ISC DNS server"
 url="https://www.isc.org/downloads/bind/"
 arch="all"
@@ -91,13 +91,13 @@ prepare() {
 	export CFLAGS="$CFLAGS -D_GNU_SOURCE"
 
 	# Adjusting PATHs in manpages
-	for i in bin/named/named.rst bin/check/named-checkconf.rst bin/rndc/rndc.rst; do
-	sed -i \
+	for k in bin/named/named.rst bin/check/named-checkconf.rst bin/rndc/rndc.rst; do
+	sed -i "${k}" \
 		-e 's:/etc/named.conf:/etc/bind/named.conf:g' \
 		-e 's:/etc/rndc.conf:/etc/bind/rndc.conf:g' \
 		-e 's:/etc/rndc.key:/etc/bind/rndc.key:g' \
-			"$i"
-done
+		;
+	done
 }
 
 build() {
@@ -115,7 +115,7 @@ build() {
                 --enable-linux-caps \
 		--enable-shared \
 		--with-libtool
-	make
+	make -j${JOBS}
 }
 
 package() {
@@ -175,7 +175,7 @@ tools() {
 	done
 }
 
-sha512sums="2cb71e50600fd7409ca7b7e2e9cf4ef6668b07faad7980ac8060e6a76f30a315182d75534ad1dcfb740c225cdf727b2bd6aa9ceb24ab77ffff09b7b5d6eaca2d  bind-9.16.21.tar.xz
+sha512sums="c979e7a9bcea1c9fb1049a2708d8643c71ad2448a195454fcb3dfacf5d874221e95473e140a6944c3fa249f516718416fb67a50e267522d6bcb2915cdb46e6ea  bind-9.16.35.tar.xz
 7167dccdb2833643dfdb92994373d2cc087e52ba23b51bd68bd322ff9aca6744f01fa9d8a4b9cd8c4ce471755a85c03ec956ec0d8a1d4fae02124ddbed6841f6  bind.so_bsdcompat.patch
 196c0a3b43cf89e8e3547d7fb63a93ff9a3306505658dfd9aa78e6861be6b226580b424dd3dd44b955b2d9f682b1dc62c457f3ac29ce86200ef070140608c015  named.initd
 127bdcc0b5079961f0951344bc3fad547450c81aee2149eac8c41a8c0c973ea0ffe3f956684c6fcb735a29c43d2ff48c153b6a71a0f15757819a72c492488ddf  named.confd
