@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=uwsgi
-pkgver=2.0.19.1
+pkgver=2.0.21
 pkgrel=0
 pkgdesc="Web application server"
 url="https://projects.unbit.it/uwsgi"
@@ -17,7 +17,7 @@ _plugins="asyncio cgi corerouter http logfile php python rack psgi"
 for _plugin in $_plugins; do
 	subpackages="$subpackages $pkgname-$_plugin"
 done
-source="https://projects.unbit.it/downloads/uwsgi-$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://github.com/unbit/uwsgi/archive/refs/tags/$pkgver.tar.gz"
 
 build() {
 	echo 'plugin_dir = /usr/lib/uwsgi/plugins' >> buildconf/core.ini
@@ -83,4 +83,4 @@ rack() {
 	_plugpack rack "Ruby Rack"
 }
 
-sha512sums="e18359c5ea3606d5de7fb3a0074d777e1c4b41f51f4b1a21f1446f32253058d7924286d9ed8a159d4c6e6c0ea64df7fc3c70b2933c3433b9a9cce39737e702bf  uwsgi-2.0.19.1.tar.gz"
+sha512sums="36a9c1b87a4c3d08482b9045d2227f56b006acb53f38ddf1b510880ae5fc24c0177a077338ec8af3ef0b8f8e220bc4fc7f8311dab8066e13cbcbb616f736c795  uwsgi-2.0.21.tar.gz"
