@@ -5,12 +5,12 @@
   * **A. Wilcox**, Distro Lead
   * **Elizabeth Myers**, Platform Group
   * **Horst Burkhardt**, Platform Group
-  * **Kiyoshi Aman**, Platform Group
+  * **Síle Ekaterin Liszka**, Platform Group
   * **Adélie Linux Developers and Users**, contributions
 :Status:
   Production
 :Copyright:
-  © 2017-2020 Adélie Linux Team.  NCSA open source licence.
+  © 2017-2022 Adélie Linux Team.  NCSA open source licence.
 
 
 
