@@ -10,10 +10,12 @@ pkgdesc="An extensible and easy-to-use IRC library for Python"
 url="https://foxkit-us.github.io/PyIRC/"
 arch="noarch"
 license="WTFPL OR LPRAB"
-depends="python3 py3-taillight~0.3"
+depends="python3 py3-taillight"
 makedepends=""
 giturl="https://code.foxkit.us/IRC/PyIRC"
-source="https://dev.sick.bike/dist/$pkgname-$pkgver.tar.gz"
+source="https://dev.sick.bike/dist/$pkgname-$pkgver.tar.gz
+	new-taillight.patch
+	"
 
 build() {
 	python3 setup.py build
@@ -27,4 +29,5 @@ package() {
 	python3 setup.py install --prefix=/usr --root="$pkgdir"
 }
 
-sha512sums="0198aeae59e37f3bd94f96bedc294006049794dc208d6a7d18a0e07095d36fa921af08fb8a50be91022305a01304bb6202eb464b8861e595c71c5cf14f7c7850  py3-pyirc-3.0b1_git20190929.tar.gz"
+sha512sums="0198aeae59e37f3bd94f96bedc294006049794dc208d6a7d18a0e07095d36fa921af08fb8a50be91022305a01304bb6202eb464b8861e595c71c5cf14f7c7850  py3-pyirc-3.0b1_git20190929.tar.gz
+249c99ff2f4194bc431429fbca92eb473e7f54c0a49a5ebfb5778494332eb6b94378e727e31b112a4d2fcabcbf5d8d5ca95fe48777ea56afba4c2285fab7e5ca  new-taillight.patch"
