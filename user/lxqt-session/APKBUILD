@@ -1,20 +1,19 @@
 # Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=lxqt-session
-pkgver=0.17.0
-_lxqt=0.9.0
+pkgver=1.2.0
+_lxqt=0.12.0
 pkgrel=0
 pkgdesc="Session management utilities for LXQt"
 url="https://lxqt.github.io/"
 arch="all"
 options="!check"  # No test suite.
 license="LGPL-2.1+"
-depends="xdg-user-dirs"
+depends="qtxdg-tools xdg-user-dirs"
 makedepends="cmake extra-cmake-modules lxqt-build-tools>=$_lxqt eudev-dev
 	liblxqt-dev>=${pkgver%.*}.0 procps-dev qt5-qttools-dev kwindowsystem-dev"
 subpackages="$pkgname-doc"
-source="https://github.com/lxde/lxqt-session/releases/download/$pkgver/lxqt-session-$pkgver.tar.xz
-	fix-chrono.patch"
+source="https://github.com/lxde/lxqt-session/releases/download/$pkgver/lxqt-session-$pkgver.tar.xz"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -41,5 +40,4 @@ package() {
 	rm "$pkgdir"/usr/share/man/man1/start*
 }
 
-sha512sums="e3573ee76e5fcf285b0ddd177ae7324f6fee038ea110c950d7054da622bf6615d9ac8715cc0cde6db9034d710933a80c80f14470197d2cc275d48695f74ba7b6  lxqt-session-0.17.0.tar.xz
-b74d5c27de6920ed9a714213903d2a16cc3d36ed6528f387491b82290aa5ec5d3c6a4886d1c4943fd8d1c2bf99394aaea38d39b4763aad803276f4b853af94a4  fix-chrono.patch"
+sha512sums="9edbf8ef084ebf5b3fc2e9b30c20d537d1dcefc518428e4367fd4a3ecb9e6a67fb4f8a56def838fb6ff167c481398491de4309f2ad16465bba1bbca1f1b7cf4d  lxqt-session-1.2.0.tar.xz"
