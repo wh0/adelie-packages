@@ -17,12 +17,15 @@ makedepends="gst-plugins-base-dev gstreamer-dev gobject-introspection-dev
 	wayland-protocols"
 subpackages="$pkgname-gtk $pkgname-lang"
 ldpath="/usr/lib/gstreamer-1.0"
-source="https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-$pkgver.tar.xz"
+source="https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-$pkgver.tar.xz
+	drop-messages-interval-type.patch
+	"
 
 build() {
 	meson \
 		-Dprefix=/usr \
 		-Dnls=enabled \
+		-Dorc=disabled \
 		-Dpackage-name="GStreamer Good Plugins (${DISTRO_NAME:-Adélie Linux})" \
 		-Dpackage-origin="${DISTRO_URL:-https://www.adelielinux.org/}" \
 		_build
@@ -47,4 +50,5 @@ gtk() {
 		"$subpkgdir"/usr/lib/gstreamer-1.0/
 }
 
-sha512sums="a10ea48fdfbe741e9bc63036b011748558f89968aaa525380ac99884c27463d190c0b49e2d98b4f554eee6ead8a5c5da3ba62e5b0b1fe54877598beccc68a933  gst-plugins-good-1.20.2.tar.xz"
+sha512sums="a10ea48fdfbe741e9bc63036b011748558f89968aaa525380ac99884c27463d190c0b49e2d98b4f554eee6ead8a5c5da3ba62e5b0b1fe54877598beccc68a933  gst-plugins-good-1.20.2.tar.xz
+0f08a08d6f0e8303a9c899c5260f6ca2c0e0a41e1ca2a9c795c1cb1267a9003354cd0e5538022049a09784ba9000a4a60b7a0b07b38a18483ec30d9a86356e46  drop-messages-interval-type.patch"
