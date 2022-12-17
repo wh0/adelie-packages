@@ -7,6 +7,7 @@ pkgrel=0
 pkgdesc="An efficient implementation of the Scheme programming language."
 url="https://gambitscheme.org/"
 arch="all"
+options="!check"  # temporary until #924 is fixed
 license="Apache-2.0"
 depends=""
 makedepends="openssl-dev texinfo gnu-ghostscript"
@@ -20,7 +21,7 @@ builddir="$srcdir/gambit-$pkgver"
 
 build() {
 	# https://github.com/gambit/gambit/issues/249
-	export CFLAGS="${CFLAGS} --param max-gcse-memory=300000000";
+	export CFLAGS="${CFLAGS} --param max-gcse-memory=600000000";
 
 	./configure \
 		--build=$CBUILD \
