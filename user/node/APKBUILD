@@ -34,6 +34,12 @@ builddir="$srcdir/$pkgname-v$pkgver"
 #     - CVE-2020-8174
 
 build() {
+	case "${CARCH}" in
+		armv7|ppc|pmmx) # ld: final link failed: memory exhausted
+			export CXXFLAGS="${CXXFLAGS} -g0";
+			;;
+	esac
+
 	python3 configure.py \
 		--prefix=/usr \
 		--shared-zlib \
