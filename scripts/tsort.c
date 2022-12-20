@@ -42,8 +42,6 @@ static const char copyright[] =
 static const char sccsid[] = "@(#)tsort.c	8.3 (Berkeley) 5/4/95";
 #endif /* not lint */
 
-#include <sys/cdefs.h>
-
 #include <sys/types.h>
 
 #include <ctype.h>
@@ -54,6 +52,9 @@ static const char sccsid[] = "@(#)tsort.c	8.3 (Berkeley) 5/4/95";
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+
+/* https://pubs.opengroup.org/onlinepubs/007904875/functions/bcopy.html */
+#define bcopy(b1,b2,len) (memmove((b2), (b1), (len)), (void) 0)
 
 /*
  *  Topological sort.  Input is a list of pairs of strings separated by
