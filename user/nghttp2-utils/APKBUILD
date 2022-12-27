@@ -1,0 +1,55 @@
+# Contributor: Natanael Copa <ncopa@alpinelinux.org>
+# Maintainer: Síle Ekaterin Liszka <sheila@adelielinux.org> 
+pkgname=nghttp2-tools
+pkgver=1.47.0
+pkgrel=0
+pkgdesc="Experimental HTTP/2 client, server and proxy"
+url="https://nghttp2.org/"
+arch="all"
+license="MIT"
+depends="nghttp2=$pkgver-r$pkgrel"
+checkdepends="cunit-dev"
+makedepends="c-ares-dev jansson-dev libev-dev libxml2-dev openssl-dev zlib-dev"
+subpackages="$pkgname-doc"
+source="https://github.com/tatsuhiro-t/nghttp2/releases/download/v$pkgver/nghttp2-$pkgver.tar.xz"
+builddir="$srcdir/nghttp2-$pkgver"
+
+# secfixes:
+#   1.41.0-r0:
+#     - CVE-2020-11080
+
+build() {
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--infodir=/usr/share/info \
+		--localstatedir=/var \
+		--disable-static \
+		--without-neverbleed \
+		--without-jemalloc \
+		--disable-python-bindings \
+		--enable-app \
+		--disable-shared
+	make
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+
+	# duplicate of -doc
+	rm -rf "$pkgdir"/usr/share/doc
+	# duplicate of -dev
+	rm -rf "$pkgdir"/usr/include
+	rm -rf "$pkgdir"/usr/lib
+	# duplicate of nghttp2
+	rm -rf "$pkgdir"/usr/share/nghttp2
+}
+
+sha512sums="ad6266a15789fec966db6be8ac0b9ee6cca257a3bb91fdd34a58acf0e472643a571941b5974d16c98f6ac5bfa6a03c4b70a6dff222fb0cd50909178b7e94ce48  nghttp2-1.47.0.tar.xz"
