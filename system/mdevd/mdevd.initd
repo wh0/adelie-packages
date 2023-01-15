@@ -1,5 +1,5 @@
 #!/sbin/openrc-run
-# Copyright 2019-2021 Adélie Linux
+# Copyright 2019-2023 Adélie Linux
 
 description="mdevd manages device permissions and symbolic links in /dev"
 extra_started_commands="reload"
@@ -17,19 +17,17 @@ depend()
 stop()
 {
 	ebegin "Stopping mdevd"
-	touch /run/service/mdevd/down
-	s6-svc -d /run/service/mdevd
+	s6-svc -D /run/service/mdevd
 	eend $?
 }
 
 start()
 {
 	ebegin "Starting mdevd"
-	rm -f /run/service/mdevd/down
-	s6-svc -uwU /run/service/mdevd
+	s6-svc -UwU /run/service/mdevd
 	eend $?
 	ebegin "Coldplugging devices"
-	mdevd-coldplug
+	mdevd-coldplug -O4
 	eend $?
 }
 
