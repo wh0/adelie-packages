@@ -18,9 +18,9 @@ arch="all"
 options="libtool"
 license="LGPL-2.0+"
 depends="openssl"
-makedepends="autoconf automake libtool bzip2-dev clucene-dev expat-dev krb5-dev
-	libcap-dev libsodium-dev linux-headers linux-pam-dev mariadb-dev
-	openldap-dev openssl-dev postgresql-dev sqlite-dev zlib-dev"
+makedepends="autoconf automake libtool bzip2-dev expat-dev krb5-dev libcap-dev
+	libsodium-dev linux-headers linux-pam-dev mariadb-dev openldap-dev
+	openssl-dev postgresql-dev sqlite-dev zlib-dev"
 pkgusers="dovecot dovenull"
 pkggroups="dovecot dovenull"
 install="$pkgname.pre-install $pkgname.post-install $pkgname.post-upgrade"
@@ -30,7 +30,7 @@ subpackages="$pkgname-doc $pkgname-dev $pkgname-openrc $pkgname-lmtpd
 	$pkgname-pigeonhole-plugin:_sieve
 	$pkgname-sql $pkgname-pgsql $pkgname-mysql $pkgname-sqlite
 	$pkgname-gssapi $pkgname-ldap $pkgname-fts-solr:_fts_solr
-	$pkgname-fts-lucene:_fts_lucene"
+	"
 source="https://www.dovecot.org/releases/$_pkgvermajor/dovecot-$pkgver.tar.gz
 	https://pigeonhole.dovecot.org/releases/$_pkgvermajor/$pkgname-$_pkgvermajor-pigeonhole-$_pigeonholever.tar.gz
 	skip-iconv-check.patch
@@ -86,10 +86,10 @@ build() {
 		--with-sqlite \
 		--with-pgsql \
 		--with-solr \
-		--with-lucene \
 		--with-ssl=openssl \
 		--with-ssldir=/etc/ssl/dovecot \
-		--with-rundir=/run/dovecot
+		--with-rundir=/run/dovecot \
+		--without-lucene
 	make
 
 	# Build pigeonhole plugin
@@ -246,14 +246,6 @@ _fts_solr() {
 
 	cd "$pkgdir"
 	_submv $(find usr/ -name '*fts*solr*')
-}
-
-_fts_lucene() {
-	pkgdesc="FTS-Lucene plugin for dovecot"
-	depends="$pkgname=$pkgver-r$pkgrel"
-
-	cd "$pkgdir"
-	_submv $(find usr/ -name '*fts*lucene*')
 }
 
 _submv() {
