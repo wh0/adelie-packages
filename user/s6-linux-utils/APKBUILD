@@ -1,14 +1,14 @@
 # Contributor: Laurent Bercot <ska-adelie@skarnet.org>
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=s6-linux-utils
-pkgver=2.6.0.1
+pkgver=2.6.1.0
 pkgrel=0
 pkgdesc="skarnet.org's Linux-specific miscellaneous utilities"
 url="https://skarnet.org/software/s6-linux-utils/"
 arch="all"
 options="!check"
 license="ISC"
-_skalibs_version=2.13
+_skalibs_version=2.13.1
 depends=""
 makedepends="skalibs-dev>=$_skalibs_version skalibs-libs-dev>=$_skalibs_version"
 subpackages="$pkgname-doc"
@@ -18,7 +18,8 @@ build() {
 	./configure \
 		--disable-allstatic \
 		--prefix=/usr \
-		--with-dynlib=/lib
+		--with-dynlib=/lib \
+		--enable-multicall
 	make
 }
 
@@ -34,4 +35,4 @@ doc() {
 	cp -a "$builddir/doc" "$subpkgdir/usr/share/doc/$pkgname"
 }
 
-sha512sums="52e10411ea2532534c397a07981e5bd79ce97c79c688efe0378edc4e696ce9dfdc4fd3eb942c4a75c06f16a5d7c10b2f8cd396c07d98620e94446fcd10bc5bae  s6-linux-utils-2.6.0.1.tar.gz"
+sha512sums="a9308cf6629439356c7379d7e07e79cd2fa780014f65fa997551b89fe8a7a9490145efea8612490ece4bdaf3b0ae06e07464ec157a1ed1509d4afee2d5722ec1  s6-linux-utils-2.6.1.0.tar.gz"
