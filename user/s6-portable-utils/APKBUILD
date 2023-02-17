@@ -1,14 +1,14 @@
 # Contributor: Laurent Bercot <ska-adelie@skarnet.org>
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=s6-portable-utils
-pkgver=2.2.5.1
+pkgver=2.3.0.0
 pkgrel=0
 pkgdesc="skarnet.org's portable miscellaneous utilities"
 url="https://skarnet.org/software/s6-portable-utils/"
 arch="all"
 options="!check"
 license="ISC"
-_skalibs_version=2.13
+_skalibs_version=2.13.1
 depends=""
 makedepends="skalibs-dev>=$_skalibs_version skalibs-libs-dev>=$_skalibs_version"
 subpackages="$pkgname-doc"
@@ -18,7 +18,8 @@ build() {
 	./configure \
 		--disable-allstatic \
 		--prefix=/usr \
-		--with-dynlib=/lib
+		--with-dynlib=/lib \
+		--enable-multicall
 	make
 }
 
@@ -33,4 +34,4 @@ doc() {
 	cp -a "$builddir/doc" "$subpkgdir/usr/share/doc/$pkgname"
 }
 
-sha512sums="814ab6467034657d3b46e5b933786a2eab1f9cb630c6d67c91ee635facac7d82b5871b94e53445d57fd466c98cc21ea2df4b74c8d48acc0f0c96e14fb827f613  s6-portable-utils-2.2.5.1.tar.gz"
+sha512sums="1ef0b937e2f698fb1b98440a84be0310e9be44763969ca812744ebc0a91fe75c50d5082067b6bb07c1acd9df1540f71b6d20254b97e4851bb28937815073298c  s6-portable-utils-2.3.0.0.tar.gz"
