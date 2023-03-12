@@ -1,7 +1,7 @@
 # Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=mbedtls
-pkgver=2.28.0
+pkgver=3.3.0
 pkgrel=0
 pkgdesc="Lightweight TLS library"
 url="https://tls.mbed.org"
@@ -12,6 +12,13 @@ checkdepends="python3"
 makedepends="cmake"
 subpackages="$pkgname-dev"
 source="mbedtls-$pkgver.tar.gz::https://github.com/ARMmbed/mbedtls/archive/refs/tags/v$pkgver.tar.gz"
+
+# secfixes:
+#   3.3.0-r0:
+#     - CVE-2021-45451
+#     - CVE-2022-35409
+#     - CVE-2022-46392
+#     - CVE-2022-46393
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -37,4 +44,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="907867edf532ba3b099f4fb7ce31f5773ceceb072a8d067b1d830e879d541f92f401d64f13bbe6b4eb0845e58bb765d7d28896be414bb0fc7ac5b3876066be5f  mbedtls-2.28.0.tar.gz"
+sha512sums="c7f59973a77566f5ffc20cb315af5dce774e51c8cb90ad28b1d48bfa4714165617c46aba307523b4f3efa765fb7b8e0f0855d91d52ce7b8607d4a5aa85f5f71a  mbedtls-3.3.0.tar.gz"
