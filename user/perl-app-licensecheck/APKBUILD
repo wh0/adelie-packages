@@ -5,23 +5,25 @@ _pkgreal=App-Licensecheck
 _author=JONASS
 _au=${_author%%"${_author#??}"}
 _a=${_author%%"${_author#?}"}
-pkgver=3.3.0
+pkgver=3.3.8
 pkgrel=0
 pkgdesc="Perl library and utility for checking source-file licensing"
 url="https://metacpan.org/release/App-Licensecheck"
 arch="noarch"
 options="!check" # spurious test failure
 license="GPL-3.0+"
-depends="perl perl-array-intspan perl-encode-locale
+depends="perl perl-array-intspan perl-encode-locale perl-feature-compat-try
 	perl-getopt-long-descriptive perl-io-interactive perl-list-someutils
 	perl-log-any perl-log-any-adapter-screen perl-moo perl-moox-struct
 	perl-namespace-clean perl-object-pad perl-path-iterator-rule
 	perl-path-tiny perl-pod-constants perl-pod-parser perl-regexp-pattern
 	perl-regexp-pattern-license perl-re-engine-re2 perl-software-license
 	perl-sort-key perl-strictures perl-string-copyright perl-string-escape
-	perl-test-requires perl-test-script perl-try-tiny perl-universal-require
+	perl-string-license perl-syntax-keyword-try perl-test-requires
+	perl-test-script perl-try-tiny perl-universal-require
 	perl-xs-parse-keyword perl-xs-parse-sublike"
-checkdepends="perl-test-command-simple perl-pod-parser perl-test-without-module"
+checkdepends="perl-test-command-simple perl-pod-parser perl-test-without-module
+	perl-test2-tools-command"
 makedepends="perl-dev"
 subpackages="$pkgname-doc"
 source="https://cpan.metacpan.org/authors/id/$_a/$_au/$_author/$_pkgreal-v$pkgver.tar.gz"
@@ -41,4 +43,4 @@ package() {
 	find "$pkgdir" \( -name perllocal.pod -o -name .packlist \) -delete
 }
 
-sha512sums="ade4c9bba2afdd2c210412e903ca41dec4079d3af3500ecb88d5abc6aca293bfb5ef1805110901053ab99f8d74000f036d06f129943bac1fd94091a00e43f3ec  App-Licensecheck-v3.3.0.tar.gz"
+sha512sums="b517a2baa6d97b41ed75cb1ed48548ce37dd5afa83f22e38cf627f93e46f158bf2c0139e3641eebb74bf7df2c9420f424bc444e917f70cecc6603c60334630c9  App-Licensecheck-v3.3.8.tar.gz"
