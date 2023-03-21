@@ -1,17 +1,20 @@
 # Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
-pkgname=otf-source-serif-pro
-pkgver=4.004
+pkgname=otf-source-serif
+_pkgreal=${pkgname#*-}
+pkgver=4.005
 pkgrel=0
 pkgdesc="Serif font family for typesetting"
-url="https://adobe-fonts.github.io/source-serif-pro/"
+url="https://adobe-fonts.github.io/source-serif/"
 arch="noarch"
 options="!check"  # No test suite.
 license="OFL-1.1"
 depends="fontconfig"
 makedepends=""
-source="https://github.com/adobe-fonts/source-serif-pro/releases/download/${pkgver}R/source-serif-${pkgver}.zip"
-builddir="$srcdir/source-serif-$pkgver"
+replaces="otf-source-serif-pro"
+provides="otf-source-serif-pro"
+source="https://github.com/adobe-fonts/source-serif/releases/download/${pkgver}R/$_pkgreal-${pkgver}_Desktop.zip"
+builddir="$srcdir/$_pkgreal-${pkgver}_Desktop"
 
 package() {
 	cd "$builddir"/OTF
@@ -21,4 +24,4 @@ package() {
 	done
 }
 
-sha512sums="3af0451c02a11cac3ea3b123c766cddaa99aa52ba81acca7436930237b5c5e13b0b5c384883499ad508bb4510ab55b81ceebb72d546a2c9cfb695feb6c7d774d  source-serif-4.004.zip"
+sha512sums="850a0b76b95d53b0256cd40d476252cd7b63a975425322ba3efa1ace67b2e834470c2e56d8fad5ebce60385d90123db66e69f9fe967b8671591d1b52617f0ec5  source-serif-4.005_Desktop.zip"
