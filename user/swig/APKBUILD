@@ -1,7 +1,7 @@
 # Maintainer: Zach van Rijn <me@zv.io>
 pkgname=swig
 pkgver=4.0.2
-pkgrel=1
+pkgrel=2
 pkgdesc="Tool for integrating C and C++ code with other languages"
 url="http://www.swig.org/"
 arch="all"
@@ -10,7 +10,9 @@ depends=""
 checkdepends="boost-dev diffutils"
 makedepends="pcre-dev perl-dev python3-dev zlib-dev"
 subpackages="$pkgname-doc"
-source="https://downloads.sourceforge.net/$pkgname/$pkgname-$pkgver.tar.gz"
+source="https://downloads.sourceforge.net/$pkgname/$pkgname-$pkgver.tar.gz
+	fix-overload-simple-cast-test.patch
+	"
 
 build() {
 	./configure \
@@ -23,7 +25,6 @@ build() {
 }
 
 check() {
-	find Examples/test-suite/python -type f -name "python_overload_simple_cast*" -delete #470
 	env PERL5LIB=. PY3=YES PATH=/usr/sbin:/usr/bin:/sbin:/bin make check
 }
 
@@ -33,4 +34,5 @@ package() {
 	install -D -m644 LICENSE-UNIVERSITIES "$pkgdir"/usr/share/licenses/$pkgname/LICENSE-UNIVERSITIES
 }
 
-sha512sums="05e7da70ce6d9a733b96c0bcfa3c1b82765bd859f48c74759bbf4bb1467acb1809caa310cba5e2b3280cd704fca249eaa0624821dffae1d2a75097c7f55d14ed  swig-4.0.2.tar.gz"
+sha512sums="05e7da70ce6d9a733b96c0bcfa3c1b82765bd859f48c74759bbf4bb1467acb1809caa310cba5e2b3280cd704fca249eaa0624821dffae1d2a75097c7f55d14ed  swig-4.0.2.tar.gz
+3de6484d920d8ecf042102d40af3a375ecb1ead3c4e0bc45ae63633e5fd652f52e1938108f747514a654a19d93a783afe2968b141be56957f438162263d62d8a  fix-overload-simple-cast-test.patch"
