@@ -1,7 +1,7 @@
 # Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=xfce4-settings
-pkgver=4.16.2
+pkgver=4.18.2
 pkgrel=0
 pkgdesc="GUI settings application for the XFCE desktop environment"
 url="https://xfce.org"
@@ -12,6 +12,10 @@ makedepends="intltool exo-dev>=${pkgver%.*} garcon-dev>=${pkgver%.*} libnotify-d
 	libxklavier-dev xf86-input-libinput-dev wayland-protocols"
 subpackages="$pkgname-lang"
 source="https://archive.xfce.org/src/xfce/xfce4-settings/${pkgver%.*}/xfce4-settings-$pkgver.tar.bz2"
+
+# secfixes:
+#   4.18.2-r0:
+#     - CVE-2022-45062
 
 build() {
 	LIBS="-lintl" ./configure \
@@ -34,4 +38,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="48908318f8c20f9f0f5e83556c4a86a1c8c963f37d4627aa051f00b537a87a6575b35ddb6bc91108a41312dcf2e90d6dff8259a624ed23cc04649887828141ed  xfce4-settings-4.16.2.tar.bz2"
+sha512sums="3371db3952f1863763b613952585873a0b8e1bd8507a64c056a918f3d16c3313e1266cb65dc341d3ce89ab281ee5a5d2cd183b6bb4078609b843524a125769b4  xfce4-settings-4.18.2.tar.bz2"
