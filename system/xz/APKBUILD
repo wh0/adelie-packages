@@ -1,8 +1,8 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=xz
-pkgver=5.2.5
-pkgrel=1
+pkgver=5.4.2
+pkgrel=0
 pkgdesc="Library and command line tools for XZ and LZMA compressed files"
 url="https://tukaani.org/xz/"
 arch="all"
@@ -12,7 +12,6 @@ makedepends=""
 subpackages="$pkgname-doc $pkgname-dev $pkgname-lang $pkgname-libs"
 source="https://tukaani.org/xz/xz-$pkgver.tar.gz
 	dont-use-libdir-for-pkgconfig.patch
-	CVE-2022-1271-xzgrep-ZDI-CAN-16587.patch
 	"
 
 build() {
@@ -30,8 +29,6 @@ build() {
 
 	sed 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' \
 		-i libtool
-	sed 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' \
-		-i libtool
 
 	make
 }
@@ -46,6 +43,5 @@ package() {
 		"$pkgdir"/usr/share/licenses/$pkgname
 }
 
-sha512sums="7443674247deda2935220fbc4dfc7665e5bb5a260be8ad858c8bd7d7b9f0f868f04ea45e62eb17c0a5e6a2de7c7500ad2d201e2d668c48ca29bd9eea5a73a3ce  xz-5.2.5.tar.gz
-9310ae2568dd6ac474e3cb9895e1339ca2dbe8834f856edbb7d2264c0019bde4bbd94aa1edd34e5c8d0aed1f35a1877b0e053ed08a270835ea81e59c7be5edb3  dont-use-libdir-for-pkgconfig.patch
-52b16268e333399444f433a11ccf3a9b020a6914ed23fc8e082128fec596011d7c6863d47414d4c0f245d20ebed4b3a50b422599b4b88d66f6c6eb2e74b9a939  CVE-2022-1271-xzgrep-ZDI-CAN-16587.patch"
+sha512sums="149f980338bea3d66de1ff5994b2b236ae1773135eda68b62b009df0c9dcdf5467f8cb2c06da95a71b6556d60bd3d21f475feced34d5dfdb80ee95416a2f9737  xz-5.4.2.tar.gz
+54bbe1f8aae954d2550941f69a509e210d0f6bee2393494dcf445a14d14046953c125177b4cc9fa79ec55b81379dfe4ae0187f106abd2f3cc4331782a5c0b4fd  dont-use-libdir-for-pkgconfig.patch"
