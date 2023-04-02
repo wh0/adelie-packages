@@ -1,10 +1,11 @@
---- a/drivers/base/firmware_loader/main.c	2021-08-24 15:42:07.025482085 -0400
-+++ b/drivers/base/firmware_loader/main.c	2021-08-24 15:44:40.782975313 -0400
-@@ -809,6 +809,9 @@ _request_firmware(const struct firmware
+diff -Naur linux-5.15.98/drivers/base/firmware_loader/main.c linux-5.15-mc4/drivers/base/firmware_loader/main.c
+--- linux-5.15.98/drivers/base/firmware_loader/main.c	2023-03-09 13:40:26.380005346 +1100
++++ linux-5.15-mc4/drivers/base/firmware_loader/main.c	2023-03-09 13:48:55.620003403 +1100
+@@ -810,6 +810,9 @@
  
  	ret = _request_firmware_prepare(&fw, name, device, buf, size,
  					offset, opt_flags);
-+
++	
 +	printk(KERN_NOTICE "Loading firmware: %s\n", name);
 +
  	if (ret <= 0) /* error or already assigned */
