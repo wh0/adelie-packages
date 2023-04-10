@@ -3,7 +3,7 @@
 pkgname=ttf-noto
 pkgver=20220420
 _commit=c8729a9e61b2a54a9d2b4c61a82d4d93213bd6e3
-pkgrel=0
+pkgrel=1
 pkgdesc="Noto font family"
 url="https://www.google.com/get/noto/"
 arch="noarch"
@@ -24,31 +24,24 @@ builddir="$srcdir"/noto-fonts-$_commit
 package() {
 	mkdir -p "$pkgdir"/usr/share/fonts/$pkgname/
 	mkdir -p "$pkgdir"/etc/fonts/conf.d/
-	# FIXME: no-clobber is a kludge to get past these duplicate-named fonts:
+
+	##
+	# FIXME: some fonts have duplicate names; we copy
+	# new files (and skip ones that may already exist)
+	#
 	# $ find . -type f -name "*.ttf" | cut -d/ -f3 | sort | uniq -d | while read k; do find . -type f -name "${k}"; done | sort
 	# ./NotoSansTifinagh/NotoSansTifinaghAPT-Regular.ttf
 	# ./NotoSansTifinagh/NotoSansTifinaghAdrar-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghAgrawImazighen-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghAhaggar-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghAir-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghAzawagh-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghGhat-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghHawad-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghRhissaIxa-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghSIL-Regular.ttf
-	# ./NotoSansTifinagh/NotoSansTifinaghTawellemmet-Regular.ttf
-	# ./NotoSansTifinaghAPT/NotoSansTifinaghAPT-Regular.ttf
-	# ./NotoSansTifinaghAdrar/NotoSansTifinaghAdrar-Regular.ttf
-	# ./NotoSansTifinaghAgrawImazighen/NotoSansTifinaghAgrawImazighen-Regular.ttf
-	# ./NotoSansTifinaghAhaggar/NotoSansTifinaghAhaggar-Regular.ttf
-	# ./NotoSansTifinaghAir/NotoSansTifinaghAir-Regular.ttf
-	# ./NotoSansTifinaghAzawagh/NotoSansTifinaghAzawagh-Regular.ttf
-	# ./NotoSansTifinaghGhat/NotoSansTifinaghGhat-Regular.ttf
-	# ./NotoSansTifinaghHawad/NotoSansTifinaghHawad-Regular.ttf
-	# ./NotoSansTifinaghRhissaIxa/NotoSansTifinaghRhissaIxa-Regular.ttf
+	# ...
 	# ./NotoSansTifinaghSIL/NotoSansTifinaghSIL-Regular.ttf
 	# ./NotoSansTifinaghTawellemmet/NotoSansTifinaghTawellemmet-Regular.ttf
-	cp -n "$builddir"/hinted/ttf/*/*.ttf "$pkgdir"/usr/share/fonts/$pkgname/
+	#
+	# Avoid using 'cp -n'. See #990 for more information.
+	find "$builddir"/hinted/ttf/ -name "*.ttf" | sort | while read k; do
+		if ! test -f "$pkgdir"/usr/share/fonts/$pkgname/${k##*/}; then
+			cp -v ${k} "$pkgdir"/usr/share/fonts/$pkgname/;
+		fi
+	done
 	cp "$srcdir"/*.conf "$pkgdir"/etc/fonts/conf.d/
 }
 
