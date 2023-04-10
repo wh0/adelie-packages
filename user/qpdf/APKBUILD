@@ -1,4 +1,4 @@
-# Maintainer: 
+# Maintainer: Zach van Rijn <me@zv.io>
 pkgname=qpdf
 pkgver=8.4.2
 pkgrel=0
@@ -11,7 +11,9 @@ checkdepends="coreutils perl"
 makedepends="bash libjpeg-turbo-dev zlib-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-libs
 	$pkgname-fix-qdf:fix_qdf:noarch"
-source="https://downloads.sourceforge.net/$pkgname/$pkgname-$pkgver.tar.gz"
+source="https://downloads.sourceforge.net/$pkgname/$pkgname-$pkgver.tar.gz
+	fix-deprecated-use-of-egrep.patch
+	"
 
 # secfixes:
 #   7.0.0-r0:
@@ -57,4 +59,5 @@ fix_qdf() {
 	mv "$pkgdir"/usr/bin/fix-qdf "$subpkgdir"/usr/bin/
 }
 
-sha512sums="9cde046fb5e42dc331933294155583fb20408704a0cab3075cc3e97bd4643e3178e4162b8de7434aa2304097e7734f985fdc8e7b05cc028c37193dce91797f7a  qpdf-8.4.2.tar.gz"
+sha512sums="9cde046fb5e42dc331933294155583fb20408704a0cab3075cc3e97bd4643e3178e4162b8de7434aa2304097e7734f985fdc8e7b05cc028c37193dce91797f7a  qpdf-8.4.2.tar.gz
+7fe1d3fd8161f1a757e08fdfa921b78c04f7af0bccc0ec37f15c21bfb4b86b945883920b1e476078476c60abea0b045839f0648274f6ddb04e4150708dfde31f  fix-deprecated-use-of-egrep.patch"
