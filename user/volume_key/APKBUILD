@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=volume_key
 pkgver=0.3.12
-pkgrel=1
+pkgrel=2
 pkgdesc="Storage volume encryption key management library"
 url="https://pagure.io/volume_key"
 arch="all"
@@ -11,9 +11,14 @@ license="GPL-2.0+"
 depends=""
 checkdepends="nss-tools"
 makedepends="cryptsetup-dev glib-dev gpgme-dev nss-dev python3-dev
-	util-linux-dev"
+	util-linux-dev autoconf automake libtool"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang py-$pkgname:py"
 source="https://releases.pagure.org/volume_key/volume_key-$pkgver.tar.xz"
+
+prepare() {
+	autoreconf -i  #998
+	default_prepare
+}
 
 build() {
 	./configure \
