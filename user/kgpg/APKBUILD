@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=kgpg
 pkgver=22.04.2
-pkgrel=0
+pkgrel=1
 pkgdesc="Simple interface for GnuPG, a powerful encryption utility"
 url="https://utils.kde.org/projects/kgpg/"
 arch="all"
@@ -15,7 +15,9 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev karchive-dev kcodecs-dev
 	ktextwidgets-dev kxmlgui-dev kwidgetsaddons-dev kwindowsystem-dev
 	akonadi-contacts-dev kcontacts-dev gpgme-dev"
 subpackages="$pkgname-doc $pkgname-lang"
-source="https://download.kde.org/stable/release-service/$pkgver/src/kgpg-$pkgver.tar.xz"
+source="https://download.kde.org/stable/release-service/$pkgver/src/kgpg-$pkgver.tar.xz
+	find-gpgme-with-pkg-config-first.patch
+	"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -40,4 +42,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="4b707902d6b7777b053caa9aa9e8be7b22ab0abe9dc37a9d894b2836a3b574acb4e30ad8bf7e1ef69f55ea72f229e97b1512266d6ca93edfdd2b483c16cb8ed1  kgpg-22.04.2.tar.xz"
+sha512sums="4b707902d6b7777b053caa9aa9e8be7b22ab0abe9dc37a9d894b2836a3b574acb4e30ad8bf7e1ef69f55ea72f229e97b1512266d6ca93edfdd2b483c16cb8ed1  kgpg-22.04.2.tar.xz
+33de21b93ba60823203a05b948671a28f698aaf3ed74583286cff1437b516b68688d8651227e7520995532785774f3a79446cf9816b9b37b11ec253e2418efaa  find-gpgme-with-pkg-config-first.patch"
