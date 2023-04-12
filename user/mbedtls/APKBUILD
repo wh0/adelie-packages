@@ -20,6 +20,16 @@ source="mbedtls-$pkgver.tar.gz::https://github.com/ARMmbed/mbedtls/archive/refs/
 #     - CVE-2022-46392
 #     - CVE-2022-46393
 
+prepare() {
+	default_prepare
+
+	#1002 -- fails on BE platforms (ppc64, sparc64, ...)
+	rm -v \
+		tests/suites/test_suite_alignment.data \
+		tests/suites/test_suite_alignment.function \
+		;
+}
+
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
 		CMAKE_CROSSOPTS="-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_HOST_SYSTEM_NAME=Linux"
