@@ -3,7 +3,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=pulseaudio
 pkgver=13.0
-pkgrel=0
+pkgrel=1
 pkgdesc="A featureful, general-purpose sound server"
 url="https://www.freedesktop.org/wiki/Software/PulseAudio"
 pkgusers="pulse"
@@ -27,6 +27,10 @@ source="https://freedesktop.org/software/pulseaudio/releases/pulseaudio-$pkgver.
 	"
 
 build() {
+	case "${CTARGET_ARCH}" in
+		armv7)	arch_opt="--disable-neon-opt"; ;;
+	esac
+
 	LIBS="-lintl" ./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -43,7 +47,8 @@ build() {
 		--enable-udev \
 		--enable-ipv6 \
 		--enable-gconf \
-		--with-fftw
+		--with-fftw \
+		${arch_opt}
 	make
 }
 
