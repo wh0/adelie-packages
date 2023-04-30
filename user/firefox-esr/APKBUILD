@@ -90,6 +90,13 @@ build() {
 	# gcc 6
 	export CXXFLAGS="-fno-delete-null-pointer-checks -fno-schedule-insns2"
 
+	case "${CARCH}" in
+		armv7)
+			# 32-bit memory ceiling, #1012
+			LDFLAGS="${LDFLAGS} -Wl,--strip-debug";
+			;;
+	esac
+
 	# set rpath so linker finds the libs
 	export LDFLAGS="$LDFLAGS -Wl,-rpath,${_mozappdir}"
 
