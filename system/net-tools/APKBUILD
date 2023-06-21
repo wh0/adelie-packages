@@ -2,7 +2,7 @@
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=net-tools
 pkgver=2.10
-pkgrel=0
+pkgrel=1
 pkgdesc="Linux networking base tools"
 url="https://sourceforge.net/projects/net-tools/"
 arch="all"
@@ -12,7 +12,9 @@ depends="mii-tool"
 depends_dev=""
 makedepends="$depends_dev bash linux-headers"
 subpackages="$pkgname-doc $pkgname-lang $pkgname-dbg mii-tool:mii_tool"
-source="https://downloads.sourceforge.net/project/$pkgname/$pkgname-$pkgver.tar.xz"
+source="https://downloads.sourceforge.net/project/$pkgname/$pkgname-$pkgver.tar.xz
+	fix-sscanf-format-specifier.patch
+	"
 
 prepare() {
 	default_prepare
@@ -74,4 +76,5 @@ mii_tool() {
 	mv "$pkgdir"/sbin/mii-tool "$subpkgdir"/sbin/
 }
 
-sha512sums="aa8f631772da6c16b165065fc5929a206504f2dce19e74a4ffc680f09b40f3a9180bd4bbeaac67e0b32693358b01383bae4fbfcb6061180c130e9e0801d536bf  net-tools-2.10.tar.xz"
+sha512sums="aa8f631772da6c16b165065fc5929a206504f2dce19e74a4ffc680f09b40f3a9180bd4bbeaac67e0b32693358b01383bae4fbfcb6061180c130e9e0801d536bf  net-tools-2.10.tar.xz
+393e1faa4c6a6aa733396b28ed4fbb11f47445f34d5581c41d2a167147b8a87e67d63b59d8bdeae23a2a1587c3cad05f8eb9f5bf4339b7f2a9e780fce6044194  fix-sscanf-format-specifier.patch"
