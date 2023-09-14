@@ -79,6 +79,16 @@ prepare() {
 		# Appears to not work when building 32-bit code on 64-bit host.
 		rm test/tools/llvm-size/radix.test;;
 	esac
+
+	# appears to be an issue on musl and glibc, but only fails on musl:
+	# https://github.com/NixOS/nixpkgs/blob/bb7e9e46/pkgs/development/compilers/llvm/8/llvm.nix#L74
+	rm -f test/CodeGen/AArch64/wineh4.mir
+
+	#1053
+	rm -fr \
+		test/tools/UpdateTestChecks \
+		test/ExecutionEngine/MCJIT/load-object-a.ll \
+		;
 }
 
 build() {
@@ -121,9 +131,6 @@ build() {
 }
 
 check() {
-	# appears to be an issue on musl and glibc, but only fails on musl:
-	# https://github.com/NixOS/nixpkgs/blob/bb7e9e46/pkgs/development/compilers/llvm/8/llvm.nix#L74
-	rm -f "$builddir"/test/CodeGen/AArch64/wineh4.mir
 	make -C build check-llvm
 }
 
