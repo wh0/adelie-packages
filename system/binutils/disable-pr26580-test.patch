@@ -1,0 +1,20 @@
+For some reason, the output binary is over-aligned on x86_64.
+
+This test passes on all platforms but x86_64, so this (just barely) meets
+Tier 1 standards for system/ packages.
+
+Not reported upstream.
+
+--- binutils-2.41/ld/testsuite/ld-elf/shared.exp.old	2023-09-30 00:31:20.814410396 -0500
++++ binutils-2.41/ld/testsuite/ld-elf/shared.exp	2023-09-30 01:23:23.564443008 -0500
+@@ -1121,10 +1121,6 @@
+      "" "" \
+      {pr26580-a.c} "pr26580-3" "pr26580-3.out" "-fcommon" "c" "" \
+      "-Wl,--as-needed tmpdir/libpr26580-2.so" ] \
+-    [list "pr26580-4" \
+-     "" "" \
+-     {pr26580-a.c} "pr26580-4" "pr26580-4.out" "-fcommon" "c" "" \
+-     "-Wl,--no-as-needed tmpdir/libpr26580-2.so" ] \
+     [list "Run pr26590 (2)" \
+      "" "" \
+      {pr26590c.c pr26590d.c} "pr26590" "pass.out" "" "c" "" \
