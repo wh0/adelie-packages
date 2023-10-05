@@ -9,7 +9,7 @@ arch="all"
 options="!check"  # No test suite.
 license="GPL-2.0+"
 depends=""
-makedepends="cmake gtk+3.0-dev exo-dev garcon-dev xfce4-panel-dev"
+makedepends="cmake gtk+3.0-dev exo-dev garcon-dev xfce4-panel-dev accountsservice-dev"
 subpackages="$pkgname-doc $pkgname-lang"
 source="https://archive.xfce.org/src/panel-plugins/xfce4-whiskermenu-plugin/${pkgver%.*}/xfce4-whiskermenu-plugin-$pkgver.tar.bz2"
 
@@ -24,6 +24,7 @@ build() {
 		-DCMAKE_BUILD_TYPE=RelWithDebugInfo \
 		-DCMAKE_CXX_FLAGS="$CXXFLAGS" \
 		-DCMAKE_C_FLAGS="$CFLAGS" \
+		-DENABLE_GTK_LAYER_SHELL=OFF \
 		${CMAKE_CROSSOPTS} .
 	make
 }
