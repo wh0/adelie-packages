@@ -65,13 +65,13 @@ ldpath="$_mozappdir"
 prepare() {
 	default_prepare
 	cp "$srcdir"/mozconfig "$builddir"/mozconfig
-	echo "ac_add_options --enable-optimize=\"$CFLAGS\"" >> "$builddir"/mozconfig
 	echo "ac_add_options --host=\"$CHOST\"" >> "$builddir"/mozconfig
 	echo "ac_add_options --target=\"$CTARGET\"" >> "$builddir"/mozconfig
 	echo "mk_add_options MOZ_MAKE_FLAGS=\"-j$JOBS\"" >> "$builddir"/mozconfig
 
+	# arch-specific configuration
 	case "$CARCH" in
-		pmmx|x86*)
+		pmmx|x86*|arm*)
 			echo "ac_add_options --disable-elf-hack" >> "$builddir"/mozconfig
 			;;
 		ppc)
@@ -81,6 +81,17 @@ prepare() {
 			echo "ac_add_options --disable-startupcache" >> "$builddir"/mozconfig
 			;;
 	esac
+
+	# 32-bit memory ceiling, #1012, #1057
+	case "${CARCH}" in
+		pmmx|x86|ppc|i528|m68k|mips32*|arm*)
+			echo "ac_add_options --disable-debug-symbols" >> "$builddir"/mozconfig
+			echo "ac_add_options --enable-strip" >> "$builddir"/mozconfig
+			CFLAGS="${CFLAGS} -g0";
+			;;
+	esac
+
+	echo "ac_add_options --enable-optimize=\"$CFLAGS\"" >> "$builddir"/mozconfig
 }
 
 build() {
@@ -89,15 +100,6 @@ build() {
 	export MOZILLA_OFFICIAL=1
 	export USE_SHORT_LIBNAME=1
 	export MACH_USE_SYSTEM_PYTHON=1
-	# gcc 6
-	export CXXFLAGS="-fno-delete-null-pointer-checks -fno-schedule-insns2"
-
-	case "${CARCH}" in
-		armv7)
-			# 32-bit memory ceiling, #1012
-			LDFLAGS="${LDFLAGS} -Wl,--strip-debug";
-			;;
-	esac
 
 	# set rpath so linker finds the libs
 	export LDFLAGS="$LDFLAGS -Wl,-rpath,${_mozappdir}"
