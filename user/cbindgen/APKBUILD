@@ -5,7 +5,7 @@
 # Maintainer: Zach van Rijn <me@zv.io>
 pkgname=cbindgen
 pkgver=0.24.3
-pkgrel=0
+pkgrel=1
 pkgdesc="Tool to generate C bindings from Rust code"
 url="https://github.com/eqrion/cbindgen"
 arch="all"
@@ -107,8 +107,7 @@ check() {
 
 package() {
 	export CARGO_HOME="$srcdir/cargo-home"
-	cargo install --path . --root="$pkgdir"/usr
-	rm "$pkgdir"/usr/.crates.toml
+	cargo install --no-track --path . --root="$pkgdir"/usr
 }
 
 

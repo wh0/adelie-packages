@@ -3,7 +3,7 @@
 # Maintainer: Samuel Holland <samuel@sholland.org>
 pkgname=xsv
 pkgver=0.13.0
-pkgrel=0
+pkgrel=1
 pkgdesc="A fast CSV command line toolkit written in Rust"
 url="https://github.com/BurntSushi/xsv"
 arch="all"
@@ -105,8 +105,7 @@ check() {
 
 package() {
 	export CARGO_HOME="$srcdir/cargo-home"
-	cargo install --path . --root="$pkgdir"/usr
-	rm "$pkgdir"/usr/.crates.toml
+	cargo install --no-track --path . --root="$pkgdir"/usr
 }
 
 sha512sums="6db4e6e13613feb645bd71d9a1c9b7c9150e04f9880731bea143248ceb5c460503799d6f487f3c983f613964a56c998ba9d325cc1b61def8db0b63e74e387ce1  xsv-0.13.0.tar.gz

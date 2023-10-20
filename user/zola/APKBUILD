@@ -3,7 +3,7 @@
 # Maintainer: Samuel Holland <samuel@sholland.org>
 pkgname=zola
 pkgver=0.9.0
-pkgrel=0
+pkgrel=1
 pkgdesc="A fast static site generator in a single binary with everything built in"
 url="https://github.com/getzola/zola"
 arch="all"
@@ -388,8 +388,7 @@ check() {
 
 package() {
 	export CARGO_HOME="$srcdir/cargo-home"
-	cargo install --path . --root="$pkgdir"/usr
-	rm "$pkgdir"/usr/.crates.toml
+	cargo install --no-track --path . --root="$pkgdir"/usr
 }
 
 doc() {
