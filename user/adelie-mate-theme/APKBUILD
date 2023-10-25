@@ -1,0 +1,22 @@
+# Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
+# Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
+pkgname=adelie-mate-theme
+pkgver=1.0
+pkgrel=0
+pkgdesc="Adélie theme for the MATE desktop environment"
+url="https://adelielinux.org/"
+arch="noarch"
+options="!check"  # no tests
+license="NCSA"
+depends="adelie-fonts dconf papirus-icons"
+makedepends=""
+subpackages=""
+install="adelie-mate-theme.post-install"
+source="dconf.conf"
+
+package() {
+	install -Dm644 "$srcdir"/dconf.conf \
+		"$pkgdir"/etc/dconf/db/local.d/01-mate
+}
+
+sha512sums="373282dc2285bae7ec3023ac1c4b9fc7c9e76687983b63071583173eeb4f5bc668b3af599dc535f90deb5a5d90d7cb476568a6c15a30ed085078976851f18d08  dconf.conf"
