@@ -2,17 +2,21 @@
 # Maintainer: Zach van Rijn <me@zv.io>
 pkgname=spack
 pkgver=0.19.0_p1
-pkgrel=0
+pkgrel=1
 pkgdesc="A flexible package manager for supercomputers."
 url="https://spack.io/"
 arch="all !ppc"  # see #794
 license="Apache-2.0 OR MIT"
 options="!dbg !strip"
 makedepends="python3-dev"
-depends="$makedepends" # due to bootstrap design
+depends="$makedepends
+	gcc g++ gfortran
+	bzip2 file git gnupg gzip libarchive-tools make patch unzip xz
+	"
 subpackages=""
 # https://git.adelielinux.org/adelie/docs/-/wikis/Developer-Resources/Maintaining-Spack
 source="https://git.adelielinux.org/adelie/$pkgname/-/archive/adelie-v$pkgver/$pkgname-adelie-v$pkgver.tar.bz2
+	default-no-buildcache.patch
 	archspec-fix-cpu-family-detection.patch
 	"
 builddir="$srcdir/$pkgname-adelie-v$pkgver"
@@ -36,6 +40,7 @@ check() {
 	export SPACK_USER_CACHE_PATH=$builddir/tmp
 	bin/spack install zlib
 	rm -fr var/spack/cache
+	rm -fr etc/spack/linux # caches compilers.yaml
 }
 
 package() {
@@ -53,4 +58,5 @@ package() {
 }
 
 sha512sums="bc0dadee54fdbd15b374d6d768ed204ee66e776d9a86ba876b3023bca2875ce1f6ca4cc6fd15334ac0c0ceddab72910317833af277984d941d06d89dc145643d  spack-adelie-v0.19.0_p1.tar.bz2
+eec3e7dd818c39daea7b8d63b04a6c71d9eb3af32dd899cddc3642152252f4e2eebfd53c3c95365117f9a4826f6f29553f44373948e5c474388021302c8a5ce9  default-no-buildcache.patch
 a6503238d116b74ff9c4ecd08a984df90ce02f95c3e10e907481d99917c73339db1cc49f2b473a37875b92a9a6607cac72057c0a7b3d9a57d44c89ebe0ad3915  archspec-fix-cpu-family-detection.patch"
