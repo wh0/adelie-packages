@@ -1,3 +1,3 @@
 #!/bin/sh
 
-exec makewhatis -a -T utf8 "$@"
+exec makewhatis -T utf8
