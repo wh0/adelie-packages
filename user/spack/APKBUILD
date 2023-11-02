@@ -2,10 +2,10 @@
 # Maintainer: Zach van Rijn <me@zv.io>
 pkgname=spack
 pkgver=0.20.3_p1
-pkgrel=0
+pkgrel=1
 pkgdesc="A flexible package manager for supercomputers."
 url="https://spack.io/"
-arch="all !ppc"  # see #794
+arch="all"
 license="Apache-2.0 OR MIT"
 options="!dbg !strip"
 makedepends="python3-dev"
@@ -16,8 +16,11 @@ depends="$makedepends
 subpackages=""
 # https://git.adelielinux.org/adelie/docs/-/wikis/Developer-Resources/Maintaining-Spack
 source="https://git.adelielinux.org/adelie/$pkgname/-/archive/adelie-v$pkgver/$pkgname-adelie-v$pkgver.tar.bz2
-	default-no-buildcache.patch
+	40841.patch
+	clingo-explicit-libatomic.patch
 	archspec-fix-cpu-family-detection.patch
+
+	default-no-buildcache.patch
 	"
 builddir="$srcdir/$pkgname-adelie-v$pkgver"
 
@@ -38,25 +41,27 @@ check() {
 	export SPACK_DISABLE_LOCAL_CONFIG=true
 	export SPACK_USER_CONFIG_PATH=$builddir/tmp
 	export SPACK_USER_CACHE_PATH=$builddir/tmp
-	bin/spack install zlib
+	bin/spack --debug install zlib
 	rm -fr var/spack/cache
 	rm -fr etc/spack/linux # caches compilers.yaml
 }
 
 package() {
-	for k in etc lib share var; do
-		mkdir -p "$pkgdir"/${k};
-		cp -r ${k}/spack "$pkgdir"/${k};
+	find bin \( -name '*.ps1' -o -name '*.py' -o -name '*.bat' \) -delete;
+
+	install -m755 -d "$pkgdir"/usr;
+	for k in bin share lib; do
+		mv ${k} "$pkgdir"/usr/${k};
 	done
-	mkdir -p "$pkgdir"/bin
-	install \
-		bin/sbang \
-		bin/spack \
-		bin/spack-python \
-		"$pkgdir"/bin \
-		;
+
+	for k in etc var; do
+		install -m755 -d "$pkgdir"/${k};
+		mv ${k}/spack "$pkgdir"/${k};
+	done
 }
 
 sha512sums="9629ee48d4f93158c4c2d3f14bc8755e33df1a82428337fc27495b7bbfba3f056c193b95bcb9f90025d89c7759fcf2ef09a1f1639880a8db87a786ee1bd138e2  spack-adelie-v0.20.3_p1.tar.bz2
-eec3e7dd818c39daea7b8d63b04a6c71d9eb3af32dd899cddc3642152252f4e2eebfd53c3c95365117f9a4826f6f29553f44373948e5c474388021302c8a5ce9  default-no-buildcache.patch
-a6503238d116b74ff9c4ecd08a984df90ce02f95c3e10e907481d99917c73339db1cc49f2b473a37875b92a9a6607cac72057c0a7b3d9a57d44c89ebe0ad3915  archspec-fix-cpu-family-detection.patch"
+195d9dd1da12be338169a4a2a0b12fece1fefd4ac6570111913ce0d50a8e007fc3320340573cee760d1eab55dddfcf7eed04221bd686a59d18d0ab2ef46f65a0  40841.patch
+30f6d193971bc6f2941141d0da50d339c459f2b9c6157cc2659a589bd2b546fba35d580cad79dd1bc74bcd9de7db31bc937418598d73b68c69876fee6a1c5c73  clingo-explicit-libatomic.patch
+a6503238d116b74ff9c4ecd08a984df90ce02f95c3e10e907481d99917c73339db1cc49f2b473a37875b92a9a6607cac72057c0a7b3d9a57d44c89ebe0ad3915  archspec-fix-cpu-family-detection.patch
+eec3e7dd818c39daea7b8d63b04a6c71d9eb3af32dd899cddc3642152252f4e2eebfd53c3c95365117f9a4826f6f29553f44373948e5c474388021302c8a5ce9  default-no-buildcache.patch"
