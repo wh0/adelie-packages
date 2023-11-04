@@ -1,7 +1,7 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=spice-protocol
-pkgver=0.14.2
+pkgver=0.14.4
 pkgrel=0
 pkgdesc="Spice protocol header files"
 url="https://www.spice-space.org/"
@@ -14,7 +14,7 @@ subpackages=""
 source="https://www.spice-space.org/download/releases/$pkgname-$pkgver.tar.xz"
 
 build() {
-	meson -Dprefix=/usr -Ddatadir=lib build
+	meson setup -Dprefix=/usr -Ddatadir=lib build
 	ninja -C build
 }
 
@@ -26,4 +26,4 @@ package() {
 	DESTDIR="$pkgdir" ninja -C build install
 }
 
-sha512sums="181015f0f56d679ebfdbd6dbed37b50b1c0be550a714e8faf70624631d9a246fe68454eb44a1bae1765e1739f2d7469ab767c44f49776751826a4919ec88160e  spice-protocol-0.14.2.tar.xz"
+sha512sums="c55677fd6da37303487f8245388cbd555715c736e15bca4a305c4374feafc655b74e549ea401949d72e17b2e6ad76f16c5add3963008a18a1fefedd4b4a001c1  spice-protocol-0.14.4.tar.xz"
