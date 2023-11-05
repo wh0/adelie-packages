@@ -5,13 +5,13 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Lee Starnes <lee@canned-death.us>
 pkgname=dovecot
-pkgver=2.3.20
+pkgver=2.3.21
 case "$pkgver" in
 	*.*.*.*) _pkgvermajor=${pkgver%.*.*};;
 	*.*.*) _pkgvermajor=${pkgver%.*};;
 esac
 pkgrel=0
-_pigeonholever=0.5.20
+_pigeonholevel=0.5.20
 pkgdesc="IMAP and POP3 server"
 url="https://www.dovecot.org/"
 arch="all"
@@ -32,7 +32,7 @@ subpackages="$pkgname-doc $pkgname-dev $pkgname-openrc $pkgname-lmtpd
 	$pkgname-gssapi $pkgname-ldap $pkgname-fts-solr:_fts_solr
 	"
 source="https://www.dovecot.org/releases/$_pkgvermajor/dovecot-$pkgver.tar.gz
-	https://pigeonhole.dovecot.org/releases/$_pkgvermajor/$pkgname-$_pkgvermajor-pigeonhole-$_pigeonholever.tar.gz
+	https://pigeonhole.dovecot.org/releases/$_pkgvermajor/$pkgname-$_pkgvermajor-pigeonhole-$_pigeonholevel.tar.gz
 	fix-time64.patch
 	skip-iconv-check.patch
 	split-protocols.patch
@@ -43,7 +43,7 @@ source="https://www.dovecot.org/releases/$_pkgvermajor/dovecot-$pkgver.tar.gz
 	dovecot.initd
 	CVE-2022-30550.patch
 	"
-_builddir_pigeonhole="$srcdir/$pkgname-$_pkgvermajor-pigeonhole-$_pigeonholever"
+_builddir_pigeonhole="$srcdir/$pkgname-$_pkgvermajor-pigeonhole-$_pigeonholevel"
 
 # secfixes:
 #   2.3.19.1-r0:
@@ -259,7 +259,7 @@ _submv() {
 	done
 }
 
-sha512sums="20c5a9cacf2c22d99d46400b666206e5b153c35286c205eec5df4d2ce0c88cf29ea15df81716794fd75837f6d67dfa4037096cf4bb66f524877a9a0a6bb282c8  dovecot-2.3.20.tar.gz
+sha512sums="2d463c38639c3fd3d617ee5b1a4e4d0c11362339c4d4d62a5a90164a8b10bc58919545679bbf379139bdb743fdb013033abfddc1fc6401eb8099463cdc2401ca  dovecot-2.3.21.tar.gz
 45683e6bd678db00fc3e3c61d27a264d30d0e9aeb9ceb7ab55f94f0317d387056fa092e266062117cbe2a9dc2c90ddca03d154e78aad9c0d61fe8cf2c9187603  dovecot-2.3-pigeonhole-0.5.20.tar.gz
 a73e7323a582ea9504c33ea3591784af8187af8fffbcc47b69f549e33620c532d976853f0f7a9071af6ef2970d4899e2c5b30aac605dd5c933b3c6faa391bad4  fix-time64.patch
 fe4fbeaedb377d809f105d9dbaf7c1b961aa99f246b77189a73b491dc1ae0aa9c68678dde90420ec53ec877c08f735b42d23edb13117d7268420e001aa30967a  skip-iconv-check.patch
