@@ -13,13 +13,17 @@ makesmtpd()
   set -e
   ip="$1"
   ext="$2"
-  if s6-tcpserver6-socketbinder -dBb0 -- "$ip" 25 true 2>/dev/null ; then
+
+  if echo "$ip" | grep -qF : ; then
     ipv=6
     relayfor="$smtprelay6"
-  elif s6-tcpserver4-socketbinder -dBb0 -- "$ip" 25 true 2>/dev/null ; then
+  elif echo "$ip" | grep -qF . ; then
     ipv=4
     relayfor="$smtprelay4"
   else
+    return 1
+  fi
+  if ! s6-tcpserver-socketbinder -dBb0 -- "$ip" 25 true 2>/dev/null ; then
     return 1
   fi
 
@@ -32,7 +36,7 @@ makesmtpd()
   chmod 2700 "$logdir"
 
   rm -rf "$sdir"
-  cp -a /etc/qmail/services/smtpd"${ipv}"-skeleton"$ext" "$sdir"
+  cp -a /etc/qmail/services/smtpd-skeleton"$ext" "$sdir"
   echo "$ip" > "$sdir"/env/IP
   echo "$KEYFILE" > "$sdir"/env/KEYFILE
   echo "$CERTFILE" > "$sdir"/env/CERTFILE
