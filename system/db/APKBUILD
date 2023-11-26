@@ -1,7 +1,7 @@
 # Maintainer: 
 pkgname=db
 pkgver=5.3.28
-pkgrel=2
+pkgrel=3
 pkgdesc="The Berkeley DB embedded database system"
 url="https://www.oracle.com/technology/software/products/berkeley-db/index.html"
 arch="all"
@@ -9,7 +9,8 @@ options="!check"  # "check target not available"
 license="Sleepycat AND BSD-3-Clause"
 depends=""
 makedepends=""
-subpackages="$pkgname-dev $pkgname-doc $pkgname-utils $pkgname-c++:cxx"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-utils $pkgname-c++:cxx
+	$pkgname-doc-pdf:pdf"
 source="https://download.oracle.com/berkeley-db/db-$pkgver.tar.gz
 	atomics.patch
 	time64.patch
@@ -39,7 +40,12 @@ package() {
 	make DESTDIR="$pkgdir" install
 
 	mkdir -p "$pkgdir"/usr/share/doc
-	mv "$pkgdir"/usr/docs "$pkgdir"/usr/share/doc/$pkgname
+	cp -a "$pkgdir"/usr/docs "$pkgdir"/usr/share/doc/$pkgname
+
+	for _extraneous in api_reference/STL api_reference/TCL csharp java\
+		gsg/JAVA gsg_db_rep/JAVA gsg_txn/JAVA installation; do
+		rm -r "$pkgdir"/usr/share/doc/$pkgname/$_extraneous
+	done
 
 	install -D -m644 "$builddir"/LICENSE \
 		"$pkgdir"/usr/share/licenses/$pkgname/LICENSE
@@ -56,6 +62,17 @@ cxx() {
 	pkgdesc="C++ binding for libdb"
 	mkdir -p "$subpkgdir"/usr/lib
 	mv "$pkgdir"/usr/lib/libdb_cxx*.so "$subpkgdir"/usr/lib/
+}
+
+pdf() {
+	pkgdesc="$pkgdesc (PDF documentation)"
+	mkdir -p "$subpkgdir"
+
+	cd "$subpkgdir"/../$pkgname-doc
+	for _pdf in $(find . -type f -name '*.pdf'); do
+		install -D -m644 "$_pdf" "$subpkgdir"/$_pdf
+		rm $_pdf
+	done
 }
 
 sha512sums="e91bbe550fc147a8be7e69ade86fdb7066453814971b2b0223f7d17712bd029a8eff5b2b6b238042ff6ec1ffa6879d44cb95c5645a922fee305c26c3eeaee090  db-5.3.28.tar.gz
