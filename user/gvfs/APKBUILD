@@ -1,0 +1,45 @@
+# Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
+# Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
+pkgname=gvfs
+pkgver=1.52.1
+pkgrel=0
+pkgdesc="GObject-based virtual filesystem library"
+url="https://www.gnome.org"
+arch="all"
+license="LGPL-2.0+ AND GPL-3.0-only AND BSD-3-Clause AND MPL-2.0"
+depends=""
+makedepends="meson ninja avahi-dev dbus-dev elogind-dev fuse3-dev gcr3-dev
+	glib-dev gobject-introspection-dev gsettings-desktop-schemas-dev
+	libarchive-dev libbluray-dev libcap-dev libcdio-paranoia-dev
+	libgcrypt-dev libgphoto2-dev libgudev-dev libimobiledevice-dev
+	libmtp-dev libnfs-dev libsecret-dev libsoup3-dev libusb-dev polkit-dev
+	udisks2-dev vala-dev"
+subpackages="$pkgname-dev $pkgname-lang"
+source="https://download.gnome.org/sources/gvfs/${pkgver%.*}/gvfs-$pkgver.tar.xz"
+
+build() {
+	meson setup \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--mandir=/usr/share/man \
+		--localstatedir=/var \
+		--buildtype=release \
+		--wrap-mode=nofallback \
+		-Dsystemduserunitdir=no \
+		-Dtmpfilesdir=no \
+		-Dgoa=false \
+		-Dsmb=false \
+		-Dgoogle=false \
+		. output
+	meson compile -C output
+}
+
+check() {
+	meson test -C output
+}
+
+package() {
+	DESTDIR="$pkgdir" meson install -C output
+}
+
+sha512sums="7d791afd505bcdbc38e811630a60e846f8980db1e80a07877aa20439177fc9a5def35f4dabd83323a4867a1cce548600e2f6c8bed586ee1ca55f514022e86064  gvfs-1.52.1.tar.xz"
