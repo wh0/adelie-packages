@@ -1,9 +1,9 @@
 # Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=liblxqt
-pkgver=1.3.0
+pkgver=1.4.0
 _lxqt=0.13.0
-_qtxdg=3.11.0
+_qtxdg=3.12.0
 pkgrel=0
 pkgdesc="Core LXQt library"
 url="https://lxqt.github.io/"
@@ -15,7 +15,8 @@ makedepends="cmake extra-cmake-modules qt5-qtbase-dev qt5-qtx11extras-dev
 	qt5-qttools-dev libxscrnsaver-dev libqtxdg-dev>=$_qtxdg
 	kwindowsystem-dev polkit-qt-1-dev lxqt-build-tools>=$_lxqt"
 subpackages="$pkgname-dev"
-source="https://github.com/lxqt/liblxqt/releases/download/$pkgver/liblxqt-$pkgver.tar.xz"
+source="https://github.com/lxqt/liblxqt/releases/download/$pkgver/liblxqt-$pkgver.tar.xz
+	revert-kwindowsystem-bump.patch"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -36,4 +37,5 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="71595c98e5236467c96ea903a7326c1ddf04329b34ecce48cda9f55970d4a3b608dd8297a3fc484275fc25d11efa2740837239e4cbf436954d87ee1a0857ba21  liblxqt-1.3.0.tar.xz"
+sha512sums="2012bedab77fba7979d456c9e223e6a0a2f86c272d59eb66d3dbb4b028348972789249fa4a3889d419004210b7c5fcd1e989c196bb338ec8caa31bb0eca1d703  liblxqt-1.4.0.tar.xz
+8c58dab7ba7d6f72b0ddcadf2be1b4bd2a69c350e37a5e44a117356e222c185bcdcf905bee21c54056a9d25d30a52680c195a56dd179b9b288ada01fbb08ab39  revert-kwindowsystem-bump.patch"
