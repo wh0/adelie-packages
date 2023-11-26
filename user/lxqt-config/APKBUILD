@@ -1,7 +1,7 @@
 # Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=lxqt-config
-pkgver=1.3.0
+pkgver=1.4.0
 _lxqt=0.13.0
 pkgrel=0
 pkgdesc="Collection of tools for configuring LXQt and the underlying system"
@@ -9,13 +9,14 @@ url="https://lxqt.github.io/"
 arch="all"
 options="!check"  # No test suite.
 license="LGPL-2.1+"
-depends=""
+depends="lxqt-menu-data"
 makedepends="cmake extra-cmake-modules qt5-qtsvg-dev qt5-qttools-dev
-	liblxqt-dev>=${pkgver%.*}.0 lxqt-build-tools>=$_lxqt
+	liblxqt-dev>=${pkgver%.*} lxqt-build-tools>=$_lxqt
 	libxcursor-dev eudev-dev kwindowsystem-dev libkscreen-dev
 	xf86-input-libinput-dev libxi-dev"
 subpackages="$pkgname-doc"
-source="https://github.com/lxqt/lxqt-config/releases/download/$pkgver/lxqt-config-$pkgver.tar.xz"
+source="https://github.com/lxqt/lxqt-config/releases/download/$pkgver/lxqt-config-$pkgver.tar.xz
+	revert-kscren-bump.patch"
 
 build() {
 	if [ "$CBUILD" != "$CHOST" ]; then
@@ -39,4 +40,5 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="30610d1c90d897eb54ce5ee75a39721a7818b0164bc97dece5b74aec2032c3b0027316995d83c077352e93fd2f7ab319d1801ed5ce356b857805e855db71cd75  lxqt-config-1.3.0.tar.xz"
+sha512sums="a3e6722c3f63b3c7382ec84723e3a4d838d99b2c42ce731565f940873b275ef025b7bc1a570f165b7fce521eb77bb7b83b02e922bee251507b773c8de4f785fc  lxqt-config-1.4.0.tar.xz
+6580b8254c457a75221faf52410de3f0a678f0e9cde719dbe7d899cade521d4674a9f8b1807647fa7a9e9ed90e8787883a8b5e7d15236872299a0c7a51ad6f5e  revert-kscren-bump.patch"
