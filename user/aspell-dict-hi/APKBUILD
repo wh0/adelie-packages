@@ -14,6 +14,11 @@ makedepends="cmd:which"
 source="https://ftp.gnu.org/gnu/aspell/dict/hi/aspell6-hi-$_pkgver.tar.bz2"
 builddir="$srcdir/aspell6-hi-$_pkgver"
 
+prepare() {
+	sed -e 's/u-deva/u-deva-hi/g' -i info -i Makefile.pre -i hi.dat
+	mv u-deva.cmap u-deva-hi.cmap
+	mv u-deva.cset u-deva-hi.cset
+}
 build() {
 	./configure --vars DESTDIR="$pkgdir"
 	make
