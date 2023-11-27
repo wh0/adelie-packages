@@ -12,20 +12,18 @@ diff -rNU3 elogind-246.10.old/src/basic/user-util.c elogind-246.10/src/basic/use
 diff -rNU3 elogind-246.10.old/src/login/logind-core.c elogind-246.10/src/login/logind-core.c
 --- elogind-246.10.old/src/login/logind-core.c	2021-03-02 08:29:23.000000000 +0000
 +++ elogind-246.10/src/login/logind-core.c	2023-08-30 23:54:42.910231156 +0000
-@@ -780,8 +780,8 @@
+@@ -759,8 +759,6 @@
  
          assert(m);
  
 -        if (utmpxname(_PATH_UTMPX) < 0)
 -                return log_error_errno(errno, "Failed to set utmp path to " _PATH_UTMPX ": %m");
-+//        if (utmpxname(_PATH_UTMPX) < 0)
-+//                return log_error_errno(errno, "Failed to set utmp path to " _PATH_UTMPX ": %m");
  
          utmpx = utxent_start();
  
 diff -rNU3 elogind-246.10.old/src/shared/musl_missing.h elogind-246.10/src/shared/musl_missing.h
 --- elogind-246.10.old/src/shared/musl_missing.h	2021-03-02 08:29:23.000000000 +0000
-+++ elogind-246.10/src/shared/musl_missing.h	2023-08-30 23:58:42.010232710 +0000
++++ elogind-246.10/src/basic/musl_missing.h	2023-08-30 23:58:42.010232710 +0000
 @@ -76,14 +76,13 @@
  /* Make musl utmp/wtmp stubs visible if needed. */
  #if ENABLE_UTMP
@@ -50,25 +48,21 @@ diff -rNU3 elogind-246.10.old/src/shared/musl_missing.h elogind-246.10/src/share
 diff -rNU3 elogind-246.10.old/src/shared/utmp-wtmp.c elogind-246.10/src/shared/utmp-wtmp.c
 --- elogind-246.10.old/src/shared/utmp-wtmp.c	2021-03-02 08:29:23.000000000 +0000
 +++ elogind-246.10/src/shared/utmp-wtmp.c	2023-08-30 23:53:07.330230534 +0000
-@@ -55,8 +55,8 @@
+@@ -47,8 +47,6 @@
                  return 0;
          }
  
 -        if (utmpxname(_PATH_UTMPX) < 0)
 -                return -errno;
-+//        if (utmpxname(_PATH_UTMPX) < 0)
-+//                return -errno;
  
          utmpx = utxent_start();
  
-@@ -105,8 +105,8 @@
+@@ -97,8 +95,6 @@
           * each entry type resp. user; i.e. basically a key/value
           * table. */
  
 -        if (utmpxname(_PATH_UTMPX) < 0)
 -                return -errno;
-+//        if (utmpxname(_PATH_UTMPX) < 0)
-+//                return -errno;
  
          utmpx = utxent_start();
  
