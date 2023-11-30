@@ -1,7 +1,7 @@
 # Maintainer: 
 pkgname=db
 pkgver=5.3.28
-pkgrel=3
+pkgrel=4
 pkgdesc="The Berkeley DB embedded database system"
 url="https://www.oracle.com/technology/software/products/berkeley-db/index.html"
 arch="all"
@@ -40,7 +40,7 @@ package() {
 	make DESTDIR="$pkgdir" install
 
 	mkdir -p "$pkgdir"/usr/share/doc
-	cp -a "$pkgdir"/usr/docs "$pkgdir"/usr/share/doc/$pkgname
+	mv "$pkgdir"/usr/docs "$pkgdir"/usr/share/doc/$pkgname
 
 	for _extraneous in api_reference/STL api_reference/TCL csharp java\
 		gsg/JAVA gsg_db_rep/JAVA gsg_txn/JAVA installation; do
