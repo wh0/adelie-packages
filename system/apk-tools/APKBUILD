@@ -1,7 +1,7 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Adelie Platform Group <adelie-devel@lists.adelielinux.org>
 pkgname=apk-tools
-pkgver=2.12.0
+pkgver=2.14.0
 pkgrel=0
 pkgdesc="Alpine Package Keeper - package manager"
 url="https://git.adelielinux.org/adelie/apk-tools"
@@ -12,12 +12,12 @@ makedepends_build="scdoc"
 makedepends_host="zlib-dev openssl openssl-dev linux-headers"
 makedepends="$makedepends_build $makedepends_host"
 subpackages="$pkgname-dev $pkgname-static $pkgname-doc"
-source="https://dev.sick.bike/dist/$pkgname-v$pkgver+adelie.tar.gz
-	https://dev.sick.bike/dist/$pkgname-help-v$pkgver.tar.gz
+source="https://git.adelielinux.org/adelie/apk-tools/-/archive/v${pkgver}+adelie1/${pkgname}-v${pkgver}+adelie1.tar.bz2
+	https://git.adelielinux.org/adelie/apk-tools/uploads/58cb5e01b6ac8218ba738df0e0bedc7c/apk-tools-docs-v2.14.0.tar.xz
 	apk.zsh-completion
 	s6-linux-init.patch
 	"
-builddir="$srcdir/$pkgname-v$pkgver"
+builddir="$srcdir/$pkgname-v$pkgver+adelie1"
 
 prepare() {
 	default_prepare
@@ -72,7 +72,7 @@ static() {
 		"$subpkgdir"/sbin/apk.static
 }
 
-sha512sums="739cbf487a9184aba56c87448d18acebf357b6eddb4852033cc0cd331fc910d425a5d01f7b0bf109f5cd62f78f10cca96ebcbdb4fa00d197edb90726998e1523  apk-tools-v2.12.0+adelie.tar.gz
-b8e6e6e9efe2fc3a900e5fea54ed2f047bbf8917c8c3e470e001865c2169167ce6a273869ba577aceb1a1580b7dd684de115a4d92250786958fa13b9e8abf28b  apk-tools-help-v2.12.0.tar.gz
+sha512sums="e71fd14655cd5907ea7046d64a877cf5128d062a7e7ca82dd5d1c254bf3ca59443c5643571734c9f558301fe0ffd16956bb89b680c5101b653eaaf64259d2959  apk-tools-v2.14.0+adelie1.tar.bz2
+c59bdd7fe77bd2cf565a1c050100bebd90da80b9d46b706237c6e5d2a3f5bf3f5a23a69940074b842c8e9f49e788d3c27492b952e52ef881bd1c22e1046a0743  apk-tools-docs-v2.14.0.tar.xz
 cedda9bf11e0a516c9bf0fd1a239ffa345cdd236419cbd8b10273410610ae7d0f0f61fd36e1e9ccc3bbf32f895508cdca4fb57a0e04f78dd88469b33bf64a32a  apk.zsh-completion
 f92e2e0c062b71e1e5cf95f0d4997166ccc7f7a5e45af8d1650f5951a1d552d89217c8c60d24f31fa626e8e0675c5e882e6b36ef1af8f7624e54627b22801381  s6-linux-init.patch"
