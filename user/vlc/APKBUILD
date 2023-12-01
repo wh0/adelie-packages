@@ -3,7 +3,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=vlc
 pkgver=3.0.17.3
-pkgrel=0
+pkgrel=1
 pkgdesc="Multi-platform MPEG, VCD/DVD, and DivX player"
 triggers="vlc-libs.trigger=/usr/lib/vlc/plugins"
 pkgusers="vlc"
@@ -171,6 +171,7 @@ pulse() {
 qt() {
 	pkgdesc="Qt frontend for VLC"
 	depends="vlc=$pkgver-r$pkgrel"
+	install_if="vlc=$pkgver-r$pkgrel qt5-qtbase-x11"
 	cd "$pkgdir"
 	# scan for elf files that directly or indirectly depends on
 	# libQt* libraries
