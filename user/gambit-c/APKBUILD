@@ -3,7 +3,7 @@
 pkgname=gambit-c
 pkgver=4.9.4
 _pkgver=$(printf "%s" "${pkgver}" | tr . _)
-pkgrel=3
+pkgrel=4
 pkgdesc="An efficient implementation of the Scheme programming language."
 url="https://gambitscheme.org/"
 arch="all"
@@ -52,6 +52,8 @@ build() {
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
+		--enable-compiler-name=gsc${pkgver%%.*} \
+		--enable-interpreter-name=gsi${pkgver%%.*} \
 		--enable-single-host \
 		--enable-c-opt \
 		--enable-dynamic-clib \
