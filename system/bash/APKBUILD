@@ -52,6 +52,10 @@ prepare() {
 	done
 
 	default_prepare
+
+	# `abuild` pc: auto-provider cannot handle "-release" string in .pc
+	# See also: adelie/packages#1131
+	sed -i "s/@PACKAGE_VERSION@/$pkgver/" "$builddir"/support/bash.pc.in
 }
 
 build() {
