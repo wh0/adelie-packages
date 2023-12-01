@@ -8,7 +8,7 @@ url="https://git.adelielinux.org/adelie/apk-tools"
 arch="all"
 license="GPL-2.0-only"
 depends="ca-certificates"
-makedepends_build=""
+makedepends_build="scdoc"
 makedepends_host="zlib-dev openssl openssl-dev linux-headers"
 makedepends="$makedepends_build $makedepends_host"
 subpackages="$pkgname-dev $pkgname-static $pkgname-doc"
@@ -27,6 +27,7 @@ prepare() {
 		LUA=no
 		export LUA
 	EOF
+	rm "$builddir"/doc/apk-add.8
 }
 
 build() {
