@@ -26,7 +26,7 @@ for (desktop in desktops) {
         if (!desktops[desktop].readConfig('Image')) {
             // Only set up the wallpaper if the wallpaper image is empty (=default).
             // Otherwise it means the user selected a picture and we don’t want to override that.
-            desktops[desktop].writeConfig('Image', 'Sunset');
+            desktops[desktop].writeConfig('Image', 'background');
         }
     }
 }
