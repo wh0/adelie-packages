@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-kde-theme
 pkgver=1.0
-pkgrel=3
+pkgrel=4
 pkgdesc="The Adélie Linux official KDE theme"
 url="https://adelielinux.org/"
 arch="noarch"
@@ -11,19 +11,18 @@ license="NCSA"
 depends="adelie-wallpapers papirus-icons"
 makedepends=""
 subpackages=""
-source="kdeglobals
-	kscreenlockerrc
-	adelie-kde-theme.js
+source="https://distfiles.adelielinux.org/source/$pkgname-$pkgver.tar.xz
+	kdeglobals
 	"
-builddir="$srcdir/"
 
 package() {
-	install -D -m644 kdeglobals "$pkgdir"/etc/xdg/kdeglobals
-	install -m644 kscreenlockerrc "$pkgdir"/etc/xdg/kscreenlockerrc
-	install -D -m644 adelie-kde-theme.js \
-		"$pkgdir"/usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/adelie-kde-theme.js
+	install -D -m644 "$srcdir"/kdeglobals "$pkgdir"/etc/xdg/kdeglobals
+	install -m644 "$builddir"/kscreenlockerrc \
+		"$pkgdir"/etc/xdg/kscreenlockerrc
+	mkdir -p "$pkgdir"/usr/share/plasma/look-and-feel
+	mv "$builddir"/org.adelielinux.*.desktop \
+		"$pkgdir"/usr/share/plasma/look-and-feel/
 }
 
-sha512sums="ed5dfa83a4d2f6b171b3a3238dea626b9ca9e1afd72ae026ef680a5eef0c3fff4aaf7c82f4bf394c26d002fde7517a4c842f9bdb9059107200d17f48e432b940  kdeglobals
-cbf41463121959a2af2743d899b41026679ad0ab88a79b32b070810f986aad31beeafbe4a2ae884f9863cbf6c3533e1bc64338eb521d94cc266284f7b99eda5d  kscreenlockerrc
-4b22552ae3e1172431a90637d6cba09d199736641ea245d36aa2819cd33eae7fbc49f112accf90d40c8d6ed928846f6e7de6898e5a896e44fa9082be25e0e57d  adelie-kde-theme.js"
+sha512sums="1a839b3c96e5881be9c0b096984d79a320f66f65bdcf2749b31aca7a04d7eb8edc1326649a2fcf4b6f2012c0b5d6967d1066397542fec44c7d1ac44b0599b462  adelie-kde-theme-1.0.tar.xz
+84940738263518df79cebaa3c158ed3713009f1a8cd201a6de06cc2a935845aba8a90a60882b575e5b17321706786a7ee6addc30dc530ce0453821d0ba157616  kdeglobals"
