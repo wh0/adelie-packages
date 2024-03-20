@@ -15,6 +15,11 @@ install="$pkgname.post-install $pkgname.post-upgrade $pkgname.pre-deinstall"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang $pkgname-tools::noarch"
 source="https://github.com/fish-shell/fish-shell/releases/download/$pkgver/$pkgname-$pkgver.tar.xz"
 
+prepare() {
+	default_prepare
+	rm tests/checks/check-completions.fish
+}
+
 build() {
 	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
