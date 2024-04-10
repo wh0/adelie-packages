@@ -2,7 +2,7 @@
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=apaste
 pkgver=0.0.2.0
-pkgrel=0
+pkgrel=2
 pkgdesc="A command-line pastebin"
 url="https://skarnet.org/software/apaste/"
 arch="all"
@@ -10,7 +10,7 @@ options="!check"  # No test suite.
 license="ISC"
 depends="s6-networking"
 makedepends="skalibs-dev>=2.14.1.1 s6-networking-dev>=2.7.0.2"
-subpackages="apasted:server apasted-openrc:openrc"
+subpackages="apaste-doc apasted:server apasted-openrc:apasted_openrc"
 source="
 	https://skarnet.org/software/apaste/apaste-$pkgver.tar.gz
 	apasted.run
@@ -45,26 +45,27 @@ _makeservicedir() {
 
 package() {
 	make DESTDIR="$pkgdir" install
+	install -D -m 0644 "$srcdir/apasted.confd" "$pkgdir/etc/conf.d/apasted"
+	install -D -m 0755 "$srcdir/apasted.initd" "$pkgdir/etc/init.d/apasted"
+	mkdir -p -m 0755 "$pkgdir/usr/share/doc"
+	cp -a "$builddir/doc" "$pkgdir/usr/share/doc/$pkgname"
 }
 
 server() {
 	depends="execline s6 s6-networking>=2.7.0.2 apasted-openrc"
 	pkgdesc="A server for the apaste command-line pastebin"
-	install="apaste-server.pre-install"
+	install="apasted.pre-install apasted.post-install"
 	mkdir -p -m 0755 "$subpkgdir/usr/bin" "$subpkgdir/var/lib/apasted/services"
 	mv "$pkgdir/usr/bin/apasted" "$subpkgdir/usr/bin/"
-	_makeservicedir "" 4
-	_makeservicedir "" 6
-	_makeservicedir s 4
-	_makeservicedir s 6
+	for i in '' s ; do for j in 4 6 ; do
+		_makeservicedir "$i" "$j"
+	done ; done
 }
 
-openrc() {
-	depends="apasted"
-	mkdir -p -m 0755 "$subpkgdir/etc/conf.d" "$subpkgdir/etc/init.d"
-	cp "$srcdir/apasted.confd" "$subpkgdir/etc/conf.d/apasted"
-	cp "$srcdir/apasted.initd" "$subpkgdir/etc/init.d/apasted"
-	chmod 0755 "$subpkgdir/etc/init.d/apasted"
+apasted_openrc() {
+	default_openrc
+        pkgdesc="A server for the apaste command-line pastebin (OpenRC init scripts)"
+        install_if="openrc apasted=$pkgver-r$pkgrel"
 }
 
 sha512sums="b1550d738801ddee528d0ce62333aa9a8fc9824183a61be295e767fbcdb1ae4d15a5e34295754cc5e8c51c8b410a56972bac28c5812099652fb8bb5140fb4c15  apaste-0.0.2.0.tar.gz
