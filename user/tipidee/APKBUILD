@@ -24,6 +24,8 @@ install="
 	tipidee.pre-install
 	tipidee.post-install
 	"
+pkggroups="tipidee"
+pkgusers="tipideelog tipideed"
 
 build() {
 	./configure \
@@ -43,22 +45,26 @@ build() {
 _makeservicedir() {
 	name="http${1}d-${2}"
 	fn="$pkgdir/var/lib/tipidee/services/$name"
-	mkdir -p -m 0755 "$fn/log"
+	mkdir -p "$fn/log"
 	echo 3 > "$fn/log/notification-fd"
 	sed -e "s/@S@/${1}/g; s/@V@/${2}/g;" "$srcdir/logger.run" > "$fn/log/run"
 	chmod 0755 "$fn/log/run"
 	echo 3 > "$fn/notification-fd"
 	sed -e "s/@V@/${2}/g;" "$srcdir/http${1}d.run" > "$fn/run"
 	chmod 0755 "$fn/run"
+	fn="$pkgdir/var/log/$name"
+	mkdir -p "$fn"
+	chown tipideelog:tipidee "$fn"
+	chmod 02755 "$fn"
 }
 
 package() {
-	mkdir -p -m 0755 "$pkgdir/etc" "$pkgdir/usr/share/doc" "$pkgdir/var/lib/tipidee/docroot"
+	mkdir -p "$pkgdir/usr/share/doc" "$pkgdir/var/lib/tipidee/docroot"
 	make DESTDIR="$pkgdir" install
-	cp "$srcdir/tipidee.conf" "$pkgdir/etc/tipidee.conf"
 	for i in '' s ; do for j in 4 6 ; do
 		_makeservicedir "$i" "$j"
 	done ; done
+	install -m 0644 -D "$srcdir/tipidee.conf" "$pkgdir/etc/tipidee.conf"
 	install -m 0644 -D "$srcdir/tipidee.confd" "$pkgdir/etc/conf.d/tipidee"
 	install -m 0755 -D "$srcdir/tipidee.initd" "$pkgdir/etc/init.d/tipidee"
 	cp -a "$builddir/doc" "$pkgdir/usr/share/doc/$pkgname"
@@ -77,4 +83,4 @@ sha512sums="d177f4c00db9855792dbddc4c96d2c75bd302443f29376e1d35d511d56964e5de11d
 b5af306fe7040f966b13da84bfb0c4b528683c03205519d08fe429ee826ffad27c9ddb32be8c8bf8b42ce7964ef15572e3c66a96494aed833ee951c769f81bd2  logger.run
 bb2681a3000133724bb8fd4918bc3209ea676c2e4f96ad8b298d8e7302aeebd6876341ea205f2d808f34e4c9b5c138bba032694c6069c17026b0ddf23702f9ba  tipidee.conf
 7a999200ad21b2b0737ce82136bc8e055d7ab4a865b7727e6dc8df0eaeea6ace11eb5756b64231ce7938d11b5ec218944173ea1df3db059d033bf3f848c9a608  tipidee.confd
-13e27b5c9f8ed6b1186b41bce6ffc280146643cb7b568958f24b63a4d73fcb7a147b68cd7cf74812ca55a2a5ae3b3717f177ea1546be7d30a86ff09954d9ec0f  tipidee.initd"
+5001d079b1ca7920d163cc2d58a5855e2740e72ed85df25414b4719c52133bd0f2f9e69c63c57f31645159189fc046c7d213048fc1cbd0f640336e43874e4482  tipidee.initd"
