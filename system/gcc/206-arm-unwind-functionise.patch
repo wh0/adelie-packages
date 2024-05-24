@@ -1,6 +1,6 @@
 --- gcc-8.5.0/libgcc/config/arm/unwind-arm.c.old	2021-05-14 03:42:10.000000000 -0500
 +++ gcc-8.5.0/libgcc/config/arm/unwind-arm.c	2022-12-24 20:04:04.085095067 -0600
-@@ -510,22 +510,22 @@
+@@ -539,22 +539,22 @@
    return __gnu_unwind_pr_common (state, ucbp, context, 2);
  }
  
@@ -30,7 +30,7 @@
    _Unwind_SetGR (context, 15, val | (_Unwind_GetGR (context, 15) & 1));
 --- gcc-8.5.0/libgcc/config/arm/unwind-arm.h.old	2021-05-14 03:42:10.000000000 -0500
 +++ gcc-8.5.0/libgcc/config/arm/unwind-arm.h	2022-12-24 20:03:41.415095129 -0600
-@@ -72,7 +72,7 @@
+@@ -97,7 +97,7 @@
      {
        return _URC_FAILURE;
      }
@@ -41,7 +41,7 @@
    (_Unwind_GetGR (context, 15) & ~(_Unwind_Word)1)
 --- gcc-8.5.0/gcc/ada/raise-gcc.c.old	2021-05-14 03:42:08.000000000 -0500
 +++ gcc-8.5.0/gcc/ada/raise-gcc.c	2022-12-24 22:43:03.605084414 -0600
-@@ -91,7 +91,9 @@
+@@ -90,7 +90,9 @@
       This is a hack ???, the real fix is to link gnat1/gnatbind with the
       runtime of the build compiler.  */
  # ifdef EH_MECHANISM_arm
