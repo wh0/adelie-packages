@@ -2,7 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=heirloom-devtools
 pkgver=070527
-pkgrel=1
+pkgrel=2
 pkgdesc="Development tools compatible with UNIX"
 url="http://heirloom.sourceforge.net/devtools.html"
 arch="all"
@@ -20,7 +20,7 @@ source="https://downloads.sourceforge.net/heirloom/heirloom-devtools/$pkgver/hei
 	$pkgname-$pkgver-64-bit.patch"
 
 build() {
-	make -j1 CXXFLAGS="${CXXFLAGS} -DMAXNETNAMELEN=255"
+	make -j1 CXXFLAGS="${CXXFLAGS} -DMAXNETNAMELEN=255 -std=c++98"
 }
 
 package() {
