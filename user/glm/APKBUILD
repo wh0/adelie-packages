@@ -2,7 +2,7 @@
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=glm
 pkgver=0.9.9.5
-pkgrel=0
+pkgrel=1
 pkgdesc="C++ header-only mathematics library for graphics programming"
 url="https://glm.g-truc.net/"
 arch="noarch"
@@ -14,25 +14,25 @@ builddir="$srcdir/$pkgname"
 replaces="glm-dev"
 
 build() {
-	mkdir build
-	cd build
+	mkdir -p build
 
-	cmake .. \
+	# See #1170, and upstream#1087
+	export CXXFLAGS="$CXXFLAGS -fno-ipa-modref -fno-stack-protector"
+	cmake \
 		-DCMAKE_INSTALL_PREFIX=/usr \
 		-DCMAKE_BUILD_TYPE=RelWithDebInfo \
 		-DCMAKE_INSTALL_LIBDIR=lib \
-		-DGLM_TEST_ENABLE=bool:ON
-	make
+		-DGLM_TEST_ENABLE=bool:ON \
+		-Bbuild
+	make -C build
 }
 
 check() {
-	cd build
-	make test
+	make -C build test
 }
 
 package() {
-	cd build
-	make install DESTDIR="$pkgdir"
+	make -C build install DESTDIR="$pkgdir"
 }
 
 sha512sums="ea4f03d31596e27bd8c3d8d0a82a3ae0050ec0df5a747f3d92e467eacab579bb8b191499cb63bf8574da7a1085b9fe6dd7cd0ce93b758d8d7978b2389cc58b94  glm-0.9.9.5.zip
