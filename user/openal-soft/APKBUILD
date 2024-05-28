@@ -1,10 +1,10 @@
 # Contributor: Ariadne Conill <ariadne@dereferenced.org>
 # Maintainer: Zach van Rijn <me@zv.io>
 pkgname=openal-soft
-pkgver=1.19.1
+pkgver=1.23.1
 pkgrel=0
 pkgdesc="Software implementation of OpenAL API"
-url="https://kcat.strangesoft.net/openal.html"
+url="https://openal-soft.org/"
 arch="all"
 options="!check"  # No test suite.
 license="LGPL-2.0+"
@@ -15,7 +15,7 @@ subpackages="$pkgname-dev"
 source="https://openal-soft.org/openal-releases/${pkgname}-${pkgver}.tar.bz2"
 
 build() {
-	local _cpuext_neon=""
+	_cpuext_neon=""
 	case "$CARCH" in
 		armhf) _cpuext_neon="-DALSOFT_CPUEXT_NEON=OFF" ;;
 	esac
@@ -31,4 +31,4 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="356a3f12bbe284bfac71f4f2a9f83d084083a832012222e73743042ac27812cf051c12b0ddcf53c010ff77e44ae2e9033cea9b9324d316a22a59a154307a64a4  openal-soft-1.19.1.tar.bz2"
+sha512sums="0d40577cd27040dc8814c15bacc310a0ce1c98e084f0a37db9f66899265df42ea61ac672efba7445e495849c25b9ba5b086f43320a38965f6ee74081b2896819  openal-soft-1.23.1.tar.bz2"
