@@ -4,9 +4,9 @@
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=awesome
 pkgver=4.3
-pkgrel=0
+pkgrel=1
 pkgdesc="lua-configurable window manager framework"
-url="http://awesome.naquadah.org/"
+url="https://awesomewm.org"
 arch="all"
 options="!check"  # Tests require X and D-Bus
 license="GPL-2.0+"
@@ -18,7 +18,9 @@ makedepends="lua5.3 lua5.3-dev libxcb-dev pango-dev cairo-dev cmake gperf glib-d
 	dbus-dev gdk-pixbuf-dev xcb-util-cursor-dev libxkbcommon-dev
 	xcb-util-xrm-dev libexecinfo-dev xmlto"
 subpackages="$pkgname-doc"
-source="https://github.com/awesomeWM/$pkgname-releases/raw/master/$pkgname-$pkgver.tar.xz"
+source="https://github.com/awesomeWM/$pkgname-releases/raw/master/$pkgname-$pkgver.tar.xz
+	gcc10.patch
+	"
 
 build() {
 	# Awesome does not support in-tree builds
@@ -39,4 +41,5 @@ package() {
 	make DESTDIR="$pkgdir" -C build install
 }
 
-sha512sums="c5ef1e8dc593e7783b895d22143154aea8f211beeda24672a7ee4ed5112b4f4284043f848a151f3d3c4f569e91308670367a4353f705b20511b36495b22fa3f5  awesome-4.3.tar.xz"
+sha512sums="c5ef1e8dc593e7783b895d22143154aea8f211beeda24672a7ee4ed5112b4f4284043f848a151f3d3c4f569e91308670367a4353f705b20511b36495b22fa3f5  awesome-4.3.tar.xz
+cc0aa85c42eff24ff2599673cc41058c04ec265d153ebecdb7a038d638500389da34a2063c3ce4e04b0f78f8972b9e5c3b793c46a37feeeef5505909ef8167f8  gcc10.patch"
