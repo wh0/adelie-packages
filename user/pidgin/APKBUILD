@@ -1,18 +1,21 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=pidgin
 pkgver=2.14.8
-pkgrel=0
+pkgrel=1
 pkgdesc="Multi-protocol instant messaging client"
 url="https://pidgin.im/"
 arch="all"
 license="GPL-2.0-only"
 depends="gst-plugins-base"
+checkdepends="check-dev"
 makedepends="gtk+2.0-dev perl-dev libsm-dev startup-notification-dev
 	libxml2-dev libidn-dev gnutls-dev dbus-dev dbus-glib-dev gstreamer-dev
 	cyrus-sasl-dev ncurses-dev nss-dev tcl-dev tk-dev intltool gtkspell-dev
 	gst-plugins-base-dev farstream-dev libgnt-dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang finch libpurple"
-source="https://downloads.sourceforge.net/pidgin/$pkgname-$pkgver.tar.bz2"
+source="https://downloads.sourceforge.net/pidgin/$pkgname-$pkgver.tar.bz2
+	pidgin-2.14.8-libpurple_test_fix.patch
+	"
 
 build() {
 	LIBS="-lX11 -ltinfo" ./configure \
@@ -63,4 +66,5 @@ libpurple() {
 		"$subpkgdir"/usr/share/
 }
 
-sha512sums="23975501b07d14829edab7b92628703962d7a8f90849b303e2a765ec6e47d1fcbdeff62539811e26682e300a2f94520193369844de3b1c0e87f99721ca0255e6  pidgin-2.14.8.tar.bz2"
+sha512sums="23975501b07d14829edab7b92628703962d7a8f90849b303e2a765ec6e47d1fcbdeff62539811e26682e300a2f94520193369844de3b1c0e87f99721ca0255e6  pidgin-2.14.8.tar.bz2
+9b328516173c8c81bc99c3045fc91c1cd99a4b74a26b37b93ba9ec2fbfb7560bcaf0c5b8890a8ee02bbb19052a774f608d9a4061eb9966f70e5b19cd1dc144eb  pidgin-2.14.8-libpurple_test_fix.patch"
