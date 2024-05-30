@@ -1,15 +1,15 @@
 # Contributor: Síle Ekaterin Liszka <sheila@vulpine.house>
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=seatd
-pkgver=0.7.0
+pkgver=0.8.0
 pkgrel=0
 pkgdesc="Seat management daemon and library"
 url="https://git.sr.ht/~kennylevinsen/seatd"
 arch="all"
 license="MIT"
 depends=""
-makedepends="cmake elogind-dev meson ninja"
-subpackages="$pkgname-dev"
+makedepends="cmake elogind-dev meson scdoc"
+subpackages="$pkgname-dev $pkgname-doc"
 source="$pkgname-$pkgver.tar.gz::https://git.sr.ht/~kennylevinsen/seatd/archive/$pkgver.tar.gz"
 
 build() {
@@ -17,23 +17,22 @@ build() {
 	# https://www.openwall.com/lists/musl/2020/01/20/3
 	export CFLAGS="$CFLAGS -Wno-error=overflow"
 
-	meson \
+	meson setup \
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--localstatedir=/var \
 		--buildtype=release \
-		. output
-	ninja -C output
+		. build
+	meson compile -C build
 }
 
 check() {
-# Add test instructions here.
-:
+	meson test -C build
 }
 
 package() {
-	DESTDIR="$pkgdir" ninja -C output install
+	DESTDIR="$pkgdir" meson install -C build
 }
 
-sha512sums="c81c43994b92672a388bf255edb1fe24d3dba7ece2eb35f9fedc05cc0b8e464e9167ffed037645c4072430fe7b3b8fc80cc99f21fb5100654b5dd23a94742e66  seatd-0.7.0.tar.gz"
+sha512sums="93b1e5c170564ce9654e4df9985af95cb505274b36e950998bb1f16803d2d46712140eded2bdd8d5e85aec62070afd9c224184276d79a0ff0813408dfc472db7  seatd-0.8.0.tar.gz"
