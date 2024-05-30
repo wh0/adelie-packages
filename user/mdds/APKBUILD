@@ -1,7 +1,7 @@
 # Contributor: Timo Teräs <timo.teras@iki.fi>
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=mdds
-pkgver=2.0.3
+pkgver=2.1.1
 pkgrel=0
 pkgdesc="Multi-dimensional data index algorithms"
 url="https://gitlab.com/mdds/mdds"
@@ -9,13 +9,16 @@ arch="noarch"
 license="MIT"
 depends=""
 checkdepends="boost-dev"
-makedepends="autoconf automake libtool"
+makedepends=""
 subpackages="$pkgname-doc"
 replaces="$pkgname-dev"
-source="https://gitlab.com/mdds/mdds/-/archive/$pkgver/$pkgname-$pkgver.tar.bz2"
+source="https://gitlab.com/api/v4/projects/mdds%2Fmdds/packages/generic/source/$pkgver/$pkgname-$pkgver.tar.xz"
 
 build() {
-	./autogen.sh \
+	# GCC 13 changed default fp precision behavior. (#1193, #1205)
+	export CXXFLAGS="${CXXFLAGS} -fexcess-precision=fast"
+
+	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -36,4 +39,4 @@ package() {
 	mv "$pkgdir"/usr/share/pkgconfig "$pkgdir"/usr/lib/
 }
 
-sha512sums="6d069ce4d1a59f15a0aba02ecc7f2082486df734eb23f6e2f865be1dff7b22a023ec421b60b6cb13d1fbf803bf3f68964b83236481c3415e40dca66b217efca8  mdds-2.0.3.tar.bz2"
+sha512sums="5fe345e7d84d2e290a519d65b27332f69001c01da961c05a30abfe2a17cb8545822490bcd63b320d49e1b26291a4a898f77495951919aece83208133027848ea  mdds-2.1.1.tar.xz"
