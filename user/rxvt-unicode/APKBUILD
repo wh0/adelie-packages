@@ -4,16 +4,17 @@
 # Contributor: Ariadne Conill <ariadne@dereferenced.org>
 # Maintainer: Max Rees <maxcrees@me.com>
 pkgname=rxvt-unicode
-pkgver=9.22
-pkgrel=4
+pkgver=9.31
+pkgrel=1
 pkgdesc="Fork of the rxvt terminal emulator with improved unicode support"
 url="http://software.schmorp.de/pkg/rxvt-unicode.html"
 arch="all"
 options="!check"  # No test suite.
 license="(GPL-2.0+ OR BSD-2-Clause) AND GPL-2.0+ AND GPL-3.0+"
 depends="$pkgname-terminfo"
-makedepends="libx11-dev libxft-dev ncurses fontconfig-dev utmps-dev
-	gdk-pixbuf-dev libxrender-dev perl-dev startup-notification-dev"
+makedepends="libx11-dev libxft-dev ncurses fontconfig-dev libptytty-dev
+	gdk-pixbuf-dev libxrender-dev perl-dev startup-notification-dev
+	libxext-dev"
 subpackages="$pkgname-doc $pkgname-terminfo::noarch"
 source="http://dist.schmorp.de/$pkgname/Attic/$pkgname-$pkgver.tar.bz2
 	gentables.patch
@@ -21,8 +22,7 @@ source="http://dist.schmorp.de/$pkgname/Attic/$pkgname-$pkgver.tar.bz2
 	"
 
 build() {
-	export CXXFLAGS="$CXXFLAGS -DWTMPX_FILE=\\\"\"/run/utmps/wtmp\"\\\""
-	LIBS="-lutmps -lskarnet" ./configure \
+	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
 		--prefix=/usr \
@@ -63,6 +63,6 @@ terminfo() {
 	mv "$pkgdir"/usr/share/terminfo "$subpkgdir"/usr/share/terminfo
 }
 
-sha512sums="b39f1b2cbe6dd3fbd2a0ad6a9d391a2b6f49d7c5e67bc65fe44a9c86937f8db379572c67564c6e21ff6e09b447cdfd4e540544e486179e94da0e0db679c04dd9  rxvt-unicode-9.22.tar.bz2
+sha512sums="4d14ecbbb62de1b1c717277f5aae5cfb536e11392f2d4b82c884c1713f437fce8e9dd69a328fa353a55d068d8ee4121a31900f45191acec172d5dc76652b6255  rxvt-unicode-9.31.tar.bz2
 a45074b8fe39ffb712bd53b03521a8611fe5887a97ea09c1e85a7086de1042dd0360269803ffe5fcc56425af3c0cc3a55c214b2ef0fcfa2c3a298b4b37d261cb  gentables.patch
-42314393f7f061f1aa2cf2fedd3d84e96d3104868b0629cefd9e9b313529afde52127a412992e76935fa2de8d4e685d6b5ce42162cb8d1b0365de63d10c11925  kerning.patch"
+e4e9a05e006a555a8ee6df66dd8d4e93beb9f4e07fd4a889f53dc7ca8cbb49f3c8be140b51bcb26de62e505f3852877aff25f03c6872752133255bbeda291fb8  kerning.patch"
