@@ -1,7 +1,7 @@
 # Contributor: Laurent Bercot <ska-adelie@skarnet.org>
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=s6
-pkgver=2.12.0.4
+pkgver=2.13.0.0
 pkgrel=0
 pkgdesc="skarnet.org's small & secure supervision software suite"
 url="https://skarnet.org/software/s6/"
@@ -10,7 +10,8 @@ options="!check"  # No test suite.
 license="ISC"
 _skalibs_version=2.14.1
 depends="execline"
-makedepends="skalibs-dev>=$_skalibs_version execline-dev"
+depends_dev="skalibs-dev>=$_skalibs_version"
+makedepends="$depends_dev execline-dev"
 install="$pkgname.post-upgrade"
 subpackages="$pkgname-dev $pkgname-libs $pkgname-doc"
 triggers="$pkgname.trigger=/run/service"
@@ -34,4 +35,4 @@ package() {
 	cp -a "$builddir/doc" "$pkgdir/usr/share/doc/$pkgname"
 }
 
-sha512sums="dfdb9c0189177762a89d1f47e1d6b0a82bba5554baef4fa899b1c0a85c192d5e1dac2b929173d750df3707f0d699b28591f1eab3e63b8791e4a51af1c65e3e56  s6-2.12.0.4.tar.gz"
+sha512sums="b54d334496d79d1b845552f5e7763c536d6f253c9bb2d61802695ea1a596af918562daa230f09f4cbfc06614eff70930d0963439d7d84ec8ae0388291912ca9d  s6-2.13.0.0.tar.gz"
