@@ -1,21 +1,20 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=erlang
-pkgver=24.3.3
+pkgver=27.0
 pkgrel=0
 pkgdesc="Soft real-time system programming language"
 url="https://www.erlang.org/"
 arch="all"
 license="Apache-2.0"
 depends=""
-makedepends="autoconf automake flex libxml2-utils libxslt-dev m4 ncurses-dev
-	openssl-dev perl unixodbc-dev"
+makedepends="flex libxml2-utils libxslt-dev ncurses-dev openssl-dev perl
+	unixodbc-dev"
 subpackages="$pkgname-dev"
 source="erlang-$pkgver.tar.gz::https://github.com/erlang/otp/archive/OTP-$pkgver.tar.gz"
 builddir="$srcdir/otp-OTP-$pkgver"
 
 build() {
-	./otp_build autoconf
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
@@ -36,8 +35,7 @@ check() {
 	make release_tests
 
 	for _header in erl_fixed_size_int_types.h \
-		${CHOST}/erl_int_sizes_config.h \
-		erl_memory_trace_parser.h; do
+		${CHOST}/erl_int_sizes_config.h; do
 		cp erts/include/$_header erts/emulator/beam/
 	done
 	cd release/tests/test_server
@@ -48,4 +46,4 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="5e8ce0ebd50c1c67ca29ce9405fc18f5461793b20a1732418bc8fac404078044deb72526682aab92ee3e737bc9dc9e94e6be162a088e2cb7cc68c14b1d76454e  erlang-24.3.3.tar.gz"
+sha512sums="16945c50c09caad9aac6808470ea2a0e282713f23e54cd4ad60510b114811b5deac427acb36cc8049443b4e3c3302c40b02c696cf3f2028f8bd3e836c8c48ea9  erlang-27.0.tar.gz"
