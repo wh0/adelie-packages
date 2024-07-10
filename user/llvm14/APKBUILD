@@ -6,7 +6,7 @@ _pkgname=llvm
 pkgver=14.0.6
 _majorver=${pkgver%%.*}
 pkgname=$_pkgname$_majorver
-pkgrel=0
+pkgrel=1
 pkgdesc="Low Level Virtual Machine compiler system, version $_majorver"
 url="https://llvm.org/"
 arch="all"
@@ -25,9 +25,11 @@ source="https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkgver/l
 	disable-dlclose-test.patch
 	dwarf-info.patch
 	dyld-elf-ppc32.patch
+	graph-diff-simple.txt
 	hexagon.patch
 	macho32.patch
 	musl-ppc64-elfv2.patch
+	ppc-gcc-bug.patch
 	ppc-test.patch
 	python3-test.patch
 	roundeven.patch
@@ -89,11 +91,24 @@ prepare() {
 		test/tools/UpdateTestChecks \
 		test/ExecutionEngine/MCJIT/load-object-a.ll \
 		;
+	#1202
+	case $CARCH in
+	pmmx)
+		mv "$srcdir"/graph-diff-simple.txt \
+		test/tools/llvm-xray/X86/graph-diff-simple.txt ;;
+	esac
 }
 
 build() {
 	# Auto-detect it by guessing either.
 	ffi_include_dir="$(pkg-config --cflags-only-I libffi | sed 's|^-I||g')"
+
+	case $CTARGET_ARCH in
+	pmmx)
+		# The standard precision breaks more than it fixes; there are
+		# 4 failures in standard mode and only (different) 1 in fast.
+		export CXXFLAGS="$CXXFLAGS -fexcess-precision=fast";;
+	esac
 
 	cmake -G "Unix Makefiles" -Wno-dev \
 		-DCMAKE_BUILD_TYPE=Release \
@@ -252,9 +267,11 @@ f84cd65d7042e89826ba6e8d48c4c302bf4980da369d7f19a55f217e51c00ca8ed178d453df3a3ce
 caeec8e4dbd92f5f74940780b69075f3879a267a8623822cbdc193fd14706eb089071e3a5a20d60cc2eca59e4c5b2a61d29827a2f3362ee7c5f74f11d9ace200  disable-dlclose-test.patch
 2842bcef71fb962cb49717fa9ba3e7318400c4a9175284a39ae3ff13a00260556794d0d63341430b2c64a0bca1ac76186e02c92e444a737a5dec1b6de27bbc60  dwarf-info.patch
 5fa36157f7a76ca70d22af7bd96850db454d6add3a19cc3272962633c453087015755ca9df0de29cc40359e89279e470e91ff1a69d1453596a73291b36f39b23  dyld-elf-ppc32.patch
+a1533f4b9d35e1069fd065fbeb5fedce96fa49fdb007f994d8921d8a04cf2caadca276bbd9553ff86040b0f9dfce489c385fa2a7434e2dee3732942e6914db4e  graph-diff-simple.txt
 9abe376068801a09b2af01eef0cd319f48862b5ff7cce62af3cf4e7597a0898842125ae574577b545734ec1381f192b924b4f717a9c094f119e32ada81a2b9a2  hexagon.patch
 de9791cc476817782b553c4edab696132da4ed2b9a3d80dbf1b85b7dc7a8c5e4caf14f2f26e33c27cd80a91b36709d3b24caea910c0a6315ffbb297cb748468d  macho32.patch
-e5ddbc4b6c4928e79846dc3c022eb7928aaa8fed40515c78f5f03b8ab8264f34f1eb8aa8bfc0f436450932f4917e54ad261603032092ea271d9590f11a37cf1e  musl-ppc64-elfv2.patch
+189e0967c7c29c6315bd3e8da818b94fc3ed99c8cdce14c3d7ccc2fbd18007b3d97f74689dc3d498f624a10411067c41648b9b67d420d2344fa7e1bf7711c8dd  musl-ppc64-elfv2.patch
+02fd3e9869cf3da60b0da17b69dc592fdcd0442d50de940b578b7a9aa19554569324b44f6f84728c03b2897859f99076278741bdd0872fab70660eb844d05f26  ppc-gcc-bug.patch
 62de403e4cfd58d9f33f8b35ff31f66c906fd39c667fbcfa394d03f636fb10977c2f53c3a780d0c8e099f9a081951402757e12842d82a7cbd1aef4158f51d5c2  ppc-test.patch
 89ef5fbab039b017a5652656adf17b680525f1c5dd0b1afc8034fe0b34a2ca196d87640f54cc826356cfcd88c6e5f10754b7e38f04ca49ede4f3864080b787bd  python3-test.patch
 dca77af49ea181ab8d41630b8e7575b83aac22686a1119479abf8fe22d8f13032d69ef83a9635b9ad9b935cd3b51251d939e05967ad40db43abf69ac40e0eccd  roundeven.patch"
