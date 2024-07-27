@@ -2,6 +2,7 @@
 pkgname=thunderbird
 pkgver=91.13.0
 pkgrel=3
+_llvmver=14
 pkgdesc="Email client from Mozilla"
 url="https://www.thunderbird.net/"
 arch="all !ppc"  # #837
@@ -12,7 +13,7 @@ depends=""
 # system-libs
 # actual deps
 makedepends="
-	autoconf2.13 cargo cbindgen clang llvm14-dev node ncurses-dev
+	autoconf2.13 cargo cbindgen clang llvm${_llvmver}-dev node ncurses-dev
 	perl python3 rust cmd:which
 
 	alsa-lib-dev bzip2-dev icu-dev libevent-dev libffi-dev libpng-dev
@@ -110,6 +111,7 @@ prepare() {
 }
 
 build() {
+	export PATH="/usr/lib/llvm${_llvmver}/bin:${PATH}" #1230
 	export SHELL=/bin/sh
 	export BUILD_OFFICIAL=1
 	export MOZILLA_OFFICIAL=1

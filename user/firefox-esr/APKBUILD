@@ -2,6 +2,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=firefox-esr
 pkgver=91.13.0
+_llvmver=14
 pkgrel=4
 pkgdesc="Firefox web browser (extended support release)"
 url="https://www.mozilla.org/firefox/"
@@ -14,7 +15,7 @@ depends=""
 # system-libs
 # actual deps
 makedepends="
-	autoconf2.13 cargo cbindgen clang llvm14-dev node ncurses-dev 
+	autoconf2.13 cargo cbindgen clang llvm${_llvmver}-dev node ncurses-dev
 	perl python3 rust rust-std cmd:which
 
 	ncurses-dev openssl-dev
@@ -96,6 +97,7 @@ prepare() {
 }
 
 build() {
+	export PATH="/usr/lib/llvm${_llvmver}/bin:${PATH}" #1230
 	export SHELL=/bin/sh
 	export BUILD_OFFICIAL=1
 	export MOZILLA_OFFICIAL=1
