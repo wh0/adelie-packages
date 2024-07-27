@@ -2,7 +2,7 @@
 pkgname=mesa
 pkgver=21.3.9
 _llvmver=14
-pkgrel=1
+pkgrel=2
 pkgdesc="Mesa DRI OpenGL library"
 url="https://www.mesa3d.org"
 arch="all"
@@ -52,7 +52,15 @@ ppc64)
 esac
 
 build() {
+	# This is to fix #796, and is derived from:
+	# https://gitlab.freedesktop.org/mesa/mesa/-/commit/cc2b3a99ccf035a084d768e5c5ffa81478d685c1
+	cat > native.file <<EOF
+[binaries]
+llvm-config = '$(command -v llvm${_llvmver}-config)'
+EOF
+
 	meson \
+		--native-file=native.file \
 		-Dprefix=/usr \
 		-Ddri-drivers-path=$_dri_driverdir \
 		-Dplatforms=x11,wayland \
