@@ -3,7 +3,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=vlc
 pkgver=3.0.17.3
-pkgrel=1
+pkgrel=2
 pkgdesc="Multi-platform MPEG, VCD/DVD, and DivX player"
 triggers="vlc-libs.trigger=/usr/lib/vlc/plugins"
 pkgusers="vlc"
@@ -79,6 +79,7 @@ build() {
 	arm*) _arch_opts="--enable-omxil --enable-omxil-vout --enable-rpi-omxil" ;;
 	aarch64) _arch_opts="--enable-neon" ;;
 	ppc64*) _arch_opts="--enable-altivec" ;;
+	ppc) _arch_opts="--disable-altivec" ;;
 	x86* | pmmx) _arch_opts="--disable-mmx --disable-sse" ;;
 	esac
 
