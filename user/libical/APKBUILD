@@ -1,6 +1,6 @@
 # Maintainer: Zach van Rijn <me@zv.io>
 pkgname=libical
-pkgver=3.0.14
+pkgver=3.0.18
 pkgrel=0
 pkgdesc="Reference implementation of the iCalendar format"
 url="https://libical.github.io/libical/"
@@ -10,7 +10,9 @@ depends=""
 depends_dev="db-dev"
 makedepends="$depends_dev cmake glib-dev icu-dev libxml2-dev perl"
 subpackages="$pkgname-dev"
-source="https://github.com/libical/libical/releases/download/v$pkgver/libical-$pkgver.tar.gz"
+source="https://github.com/libical/libical/releases/download/v$pkgver/libical-$pkgver.tar.gz
+	icu75.patch
+	"
 
 build() {
 	cmake \
@@ -29,4 +31,5 @@ package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="36da5516672976c71b049a12af36164d91f9b655f81f1884766558149f25e80c30e64d15da848842f8a629295d708f39ce6fa63a3b0da39b5cbeb91911a4e6d8  libical-3.0.14.tar.gz"
+sha512sums="53ecf6c14a68d569dd11bfdeb1a072def847a14d189c6af16eab202e004350ee7d9488c6b63e9cb67889e8c2dec90643fef46aec143a915f28270d0752eaa9d5  libical-3.0.18.tar.gz
+d6f4082a6b3a3ad6a2b2aae92696446be6260fa99152fe6e09dad2d7942f8495698cc218f2feee542da4021a03dca0006167d6bc46a7dd3d8103e1998092d3fb  icu75.patch"
