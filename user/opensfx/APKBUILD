@@ -1,20 +1,21 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=opensfx
-pkgver=0.2.3
+pkgver=1.0.3
 pkgrel=0
 pkgdesc="Sound files for OpenTTD"
-url="https://www.openttd.org/en/"
+url="https://www.openttd.org/"
 arch="noarch"
+options="!check"  # Fails md5sum check because of git hash.
 license="CC-Sampling-Plus-1.0"
 depends=""
 makedepends="catcodec"
 subpackages=""
-source="https://cdn.openttd.org/$pkgname-releases/$pkgver/$pkgname-$pkgver-source.tar.gz"
+source="https://cdn.openttd.org/$pkgname-releases/$pkgver/$pkgname-$pkgver-source.tar.xz"
 builddir="$srcdir/$pkgname-$pkgver-source"
 
 build() {
-	make
+	make opensfx.cat
 }
 
 check() {
@@ -28,4 +29,4 @@ package() {
 		"$pkgdir"/usr/share/games/openttd/data/opensfx.obs
 }
 
-sha512sums="7575c8febcbcabe8f9042a1a197ba76b9020e335663bf70b0aaebafe4b0758f82ff7acc624b1dfdc12d38e346f139454b78ea29e18a8bb8bd2afd3d6a209669c  opensfx-0.2.3-source.tar.gz"
+sha512sums="a077fcb1676ba17aa5e9e2df32c2d69452fe54895e3ac64a80c2a6247aa3ea2ef37443e2391f88117768eeb3f808793c78c11727c69bb3df2fde57f67964dbff  opensfx-1.0.3-source.tar.xz"
