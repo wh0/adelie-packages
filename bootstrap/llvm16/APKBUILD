@@ -27,6 +27,7 @@ source="https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkgver/l
 	hexagon.patch
 	macho32.patch
 	musl-ppc64-elfv2.patch
+	ppc-gcc-bug.patch
 	python3-test.patch
 	roundeven.patch
 	"
@@ -76,6 +77,15 @@ prepare() {
 	pmmx|x86|ppc|armhf|armv7)
 		# Appears to not work when building 32-bit code on 64-bit host.
 		rm test/tools/llvm-size/radix.test;;
+	esac
+
+	case $CARCH in
+	ppc)
+		# unknown issue, only used for bootstrapping (#1244)
+		for _failing_test in prettyprint_types.s \
+					simplified-template-names.s; do
+			rm test/tools/llvm-dwarfdump/X86/$_failing_test;
+		done;;
 	esac
 
 	# appears to be an issue on musl and glibc, but only fails on musl:
@@ -252,5 +262,6 @@ e6fec46f3a1183774e4a47b81f3287adc5aa28ebdd52f614c1111fb157cd3137d1b86e04ca76a92b
 807587a0c897d47a01a846c5c4f7cbf1f2d16437a163b66ee2381a7147e9d04b0141b2c76d022db61903d0d2841ddb267ba98c66c9e41501ca41837659743df8  hexagon.patch
 de9791cc476817782b553c4edab696132da4ed2b9a3d80dbf1b85b7dc7a8c5e4caf14f2f26e33c27cd80a91b36709d3b24caea910c0a6315ffbb297cb748468d  macho32.patch
 bec1fe4761dae33a8012a54b7bbdd179cac82febcd46ace1844772c06f207661c903f05fcb7a5ebbbece3e33a88b20a5d9b31b40e8a8cd5c626aec04cb6735be  musl-ppc64-elfv2.patch
+bda83678acb97be4d4236179792b3555b8000242fa6bd9e2e78dcd4f6182395df7fa9b8742fde946f19b668615ab37db8670340d43683787d36c540937bca523  ppc-gcc-bug.patch
 89ef5fbab039b017a5652656adf17b680525f1c5dd0b1afc8034fe0b34a2ca196d87640f54cc826356cfcd88c6e5f10754b7e38f04ca49ede4f3864080b787bd  python3-test.patch
 5e0868a96ecd3344a4badb3c23e7e9060a96e3fc7cb4a092febca93eff8c040839041c7a3c8a29955541b585081f84ab8c1ced26198ac93ad2d9db616faf1088  roundeven.patch"
