@@ -1,34 +1,33 @@
 # Contributor: Dan Theisen <djt@hxx.in>
 # Maintainer: Dan Theisen <djt@hxx.in>
 pkgname=appres
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=0
 pkgdesc="list X application resource database"
 url="https://www.X.org/"
 arch="all"
 license="X11"
 depends=""
-makedepends="libx11-dev libxt-dev xproto"
+makedepends="libx11-dev libxt-dev xproto meson"
 subpackages="$pkgname-doc"
 source="https://www.x.org/releases/individual/app/$pkgname-$pkgver.tar.xz"
 
 build() {
-	./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
-		--prefix=/usr \
-		--sysconfdir=/etc \
-		--mandir=/usr/share/man \
-		--localstatedir=/var
-	make
+	meson setup \
+		-Dprefix=/usr \
+		-Dsysconfdir=/etc \
+		-Dmandir=/usr/share/man \
+		-Dlocalstatedir=/var \
+		build
+	meson compile -C build
 }
 
 check() {
-	make check
+	meson test -C build
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
+	DESTDIR="$pkgdir" meson install -C build
 }
 
-sha512sums="6d14f6a2ad5c83a4d42d4c51ec9a9f32652dfe7624881f1f41c0b1f4946904e7e5ca81a2fd9f4f4824488ce1bd2a4047f92320626bf33b0f1afc5e6b89d3e2b9  appres-1.0.6.tar.xz"
+sha512sums="5948f869124dd7160ffe109b0fc7ccdca45c3b3f551a382a0bcf2c2af9e3832b0d4451e2868ca93a38de8e8e2caf1946ac72936b3256e99a32437d0ddd937a60  appres-1.0.7.tar.xz"
