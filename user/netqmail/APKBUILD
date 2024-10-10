@@ -2,19 +2,30 @@
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=netqmail
 pkgver=1.06
-pkgrel=10
-pkgdesc="The qmail mail transfer agent (community version)"
-url="http://www.netqmail.org/"
+pkgrel=12
+pkgdesc="The qmail mail transfer agent (community/sagredo version)"
+# fkn djb's original page lived longer than all the derived products
+url="https://cr.yp.to/qmail.html"
 arch="all"
 license="Public-Domain"
 options="suid !check" # suid programs (qmail-queue); no test suite
-depends="execline s6 s6-networking smtpd-starttls-proxy ca-certificates !ssmtp"
-makedepends="groff utmps-dev"
+_utmps_version=0.1.2
+_execline_version=2.9.6
+_s6_version=2.13.1
+_s6net_version=2.7.0
+_smtpd_starttls_proxy_version=0.0.1
+depends="execline>=$_execline_version
+	s6>=$_s6_version
+	s6-networking>=$_s6net_version
+	smtpd-starttls-proxy>=$_smtpd_starttls_proxy_version
+	ca-certificates
+	!ssmtp"
+makedepends="groff utmps-dev>=$_utmps_version"
 subpackages="$pkgname-doc $pkgname-openrc"
 provider_priority=1
 provides=/usr/sbin/sendmail
 install="$pkgname.post-install $pkgname.pre-deinstall"
-source="http://www.netqmail.org/$pkgname-$pkgver.tar.gz
+source="https://skarnet.org/archive/$pkgname-$pkgver.tar.gz
 	0001-DESTDIR.patch
 	0002-qbiffutmpx-20170820.patch
 	0003-qmailremote-20170716.patch
@@ -105,7 +116,7 @@ package() {
 	makeservicedir "$pkgdir"/etc/qmail/services/smtpd-skeleton-notls 3 "$srcdir"/smtpd-notls.run '/var/log/smtpd-$IP' 4 false
 }
 
-sha512sums="de40a6d8fac502bd785010434d99b99f2c0524e10aea3d0f2a0d35c70fce91e991eb1fb8f20a1276eb56d7e73130ea5e2c178f6075d138af47b28d9ca6e6046b  netqmail-1.06.tar.gz
+sha512sums="c08828d8e569cd06c3d44e8c48a5e859fbf95ede272f24dfc1bc756c7bf74358fd8d547040eba294e4152257c1ae27d2b217ffb1bef25b5b48a9c37f478d1cbf  netqmail-1.06.tar.gz
 ad126cad5c0d35351919ad87022fd94b910519d91cf82f38c158f423bbfc1b82455844a791ba0c69d347af1a20a86b095bed571f75365a86ea786cbc9c626487  0001-DESTDIR.patch
 b3af9c29e6d46daa2a1b9f677c6f32892d5f8c9b8d5c2bdd6f34b106dd5ad41394c05a5ebe145c6e29b4ced4482f08b2d09e7818fd309123c0d087600500e336  0002-qbiffutmpx-20170820.patch
 cbebdc72c7cc5c437531c9277534ae552c6d044a83b36e3f3ce60ab5563c55eb814d6c543cc0997abab73075d1b517cc0929dd65674d468d517b0ca38196e2b4  0003-qmailremote-20170716.patch
