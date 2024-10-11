@@ -9,14 +9,27 @@ implemented in RuntimeDyld.
  
  // clang-format off
  // RUN: clang-repl "int i = 10;" 'extern "C" int printf(const char*,...);' \
---- clang-14.0.6.src/unittests/Interpreter/InterpreterTest.cpp.old	2022-06-22 16:46:24.000000000 +0000
-+++ clang-14.0.6.src/unittests/Interpreter/InterpreterTest.cpp	2022-12-05 01:53:47.058187317 +0000
-@@ -270,7 +270,7 @@
-   return R.getFoundDecl();
- }
+--- clang/unittests/Interpreter/InterpreterTest.cpp.old	2024-10-10 18:11:05.390017076 +0000
++++ clang/unittests/Interpreter/InterpreterTest.cpp	2024-10-10 22:34:07.176019197 +0000
+@@ -30,7 +30,7 @@
  
--#ifdef CLANG_INTERPRETER_NO_SUPPORT_EXEC
-+#if defined(CLANG_INTERPRETER_NO_SUPPORT_EXEC) || (!defined(__powerpc64__) && defined(__powerpc__))
- TEST(IncrementalProcessing, DISABLED_InstantiateTemplate) {
- #else
- TEST(IncrementalProcessing, InstantiateTemplate) {
+ using namespace clang;
+ 
+-#if defined(_AIX)
++#if defined(_AIX) || (!defined(__powerpc64__) && defined(__powerpc__))
+ #define CLANG_INTERPRETER_NO_SUPPORT_EXEC
+ #endif
+ 
+--- clang/unittests/Interpreter/ExceptionTests/InterpreterExceptionTest.cpp.old	2024-06-15 17:21:32.000000000 +0000
++++ clang/unittests/Interpreter/ExceptionTests/InterpreterExceptionTest.cpp	2024-10-10 22:36:53.358466534 +0000
+@@ -113,8 +113,8 @@
+   if (Triple.isOSAIX())
+     GTEST_SKIP();
+ 
+-  // FIXME: ARM fails due to `Not implemented relocation type!`
+-  if (Triple.isARM())
++  // FIXME: ARM and PPC32 fail due to `Not implemented relocation type!`
++  if (Triple.isARM() || Triple.isPPC32())
+     GTEST_SKIP();
+ 
+   // FIXME: libunwind on darwin is broken, see PR49692.

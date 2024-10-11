@@ -18,6 +18,7 @@ subpackages="$pkgname-static $pkgname-dev $pkgname-doc $pkgname-libs
 	$pkgname-analyzer::noarch"
 source="https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkgver/llvm-project-$pkgver.src.tar.xz
 	0001-Add-support-for-Ad-lie-Linux.patch
+	big-endian-32.patch
 	cfe-005-ppc64-dynamic-linker-path.patch
 	ppc-dirwatcher.patch
 	ppc-interp.patch
@@ -63,6 +64,18 @@ prepare() {
 		;
 
 	rm -f test/Driver/ppc-float-abi-warning.cpp
+	# known broken on 32-bit platforms
+	rm -f test/CodeGenCUDA/static-device-var-rdc.cu
+
+	case $CARCH in
+	ppc)
+		for _interp_test in code-undo.cpp const.cpp execute-stmts.cpp \
+			execute-weak.cpp execute.cpp fail.cpp global-dtor.cpp \
+			inline-virtual.cpp lambda.cpp multiline.cpp \
+			simple-exception.cpp; do
+			rm test/Interpreter/$_interp_test
+		done;;
+	esac
 }
 
 build() {
@@ -150,7 +163,8 @@ analyzer() {
 
 sha512sums="25eeee9984c8b4d0fbc240df90f33cbb000d3b0414baff5c8982beafcc5e59e7ef18f6f85d95b3a5f60cb3d4cd4f877c80487b5768bc21bc833f107698ad93db  llvm-project-18.1.8.src.tar.xz
 d37d2339a76c21666aa4405b2a620100e6967eb933535b5cea05f5de25a4d75510479443500715529cea38014028741d71553c7b247d5f349a05660133d66bc6  0001-Add-support-for-Ad-lie-Linux.patch
+8928e5f4c5c7160ff1c8bf94b49b54198a6472dfbcb125db45fa0f1f0944b956a33af6004a34636d2ce15022a7ef5a8b77158d8093fb2adde889e0e8085067b3  big-endian-32.patch
 8272ec0eeb93287c9cc961099139f7cb0f94561befc31a4521387fa5f7216dc4b3d99750c4560a0b71ec4acde5bd776abef733cfafe81058ef054b62f72fc209  cfe-005-ppc64-dynamic-linker-path.patch
 0032fdd3864870d345caff9c4ff44f58bebc802bddf06c4b3bf30276c89e237167e6dea03456d322d3f6e2ee5e3a2ecf9f649ed033f0ab078b80bda44371b3ce  ppc-dirwatcher.patch
-d6de2ed213e2c2a95e6ee68c7c6abe72cad0b97341b221f1c3eed13fc3fbeb95b0a4b07bff9504461d64a659b7f4ea6d61be4ec9ff5c63722b0f41ab135e29a0  ppc-interp.patch
+a2d90bcfc7cee261d6c8ac3b5dd011f55eab94deff456b63c5ef3598397e358b271e7ae86dec9e56c09c874736645ffbecccde4d31826d9b20908a4a16c61387  ppc-interp.patch
 6c6b4fc49539ecf02e4eec9c2bbd89cc37fe01383e7884aa52c90ab0a4aa23cd9a86716bc645af6949f787d2fe3b9a3ad177baef1edbec928437872d14db536d  use-llvm-lit.patch"
