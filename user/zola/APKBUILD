@@ -555,13 +555,16 @@ prepare() {
 	(builddir=$srcdir; default_prepare)
 
 	mkdir -p "$CARGO_VENDOR"
-	cat <<- EOF > "$CARGO_HOME/config"
+	cat <<- EOF > "$CARGO_HOME/config.toml"
 		[source.adelie]
 		directory = "${CARGO_VENDOR}"
 
 		[source.crates-io]
 		replace-with = "adelie"
 		local-registry = "/nonexistant"
+
+		[profile.release]
+		lto = false	# Adélie bug #1256
 	EOF
 
 	for _dep in $(echo $cargo_deps | sed -E 's#([[:graph:]]+) ([[:graph:]]+)#\1-\2#g'); do
