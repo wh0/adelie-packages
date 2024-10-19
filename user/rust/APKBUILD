@@ -68,6 +68,10 @@ prepare() {
 	default_prepare
 	# These tests require Node and various NPM packages.
 	rm -rf "$builddir"/tests/rustdoc-*
+
+	# Tests depend on FP precision that can't be given on i586: #1259
+	rm -f "$builddir"/tests/ui/traits/object/print_vtable_sizes.rs
+	rm -f "$builddir"/tests/ui/traits/object/print_vtable_sizes.stdout
 }
 
 build() {
