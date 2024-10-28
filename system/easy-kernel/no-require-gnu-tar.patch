@@ -1,9 +1,9 @@
 --- a/kernel/gen_kheaders.sh	2021-10-31 20:53:10.000000000 +0000
 +++ b/kernel/gen_kheaders.sh	2022-01-06 19:01:21.940000000 +0000
-@@ -85,6 +85,5 @@
+@@ -90,6 +90,5 @@
  # Create archive and try to normalize metadata for reproducibility.
  tar "${KBUILD_BUILD_TIMESTAMP:+--mtime=$KBUILD_BUILD_TIMESTAMP}" \
--    --owner=0 --group=0 --sort=name --numeric-owner \
+-    --owner=0 --group=0 --sort=name --numeric-owner --mode=u=rw,go=r,a+X \
      -I $XZ -cf $tarfile -C $cpio_dir/ . > /dev/null
  
  echo $headers_md5 > kernel/kheaders.md5
