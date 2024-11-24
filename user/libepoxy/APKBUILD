@@ -1,7 +1,7 @@
 # Contributor: Valery Kartel <valery.kartel@gmail.com>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=libepoxy
-pkgver=1.5.4
+pkgver=1.5.9
 pkgrel=0
 pkgdesc="Direct Rendering Manager runtime library"
 url="https://github.com/anholt/libepoxy"
@@ -10,21 +10,23 @@ options="!check"  # Requires X11 and appropriate mesa-dri-* package
 license="MIT"
 depends=""
 depends_dev="libx11-dev"
-makedepends="$depends_dev mesa-dev meson ninja"
+makedepends="$depends_dev libglvnd-dev meson"
 subpackages="$pkgname-dev"
 source="https://github.com/anholt/libepoxy/releases/download/$pkgver/libepoxy-$pkgver.tar.xz"
 
 build() {
-	meson -Dprefix=/usr build
-	ninja -C build
+	meson \
+		-Dprefix=/usr \
+		build
+	meson compile -C build
 }
 
 check() {
-	ninja -C build test
+	meson test -C build
 }
 
 package() {
-	DESTDIR="$pkgdir" ninja -C build install
+	DESTDIR="$pkgdir" meson install -C build
 }
 
-sha512sums="7bde6fe7164aaa88b6e476dafb13391c551c530267936a1456e242d2bf648117f319788ba089100b3f773444098a894db6d27326b47dc4ae26db4766308d7510  libepoxy-1.5.4.tar.xz"
+sha512sums="eebaae4b8ff5014a8c90bf63fd9626424f472f99a7dbb81273a45b06c854e57f7d1b2d0fb44847221173c4f92d659fcec8a848a3b32f07225cd0ba35a2fad135  libepoxy-1.5.9.tar.xz"
