@@ -10,27 +10,30 @@ license="LGPL-3.0+ OR MIT"
 depends=""
 makedepends="vim"
 subpackages="$pkgname-doc"
-source="$pkgname-$pkgver.tar.gz::https://github.com/yuriy-chumak/$pkgname/archive/$pkgver.tar.gz"
+source="$pkgname-$pkgver.tar.gz::https://github.com/yuriy-chumak/$pkgname/archive/$pkgver.tar.gz
+	require-explicit-cdefs.patch
+	"
 
-HAS32_CDEFS = 0
-HAS64_CDEFS = 0
+_HAS_32CDEFS=0
+_HAS_64CDEFS=0
 case "$CARCH" in
-	armel | armhf | armv7) HAS32_CDEFS = 1 ;;
-	x86 | pmmx) HAS32_CDEFS = 1 ;;
-	x86_64 | mips64* | aarch64* | ppc64*) HAS64_CDEFS = 1 ;;
-	mips* | ppc | s390*) HAS32_CDEFS = 1 ;;
+	armel | armhf | armv7) _HAS_32CDEFS=1 ;;
+	x86 | pmmx) _HAS_32CDEFS=1 ;;
+	x86_64 | mips64* | aarch64* | ppc64*) _HAS_64CDEFS=1 ;;
+	mips* | ppc | s390*) _HAS_32CDEFS=1 ;;
 esac
 
 build() {
-	make
+	make HAS_32CDEFS="${_HAS_32CDEFS}" HAS_64CDEFS="${_HAS_64CDEFS}"
 }
 
 check() {
-	make check
+	make HAS_32CDEFS="${_HAS_32CDEFS}" HAS_64CDEFS="${_HAS_64CDEFS}" check
 }
 
 package() {
 	make DESTDIR="$pkgdir" install
 }
 
-sha512sums="22e61379d97e52e8f780213780d7f29a93e4846d158629e554f404a1c39e86daef9ce2a1b27d608c40c40850eaff4c2715bdfcb66af6b81cd906f0bcd43bf450  ol-2.6.tar.gz"
+sha512sums="22e61379d97e52e8f780213780d7f29a93e4846d158629e554f404a1c39e86daef9ce2a1b27d608c40c40850eaff4c2715bdfcb66af6b81cd906f0bcd43bf450  ol-2.6.tar.gz
+3b8d5b984b6cb483a51389905648119c3d1de568d13ded6f5606163f8538f9426078357f8494a752af4ee80809fce6fe587f308be9ab010fe19d6eded688ed5a  require-explicit-cdefs.patch"
