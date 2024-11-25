@@ -1,7 +1,7 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=adelie-base
-pkgver=0.9.7
+pkgver=0.9.8
 pkgrel=0
 pkgdesc="The Adélie Linux Base System"
 url="https://www.adelielinux.org/"
@@ -18,7 +18,7 @@ depends="adelie-core binutils curl debianutils file gettys-openrc
 makedepends=""
 makedepends_host="$depends"
 subpackages="adelie-core:core $pkgname-doc $pkgname-posix $pkgname-lsb dev
-	dev-kit:devkit docs symbols"
+	dev-kit:devkit docs lang symbols"
 provides="alpine-base"
 source="https://distfiles.adelielinux.org/source/$pkgname/$pkgname-$pkgver.tar.xz
 	group
@@ -106,6 +106,13 @@ docs() {
 	return 0
 }
 
+lang() {
+	depends=""
+	pkgdesc="Metapackage that will magically install all translations for your system"
+	mkdir -p "$subpkgdir"
+	return 0
+}
+
 symbols() {
 	depends=""
 	pkgdesc="Metapackage that will magically install all debugging symbols for your system"
@@ -113,7 +120,7 @@ symbols() {
 	return 0
 }
 
-sha512sums="897a4733c49bbb460ac815a95d812bc22f6d603ffebb4a5f4405be404cd526637191116e614d51377a1c2b322b44ac95c865cb1cfff6ec9d88c76eb6b5601888  adelie-base-0.9.7.tar.xz
+sha512sums="2f79f6bcd4239280ab10f7e46fb6a03187c74c3637be9010ac3708e1ffbca6dc4a8925ee904a988b9da82a4fe95bc76239807910f7083ec9fffc053646210d0b  adelie-base-0.9.8.tar.xz
 37260d9315fd8d8b0df3dfb5bd3e1035a47ba1e43f33aa195e3feca6d169da282c1b067ef4603e7e9acaedbfef8b58cf490c00bdca444d43c9d570355ad29eac  group
 33aca5423feadd02cce1ac5598ab26ce4f10f2e0d955d953c5ec12b61e605d92b25c2449aec224923bf8affb4fa918458ab67e4292a29c357ad15b74ebc68183  passwd
 f2437ebfbc83aa6eaeec3a111aae98751215cebfaec3991ccc511be8c8938778ae46f15e07c7306bd431d036bc4ba49b33b724b839c125bd882d2e93c0314ae8  addgroup
