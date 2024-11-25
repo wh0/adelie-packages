@@ -26,6 +26,10 @@ source="arcticfox-$pkgver.tar.gz::https://github.com/rmottola/Arctic-Fox/archive
 	"
 builddir="$srcdir/Arctic-Fox-$pkgver"
 _mozappdir="/usr/lib/$pkgname-$pkgver"
+# Vendors its own NSS for now until upstream is compatible with latest versions
+somask="libfreeblpriv3.so liblgpllibs.so libmozgtk.so libmozsqlite3.so
+	libnss3.so libnssckbi.so libnssdbm3.so libnssutil3.so libsmime3.so
+	libsoftokn3.so libssl3.so libxul.so"
 ldpath="$_mozappdir"
 
 unpack() {
