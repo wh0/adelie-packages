@@ -1,7 +1,7 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gst-plugins-base
 pkgver=1.20.1
-pkgrel=0
+pkgrel=1
 pkgdesc="GStreamer multimedia framework - Base plugins"
 url="https://gstreamer.freedesktop.org/"
 arch="all"
@@ -10,15 +10,17 @@ license="GPL LGPL"
 depends=""
 makedepends="alsa-lib-dev cdparanoia-dev expat-dev glib-dev iso-codes-dev
 	gobject-introspection-dev graphene-dev gstreamer-dev libdrm-dev
-	libjpeg-turbo-dev libogg-dev libpng-dev libtheora-dev libvorbis-dev
-	libx11-dev libxt-dev libxv-dev mesa-dev meson opus-dev orc-compiler
-	orc-dev pango-dev !gst-plugins-base"
+	libglvnd-dev libjpeg-turbo-dev libogg-dev libpng-dev libtheora-dev
+	libvorbis-dev libx11-dev libxt-dev libxv-dev mesa-dev meson opus-dev
+	orc-compiler orc-dev pango-dev wayland-dev wayland-protocols
+	!gst-plugins-base"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
 source="https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-$pkgver.tar.xz"
 ldpath="/usr/lib/gstreamer-1.0"
 
 build() {
 	meson \
+		--wrap-mode=nofallback \
 		-Dprefix=/usr \
 		-Dintrospection=enabled \
 		-Dnls=enabled \
