@@ -2,7 +2,7 @@
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=mpv
 pkgver=0.34.1
-pkgrel=0
+pkgrel=1
 pkgdesc="An improved fork of mplayer"
 url="https://mpv.io"
 arch="all"
@@ -15,7 +15,8 @@ makedepends="python3
 	alsa-lib-dev pulseaudio-dev
 
 	libx11-dev libxext-dev libxinerama-dev libxrandr-dev libxscrnsaver-dev
-	mesa-dev libva-dev lcms2-dev libvdpau-dev
+	libglvnd-dev libva-dev lcms2-dev libvdpau-dev mesa-dev wayland-dev
+	wayland-protocols libxkbcommon-dev
 
 	ffmpeg-dev libbluray-dev v4l-utils-dev libass-dev libdvdread-dev
 	libdvdnav-dev libcdio-dev libcdio-paranoia-dev rubberband-dev
@@ -35,8 +36,6 @@ build() {
 		--destdir="$pkgdir" \
 		--disable-lua \
 		--disable-javascript \
-		--disable-wayland \
-		--disable-gl-wayland \
 		--enable-dvdnav \
 		--enable-cdda
 	python3 ./waf build
