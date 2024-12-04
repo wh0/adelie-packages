@@ -16,8 +16,7 @@ makedepends="$depends_dev cmake extra-cmake-modules qt5-qttools-dev python3
 	qt5-qtmultimedia-dev qt5-qtx11extras-dev fontconfig-dev freetype-dev
 	libdrm-dev libinput-dev libx11-dev libxi-dev libxkbcommon-dev mesa-dev
 	wayland-dev xcb-util-cursor-dev xcb-util-image-dev xcb-util-wm-dev
-	lcms2-dev libcap-dev libqaccessibilityclient-dev xorg-server-xwayland
-	libglvnd-dev
+	lcms2-dev libcap-dev libqaccessibilityclient-dev xwayland libglvnd-dev
 
 	breeze breeze-dev kactivities-dev kcompletion-dev kconfigwidgets-dev
 	kcmutils-dev kcrash-dev kdeclarative-dev kdecoration-dev kirigami2-dev
@@ -56,7 +55,7 @@ package() {
 
 wayland() {
 	pkgdesc="$pkgdesc (Wayland server)"
-	depends="$pkgname=$pkgver-r$pkgrel xorg-server-xwayland"
+	depends="$pkgname=$pkgver-r$pkgrel xwayland"
 
 	mkdir -p "$subpkgdir"/usr/lib/qt5/plugins
 	mv "$pkgdir"/usr/lib/qt5/plugins/org.kde.kwin.waylandbackends \
