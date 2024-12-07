@@ -1,12 +1,12 @@
 diff --git a/var/spack/repos/builtin/packages/clingo/package.py b/var/spack/repos/builtin/packages/clingo/package.py
-index ab5fe9a043..8a31208850 100644
+index 73ff2b1769..40c2c61dfc 100644
 --- a/var/spack/repos/builtin/packages/clingo/package.py
 +++ b/var/spack/repos/builtin/packages/clingo/package.py
-@@ -120,6 +120,7 @@ def cmake_args(self):
-                 "-DCLINGO_BUILD_WITH_PYTHON=ON",
-                 "-DPYCLINGO_USER_INSTALL=OFF",
-                 "-DPYCLINGO_USE_INSTALL_PREFIX=ON",
-+                "-DCMAKE_CXX_STANDARD_LIBRARIES=-latomic",
+@@ -118,6 +118,7 @@ def cmake_args(self):
+                 self.define("PYCLINGO_USE_INSTALL_PREFIX", True),
+                 self.define("PYCLINGO_INSTALL_DIR", python_platlib),
+                 self.define("PYCLINGO_SUFFIX", suffix),
++                self.define("CMAKE_CXX_STANDARD_LIBRARIES", "-latomic"),
                  self.cmake_py_shared,
              ]
-             if self.spec["cmake"].satisfies("@3.16.0:"):
+         else:
