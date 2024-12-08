@@ -1,7 +1,7 @@
 # Contributor: Natanael Copa <ncopa@alpinelinux.org>
 # Maintainer: Zach van Rijn <me@zv.io>
 pkgname=tmux
-pkgver=3.5
+pkgver=3.5a
 pkgrel=0
 pkgdesc="Tool to control multiple terminals from a single terminal"
 url="https://github.com/tmux/tmux/wiki"
@@ -10,7 +10,14 @@ license="MIT"
 depends="ncurses-terminfo"
 makedepends="bsd-compat-headers libevent-dev libutempter-dev ncurses-dev"
 subpackages="$pkgname-doc"
-source="https://github.com/tmux/tmux/releases/download/$pkgver/$pkgname-$pkgver.tar.gz"
+source="https://github.com/tmux/tmux/releases/download/$pkgver/$pkgname-$pkgver.tar.gz
+	no-yacc-needed.patch
+	"
+
+prepare() {
+	default_prepare
+	autoreconf -fiv
+}
 
 build() {
 	./configure \
@@ -36,4 +43,5 @@ package() {
 	install -m644 "README" "$pkgdir"/usr/share/doc/$pkgname/
 }
 
-sha512sums="bb3ca1ae8b330c3efc8fcbe8a65a40f78beadaf08c79265f6377c4187d26028e485e5404b832bbea16b170fd9bbdf2f1554d67dd3b1289e183fca19df460b695  tmux-3.5.tar.gz"
+sha512sums="2383e99aec2dcdb1d899793d5ecab40a68b921194f84770d3f4d19712bfc85590657a99d2a9a7bec36d4ba5ab39fa713f13937b0acad3b61cd9b2302dba61d43  tmux-3.5a.tar.gz
+54494c910f361e23433f276c49e6257b1ccb028ffba1af032e5494e786eb35506d495714916774956db875306e090edd0c2bf8433b2cffc50c4a25d45dfb0594  no-yacc-needed.patch"
