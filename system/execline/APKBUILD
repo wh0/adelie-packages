@@ -2,7 +2,7 @@
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=execline
 pkgver=2.9.6.1
-pkgrel=0
+pkgrel=1
 pkgdesc="A small scripting language for non-interactive scripts"
 url="https://skarnet.org/software/execline/"
 arch="all"
@@ -28,7 +28,7 @@ package() {
 	sed -e "s/@@VERSION@@/$pkgver/g; s/@@SKALIBS_VERSION@@/${_skalibs_version}/g;" "$srcdir/$pkgname.pc.in" > "$srcdir/$pkgname.pc"
 	install -D -m 0644 "$srcdir/$pkgname.pc" "$pkgdir/usr/lib/pkgconfig/$pkgname.pc"
 	cp -a "$builddir/doc" "$pkgdir/usr/share/doc/$pkgname"
-	ln -s ../bin/execlineb "$pkgdir/usr/bin/execlineb"
+	ln -s ../../bin/execlineb "$pkgdir/usr/bin/execlineb"
 }
 
 sha512sums="86e20a63926cc03cb81e07c9cbea9da5d0384436a82b93e331da6b3ced33829baf5adae4286d2c053b21474d41602d53804ff0bc280da60f7bccc64cbe5f601e  execline-2.9.6.1.tar.gz
