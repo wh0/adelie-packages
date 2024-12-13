@@ -1,7 +1,7 @@
 # Maintainer: 
 pkgname=librsvg
 pkgver=2.40.21
-pkgrel=0
+pkgrel=1
 pkgdesc="SAX-based renderer for SVG files into a GdkPixbuf"
 url="https://wiki.gnome.org/action/show/Projects/LibRsvg"
 arch="all"
@@ -19,6 +19,7 @@ source="https://download.gnome.org/sources/$pkgname/${pkgver%.*}/$pkgname-$pkgve
 #     - CVE-2019-20446
 
 build() {
+	export CFLAGS="$CFLAGS -fno-tree-vrp"
 	./configure \
 		--build=$CBUILD \
 		--host=$CHOST \
