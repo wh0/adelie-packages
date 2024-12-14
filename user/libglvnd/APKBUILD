@@ -9,7 +9,7 @@ license="MIT AND BSD-1-Clause"
 options="checkx11"
 depends=""
 makedepends="libx11-dev libxext-dev meson xorgproto-dev"
-replaces="mesa-gl"
+replaces="mesa-gl mesa-egl mesa-gles"
 subpackages="$pkgname-dev"
 source="https://gitlab.freedesktop.org/glvnd/$pkgname/-/archive/v$pkgver/$pkgname-v$pkgver.tar.bz2"
 builddir="$srcdir/$pkgname-v$pkgver"
@@ -32,6 +32,11 @@ check() {
 
 package() {
 	DESTDIR="$pkgdir" meson install -C build
+}
+
+dev() {
+	default_dev
+	replaces="mesa-dev"
 }
 
 sha512sums="7caef0a129527bb968bf1ced64082a56cdde881f013f5ba54c51c09989e7d559dba3071c8fdc04e535e62609d68e7622197445152f655e0afbe06890c0b7a69b  libglvnd-v1.7.0.tar.bz2"
