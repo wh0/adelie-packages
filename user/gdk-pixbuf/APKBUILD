@@ -1,6 +1,6 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gdk-pixbuf
-pkgver=2.40.0
+pkgver=2.42.12
 pkgrel=0
 pkgdesc="GTK+ image loading library"
 url="https://www.gtk.org/"
@@ -9,7 +9,7 @@ options="!check"  # bug753605-atsize.jpg is missing from tarball.
 license="LGPL-2.0+"
 depends="shared-mime-info"
 makedepends="glib-dev gobject-introspection-dev libjpeg-turbo-dev libpng-dev
-	meson ninja python3 tiff-dev xmlto"
+	meson python3 py3-docutils tiff-dev xmlto"
 install="$pkgname.pre-deinstall"
 triggers="$pkgname.trigger=/usr/lib/gdk-pixbuf-2.0/*/loaders"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
@@ -22,19 +22,19 @@ source="https://download.gnome.org/sources/gdk-pixbuf/${pkgver%.*}/gdk-pixbuf-$p
 #     - CVE-2017-6314
 
 build() {
-	meson \
+	meson setup \
 		-Dprefix=/usr \
 		-Dinstalled_tests=false \
 		build
-	ninja -C build
+	meson compile -C build
 }
 
 check() {
-	ninja -C build test
+	meson test -C build
 }
 
 package() {
-	DESTDIR="$pkgdir" ninja -C build install
+	DESTDIR="$pkgdir" meson install -C build
 }
 
-sha512sums="6512befd379494dbfd89a16fc4c92641842eb7b82fc820ec83a5b057526209947db646570db1124c073b0ef69c117bdf0f8d3fea807e302a4950db39187c35aa  gdk-pixbuf-2.40.0.tar.xz"
+sha512sums="ae9fcc9b4e8fd10a4c9bf34c3a755205dae7bbfe13fbc93ec4e63323dad10cc862df6a9e2e2e63c84ffa01c5e120a3be06ac9fad2a7c5e58d3dc6ba14d1766e8  gdk-pixbuf-2.42.12.tar.xz"
