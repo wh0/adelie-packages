@@ -4,7 +4,7 @@
 # Maintainer: Síle Ekaterin Liszka <sheila@vulpine.house>
 pkgname=linux-firmware
 pkgver=20241210
-pkgrel=0
+pkgrel=1
 pkgdesc="firmware files for linux"
 url="http://git.kernel.org/?p=linux/kernel/git/firmware/linux-firmware.git;a=summary"
 arch="all"
@@ -32,14 +32,14 @@ for i in $_folders; do
 done
 
 package() {
-    make DESTDIR="${pkgdir}" FIRMWAREDIR="/lib/firmware" install
+    make DESTDIR="${pkgdir}" FIRMWAREDIR="/lib/firmware" install-zst
 	make DESTDIR="${pkgdir}" FIRMWAREDIR="/lib/firmware" dedup
     rm -f "${pkgdir}/usr/lib/firmware/{Makefile,README,configure,GPL-3}"
 }
 
 folder() {
     folder=${subpkgname##linux-firmware-}
-    pkgdesc="firmware files for linux ($_folder folder)"
+    pkgdesc="firmware files for linux ($folder folder)"
     depends=""
 
     # Move /lib/firmware/$folder (case insensitive)
