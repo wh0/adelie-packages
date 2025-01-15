@@ -74,6 +74,17 @@ prepare() {
 	if [ -f $HOME/kernel_key.pem ]; then
 		cp $HOME/kernel_key.pem "$builddir"/certs/signing_key.pem
 	fi
+
+	# see #1316; note that the "|| true" is required to prevent failure
+	# if 'grep' matches no lines and has a nonzero return code
+	cd "$srcdir/linux-src"
+	_newconfig=$(make LDFLAGS="" listnewconfig | grep ^CONFIG_ || true)
+	if [ -n "${_newconfig}" ]; then
+		# the 'printf' is because 'error' doesn't accept '\n'
+		error ".config does not account for NEW options:";
+		printf "%s\n" "${_newconfig}";
+		return 1;
+	fi
 }
 
 build() {
