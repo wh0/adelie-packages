@@ -6,7 +6,7 @@ _pkgname=llvm
 pkgver=18.1.8
 _majorver=${pkgver%%.*}
 pkgname=$_pkgname$_majorver
-pkgrel=0
+pkgrel=1
 pkgdesc="Low Level Virtual Machine compiler system, version $_majorver"
 url="https://llvm.org/"
 arch="all"
@@ -23,6 +23,7 @@ source="https://github.com/llvm/llvm-project/releases/download/llvmorg-$pkgver/l
 	llvm-fix-build-with-musl-libc.patch
 	disable-FileSystemTest.CreateDir-perms-assert.patch
 	dyld-elf-ppc32.patch
+	dyld-elf-ppc32-2.patch
 	hexagon.patch
 	i586-json-test.patch
 	m68k-endianness.patch
@@ -98,28 +99,6 @@ prepare() {
 		# RISC-V issues are uninvestigated as of yet.  #1233
 		rm -v test/CodeGen/RISCV/rvv/combine-store-extract-crash.ll
 		rm -v test/CodeGen/RISCV/xtheadmempair.ll
-
-		# ExecutionEngine for PPC32 requires R_PPC_REL24 to be
-		# implemented in RuntimeDyld.
-		for _bad_orc in global-ctor-with-cast.ll \
-			global-variable-alignment.ll \
-			trivial-call-to-function.ll \
-			trivial-call-to-internal-function.ll \
-			trivial-reference-to-global-variable.ll \
-			trivial-reference-to-internal-variable-nonzeroinit.ll \
-			trivial-reference-to-internal-variable-zeroinit.ll \
-			trivial-return-zero.ll \
-			weak-comdat.ll; do
-			rm -v test/ExecutionEngine/Orc/$_bad_orc;
-		done
-		for _bad_ee in frem.ll mov64zext32.ll \
-			test-interp-vec-arithm_float.ll \
-			test-interp-vec-arithm_int.ll \
-			test-interp-vec-logical.ll \
-			test-interp-vec-setcond-fp.ll \
-			test-interp-vec-setcond-int.ll; do
-			rm -v test/ExecutionEngine/$_bad_ee;
-		done
 	esac
 
 	#1053
@@ -337,7 +316,8 @@ _common_subpkg() {
 sha512sums="25eeee9984c8b4d0fbc240df90f33cbb000d3b0414baff5c8982beafcc5e59e7ef18f6f85d95b3a5f60cb3d4cd4f877c80487b5768bc21bc833f107698ad93db  llvm-project-18.1.8.src.tar.xz
 f84cd65d7042e89826ba6e8d48c4c302bf4980da369d7f19a55f217e51c00ca8ed178d453df3a3cee76598a7cecb94aed0775a6d24fe73266f82749913fc3e71  llvm-fix-build-with-musl-libc.patch
 d56945bb0476561028616222846257f990d66e68b4458894f8791252411038b269831f9400ed9df3b99f571a82443caaac347a8b38a5516c77c3583469118309  disable-FileSystemTest.CreateDir-perms-assert.patch
-9e919d7988b18c7184d9fccd14911d70bbe2acf82d38111bfd41f1ba2976fea07e74527a43c552dad158c982a2cbaaf03f6a1e98c7a1fc02b4e75382cfe6d0b2  dyld-elf-ppc32.patch
+94099a2001d38d935ece69943971e7943691e8a5471b31ae2169e1f2f2e60de8a9fe8ba718dfa942c84d22fced7492bc9b87bce84a3e801a46e549c4657f9eb5  dyld-elf-ppc32.patch
+23cd4c38899bf001f6e27db9a21dfb9fa1264a81993ef423535ff3132d2a258b4706d201ff15a96624db82540ee09c14810af0392f0786262699dfdbcb47b9ba  dyld-elf-ppc32-2.patch
 807587a0c897d47a01a846c5c4f7cbf1f2d16437a163b66ee2381a7147e9d04b0141b2c76d022db61903d0d2841ddb267ba98c66c9e41501ca41837659743df8  hexagon.patch
 22dedbbdc99ab4df6c64921186803552fc61cfc00a5cd052295a5450809e7205ac21dd07df158b7e99b960084b2ec3d8832480a8cd073fe1c2d613cd21c90b60  i586-json-test.patch
 b186ce027dca389cfd23dc91b03e023e688c7610745cf62d0b277b6178972bcf55abf0df08453f2a6b85dc61dba929cb565cb30633a2fe0f193a443f54025bf7  m68k-endianness.patch
