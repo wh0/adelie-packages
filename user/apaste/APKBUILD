@@ -1,17 +1,16 @@
-# Contributor: Laurent Bercot <ska-adelie@skarnet.org>
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=apaste
-pkgver=0.0.2.1
+pkgver=0.0.3.0
 pkgrel=0
 pkgdesc="A command-line pastebin"
 url="https://skarnet.org/software/apaste/"
 arch="all"
 options="!check"  # No test suite.
 license="ISC"
-_skalibs_version=2.14.3
-_execline_version=2.9.6
-_s6_version=2.13.1
-_s6net_version=2.7.0
+_skalibs_version=2.14.4
+_execline_version=2.9.7
+_s6_version=2.13.2
+_s6net_version=2.7.1
 depends="s6-networking"
 makedepends="skalibs-dev>=$_skalibs_version s6-networking-dev>=$_s6net_version"
 subpackages="apaste-doc apasted:server apasted-openrc:apasted_openrc"
@@ -30,7 +29,9 @@ build() {
 	./configure \
 		--enable-shared \
 		--disable-allstatic \
-		--prefix=/usr
+		--prefix=/usr \
+		--with-pkgconfig \
+		--enable-pkgconfig
 	make
 }
 
@@ -75,7 +76,7 @@ apasted_openrc() {
 	install -D -m 0755 "$srcdir/apasted.initd" "$subpkgdir/etc/init.d/apasted"
 }
 
-sha512sums="262c149941d414130e7bfcbf7ecbc858427f5acd20880a68216935f79ad2632b9d82ff87cc09874d3d7215db9ebc4c55de7355ac9e29740751f44e9b2b4f8229  apaste-0.0.2.1.tar.gz
+sha512sums="ac3031b5d43447cf33bb4300ce866716b650ed730d74e6d41fff83a7a3eff2233172d9962e13c6d624002537a7c13ac5d581715a9a49145f392139c21b921ea6  apaste-0.0.3.0.tar.gz
 970a79b6da5a7c58539cd9d47cba36855eb4f37e1e0bbd841ade15022b5fb291a077f7ad118ff662a45f3b2b59162264a180c338f23f964ea3e48364c68ac606  apasted.run
 817b276ae51e9bd769e39a8313a84449d181c65749640119ba1e4af3c21d2572152c7bdd5eec70cbcfaa3255fd6cba966dfc1dc7a818a60d329283c39ae058a8  apastesd.run
 9341c1c69c1d45b35052b0042665fffb9cff6583fad558ed37a19af574b53a5e298727c43a6c718fd40936e8f16d1a10e9c229392595ba1e06ddb21d1d8b055b  apasted-log.run
