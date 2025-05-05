@@ -1,16 +1,15 @@
-# Contributor: Laurent Bercot <ska-adelie@skarnet.org>
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=smtpd-starttls-proxy
-pkgver=0.0.1.5
+pkgver=0.0.2.0
 pkgrel=0
 pkgdesc="An SMTP proxy implementing STARTTLS"
 url="https://skarnet.org/software/smtpd-starttls-proxy/"
 arch="all"
 options="!check"  # No test suite.
 license="ISC"
-_skalibs_version=2.14.3
-_s6_version=2.13.1
-_s6net_version=2.7.0
+_skalibs_version=2.14.4
+_s6_version=2.13.2
+_s6net_version=2.7.1
 depends="s6>=$_s6_version s6-networking>=$_s6net_version"
 makedepends="skalibs-dev>=$_skalibs_version s6-dev"
 subpackages="$pkgname-dev $pkgname-doc"
@@ -19,7 +18,9 @@ source="https://skarnet.org/software/smtpd-starttls-proxy/smtpd-starttls-proxy-$
 build() {
 	./configure \
 		--disable-allstatic \
-		--prefix=/usr
+		--prefix=/usr \
+		--with-pkgconfig \
+		--enable-pkgconfig
 	make
 }
 
@@ -29,4 +30,4 @@ package() {
 	cp -a "$builddir/doc" "$pkgdir/usr/share/doc/$pkgname"
 }
 
-sha512sums="228b4f15abdf94a814e03c57f3c6eacf604575128710e26921e8010d73c97ed2ff717185bc06b6bfd1e380f34201154a85b9864a7aef4881b3e0329948cc608e  smtpd-starttls-proxy-0.0.1.5.tar.gz"
+sha512sums="e13bd72c0afdbe6e6673867b1d7354aa7067f755eebd3db32ecbaef2759e3db626954cacf4cb70d8aaea8899bf7c22a997f797f9991978890399ccfcb55de483  smtpd-starttls-proxy-0.0.2.0.tar.gz"
