@@ -1,10 +1,10 @@
 # Contributor: Jakub Jirutka <jakub@jirutka.cz>
 # Maintainer: Zach van Rijn <me@zv.io>
 pkgname=pcre2
-pkgver=10.42
+pkgver=10.45
 pkgrel=0
 pkgdesc="Perl-compatible regular expression library"
-url="https://pcre.org"
+url="https://www.pcre.org/"
 arch="all"
 license="BSD-3-Clause"
 depends=""
@@ -12,7 +12,7 @@ depends_dev="libedit-dev zlib-dev"
 makedepends="$depends_dev"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-tools
 	libpcre2-16:_libpcre libpcre2-32:_libpcre"
-source="https://github.com/PhilipHazel/pcre2/releases/download/$pkgname-$pkgver/$pkgname-$pkgver.tar.gz
+source="https://github.com/PhilipHazel/pcre2/releases/download/$pkgname-$pkgver/$pkgname-$pkgver.tar.bz2
 	"
 
 # secfixes:
@@ -40,7 +40,7 @@ build() {
 		--enable-pcre2-32 \
 		--enable-pcre2grep-libz \
 		--enable-pcre2test-libedit \
-		--with-match-limit-recursion=8192 \
+		--with-match-limit-depth=262144 \
 		$_enable_jit
 	make
 }
@@ -69,4 +69,4 @@ tools() {
 	mv "$pkgdir"/usr/bin "$subpkgdir"/usr/
 }
 
-sha512sums="a3db6c5c620775838819be616652e73ce00f5ef5c1f49f559ff3efb51a119d02f01254c5901c1f7d0c47c0ddfcf4313e38d6ca32c35381b8f87f36896d10e6f7  pcre2-10.42.tar.gz"
+sha512sums="4c1f0cf793624516d7eeb15745d6c07c9f678dd2c2b349062c6b614e88bf42262972d133576e85140dee2a882984aaf2d688953fc9c69ec7105b2daaeae89845  pcre2-10.45.tar.bz2"
