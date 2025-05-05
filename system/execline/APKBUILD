@@ -1,22 +1,23 @@
-# Contributor: Laurent Bercot <ska-adelie@skarnet.org>
 # Maintainer: Laurent Bercot <ska-adelie@skarnet.org>
 pkgname=execline
-pkgver=2.9.6.1
-pkgrel=1
+pkgver=2.9.7.0
+pkgrel=0
 pkgdesc="A small scripting language for non-interactive scripts"
 url="https://skarnet.org/software/execline/"
 arch="all"
 options="!check"  # No test suite.
 license="ISC"
-_skalibs_version=2.14.3
+_skalibs_version=2.14.4
 depends_dev="skalibs-dev>=$_skalibs_version"
 makedepends="$depends_dev"
 subpackages="$pkgname-libs $pkgname-dev $pkgname-doc"
-source="https://skarnet.org/software/$pkgname/$pkgname-$pkgver.tar.gz execline.pc.in"
+source="https://skarnet.org/software/$pkgname/$pkgname-$pkgver.tar.gz"
 
 build() {
 	./configure \
 		--enable-shared \
+		--with-pkgconfig \
+		--enable-pkgconfig \
 		--enable-static-libc \
 		--enable-pedantic-posix
 	make
@@ -25,11 +26,8 @@ build() {
 package() {
 	make DESTDIR="$pkgdir" install
 	mkdir -p -m 0755 "$pkgdir/usr/share/doc" "$pkgdir/usr/bin"
-	sed -e "s/@@VERSION@@/$pkgver/g; s/@@SKALIBS_VERSION@@/${_skalibs_version}/g;" "$srcdir/$pkgname.pc.in" > "$srcdir/$pkgname.pc"
-	install -D -m 0644 "$srcdir/$pkgname.pc" "$pkgdir/usr/lib/pkgconfig/$pkgname.pc"
 	cp -a "$builddir/doc" "$pkgdir/usr/share/doc/$pkgname"
 	ln -s ../../bin/execlineb "$pkgdir/usr/bin/execlineb"
 }
 
-sha512sums="86e20a63926cc03cb81e07c9cbea9da5d0384436a82b93e331da6b3ced33829baf5adae4286d2c053b21474d41602d53804ff0bc280da60f7bccc64cbe5f601e  execline-2.9.6.1.tar.gz
-54026153ee1b96357bdf4614c520a287b34db1ded012cb563240c1292daea33af6da6b39a051ad18dd5b53a1d42c25cc109185ce83c8cbc67fcb098a9418d78e  execline.pc.in"
+sha512sums="c46aa4954a560610074a5a4f8cecc1512bab05b40739c4dddc74881edb30468f248fc08ca1a461ec66279fa43fa25d130b339790995fb1eeb1612a13dc479ac1  execline-2.9.7.0.tar.gz"
