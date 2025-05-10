@@ -1,40 +1,41 @@
 # Contributor: Mika Havela <mika.havela@gmail.com>
-# Maintainer: 
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=fontconfig
-pkgver=2.13.1
+pkgver=2.15.0
 pkgrel=0
 pkgdesc="Library for configuring and customizing font access"
 url="https://www.freedesktop.org/wiki/Software/fontconfig/"
 arch="all"
-options="!check"  # Fails test with fixed fonts
 license="MIT"
 depends=""
-makedepends="freetype-dev expat-dev python3-dev gperf util-linux-dev"
+makedepends="expat-dev freetype-dev gperf meson python3-dev util-linux-dev"
 triggers="$pkgname.trigger=/usr/share/fonts/*"
 subpackages="$pkgname-dev $pkgname-lang"
-source="https://www.freedesktop.org/software/fontconfig/release/${pkgname}-${pkgver}.tar.gz"
+source="https://www.freedesktop.org/software/fontconfig/release/${pkgname}-${pkgver}.tar.xz
+	disable-crbug.patch
+	"
 
 build() {
-	# regenerate hash functions
-	rm -f src/fcobjshash.h
-
-	./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
+	meson setup \
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		--localstatedir=/var \
-		--enable-static \
-		--disable-docs
-	make
+		--wrap-mode=nofallback \
+		-Dnls=enabled \
+		-Dtests=enabled \
+		-Dtools=enabled \
+		build
+
+	meson compile -C build
 }
 
 check() {
-	make check
+	meson test -C build
 }
 
 package() {
-	make -j1 DESTDIR="$pkgdir" install
+	DESTDIR="$pkgdir" meson install -C build
 }
 
-sha512sums="830df32e944ee21ad02a9df04787b9902af36ffc13913524acef6e38799a38c5df7a6e407cc0ff9c24455520549d53b3d85d22642a229ac654dc9269926f130b  fontconfig-2.13.1.tar.gz"
+sha512sums="754cd5fffa198fc07a39cf7df683e9adfa7f54ab41fdff8c0eacc078fd35d3e01069ba343f2b045e0b40df88d9f1fc1ee0f7565799f9cb194a59cf95b64c4417  fontconfig-2.15.0.tar.xz
+4295ce39520f0b24348ee0ad742de627a7f46084744022d8920da6a67a15e529fd89d31e7cfa33c2b7e613186bf9c20ad03a090f18dab63a66fbf9f50bbe6bfb  disable-crbug.patch"
