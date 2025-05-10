@@ -1,44 +1,44 @@
 # Contributor: Sören Tempel <soeren+alpine@soeren-tempel.net>
-# Maintainer: 
+# Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=harfbuzz
-pkgver=2.6.8
-pkgrel=1
+pkgver=11.2.0
+pkgrel=0
 pkgdesc="Text shaping library"
 url="https://www.freedesktop.org/wiki/Software/HarfBuzz"
 arch="all"
-options="!check"  # tests depend on certain freetype behaviours
 license="MIT"
 depends=""
 makedepends="cairo-dev freetype-dev glib-dev gobject-introspection-dev icu-dev
-	graphite2-dev"
+	graphite2-dev gtk-doc meson"
 checkdepends="python3"
-subpackages="$pkgname-dev $pkgname-icu"
+subpackages="$pkgname-dev $pkgname-doc $pkgname-icu"
 source="https://github.com/$pkgname/$pkgname/releases/download/$pkgver/$pkgname-$pkgver.tar.xz"
 
 build() {
-	./configure \
-		--build=$CBUILD \
-		--host=$CHOST \
+	meson setup \
 		--prefix=/usr \
 		--sysconfdir=/etc \
 		--mandir=/usr/share/man \
 		--infodir=/usr/share/info \
 		--localstatedir=/var \
-		--disable-static \
-		--with-glib \
-		--with-gobject \
-		--with-graphite2 \
-		--with-icu \
-		--with-truetype
-	make
+		-Dcairo=enabled \
+		-Ddocs=enabled \
+		-Dfreetype=enabled \
+		-Dglib=enabled \
+		-Dgobject=enabled \
+		-Dgraphite2=enabled \
+		-Dicu=enabled \
+		build
+
+	meson compile -C build
 }
 
 check() {
-	make check
+	meson test -C build
 }
 
 package() {
-	make DESTDIR="$pkgdir" install
+	DESTDIR="$pkgdir" meson install -C build
 }
 
 dev() {
@@ -49,8 +49,9 @@ dev() {
 icu() {
 	pkgdesc="Harfbuzz ICU support library"
 	replaces="harfbuzz"
+	install_if="harfbuzz=$pkgver-r$pkgrel icu-libs"
 	mkdir -p "$subpkgdir"/usr/lib
 	mv "$pkgdir"/usr/lib/lib*icu.so.* "$subpkgdir"/usr/lib/
 }
 
-sha512sums="651b23d7d4fab6fef472ee57db39bbaebc31c2f40ea3a482c1499ad1a7b549b86a2bccbe9da191c8e9ecdf464191dd3c9a7485546b51695ad8ab3c0329732d9d  harfbuzz-2.6.8.tar.xz"
+sha512sums="108a164e5277f76f535bbd1c3744b1f78897e714376c2f61c1171b95d5004a0ab99179efdd92063f7677b30d5c1ab4e0a40612bf60d672af9f03bdd24b1edefa  harfbuzz-11.2.0.tar.xz"
