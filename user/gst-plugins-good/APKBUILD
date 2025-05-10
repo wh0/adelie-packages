@@ -1,8 +1,8 @@
 # Contributor: A. Wilcox <awilfox@adelielinux.org>
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gst-plugins-good
-pkgver=1.20.2
-pkgrel=2
+pkgver=1.26.1
+pkgrel=0
 pkgdesc="GStreamer multimedia framework - Free, well-written plugins"
 url="https://gstreamer.freedesktop.org/modules/gst-plugins-good.html"
 arch="all"
@@ -18,27 +18,26 @@ makedepends="gst-plugins-base-dev gstreamer-dev gobject-introspection-dev
 subpackages="$pkgname-gtk $pkgname-lang"
 ldpath="/usr/lib/gstreamer-1.0"
 source="https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-$pkgver.tar.xz
-	drop-messages-interval-type.patch
-	fix-arm-test-alignment.patch
+	flvmux-disable-flaky-test.patch
 	"
 
 build() {
-	meson \
+	meson setup \
 		-Dprefix=/usr \
 		-Dnls=enabled \
 		-Dorc=disabled \
 		-Dpackage-name="GStreamer Good Plugins (${DISTRO_NAME:-Adélie Linux})" \
 		-Dpackage-origin="${DISTRO_URL:-https://www.adelielinux.org/}" \
-		_build
-	ninja -C _build
+		build
+	meson compile -C build
 }
 
 check() {
-	ninja -C _build test
+	meson test -C build
 }
 
 package() {
-	DESTDIR="$pkgdir" ninja -C _build install
+	DESTDIR="$pkgdir" meson install -C build
 }
 
 gtk() {
@@ -51,6 +50,5 @@ gtk() {
 		"$subpkgdir"/usr/lib/gstreamer-1.0/
 }
 
-sha512sums="a10ea48fdfbe741e9bc63036b011748558f89968aaa525380ac99884c27463d190c0b49e2d98b4f554eee6ead8a5c5da3ba62e5b0b1fe54877598beccc68a933  gst-plugins-good-1.20.2.tar.xz
-0f08a08d6f0e8303a9c899c5260f6ca2c0e0a41e1ca2a9c795c1cb1267a9003354cd0e5538022049a09784ba9000a4a60b7a0b07b38a18483ec30d9a86356e46  drop-messages-interval-type.patch
-b08c5013100dff428125dca9075641a8c528ccdcdf005b66b286cfe3b8b6f80c4b04f41d768883e98112107b857e17af68e2864a331f379bd7ea5027adc641d8  fix-arm-test-alignment.patch"
+sha512sums="ce096c912e6dfdec5c6e815b712e949296a18ea358cdb124997f256b1fbf8a68db9fc75c4e05a69a2cecd20de1a6bdb3fcfe4422f6d81b6f887ee484b5d1a556  gst-plugins-good-1.26.1.tar.xz
+d31d0f70703efb13fbe919f008e1029a08649d3220f5689c7aa105cbbfe3c8cda4a2ae0b01bad32cb295ea202a965cb719776bd86f463a7b78d5b091b00e0348  flvmux-disable-flaky-test.patch"

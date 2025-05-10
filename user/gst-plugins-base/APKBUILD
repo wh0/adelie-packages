@@ -1,11 +1,10 @@
 # Maintainer: A. Wilcox <awilfox@adelielinux.org>
 pkgname=gst-plugins-base
-pkgver=1.20.1
-pkgrel=1
+pkgver=1.26.1
+pkgrel=0
 pkgdesc="GStreamer multimedia framework - Base plugins"
 url="https://gstreamer.freedesktop.org/"
 arch="all"
-options="!check"  # fails overlaycomposition on ppc64
 license="GPL LGPL"
 depends=""
 makedepends="alsa-lib-dev cdparanoia-dev expat-dev glib-dev iso-codes-dev
@@ -15,27 +14,30 @@ makedepends="alsa-lib-dev cdparanoia-dev expat-dev glib-dev iso-codes-dev
 	orc-compiler orc-dev pango-dev wayland-dev wayland-protocols
 	!gst-plugins-base"
 subpackages="$pkgname-dev $pkgname-doc $pkgname-lang"
-source="https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-$pkgver.tar.xz"
+source="https://gstreamer.freedesktop.org/src/gst-plugins-base/gst-plugins-base-$pkgver.tar.xz
+	endian.patch
+	"
 ldpath="/usr/lib/gstreamer-1.0"
 
 build() {
-	meson \
+	meson setup \
 		--wrap-mode=nofallback \
 		-Dprefix=/usr \
 		-Dintrospection=enabled \
 		-Dnls=enabled \
 		-Dpackage-name="GStreamer Base Plugins (${DISTRO_NAME:-Adélie Linux})" \
 		-Dpackage-origin="${DISTRO_URL:-https://www.adelielinux.org/}" \
-		_build
-	ninja -C _build
+		build
+	meson compile -C build
 }
 
 check() {
-	ninja -C _build test
+	meson test -C build
 }
 
 package() {
-	DESTDIR="$pkgdir" ninja -C _build install
+	DESTDIR="$pkgdir" meson install -C build
 }
 
-sha512sums="679a0eee1973fa9612e2e24978e2c2d9d8fdc5732e1699b4a87712881f1549d0811719a13ff4fe77b91322ca4425c39623b371703f6b3a36fb7238b977d3e541  gst-plugins-base-1.20.1.tar.xz"
+sha512sums="b0c491755856af37fd8416af57b782ba04cfdf4298947a521ece90b4723fcf331199f428c74fafb37b3094a8172a0d409d20079544f7424fd6c089574313e296  gst-plugins-base-1.26.1.tar.xz
+b44763d6b380bb51d246b64019078ee621a2d64a00f29f12039fd52aafd1c24e204350ea5c967c2fecb298075f6e45f62d16c3116d20aca8da557ace84ba0744  endian.patch"
